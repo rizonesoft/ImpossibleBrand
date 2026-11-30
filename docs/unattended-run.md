@@ -7,7 +7,7 @@ A run never restarts itself. It starts only when you start it, and `stop`, a cra
 ## Set it up
 
 1. Install the kit after the todo kit: `python forge.py kit <project> unattended`.
-2. Set `name`, `model` and `effort` in `.conclave/unattended.json`; the template leaves them `null`, and the loader refuses the profile until they are set, except Antigravity Orchestrator models (`gemini-pro-orchestrator` and `gemini-pro-orchestrator-*`), which manage effort internally, reject `--effort`, and require `"effort": null` (setting any non-null effort is refused). To start the run on another agent as well, add it under `runners` with its own `model` and `effort`, for example `"runners": {"agy": {"model": "gemini-4-carbon-medium", "effort": "medium"}}` or `"runners": {"agy": {"model": "gemini-pro-orchestrator", "effort": null}}` (the launcher omits `--effort` for Orchestrator models on both fresh starts and `--conversation` resumes).
+2. Set `name`, `model` and `effort` in `.conclave/unattended.json`; the template leaves them `null`, and the loader refuses the profile until they are set, except Antigravity Orchestrator models (`gemini-pro-orchestrator` and `gemini-pro-orchestrator-*`), which manage effort internally, reject `--effort`, and require `"effort": null` (setting any non-null effort is refused). To start the run on another agent as well, add it under `runners` with its own `model` and `effort`, for example `"runners": {"agy": {"model": "gemini-4-neon-medium", "effort": "medium"}}` (passing `--effort=medium` on both fresh start and `--conversation` resume) or, for compatibility, `"runners": {"agy": {"model": "gemini-pro-orchestrator", "effort": null}}` (the launcher omits `--effort` for Orchestrator models on both fresh starts and `--conversation` resumes).
 3. Check the machine: `python forge.py doctor <project> unattended`. It reports each kit file, the todo kit, tmux and the `unattended-run` skill in each agent's folder.
 
 ## Start it
@@ -69,6 +69,8 @@ python3 scripts/unattended-run.py stop
 
 ## What the heartbeat does
 
+Every run and its heartbeat live on a tmux server of their own, `tmux -L conclave-unattended`, never your default one: another project's test that removed the default socket file, a stray `tmux kill-server` or a server started on a vacated socket path cannot reach a run. If that server's socket file is removed while it runs, the heartbeat tells the server to recreate it (SIGUSR1) instead of reading the run as gone, and a run is recorded as ended without tmux's word only when none of its processes is left.
+
 The heartbeat runs in its own tmux session beside the run. Every `tick_seconds` it:
 
 - nudges the run when its window has shown nothing for `idle_minutes` (not while you are attached with a client that can type and have typed or scrolled in it within the last 15 minutes);
@@ -79,8 +81,8 @@ The heartbeat runs in its own tmux session beside the run. Every `tick_seconds` 
 
 ## What you may see, and what to do
 
-- `unknown (tmux could not be asked)`: `status` could not reach tmux. Check `tmux ls` in the same WSL distro; nothing about the run is assumed.
-- `health: none`: the heartbeat has not written its health file yet (the run started moments ago, or with `--no-heartbeat`). Look again after a tick. A health file whose `updated` is old means one of two things: the heartbeat is not running (`status` shows it `stopped`: start it again, alone, in its own tmux session with `tmux new-session -d -s <name>-heartbeat python3 scripts/unattended-run.py heartbeat`; it supervises the live run and starts nothing), or it is running but cannot write (`status` shows it `live`): its own tmux session says why (`tmux attach -r -t <name>-heartbeat`), most often a full disk (`df -h .`); it keeps supervising and writes again once it can.
+- `unknown (tmux could not be asked)`: `status` could not reach tmux. Check `tmux -L conclave-unattended ls` in the same WSL distro; nothing about the run is assumed.
+- `health: none`: the heartbeat has not written its health file yet (the run started moments ago, or with `--no-heartbeat`). Look again after a tick. A health file whose `updated` is old means one of two things: the heartbeat is not running (`status` shows it `stopped`: start it again, alone, in its own tmux session with `tmux -L conclave-unattended new-session -d -s <name>-heartbeat python3 scripts/unattended-run.py heartbeat`; it supervises the live run and starts nothing), or it is running but cannot write (`status` shows it `live`): its own tmux session says why (`tmux -L conclave-unattended attach -r -t <name>-heartbeat`), most often a full disk (`df -h .`); it keeps supervising and writes again once it can.
 - `the preflight refused the run (FAIL lines above); nothing was started`: fix each FAIL line and start again.
 - `start refused: it came from the scheduled task`: a scheduled task tried to start the run. Start it yourself, and remove the task.
 - `the run's guard was not ended`: the run is stopped but its guard is not; run `stop` again.

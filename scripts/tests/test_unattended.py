@@ -187,9 +187,13 @@ class LoadProfileTest(unittest.TestCase):
     def test_orchestrator_models_require_null_effort_and_non_orchestrators_refuse_it(self):
         for good in ("gemini-pro-orchestrator", "gemini-pro-orchestrator-preview"):
             self.assertTrue(unattended.is_agy_orchestrator(good), good)
-        for bad in ("gemini-4-carbon-medium", "gemini-pro-orchestrator-", " gemini-pro-orchestrator",
+        for bad in ("gemini-4-neon-medium", "gemini-pro-orchestrator-", " gemini-pro-orchestrator",
                     "gemini-pro-orchestrator\0", None, 1):
             self.assertFalse(unattended.is_agy_orchestrator(bad), repr(bad))
+        self.write(self.with_(agent="agy", model="gemini-4-neon-medium", effort="high"))
+        loaded_neon = unattended.load_profile(self.root)
+        self.assertEqual((loaded_neon["agent"], loaded_neon["model"], loaded_neon["effort"]),
+                         ("agy", "gemini-4-neon-medium", "high"))
         for model in ("gemini-pro-orchestrator", "gemini-pro-orchestrator-2026"):
             self.write(self.with_(agent="agy", model=model, effort=None))
             loaded = unattended.load_profile(self.root)
@@ -198,7 +202,7 @@ class LoadProfileTest(unittest.TestCase):
                 with self.subTest(model=model, effort=bad_effort):
                     self.assertIn("manages its own effort and rejects --effort",
                                   self.refused("effort", self.with_(agent="agy", model=model, effort=bad_effort)))
-        for case in ({"agent": "agy", "model": "gemini-4-carbon-medium", "effort": None},
+        for case in ({"agent": "agy", "model": "gemini-4-neon-medium", "effort": None},
                      {"agent": "claude", "model": "gemini-pro-orchestrator", "effort": None},
                      {"agent": "codex", "model": "gpt-6.2-astra", "effort": None}):
             with self.subTest(case=case):
@@ -272,13 +276,16 @@ class LoadProfileTest(unittest.TestCase):
             self.assertNotIn(name, text)
 
 
+TMUX = unattended.tmux_command()
+
+
 posix_only = unittest.skipUnless(os.name == "posix", "the launch lock is fcntl.flock: Linux and WSL")
 
 
 class RunnersTest(unittest.TestCase):
     """D02 T02 §10: one profile, several runners (`start --agent`), each with its own model and effort."""
 
-    RUNNERS = {"agy": {"model": "gemini-4-carbon-medium", "effort": "medium"},
+    RUNNERS = {"agy": {"model": "gemini-4-neon-medium", "effort": "high"},
                "codex": {"model": "gpt-6.2-astra", "effort": "minimal"}}
 
     def setUp(self):
@@ -297,7 +304,7 @@ class RunnersTest(unittest.TestCase):
     def test_a_runner_runs_with_its_own_model_and_effort(self):
         profile = self.load(self.RUNNERS)
         self.assertEqual({k: unattended.runner(profile, "agy")[k] for k in ("agent", "model", "effort")},
-                         {"agent": "agy", "model": "gemini-4-carbon-medium", "effort": "medium"})
+                         {"agent": "agy", "model": "gemini-4-neon-medium", "effort": "high"})
         self.assertIs(unattended.runner(profile, None), profile)
         self.assertIs(unattended.runner(profile, "claude"), profile)
         with self.assertRaisesRegex(unattended.ProfileError, "runners.agy: the profile names no runner for agy"):
@@ -339,7 +346,7 @@ class RunnersTest(unittest.TestCase):
                 {"agy": {"model": "gemini-pro-orchestrator"}},
                 "runners.agy: needs exactly model and effort"),
             "null effort on non-orchestrator agy": (
-                {"agy": {"model": "gemini-4-carbon-medium", "effort": None}},
+                {"agy": {"model": "gemini-4-neon-medium", "effort": None}},
                 "runners.agy.effort"),
             "dangling hyphen orchestrator model": (
                 {"agy": {"model": "gemini-pro-orchestrator-", "effort": None}},
@@ -577,19 +584,81 @@ class ClaimTest(unittest.TestCase):
                                        (1, "error connecting to /tmp/tmux-1000/default (No such file or directory)\n",
                                         False),
                                        (1, "error connecting to /tmp/tmux-1000/default (Permission denied)\n", None)):
-            with self.subTest(stderr=stderr), answer(code, stderr):
+            with self.subTest(stderr=stderr), answer(code, stderr), \
+                    unittest.mock.patch.object(unattended, "_listening_servers", return_value=[]):
                 self.assertIs(unattended.tmux_session_exists("demo-run"), expected)
         for error in (FileNotFoundError(2, "No such file", "tmux"), subprocess.TimeoutExpired(["tmux"], 30)):
             with self.subTest(error=error), unittest.mock.patch.object(unattended.subprocess, "run",
                                                                        side_effect=error):
                 self.assertIsNone(unattended.tmux_session_exists("demo-run"))
 
+    @unittest.skipUnless(os.name == "posix", "the listener check reads Linux's /proc")
+    def test_an_absence_is_believed_only_from_the_one_server_on_the_path(self):
+        def answer(code, stderr):
+            return unittest.mock.patch.object(unattended.subprocess, "run", return_value=subprocess.CompletedProcess(
+                [], code, stdout="", stderr=stderr))
+        # An absence is believed only from the one server on the path (2026-11-30): a removed socket whose server
+        # cannot recreate it, a path two servers claim (one started on the vacated path answers for the other's
+        # runs) and a /proc that cannot say are unknowns, never absences.
+        missing = "/nonexistent/tmux-test/default"
+        for servers, restored, stderr in (([4242], False, "no server running on x\n"),
+                                          ([4242, 4343], False, "can't find session: =demo-run\n"),
+                                          (None, False, "can't find session: =demo-run\n")):
+            with self.subTest(servers=servers, stderr=stderr), answer(1, stderr), \
+                    unittest.mock.patch.object(unattended, "tmux_socket_path", return_value=missing), \
+                    unittest.mock.patch.object(unattended, "_listening_servers", return_value=servers), \
+                    unittest.mock.patch.object(unattended, "restore_tmux_socket", return_value=restored):
+                self.assertIsNone(unattended.tmux_session_exists("demo-run"))
+
+    @unittest.skipUnless(os.name == "posix", "the listener check reads Linux's /proc")
+    def test_a_socket_another_caller_restored_is_asked_again(self):
+        # The heartbeat (or status) restored the socket between this caller's first answer and its listener check.
+        replies = iter((subprocess.CompletedProcess([], 1, stdout="", stderr="no server running on x\n"),
+                        subprocess.CompletedProcess([], 0, stdout="", stderr="")))
+        with unittest.mock.patch.object(unattended.subprocess, "run", side_effect=lambda *a, **k: next(replies)), \
+                unittest.mock.patch.object(unattended, "tmux_socket_path", return_value=__file__), \
+                unittest.mock.patch.object(unattended, "_listening_servers", return_value=[4242]), \
+                unittest.mock.patch.object(unattended, "restore_tmux_socket") as restore:
+            self.assertIs(unattended.tmux_session_exists("demo-run"), True)
+        restore.assert_not_called()  # the file is there: nothing to restore, only to ask again
+
+    @unittest.skipUnless(os.path.exists("/proc/net/unix"), "the socket table is Linux's /proc")
+    def test_a_listener_on_a_removed_socket_path_with_spaces_is_found(self):
+        folder = tempfile.TemporaryDirectory(prefix="tmux tests ")
+        self.addCleanup(folder.cleanup)
+        path = os.path.join(folder.name, "default")
+        fake = os.path.join(folder.name, "tmux")  # its process is named tmux, as a server is
+        os.symlink(sys.executable, fake)
+        code = ("import os, socket, sys, time; s = socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]); s.listen(); "
+                "os.unlink(sys.argv[1]); print('ready', flush=True); time.sleep(60)")
+        server = subprocess.Popen([fake, "-c", code, path], stdout=subprocess.PIPE, text=True,
+                                  creationflags=windowless())
+        self.addCleanup(lambda: (server.kill(), server.wait(), server.stdout.close()))
+        self.assertEqual(server.stdout.readline().strip(), "ready")
+        self.assertFalse(os.path.exists(path))
+        self.assertEqual(unattended._listening_servers(path), [server.pid])
+        self.assertEqual(unattended._listening_servers(path + "-other"), [])
+        # The runs' own server: $TMUX does not apply to -L, and the folder resolves as tmux resolves it.
+        label = f"tmux-{os.getuid()}/{unattended.TMUX_SOCKET}"
+        self.assertEqual(unattended.tmux_socket_path({"TMUX": "/tmp/a/default,1,0", "TMUX_TMPDIR": folder.name + "/"}),
+                         f"{os.path.realpath(folder.name)}/{label}")
+        self.assertEqual(unattended.tmux_socket_path({}), f"{os.path.realpath('/tmp')}/{label}")
+
     @unittest.skipUnless(shutil.which("tmux"), "tmux is not installed here (the WSL run has it)")
     def test_a_real_tmux_session_is_live_and_a_prefix_is_not(self):
+        # A private server: a test never touches the operator's own tmux server or its socket.
+        private = tempfile.TemporaryDirectory()
+        self.addCleanup(private.cleanup)
+        env = {k: v for k, v in os.environ.items() if k != "TMUX"}
+        patch = unittest.mock.patch.dict(os.environ, {**env, "TMUX_TMPDIR": private.name}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.addCleanup(subprocess.run, [*TMUX, "kill-server"], capture_output=True, timeout=30,
+                        creationflags=windowless())
         name = f"claim-test-{os.getpid()}"
-        subprocess.run(["tmux", "new-session", "-d", "-s", name, "sleep 60"], check=True, timeout=30,
+        subprocess.run([*TMUX, "new-session", "-d", "-s", name, "sleep 60"], check=True, timeout=30,
                        creationflags=windowless())
-        self.addCleanup(subprocess.run, ["tmux", "kill-session", "-t", f"={name}"], capture_output=True, timeout=30,
+        self.addCleanup(subprocess.run, [*TMUX, "kill-session", "-t", f"={name}"], capture_output=True, timeout=30,
                         creationflags=windowless())
         self.assertIs(unattended.tmux_session_exists(name), True)
         self.assertIs(unattended.tmux_session_exists(name[:-1]), False)
