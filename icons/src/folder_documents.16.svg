@@ -4,6 +4,6 @@
 <path d="M6.0 12.0H42.0V18.0H6.0Z" fill="#FFFFFF" fill-opacity="0.95"/>
 <path d="M4.5 18.0H43.5a1.5 1.5 0 0 1 1.5 1.5V37.5a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V19.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#folder_documents-16-g2)"/>
 <path d="M3.0 18.0H45.0V21.0H3.0Z" fill="#FFE79A" fill-opacity="1.0"/>
-<path d="M22.5 21.0H25.5a1.5 1.5 0 0 1 1.5 1.5V34.5a1.5 1.5 0 0 1-1.5 1.5H22.5a1.5 1.5 0 0 1-1.5-1.5V22.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#folder_documents-16-g3)"/>
-<path d="M24.0 27.0H24.0V30.0H24.0Z" fill="#FFFFFF" fill-opacity="1.0"/>
+<path d="M18 21H27L30 24V36H18Z" fill="url(#folder_documents-16-g3)"/>
+<path d="M21 27H27V30H21Z" fill="#FFFFFF"/>
 </svg>

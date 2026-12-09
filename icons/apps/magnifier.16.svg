@@ -3,6 +3,5 @@
 <path d="M26.4 26.4L42.0 42.0" stroke="url(#magnifier-16-g1)" stroke-width="6.6000000000000005" stroke-linecap="round"/>
 <path d="M3.0 18.0a15.0 15.0 0 1 0 30.0 0a15.0 15.0 0 1 0 -30.0 0Z" fill="url(#magnifier-16-g2)"/>
 <path d="M6.0 18.0a12.0 12.0 0 1 0 24.0 0a12.0 12.0 0 1 0 -24.0 0Z" fill="url(#magnifier-16-g3)"/>
-<path d="M12.0 15.0H24.0V21.0H12.0Z" fill="#FFFFFF" fill-opacity="1.0"/>
-<path d="M15.0 12.0H21.0V24.0H15.0Z" fill="#FFFFFF" fill-opacity="1.0"/>
+<path d="M15 12H18V18H24V21H18V27H15V21H9V18H15Z" fill="#174B79"/>
 </svg>
