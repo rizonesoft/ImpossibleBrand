@@ -140,14 +140,40 @@ The Start button (`start.svg`) is the same mark inside the standard 2 px padding
 ## Which icons go where?
 
 - **Colour icons** (this set, `icons/src/`) represent user-facing objects: files, folders, drives, apps, places and system items on the desktop, in File Explorer, in Start and on the taskbar.
-- **Monochrome glyphs** come from Fluent System Icons (MIT, vendored as fonts in the OS's `resources/fonts/`, not in this repository): commands, toolbar and command-bar buttons, menu items, tray and status glyphs, and object types in developer tools (for example kernel object types in ObBrowse). They are tinted with `text_primary` or `text_secondary`, never recoloured per item.
-- **Elevation shield** (UAC) is the Fluent shield glyph at `size.shield_glyph` (16), tinted `accent`, placed before the label of any button that elevates.
+- **Monochrome glyphs** (UI symbol glyphs) are drawn and owned by Impossible SDK, in its `icons/`, so SDK programs carry them on plain Windows where neither this repository nor the OS exists; the OS takes its glyphs from the SDK (operator decision 2026-12-09, OS `todo/answers.md` Q124). They cover commands, toolbar and command-bar buttons, menu items, tray and status glyphs, and object types in developer tools (for example kernel object types in ObBrowse). They are tinted with `text_primary` or `text_secondary`, never recoloured per item. This page stays their style authority: they follow [Symbol glyphs](#symbol-glyphs) below.
+- **Elevation shield** (UAC) is the SDK's shield glyph at `size.shield_glyph` (16), tinted `accent`, placed before the label of any button that elevates.
 - **Status** glyphs follow the [status colours](https://github.com/rizonesoft/impossible-os/blob/main/docs/design/controls.md#status-colours) rule.
 - No other third-party icon set is used, and no colour icon is copied from Windows.
 
+## Symbol glyphs
+
+Symbol glyphs are the one-colour icons controls draw for buttons, menus and status, in place of Segoe Fluent Icons. Impossible SDK draws and owns them (its `01-interface/TODO-02` section 6); this section is the standard that icon set follows, so glyphs and colour icons read as one hand. Every glyph is our own drawing: it may share a metaphor and the bounding rectangle of the Segoe glyph it replaces, but its outline is never traced or copied from Segoe or Fluent System Icons.
+
+| Rule | Value |
+| --- | --- |
+| Grid | 16 x 16 units, 1 unit to a pixel at 16 px; live art inside 1..15, or within 1 unit of the rectangle of the Segoe glyph it replaces |
+| Drawing | Filled outlines (font-ready), front-facing, never isometric, the same metaphor as the matching colour icon where one exists |
+| Stroke weight | 1 unit for every line, outline and inner detail; 2 units only for a mark that must outweigh its frame (the check in a checkbox, the dot of a radio button) |
+| Corner radius | 1 unit outside on containers (pages, windows, devices), square inside a 1 unit stroke; open strokes end and join round |
+| Styles | Regular (outline) by default; Filled for the selected or active state of the same glyph, with the same silhouette |
+| Sizes drawn | 16 and 20 px, each on its own grid |
+
+**How the light translates.** One colour cannot shade, so the colour icons' key light from straight above becomes no light at all: no gradients, highlight edges, shadows or opacity steps inside a glyph. Depth is shown only by overlap: where one part sits in front of another, the back part is cut back by a 1 unit gap around the front part, as the colour icons' front surfaces hide what is behind them.
+
+**How the palette translates.** A glyph has no colour of its own: its source fills with `currentColor`, and the control tints it with `text_primary`, `text_secondary`, `accent` or a [status colour](https://github.com/rizonesoft/impossible-os/blob/main/docs/design/controls.md#status-colours). A status glyph is a filled shape (circle, triangle, shield) with its symbol knocked out, so the symbol shows the background and holds in both themes. Nothing is recoloured per item.
+
+**Small-size rules at 16 and 20 px.** They are the app icons' small-drawing rules applied to one colour:
+
+- Every horizontal and vertical edge lands on a whole pixel at the size shown; diagonals and curves stay smooth and anti-aliased, never stepped.
+- A glyph shown at 20 px has its own drawing on a 20 unit grid (`<name>.20.svg` beside `<name>.svg`), because a 16 unit drawing scaled to 20 puts its edges on quarter pixels. Sizes above 20 scale the 20 drawing.
+- Separate parts keep at least 1 pixel of space between them, and an enclosed counter (the hole in a padlock, a magnifier lens) is at least 2 pixels across, or the part closes into a blob.
+- Where detail will not fit, drop it rather than thin it: the 16 px drawing keeps the silhouette and the one detail that names the glyph.
+- Directional glyphs (arrows, back, forward, indent) are drawn for left-to-right reading and mirrored by the SDK; clocks, media controls and checks are not mirrored.
+- Each glyph is checked at 16 and 20 px in `text_primary` on `#202020` and `#F3F3F3` before it lands.
+
 ## What about cursors?
 
-Cursors are a deliberate decision, not a gap: the system keeps the existing Adwaita cursor set (`cursors/`, credited in [CREDITS.md](../CREDITS.md)) for now. A Windows 11 style cursor redesign is future work; until it exists, no section draws its own cursors.
+Three cursor themes cover every cursor name: our own Windows 11 style set (the default to be) and Mac style set, both approved 2026-11-25 with sources in `cursors/windows-11/src/` and `cursors/mac/src/` (records in `design/cursors-windows-11.json` and `design/cursors-mac.json`), and GNOME Adwaita kept as the Linux style (the XCursor files at the top of `cursors/`, credited in [CREDITS.md](../CREDITS.md)). Until [the cursor TODO](../todo/05-cursors/TODO-01-cursor-set.md) builds the new sets into XCursor, `.cur` and `.ani` files, Adwaita is what ships.
 
 ## What happens when an icon is missing?
 
