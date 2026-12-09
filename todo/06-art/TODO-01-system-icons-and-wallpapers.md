@@ -11,7 +11,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 
 > **Goal:** The OS shell's colour system icons, designed ahead in session, and the five wallpaper pairs (the silk pair and four new ones), designed in session, are wired into the pack: validated, rendered, listed in the manifest, and the wallpaper default named in its `defaults` map.
 
-> **Current state:** Measured 2026-11-25. `icons/src/` holds the 26 seeded system icons; the OS code asks for 10 colour icons today (`include/icon_store.h`), all present. `wallpapers/` holds the silk pair (`silk-light.jpg`, `silk-dark.jpg`, their SVG sources in `wallpapers/src/`) and `background.jpg`, a copy of `silk-dark.jpg`. The new system icons and the four new wallpaper pairs are drawn in session with the operator (spec "Scope, 2026-11-25") and arrive as `design/system-icons.json` and `design/wallpapers.json`; this file wires them and never redraws them.
+> **Current state:** Measured 2026-11-25. `icons/src/` holds the 26 seeded system icons; the OS code asks for 10 colour icons today (`include/icon_store.h`), all present. The wallpaper selection was updated on 2026-12-10. The four JPEG pairs are listed in `design/wallpapers.json`, with Silk Dark as the default.
 
 ## Inputs
 
@@ -92,7 +92,7 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 2. Prove the check. Done when: a default naming no pair fails.
 
 - [ ] Set `wallpaper` in `defaults.json` to the pair `design/wallpapers.json` marks `default`, or `silk` when none is marked. Done when: `pack/manifest.json` `defaults.wallpaper` names it. Cheaper substitute: a default chosen by file order.
-- [ ] Keep `background.jpg` a byte copy of the default pair's dark file, written by `tools/pack.py build`. Done when: `cmp wallpapers/background.jpg wallpapers/<default>-dark.jpg` exits 0. Cheaper substitute: a symlink.
+- [ ] Resolve the default background directly to the selected pair's dark JPEG. Done when: the resolved file is listed in the manifest. Cheaper substitute: duplicating the image under a separate filename.
 - [ ] Write `tests/test_defaults.py` for an unknown pair and an unknown cursor theme in `defaults.json`. Done when: `python3 -m pytest tests/test_defaults.py -q` passes and fails when the check is removed.
 - [ ] Commit: `wallpapers: the default pair in the manifest`
 

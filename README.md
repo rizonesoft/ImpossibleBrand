@@ -16,7 +16,7 @@ The art of Impossible OS and its programs: colour icons, cursors, the logo and w
 | [`icons/color/`](icons/color/) | The PNG renders at 16 to 256 pixels |
 | [`cursors/`](cursors/) | The cursor set (Adwaita for now, see [CREDITS.md](CREDITS.md)) |
 | [`identity/`](identity/) | The logo, wordmarks and their sources, logo PNGs, boot shortcuts and the desktop preview |
-| [`wallpapers/`](wallpapers/) | Four light and dark wallpaper pairs and the default background |
+| [`wallpapers/`](wallpapers/) | Four JPEG wallpaper pairs, with Silk Dark as the default |
 | [`identity/impossible-brand/`](identity/impossible-brand/) | This repository's own icon, banners and social preview; `python3 tools/identity.py` renders them |
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
@@ -26,9 +26,9 @@ The art of Impossible OS and its programs: colour icons, cursors, the logo and w
 | Pair | Light | Dark |
 | --- | --- | --- |
 | Silk | ![Light](wallpapers/silk-light.jpg) | ![Dark](wallpapers/silk-dark.jpg) |
-| Vesper | ![Light](wallpapers/vesper-light.png) | ![Dark](wallpapers/vesper-dark.png) |
-| Tideglass | ![Light](wallpapers/tideglass-light.png) | ![Dark](wallpapers/tideglass-dark.png) |
-| Faultline | ![Light](wallpapers/faultline-light.png) | ![Dark](wallpapers/faultline-dark.png) |
+| Vesper | ![Light](wallpapers/vesper-light.jpg) | ![Dark](wallpapers/vesper-dark.jpg) |
+| Tideglass | ![Light](wallpapers/tideglass-light.jpg) | ![Dark](wallpapers/tideglass-dark.jpg) |
+| Faultline | ![Light](wallpapers/faultline-light.jpg) | ![Dark](wallpapers/faultline-dark.jpg) |
 
 ## How does it relate to Impossible OS?
 

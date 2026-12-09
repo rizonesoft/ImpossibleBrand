@@ -105,12 +105,12 @@ The operator selected finished raster masters on 2026-12-10. This generator migr
 
 **Build order:**
 
-1. Compare the two JPEG files. Done when: their bytes match.
+1. Resolve the default wallpaper pair. Done when: its dark JPEG is listed in the catalogue.
 
-- [ ] Verify the committed default matches the selected Silk Dark master. Done when: both files have the same digest. Cheaper substitute: matching filenames.
+- [ ] Verify the catalogue resolves the default to the committed Silk Dark JPEG. Done when: the resolved path exists in the approved file list. Cheaper substitute: checking the pair name alone.
 - [ ] Commit: `wallpapers: verify the raster masters`
 
-**Test checkpoint:** `cmp wallpapers/background.jpg wallpapers/silk-dark.jpg` exits 0.
+**Test checkpoint:** `python3 tools/os_probe.py designs wallpapers` exits 0.
 
 ## 4. Parts library
 
