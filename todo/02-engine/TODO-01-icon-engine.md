@@ -35,7 +35,7 @@ depends_on: ["contract-and-pack"]
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Renderer for this repository's tree | -- | [ ] |
 | 2 | §2 | Recycle bin generator moved here | §1 | [ ] |
-| 3 | §3 | Wallpaper generator moved here | -- | [ ] |
+| 3 | §3 | Wallpaper raster masters | -- | [ ] |
 | 4 | §4 | Parts library | §1 | [ ] |
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [ ] |
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [ ] |
@@ -95,9 +95,9 @@ The editable source of `recycle_bin_full.svg` is its generator. It moves here as
 
 **Test checkpoint:** `python3 tools/generators/recycle_bin_full.py && git diff --exit-code icons/src/recycle_bin_full.svg` exits 0.
 
-## 3. Wallpaper generator moved here
+## 3. Wallpaper raster masters
 
-The silk wallpapers come from `scripts/site/gen_wallpapers.py` in the OS. It moves here as `tools/generators/wallpapers.py`, writing `wallpapers/src/silk-*.svg`, `wallpapers/silk-*.jpg` and the `background.jpg` copy of the dark one.
+The operator selected finished raster masters on 2026-12-10. This generator migration is superseded. The pack imports the selected files directly under D06 T01 §2.
 
 **Phase:** 3
 **Needs:** none
@@ -105,16 +105,12 @@ The silk wallpapers come from `scripts/site/gen_wallpapers.py` in the OS. It mov
 
 **Build order:**
 
-1. Copy the generator from OS `75c468c32`. Done when: it reproduces both SVGs byte for byte.
-2. Point its outputs at `wallpapers/`. Done when: `background.jpg` equals `silk-dark.jpg` after a run.
+1. Compare the two JPEG files. Done when: their bytes match.
 
-- [ ] Copy `scripts/site/gen_wallpapers.py` to `tools/generators/wallpapers.py` with its licence and source commit. Done when: the docstring names `75c468c32`. Cheaper substitute: keeping the JPGs without their generator.
-- [ ] Write `wallpapers/src/silk-light.svg`, `silk-dark.svg`, the two JPGs and `background.jpg` as a copy of `silk-dark.jpg`. Done when: `cmp wallpapers/background.jpg wallpapers/silk-dark.jpg` exits 0. Cheaper substitute: a symlink, which Windows clones mishandle.
-- [ ] Update the header comment in both SVGs to the new generator path. Done when: neither names `scripts/site/`. Cheaper substitute: editing the output by hand.
-- [ ] Write `tests/test_gen_wallpapers.py` comparing the SVGs to the committed ones. Done when: `python3 -m pytest tests/test_gen_wallpapers.py -q` passes and fails when a curve parameter changes.
-- [ ] Commit: `generators: the silk wallpapers`
+- [ ] Verify the committed default matches the selected Silk Dark master. Done when: both files have the same digest. Cheaper substitute: matching filenames.
+- [ ] Commit: `wallpapers: verify the raster masters`
 
-**Test checkpoint:** `python3 tools/generators/wallpapers.py && git diff --exit-code wallpapers/src` exits 0.
+**Test checkpoint:** `cmp wallpapers/background.jpg wallpapers/silk-dark.jpg` exits 0.
 
 ## 4. Parts library
 

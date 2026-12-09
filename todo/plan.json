@@ -1,6 +1,6 @@
 {
   "title": "Impossible Brand implementation plan",
-  "acceptance": "Every consumer builds from a pinned brand pack: the OS and every program get their icons, cursors, identity and wallpapers from here, a missing icon is drafted locally and designed here without anyone waiting, the session's designs (41 app icons, the shell's system icons, three cursor themes, five wallpaper pairs) are wired and rendered, and the pack's defaults name the Windows 11 style cursors and the default wallpaper pair.",
+  "acceptance": "Every consumer builds from a pinned brand pack: the OS and every program get their icons, cursors, identity and wallpapers from here, a missing icon is drafted locally and designed here without anyone waiting, the session's designs (41 app icons, the shell's system icons, three cursor themes, four wallpaper pairs) are wired and rendered, and the pack's defaults name the Windows 11 style cursors and the default wallpaper pair.",
   "phases": {
     "0": "Repository and tooling",
     "1": "Seed",

@@ -35,7 +35,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Designed-ahead system icons wired | -- | [ ] |
-| 2 | §2 | Five wallpaper pairs wired | -- | [ ] |
+| 2 | §2 | Selected wallpaper pairs wired | -- | [ ] |
 | 3 | §3 | Wallpaper default in the manifest | §2 | [ ] |
 
 ## 1. Designed-ahead system icons wired
@@ -59,9 +59,9 @@ The session's system icons (`design/system-icons.json`) for the shell surfaces t
 
 **Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists every icon in `design/system-icons.json`, and `git diff <design commit> -- icons/src` shows no change by the run.
 
-## 2. Five wallpaper pairs wired
+## 2. Selected wallpaper pairs wired
 
-The session's four new wallpaper pairs (`design/wallpapers.json`) join the silk pair: each pair has a name, light and dark sources or a generator, and JPG renders.
+The approved raster masters and their filenames are listed in `design/wallpapers.json`.
 
 **Phase:** 7
 **Needs:** designs-wallpapers
@@ -69,15 +69,14 @@ The session's four new wallpaper pairs (`design/wallpapers.json`) join the silk 
 
 **Build order:**
 
-1. Check the set. Done when: five named pairs exist, each with light and dark.
-2. Render and list each. Done when: the manifest lists five pairs.
+1. Validate the catalogue. Done when: every pair resolves to its two master files.
+2. Package the catalogue. Done when: every packaged file matches its master.
 
-- [ ] Check that `design/wallpapers.json` holds four new pair names, each with `wallpapers/src/<name>-light` and `-dark` sources or a generator in `tools/generators/`. Done when: a pair missing its dark half fails naming it. Cheaper substitute: light only.
-- [ ] Render each pair to `wallpapers/<name>-light.jpg` and `-dark.jpg` at 3840 x 2160 with the D02 T01 renderer or the pair's generator, deterministically. Done when: a second render is byte-identical. Cheaper substitute: committing JPGs with no source.
-- [ ] List every pair in the manifest as `kind: wallpaper` with `name`, both files and `status: hand-authored` (silk: `generated`). Done when: `tools/pack.py check` passes and lists five pairs. Cheaper substitute: one entry per file with no pairing.
-- [ ] Commit: `wallpapers: five pairs`
+- [ ] Validate both files of each approved pair. Done when: a missing file fails naming its path. Cheaper substitute: one file per pair.
+- [ ] List each pair in the pack manifest and copy its files in their committed format. Done when: their hashes match the masters. Cheaper substitute: re-encode the files.
+- [ ] Commit: `wallpapers: wire the selected pairs`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 and the manifest lists exactly five `wallpaper` pairs, each with a light and a dark file.
+**Test checkpoint:** `python3 tools/pack.py check` exits 0 and the pack lists each selected pair and its light and dark files match the approved masters byte for byte.
 
 ## 3. Wallpaper default in the manifest
 
@@ -89,7 +88,7 @@ The session's four new wallpaper pairs (`design/wallpapers.json`) join the silk 
 
 **Build order:**
 
-1. Set `defaults.wallpaper`. Done when: it names one of the five pairs.
+1. Set `defaults.wallpaper`. Done when: it names one of the selected pairs.
 2. Prove the check. Done when: a default naming no pair fails.
 
 - [ ] Set `wallpaper` in `defaults.json` to the pair `design/wallpapers.json` marks `default`, or `silk` when none is marked. Done when: `pack/manifest.json` `defaults.wallpaper` names it. Cheaper substitute: a default chosen by file order.
