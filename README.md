@@ -12,8 +12,9 @@ The art of Impossible OS and its programs: colour icons, cursors, the logo and w
 
 | Path | Holds |
 | --- | --- |
-| [`icons/src/`](icons/src/) | Colour icon sources, one SVG per icon on a 48 grid |
-| [`icons/color/`](icons/color/) | The PNG renders at 16 to 256 pixels |
+| [`icons/src/`](icons/src/) | 88 system icons with main, 24 px and 16 px SVG drawings |
+| [`icons/apps/`](icons/apps/) | 40 app icons with main, 24 px and 16 px SVG drawings |
+| [`icons/color/`](icons/color/) | Both sets rendered as PNGs at nine sizes from 16 to 256 pixels |
 | [`cursors/`](cursors/) | The cursor set (Adwaita for now, see [CREDITS.md](CREDITS.md)) |
 | [`identity/`](identity/) | The logo, wordmarks and their sources, logo PNGs, boot shortcuts and the desktop preview |
 | [`wallpapers/`](wallpapers/) | Four JPEG wallpaper pairs, with Silk Dark as the default |

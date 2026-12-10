@@ -9,7 +9,9 @@
 <path d="M18.0 33.0H30.0V36.0H18.0Z" fill="#9FB0C4" fill-opacity="1.0"/>
 <path d="M9.0 39.0H12.0V42.0H9.0Z" fill="#1B74E2" fill-opacity="1.0"/>
 <path d="M18.0 39.0H30.0V42.0H18.0Z" fill="#9FB0C4" fill-opacity="1.0"/>
+<g transform="translate(-3 3)">
 <path d="M21.9 13.5a12.600000000000001 12.600000000000001 0 1 0 25.200000000000003 0a12.600000000000001 12.600000000000001 0 1 0 -25.200000000000003 0Z" fill="url(#task_scheduler-16-g2)"/>
 <circle cx="34.5" cy="13.5" r="9.899999999999999" fill="#FFFFFF" stroke="#1B74E2" stroke-width="3.0"/>
 <path d="M34.5 13.5V7.23M34.5 13.5L39.63 16.35" stroke="#1E252E" stroke-width="3.0" stroke-linecap="round"/>
+</g>
 </svg>
