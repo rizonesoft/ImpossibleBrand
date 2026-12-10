@@ -3,5 +3,5 @@
 <path d="M10.0 2.0H32.0L40.0 10.0V44.0a2.0 2.0 0 0 1-2.0 2.0H10.0a2.0 2.0 0 0 1-2.0-2.0V4.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#file_audio-24-g1)"/>
 <path d="M11.0 3.0H31.6L39.0 10.4V43.0a2.0 2.0 0 0 1-2.0 2.0H11.0a2.0 2.0 0 0 1-2.0-2.0V5.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.0" stroke-linejoin="round"/>
 <path d="M32.0 2.0V10.0H40.0Z" fill="#C3CEDA"/>
-<path d="M18 22L34 18V32C34 36 26 37 26 33Q26 29 32 29V22L20 25V35C20 40 12 40 12 36Q12 32 18 32Z" fill="url(#file_audio-24-g2)"/>
+<path d="M22 14C25 19 34 19 34 25Q34 28 31 30C32 25 28 24 25 23L24 34C24 40 14 41 13 36C12 32 17 29 22 31Z" fill="url(#file_audio-24-g2)"/>
 </svg>

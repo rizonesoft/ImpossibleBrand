@@ -11,6 +11,6 @@
 <path d="M18.0 24.0H33.0V27.0H18.0Z" fill="#9FB0C4" fill-opacity="1.0"/>
 <path d="M12.0 30.0H15.0V33.0H12.0Z" fill="#D93A30" fill-opacity="1.0"/>
 <path d="M18.0 30.0H27.0V33.0H18.0Z" fill="#9FB0C4" fill-opacity="1.0"/>
-<path d="M33.0 27.0L45.0 45.0H21.0Z" fill="#F0A21A" fill-opacity="1.0"/>
-<path d="M30.0 33.0H33.0V39.0H30.0Z" fill="#3A2A00" fill-opacity="1.0"/>
+<path d="M34.5 24L46 45H23Z" fill="#F0A21A"/>
+<path d="M33 30H36V36H33Z M33 39H36V42H33Z" fill="#392A11"/>
 </svg>

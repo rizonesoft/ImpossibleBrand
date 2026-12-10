@@ -5,5 +5,6 @@
 <path d="M6.0 8.0H30.0V10.0H6.0Z" fill="#6E86A3" fill-opacity="0.6"/>
 <path d="M24.200000000000003 35.0a10.799999999999999 10.799999999999999 0 1 0 21.599999999999998 0a10.799999999999999 10.799999999999999 0 1 0 -21.599999999999998 0Z" fill="url(#file_recovery-24-g2)"/>
 <path d="M25.4 35.0a9.6 9.6 0 1 0 19.2 0a9.6 9.6 0 1 0 -19.2 0Z" fill="url(#file_recovery-24-g3)"/>
-<path d="M29.720 35.000A5.280 5.280 0 1 1 33.080 39.800" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round"/>
+<path d="M29 34C29 26 41 26 41 34Q41 42 33 40" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M25 30L29 37L34 30Z" fill="#FFFFFF"/>
 </svg>
