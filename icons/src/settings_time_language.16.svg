@@ -5,6 +5,5 @@
 <path d="M18.0 12.0H21.0V21.0H18.0Z" fill="#1E252E" fill-opacity="1.0"/>
 <path d="M19.5 20L25.5 24" stroke="#1E252E" stroke-width="3.0" stroke-linecap="round"/>
 <path d="M27.0 24.0H42.0a3.0 3.0 0 0 1 3.0 3.0V42.0a3.0 3.0 0 0 1-3.0 3.0H27.0a3.0 3.0 0 0 1-3.0-3.0V27.0a3.0 3.0 0 0 1 3.0-3.0Z" fill="url(#settings_time_language-16-g3)"/>
-<path d="M29.100 39.0L33.300 30.0H35.700L39.900 39.0Z" fill="#FFFFFF"/>
-<path d="M33.0 36.0H36.0V39.0H33.0Z" fill="#6E4FE0"/>
+<path d="M27 42L33 27H36L42 42H39L37.8 39H31.2L30 42Z M32.4 36H36.6L34.5 30Z" fill="#FFFFFF" fill-rule="evenodd"/>
 </svg>

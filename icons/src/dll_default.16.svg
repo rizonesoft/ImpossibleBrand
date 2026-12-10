@@ -1,16 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="dll_default-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9F0"/></linearGradient><linearGradient id="dll_default-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A98AA"/><stop offset="1" stop-color="#4A5768"/></linearGradient><linearGradient id="dll_default-16-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40AEF5"/><stop offset="1" stop-color="#1B74E2"/></linearGradient></defs>
+<defs><linearGradient id="dll_default-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9F0"/></linearGradient><linearGradient id="dll_default-16-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8393A7"/><stop offset=".48" stop-color="#536579"/><stop offset="1" stop-color="#344455"/></linearGradient></defs>
 <path d="M12.0 3.0H30.0L39.0 12.0V42.0a3.0 3.0 0 0 1-3.0 3.0H12.0a3.0 3.0 0 0 1-3.0-3.0V6.0a3.0 3.0 0 0 1 3.0-3.0Z" fill="url(#dll_default-16-g1)"/>
 <path d="M13.5 4.5H29.4L37.5 12.6V40.5a3.0 3.0 0 0 1-3.0 3.0H13.5a3.0 3.0 0 0 1-3.0-3.0V7.5a3.0 3.0 0 0 1 3.0-3.0Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="3.0" stroke-linejoin="round"/>
 <path d="M30.0 3.0V12.0H39.0Z" fill="#C3CEDA"/>
-<path d="M30.0 24.0H36.0V30.0H30.0Z" fill="#4A5768" fill-opacity="1.0"/>
-<path d="M26.970 29.970L30.788 33.788" stroke="#4A5768" stroke-width="6.0" stroke-linecap="round"/>
-<path d="M21.0 33.0H27.0V39.0H21.0Z" fill="#4A5768" fill-opacity="1.0"/>
-<path d="M21.030 29.970L17.212 33.788" stroke="#4A5768" stroke-width="6.0" stroke-linecap="round"/>
-<path d="M12.0 24.0H18.0V30.0H12.0Z" fill="#4A5768" fill-opacity="1.0"/>
-<path d="M21.030 24.030L17.212 20.212" stroke="#4A5768" stroke-width="6.0" stroke-linecap="round"/>
-<path d="M21.0 15.0H27.0V21.0H21.0Z" fill="#4A5768" fill-opacity="1.0"/>
-<path d="M26.970 24.030L30.788 20.212" stroke="#4A5768" stroke-width="6.0" stroke-linecap="round"/>
-<path d="M18.0 27.0a6.0 6.0 0 1 0 12.0 0a6.0 6.0 0 1 0 -12.0 0Z" fill="url(#dll_default-16-g2)"/>
-<path d="M21.3 27.0a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0Z" fill="url(#dll_default-16-g3)"/>
+<path d="M32.08 25.15Q32.25 25.51 32.30 25.78L32.51 26.83Q32.57 27.10 33.12 27.23L35.25 27.74Q35.80 27.88 35.65 28.66L35.07 31.68Q34.93 32.46 34.37 32.38L32.19 32.07Q31.63 31.99 31.40 32.31L30.51 33.57Q30.28 33.90 30.07 34.08L29.27 34.79Q29.06 34.97 29.22 35.51L29.85 37.61Q30.01 38.16 29.26 38.42L26.35 39.43Q25.60 39.69 25.39 39.17L24.57 37.13Q24.36 36.61 23.97 36.57L22.43 36.42Q22.03 36.39 21.77 36.30L20.76 35.96Q20.50 35.87 20.11 36.28L18.60 37.87Q18.21 38.28 17.61 37.76L15.28 35.75Q14.68 35.23 15.02 34.79L16.38 33.06Q16.73 32.62 16.56 32.25L15.92 30.85Q15.75 30.49 15.70 30.22L15.49 29.17Q15.43 28.90 14.88 28.77L12.75 28.26Q12.20 28.12 12.35 27.34L12.93 24.32Q13.07 23.54 13.63 23.62L15.81 23.93Q16.37 24.01 16.60 23.69L17.49 22.43Q17.72 22.10 17.93 21.92L18.73 21.21Q18.94 21.03 18.78 20.49L18.15 18.39Q17.99 17.84 18.74 17.58L21.65 16.57Q22.40 16.31 22.61 16.83L23.43 18.87Q23.64 19.39 24.03 19.43L25.57 19.58Q25.97 19.61 26.23 19.70L27.24 20.04Q27.50 20.13 27.89 19.72L29.40 18.13Q29.79 17.72 30.39 18.24L32.72 20.25Q33.32 20.77 32.98 21.21L31.62 22.94Q31.27 23.38 31.44 23.75Z M19.87 28a4.13 4.13 0 1 0 8.26 0a4.13 4.13 0 1 0 -8.26 0Z" fill="url(#dll_default-16-steel)" fill-rule="evenodd"/>
 </svg>
