@@ -4,7 +4,7 @@
 <path d="M3.0 7.0H39.0V35.0H3.0Z" fill="none" stroke="#8A98AA" stroke-opacity=".6" stroke-width="2.0"/>
 <path d="M6.0 12.0L12.0 17.0L6.0 22.0" fill="none" stroke="#6BEBF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M14.0 20.0H22.0V22.0H14.0Z" fill="#6BEBF8" fill-opacity="1.0"/>
-<path d="M31.0 32.0V28.0A6.0 6.0 0 0 1 43.0 28.0V32.0" fill="none" stroke="#4A5768" stroke-width="2.0"/>
+<path d="M31.0 32.0V28.0A6.0 6.0 0 0 1 43.0 28.0V32.0" fill="none" stroke="#94A2B4" stroke-width="2.0"/>
 <path d="M30.0 32.0H44.0a2.0 2.0 0 0 1 2.0 2.0V44.0a2.0 2.0 0 0 1-2.0 2.0H30.0a2.0 2.0 0 0 1-2.0-2.0V34.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#ssh-24-g2)"/>
 <path d="M36.0 34.0h2.0v4.0h-2.0Z" fill="#7A4A0A" fill-opacity="1.0"/>
 </svg>
