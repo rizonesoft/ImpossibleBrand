@@ -7,7 +7,7 @@
 <path d="M20.0 26.0H28.0V28.0H20.0Z" fill="#A9B7C7" fill-opacity="1.0"/>
 <path d="M14.0 28.0H34.0V30.0H14.0Z" fill="#A9B7C7" fill-opacity="1.0"/>
 <path d="M24.0 30.0H26.0V38.0H24.0Z" fill="#5D6B7C" fill-opacity="1.0"/>
-<path d="M8.0 36.0H40.0V38.0H8.0Z" fill="#5D6B7C" fill-opacity="1.0"/>
+<path d="M8 36H40V40H38V38H26V40H24V38H10V40H8Z" fill="#5D6B7C" fill-opacity="1.0"/>
 <path d="M7.0 40.0H11.0a1.0 1.0 0 0 1 1.0 1.0V43.0a1.0 1.0 0 0 1-1.0 1.0H7.0a1.0 1.0 0 0 1-1.0-1.0V41.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#network-24-g3)"/>
 <path d="M23.0 40.0H27.0a1.0 1.0 0 0 1 1.0 1.0V43.0a1.0 1.0 0 0 1-1.0 1.0H23.0a1.0 1.0 0 0 1-1.0-1.0V41.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#network-24-g4)"/>
 <path d="M37.0 40.0H41.0a1.0 1.0 0 0 1 1.0 1.0V43.0a1.0 1.0 0 0 1-1.0 1.0H37.0a1.0 1.0 0 0 1-1.0-1.0V41.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#network-24-g5)"/>

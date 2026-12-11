@@ -8,7 +8,6 @@
 <path d="M27 3L27 9" stroke="#4A5768" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
 <path d="M33 3L33 9" stroke="#4A5768" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
 <path d="M15 21L33 21" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
-<path d="M15 27L31 27" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
-<path d="M15 33L33 33" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
-<path d="M15 39L27 39" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
+<path d="M15 29L31 29" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
+<path d="M15 37L27 37" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round"/>
 </svg>

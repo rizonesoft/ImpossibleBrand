@@ -7,7 +7,7 @@
 <path d="M20.0 16.0H28.0V18.0H20.0Z" fill="#7F91A6" fill-opacity="1.0"/>
 <path d="M20.0 20.0H28.0V22.0H20.0Z" fill="#7F91A6" fill-opacity="1.0"/>
 <path d="M14.0 20.0V22.0A10.0 10.0 0 0 0 34.0 22.0V20.0" fill="none" stroke="#4A5768" stroke-width="4.0" stroke-linecap="round"/>
-<path d="M22.0 36.0H26.0V42.0H22.0Z" fill="#4A5768" fill-opacity="1.0"/>
+<path d="M22.0 32.0H26.0V42.0H22.0Z" fill="#4A5768" fill-opacity="1.0"/>
 <path d="M14.0 42.0H34.0V46.0H14.0Z" fill="#4A5768" fill-opacity="1.0"/>
 <path d="M34.8 8.0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="url(#soundrecorder-24-g2)"/>
 </svg>

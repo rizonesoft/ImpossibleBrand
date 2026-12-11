@@ -4,7 +4,7 @@
      desktop icons always agree. Below it, a cable to three networked devices. -->
 
 <!-- The cable is drawn first, so it runs out from under the stand instead of over it. -->
-<path d="M24 27V35M11 38.6V35h26v3.6" fill="none" stroke="url(#network-stand)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M24 27V38.6M11 38.6V35h26v3.6" fill="none" stroke="url(#network-stand)" stroke-width="1.6" stroke-linejoin="round"/>
 <g transform="translate(4.8 -3.4) scale(.8)">
 <rect x="4" y="7" width="40" height="28" rx="2.5" fill="url(#network-frame)"/>
 <rect x="6.5" y="9.5" width="35" height="23" rx="1" fill="url(#network-screen)"/>

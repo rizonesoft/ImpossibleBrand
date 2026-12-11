@@ -7,6 +7,6 @@
 <path d="M20 35h8l1 5h-10z" fill="url(#network_computer-computer-stand)"/>
 <rect x="14" y="39.5" width="20" height="3" rx="1.5" fill="url(#network_computer-computer-stand)"/>
 <path d="M6.5 7.5h35" stroke="#DDE3EA" stroke-opacity=".8"/></g>
-<path d="M24 36.6L24 40" stroke="#5D6B7C" stroke-opacity="1.0" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M24 34V40" stroke="#5D6B7C" stroke-opacity="1.0" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M21.2 39H26.8a1.2 1.2 0 0 1 1.2 1.2V42.8a1.2 1.2 0 0 1-1.2 1.2H21.2a1.2 1.2 0 0 1-1.2-1.2V40.2a1.2 1.2 0 0 1 1.2-1.2Z" fill="url(#network_computer-g1)"/>
 </svg>
