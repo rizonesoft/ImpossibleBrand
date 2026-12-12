@@ -58,12 +58,17 @@ worktree() {
     echo "a worktree on a branch is another writer's, left alone: $WT ($(git -C "$WT" symbolic-ref --short HEAD))" >&2
     return 1
   fi
-  if [ ! -f "$(git -C "$WT" rev-parse --path-format=absolute --git-dir)/codex-runner-owner" ]; then
-    echo "a worktree the Codex runner did not make, left alone: $WT" >&2; return 1
-  fi
+  local gitdir owner
+  gitdir=$(git -C "$WT" rev-parse --path-format=absolute --git-dir)
+  owner=$(cat "$gitdir/codex-runner-owner" 2>/dev/null) \
+    || { echo "a worktree the Codex runner did not make, left alone: $WT" >&2; return 1; }
+  [ "$owner" = "$SESSION" ] || { echo "the worktree belongs to session $owner, not $SESSION, left alone: $WT" >&2; return 1; }
   [ "${1:-}" = create ] && return 0
-  if [ -n "$(git -C "$WT" status --porcelain)" ] || [ -n "$(git -C "$WT" rev-list -1 HEAD --not origin/main)" ]; then
+  # A row on file is unfinished even when everything is pushed (between a candidate's push and its review).
+  if [ -n "$(git -C "$WT" status --porcelain)" ] || [ -n "$(git -C "$WT" rev-list -1 HEAD --not origin/main)" ] \
+     || [ -s "$gitdir/codex-runner-row" ]; then
     echo "the Codex runner's worktree has work in it; left as it is:"
+    [ -s "$gitdir/codex-runner-row" ] && echo "row in progress: $(cat "$gitdir/codex-runner-row")"
     git -C "$WT" status --short | head -10; git -C "$WT" log --oneline HEAD --not origin/main | head -10
   else
     git -C "$WT" checkout -q --no-overwrite-ignore --detach origin/main || return 1

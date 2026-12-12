@@ -123,9 +123,9 @@ class WorktreeOwnership(unittest.TestCase):
         git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "init", cwd=self.repo)
         git("push", "-q", "origin", "HEAD:main", cwd=self.repo)
 
-    def start(self, worktree):
+    def start(self, worktree, session="runner-test"):
         env = dict(os.environ, PATH=f"{self.dir / 'bin'}:{os.environ['PATH']}", FAKE_TMUX_LOG=str(self.log),
-                   CODEX_RUNNER_SESSION="runner-test", CODEX_RUNNER_WORKTREE=str(worktree))
+                   CODEX_RUNNER_SESSION=session, CODEX_RUNNER_WORKTREE=str(worktree))
         proc = subprocess.Popen(["bash", "scripts/codex-runner.sh", "start"], cwd=self.repo, env=env,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                 start_new_session=True)
@@ -166,6 +166,37 @@ class WorktreeOwnership(unittest.TestCase):
         self.assertIn("has work in it; left as it is", text)
         self.assertTrue(self.started(), "the restart must launch the runner to resume the kept work")
         self.assertEqual(self.git("rev-parse", "HEAD", cwd=tree).stdout, local)
+
+    def test_a_pushed_row_in_progress_is_not_moved(self):
+        # Stopped between a candidate's push and its review: nothing local, but the row is on file.
+        tree = self.dir / "Brand-codex"
+        self.start(tree)
+        (tree / "f").write_text("x\n")
+        self.git("add", "f", cwd=tree)
+        self.git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "candidate", cwd=tree)
+        self.git("push", "-q", "origin", "HEAD:main", cwd=tree)
+        candidate = self.git("rev-parse", "HEAD", cwd=tree).stdout
+        gitdir = pathlib.Path(self.git("rev-parse", "--path-format=absolute", "--git-dir", cwd=tree).stdout.decode()
+                              .strip())
+        (gitdir / "codex-runner-row").write_text("D01 T01 §2\n")
+        (self.repo / "g").write_text("y\n")
+        self.git("add", "g", cwd=self.repo)
+        self.git("-c", "user.email=t@t", "-c", "user.name=t", "pull", "-q", "--no-rebase", "origin", "main", cwd=self.repo)
+        self.git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "main moves", cwd=self.repo)
+        self.git("push", "-q", "origin", "HEAD:main", cwd=self.repo)
+        code, text = self.start(tree)
+        self.assertEqual(code, 0, text)
+        self.assertIn("row in progress: D01 T01 §2", text)
+        self.assertEqual(self.git("rev-parse", "HEAD", cwd=tree).stdout, candidate)
+
+    def test_another_session_cannot_share_the_worktree(self):
+        tree = self.dir / "Brand-codex"
+        self.start(tree)
+        self.log.unlink()
+        code, text = self.start(tree, session="runner-second")
+        self.assertNotEqual(code, 0)
+        self.assertIn("belongs to session runner-test, not runner-second", text)
+        self.assertFalse(self.started())
 
     def test_a_detached_worktree_the_runner_did_not_make_is_refused(self):
         other = self.dir / "Review"

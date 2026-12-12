@@ -1,6 +1,6 @@
 ---
 name: independent-review
-description: Get an independent review of your own work from the reviewer pinned in .conclave/reviewers.toml (a different model family from yours) through scripts/review-dispatch.py, then verify and act on every finding. Use before calling a nontrivial change done, before a commit that ships, or when a TODO section needs its review round.
+description: Get an independent review of your own work from the reviewer pinned in .conclave/reviewers.toml (a different model family from yours; for the Codex runner, GPT Astra) through scripts/review-dispatch.py, then verify and act on every finding. Use before calling a nontrivial change done, before a commit that ships, or when a TODO section needs its review round.
 ---
 
 # Independent review

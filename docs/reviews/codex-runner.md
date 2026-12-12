@@ -275,3 +275,57 @@ LENS quality: findings
 LENS optimization: clean  
 HIGHEST: P1  
 OVERALL: needs-attention
+
+## Round 6: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:32:34Z
+- Candidate: 17bff42ce9fe6a323044220022608442487e9938
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 43
+- Digest: 0d4d603cfa4c9f38
+
+## adversarial
+
+Verdict `needs-attention`
+
+1. **P1** `scripts/codex-runner.sh:65` moves an unfinished row off its pushed candidate during restart. **Path:** Stop Codex after it pushes candidate A and before its completion review. Let Claude advance `main` to B, then restart Codex. **Evidence:** `traced`. The worktree is clean and A is already reachable from `origin/main`, so both checks at line 65 are empty. Line 69 checks out B without consulting `codex-runner-row`. The marker at `docs/codex-runner-prompt.md:7` stores only the row name, while `.codex/skills/review-todo-section/SKILL.md:74` directs completion review to use the tip SHA. The restart therefore presents Claude’s B as the candidate for A’s review.
+2. **P1** `scripts/codex-runner.sh:61` allows two live sessions to write in the same worktree. **Path:** Start session A, then start session B with a different `CODEX_RUNNER_SESSION` and the same `CODEX_RUNNER_WORKTREE`. **Evidence:** `traced`. Line 48 writes A’s session name to the owner marker. Line 61 checks only that the file exists. Lines 111 and 116 probe and launch B by its own name, so B starts beside A even if A has uncommitted edits. Both sessions also share the same current-row file.
+
+## integration
+
+Verdict `needs-attention`
+
+3. **P2** `docs/codex-runner-prompt.md:12` filters out the events needed to settle a claim. **Path:** A claimant withdraws while the row remains open, then another writer claims it. **Evidence:** `ran` `printf '%s\n' 'R taken by A' 'R left to B by A' 'R taken by B' | grep -F 'R taken by'`. The output contains both claims and omits A’s withdrawal, making A appear to retain priority. The same filter excludes the shipping message at line 28. `.claude/skills/process-phase/SKILL.md:52` uses the same lookup.
+
+## source-defect
+
+Verdict `needs-attention`
+
+4. **P2** `docs/codex-runner-prompt.md:13` can overwrite ignored local files during a normal row transition, contrary to `AGENTS.md:62`. **Path:** Keep an ignored file in the runner worktree. While the session is alive, have another writer push a commit that tracks that path, then let the runner start its next row. **Evidence:** `traced`. The clean-tree check at line 7 omits ignored files. The checkout at line 13 uses Git’s default overwrite-ignore behavior. The protection added at `scripts/codex-runner.sh:69` applies only when starting the launcher.
+
+## consistency
+
+Verdict `needs-attention`
+
+5. **P3** `.codex/skills/independent-review/SKILL.md:3` still describes a different model family as unconditional. Read the skill description used for discovery, then compare it with lines 14 and 16, which authorize Astra to review Codex. The three skill mirrors retain the same contradiction.
+
+## quality
+
+Verdict `needs-attention`
+
+6. **P2** `scripts/tests/test_codex_runner.py:155` leaves the pushed-candidate restart regression untested. **Path:** Run the restart test against this candidate. **Evidence:** `traced`. Lines 159 through 162 create a local commit and leave it unpushed. The test therefore exercises the preservation branch at `scripts/codex-runner.sh:65` every time. It never writes the current-row marker, pushes the candidate, or advances remote `main`, so it passes with finding 1 present.
+
+## optimization
+
+Verdict `approve`
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P1  
+OVERALL: needs-attention
