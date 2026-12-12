@@ -116,4 +116,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 11/66 verified sections, 6 ready to run now.
 
-Checklist: 63/390 items completed (includes Commit items).
+Checklist: 66/390 items completed (includes Commit items).
