@@ -288,6 +288,8 @@ Inspect every loose licensed cursor, alias and embedded frame. For this family, 
 
 ## 9. OS logo and wordmarks
 
+> **Started:** 2026-12-12T23:15:20Z
+
 Inspect the logo, all OS PNG sizes, both wordmark sources and their exports. For this family, check aspect ratio, text bounds, clear space, light and dark treatments and export parity. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -304,7 +306,9 @@ Inspect the logo, all OS PNG sizes, both wordmark sources and their exports. For
 - [ ] Time the family render and check in `docs/quality/os-identity.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify os logo and wordmarks`
 
-**Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/os-identity.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** A nonempty report cannot prove export parity. Anchor to Brand 2264d57d6b6b235340fea1db1c7a95027f3f712a. In step 1 add `tools/os_identity_quality.py` and `tests/test_os_identity_quality.py`. Compare decoded RGBA from rsvg-convert at 16, 24, 32, 48, 64, 128 and 256 with identity/png. Reproduce both wordmarks using the 2x Chromium and alpha trim contract of OS 35688c5f scripts/site/render-brand.sh. Require real Plus Jakarta Sans 800 and 700 and reject fallback, missing sources, swapped treatments and stale pixels. Verify the logo, text, gradient and margins separately before and after trim. In step 2 bind named light and dark measurements, native inspection decisions, timing and repeatability to the report. Check portable evidence offline, with full source replay via --render. Compare OS resources at the pin separately from pack delivery. Preserve selected designs and original paths. Record visual changes needing approval.
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 tools/os_identity_quality.py --check --render && python3 -m pytest -q tests/test_os_identity_quality.py` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 10. Boot shortcuts
 
