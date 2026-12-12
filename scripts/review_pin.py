@@ -60,18 +60,23 @@ CLIS = ("codex", "agy", "claude")
 # A reviewer is never of the writer's own model family: its CLI names the family, and so does the writer.
 FAMILY = {"codex": "openai", "agy": "google", "claude": "anthropic"}
 WRITER_FAMILY = {"claude": "anthropic", "codex": "openai", "agy": "google", "gemini": "google"}
-# The one exception: Codex's work may be reviewed by its own family, Astra (owner, 2026-12-12, as in Impossible OS,
-# whose Codex lanes 5 and 14 Astra reviews). The Codex runner (scripts/codex-runner.sh) writes, Astra reviews it.
-OWN_FAMILY_REVIEW = frozenset({"codex"})
+# The one exception: Codex's work may be reviewed by Astra, of its own family (owner, 2026-12-12, as in Impossible
+# OS, whose Codex lanes 5 and 14 Astra reviews). The Codex runner (scripts/codex-runner.sh) writes, Astra reviews it.
+# The exception names the model line, so no other model of the writer's family counts: writer -> model-name token.
+OWN_FAMILY_REVIEW = {"codex": "astra"}
 
 
-def counts_as_review(writer, cli):
-    """True when a reviewer run through `cli` can review `writer`'s work: a known writer, a known CLI, and another
-    model family, or the writer's own for a writer in OWN_FAMILY_REVIEW. The route check, the dispatcher's recorded
-    passes and the todo kit's stamp all ask this one question."""
+def counts_as_review(writer, cli, model):
+    """True when `model`, run through `cli`, can review `writer`'s work: a known writer, a known CLI, and another
+    model family, or for a writer in OWN_FAMILY_REVIEW the one model line it names (a `-astra` model, say
+    `gpt-6.2-astra`). The route check, the dispatcher's recorded passes and the todo kit's stamp all ask this."""
     family = FAMILY.get(cli)
-    return writer in WRITER_FAMILY and family is not None \
-        and (family != WRITER_FAMILY[writer] or writer in OWN_FAMILY_REVIEW)
+    if writer not in WRITER_FAMILY or family is None:
+        return False
+    if family != WRITER_FAMILY[writer]:
+        return True
+    token = OWN_FAMILY_REVIEW.get(writer)
+    return token is not None and token in str(model or "").split("-")
 # Antigravity carries the effort in its model name, so it takes none.
 EFFORTS = {"codex": ("low", "medium", "high", "xhigh"), "claude": ("low", "medium", "high", "xhigh", "max")}
 MODEL = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
@@ -197,7 +202,7 @@ def check_route(writer, chain, reviewers):
         raise Refused(f"route {writer!r} must list exactly one reviewer")
     if chain[0] not in reviewers:
         raise Refused(f"route {writer!r} must list a defined reviewer")
-    if not counts_as_review(writer, reviewers[chain[0]]["cli"]):
+    if not counts_as_review(writer, reviewers[chain[0]]["cli"], reviewers[chain[0]]["model"]):
         raise Refused(f"route {writer!r} names {chain[0]}, of the writer's own family; "
                       f"a review comes from a different family")
 
@@ -884,7 +889,8 @@ def returned_review(entry):
     writer's own family, or of no known family) and a reply without that line are recorded rounds, not reviews. The
     todo kit's stamp uses this same predicate, so the schedule and the receipt count the same rounds."""
     lines = [x.strip() for x in (entry.get("review") or "").splitlines() if x.strip()]
-    return bool(entry.get("reviewer")) and counts_as_review(entry.get("writer"), entry.get("cli")) \
+    return bool(entry.get("reviewer")) \
+        and counts_as_review(entry.get("writer"), entry.get("cli"), entry.get("model")) \
         and bool(lines) and lines[-1] in ("OVERALL: approve", "OVERALL: needs-attention")
 
 

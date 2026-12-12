@@ -482,21 +482,32 @@ class Dispatch(Harness):
                          "route 'claude' names sol, of the writer's own family; a review comes from a different family")
         module.load_pin(self.repo / ".conclave/reviewers.toml")
 
-    def test_codex_alone_may_be_reviewed_by_its_own_family(self):
+    def test_codex_alone_may_be_reviewed_by_astra(self):
         # Owner, 2026-12-12: the Codex runner's work is reviewed by Astra, as in Impossible OS. The exception is Codex's
-        # alone: the route loads, its recorded passes count, and every other writer still needs another family.
+        # and Astra's alone: the route loads and its recorded passes count, while another model of the same family
+        # (Sol) and every other writer's own family still refuse.
         module, pin = self.module(), self.repo / ".conclave/reviewers.toml"
-        pin.write_text(FIXTURE_PIN + 'codex = ["sol"]\n', encoding="utf-8")
-        self.assertEqual(module.load_pin(pin)["routes"]["codex"], ["sol"])
-        self.assertTrue(module.review_pin.counts_as_review("codex", "codex"))
-        self.assertTrue(module.returned_one_pass(
-            {"reviewer": "sol", "writer": "codex", "cli": "codex", "review": "x\nCOMPLETION: complete"}, "completion"))
-        for writer, cli in (("claude", "claude"), ("agy", "agy"), ("gemini", "agy"), ("codex", "bash"), ("opus", "codex")):
-            with self.subTest(writer=writer, cli=cli):
-                self.assertFalse(module.review_pin.counts_as_review(writer, cli))
-        with unittest.mock.patch.object(module.review_pin, "OWN_FAMILY_REVIEW", frozenset()):
-            with self.assertRaises(module.Refused) as refused:
-                module.load_pin(pin)
+        astra = FIXTURE_PIN.replace("[routes]", '[reviewers.astra]\ncli = "codex"\nmodel = "gpt-6.2-astra"\n'
+                                    'effort = "medium"\n\n[routes]')
+        pin.write_text(astra + 'codex = ["astra"]\n', encoding="utf-8")
+        self.assertEqual(module.load_pin(pin)["routes"]["codex"], ["astra"])
+        self.assertTrue(module.returned_one_pass({"reviewer": "astra", "writer": "codex", "cli": "codex",
+                                                  "model": "gpt-6.2-astra", "review": "x\nCOMPLETION: complete"},
+                                                 "completion"))
+        self.assertFalse(module.returned_one_pass({"reviewer": "sol", "writer": "codex", "cli": "codex",
+                                                   "model": "gpt-6.1-sol", "review": "x\nCOMPLETION: complete"},
+                                                  "completion"))
+        refused_cases = (("claude", "claude", "claude-opus-5-5"), ("agy", "agy", "gemini-4-neon-high"),
+                         ("gemini", "agy", "gemini-4-neon-high"), ("codex", "bash", "gpt-6.2-astra"),
+                         ("opus", "codex", "gpt-6.2-astra"), ("codex", "codex", "gpt-6.1-sol"),
+                         ("codex", "codex", "gpt-6.2-astral"), ("codex", "codex", None))
+        for writer, cli, model in refused_cases:
+            with self.subTest(writer=writer, cli=cli, model=model):
+                self.assertFalse(module.review_pin.counts_as_review(writer, cli, model))
+        self.assertTrue(module.review_pin.counts_as_review("codex", "codex", "gpt-6.2-astra"))
+        pin.write_text(astra + 'codex = ["sol"]\n', encoding="utf-8")
+        with self.assertRaises(module.Refused) as refused:
+            module.load_pin(pin)
         self.assertEqual(str(refused.exception),
                          "route 'codex' names sol, of the writer's own family; a review comes from a different family")
 

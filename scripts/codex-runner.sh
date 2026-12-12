@@ -11,9 +11,9 @@
 #   bash scripts/codex-runner.sh status
 #   bash scripts/codex-runner.sh install    # the "Impossible Brand Codex runner" desktop shortcut
 set -uo pipefail
-# The shortcut starts this script from the runner's own worktree, which start moves to origin/main, so the launcher
-# that runs is always main's. bash reads a script as it runs, so it runs from a copy, never the file the checkout
-# replaces.
+# The shortcut starts this script from the runner's own worktree, which start moves to origin/main, so each start runs
+# the launcher of main as of the start before it. bash reads a script as it runs, so it runs from a copy, never the
+# file the checkout replaces.
 if [ -z "${CODEX_RUNNER_COPY:-}" ]; then
   copy=$(mktemp) && cp "${BASH_SOURCE[0]}" "$copy" || exit 1
   CODEX_RUNNER_COPY=$copy CODEX_RUNNER_HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P) exec bash "$copy" "$@"
@@ -27,16 +27,26 @@ SESSION=${CODEX_RUNNER_SESSION:-impossible-brand-codex}
 NAME="Impossible Brand Codex runner"
 T() { tmux -S "/tmp/tmux-$(id -u)/default" "$@"; }
 
-# The worktree is kept between sessions. A clean one is moved to origin/main at start; one with work in it is left
-# as it is and reported, never reset.
+# The worktree is kept between sessions. One with nothing of its own (no uncommitted change, no commit main lacks) is
+# moved to origin/main at start; one with work in it is left as it is and reported, never reset. `create` only makes a
+# missing one, so install never moves a live runner. A path that is not a linked worktree of this repository is refused.
 worktree() {
   git -C "$ROOT" fetch -q origin main || { echo "could not fetch origin/main" >&2; return 1; }
-  if [ ! -e "$WT/.git" ]; then
-    git -C "$ROOT" worktree add -q --detach "$WT" origin/main || return 1
-  elif [ -z "$(git -C "$WT" status --porcelain)" ]; then
-    git -C "$WT" checkout -q --detach origin/main || return 1
+  if [ ! -e "$WT" ]; then
+    git -C "$ROOT" worktree add -q --detach "$WT" origin/main || return 1; return 0
+  fi
+  local common top
+  common=$(git -C "$WT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
+  top=$(git -C "$WT" rev-parse --show-toplevel 2>/dev/null)
+  if [ "${common%/.git}" != "$ROOT" ] || [ "$top" != "$(cd "$WT" && pwd -P)" ] || [ "$top" = "$ROOT" ]; then
+    echo "not a worktree of $ROOT beside its main tree, left alone: $WT" >&2; return 1
+  fi
+  [ "${1:-}" = create ] && return 0
+  if [ -n "$(git -C "$WT" status --porcelain)" ] || [ -n "$(git -C "$WT" rev-list -1 HEAD --not origin/main)" ]; then
+    echo "the Codex runner's worktree has work in it; left as it is:"
+    git -C "$WT" status --short | head -10; git -C "$WT" log --oneline HEAD --not origin/main | head -10
   else
-    echo "the Codex runner's worktree has work in it; left as it is:"; git -C "$WT" status --short | head -10
+    git -C "$WT" checkout -q --detach origin/main || return 1
   fi
 }
 
@@ -48,7 +58,7 @@ install() {
   desktop=$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("Desktop")' | tr -d '\r')
   appdata=$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("LocalApplicationData")' | tr -d '\r')
   [ -n "$wtexe" ] && [ -n "$desktop" ] && [ -n "$appdata" ] || { echo "Windows Terminal, Desktop or AppData not found" >&2; return 1; }
-  worktree || return 1
+  worktree create || return 1
   # The brand icon with Codex's corner mark, beside the project's other campaign icons.
   icodir=$(wslpath -u "$appdata\\impossible-brand"); icon='%SystemRoot%\System32\wsl.exe,0'; tmp=$(mktemp -d)
   if mkdir -p "$icodir" && python3 "$ROOT/scripts/campaign-icon.py" frames "$ROOT/identity/impossible-brand/png/icon-256.png" \
@@ -64,7 +74,7 @@ install() {
   # shellcheck disable=SC2016  # PowerShell source: its $env: names are PowerShell's
   SC_PATH="$desktop\\$NAME.lnk" SC_TARGET="$wtexe" SC_ICON="$icon" \
   SC_TIP="Start or attach the Codex runner (detach: Ctrl-b d)" \
-  SC_ARGS="--title \"$NAME\" wsl.exe -d $distro --cd $WT -- bash -l scripts/codex-runner.sh start" \
+  SC_ARGS="--title \"$NAME\" wsl.exe -d $distro --cd \"$WT\" -- env \"CODEX_RUNNER_WORKTREE=$WT\" bash -l scripts/codex-runner.sh start" \
   WSLENV="SC_PATH/w:SC_TARGET/w:SC_ARGS/w:SC_TIP/w:SC_ICON/w" \
     powershell.exe -NoProfile -Command '
       $s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:SC_PATH)
@@ -86,7 +96,10 @@ case "${1:-}" in
     fi
     T attach -t "$SESSION" ;;
   attach) T attach -t "$SESSION" ;;
-  stop) T kill-session -t "$SESSION" 2>/dev/null; echo "the Codex runner stopped (its worktree stays: $WT)" ;;
+  stop)
+    if ! T has-session -t "$SESSION" 2>/dev/null; then echo "the Codex runner is not running ($SESSION)"
+    elif T kill-session -t "$SESSION"; then echo "the Codex runner stopped (its worktree stays: $WT)"
+    else echo "could not stop the Codex runner ($SESSION)" >&2; exit 1; fi ;;
   status)
     T has-session -t "$SESSION" 2>/dev/null && echo "session: alive ($SESSION)" || echo "session: dead ($SESSION)"
     if [ -e "$WT/.git" ]; then echo "worktree: $WT at $(git -C "$WT" log --oneline -1 2>/dev/null)"; else echo "worktree: none ($WT)"; fi ;;
