@@ -198,6 +198,8 @@ Inspect every .24.svg and its 24 px PNG, including its 20 px use. For this famil
 
 ## 6. System icons from 32 to 256 px
 
+> **Started:** 2026-12-12T21:40:15Z
+
 Inspect every main drawing at 32, 48, 64, 72, 96, 128 and 256 px. For this family, check gradients, overshoot, seams and silhouette continuity across the large sizes. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -214,7 +216,10 @@ Inspect every main drawing at 32, 48, 64, 72, 96, 128 and 256 px. For this famil
 - [ ] Time the family render and check in `docs/quality/system-main.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify system icons from 32 to 256 px`
 
-**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/system-main.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** Use Brand 2dfb7931be1dc04b09457b44deb1a276ace7f01d and the approved 88 names in `design/system-icons.json`. Step 1 extends `tools/icon_quality.py` and `tests/test_icon_quality.py` to all 616 system-main views (32, 48, 64, 72, 96, 128 and 256 px). Reconcile approved paths, SHA-256 entries and fresh RGBA against all exports. Prove all size and name pairs, distinct bin states, expanded-canvas checks for edge contacts and the existing profile live-area check. Retain all earlier CLI checks. Step 2 records native inspection against #F3F3F3 and #202020 with a structured seven-size verdict per ground for each name, an explicit visual comparison per name on each ground and separate evidence for any size-specific anomaly. Anchor each record to the measurement CSV. Compare gradients, seams, silhouettes, overshoot, alignment, weight, gaps, clipping and contrast across each strip. Independently review the full family, with native sheets and candidate measurements. Reject missing views and stale pixels, stale or incomplete inspection records and identical state pixels in tests. Keep natural-language assessment with the inspector and reviewer. Record timings and byte-stable replay. Test and correct Brand defects from source, compare before and after, regenerate only affected PNGs and all fingerprints, verify the exact changed path set. Reinspect §5 and renew its evidence if a 48 px reference changes. Trace ownership to the pinned OS and distinguish Brand Git delivery from the schema 1 manifest. Assign live integration to OS D08 T01 §12 and §13, reconciliation to Brand D03 T01 §2. Request any OS-owned repair through Heliograph with a pending entry until verified.
+
+**Test checkpoint:** `python3 tools/icon_quality.py apps --check && python3 tools/icon_quality.py system-16 --check && python3 tools/icon_quality.py system-24 --check && python3 tools/check_icons.py && python3 tools/icon_quality.py system-main --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0 from a Git archive of the candidate. Reopen the native inspection sheets and compare any corrections at actual size.
+
 
 ## 7. Wallpaper pairs
 
