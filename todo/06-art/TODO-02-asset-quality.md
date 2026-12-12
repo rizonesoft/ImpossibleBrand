@@ -338,6 +338,8 @@ Inspect each SVG and every embedded ICO size. For this family, check boot badges
 
 **Corrected 2026-12-13:** Replace the nonempty-file check with tools/shortcut_quality.py and tests/test_shortcut_quality.py. At Brand 9007839 compare all six files with OS 35688c5f resources/brand/shortcuts. Verify the ICO directory and each 16, 24, 32, 48, 64 and 256 PNG against its native rsvg-convert render. Inspect every badge on two grounds. Test the shared ribbon seam first, keep the logo in sync with identity/logo.svg and leave badge geometry intact. Bind measurements and verdicts to docs/quality/shortcuts.json, inspect before and after views, test stale frames and idempotent regeneration. Record any OS handoff separately.
 
+**Corrected after plan review:** Compare each badge with its named pinned original and reject swapped badges even after regeneration. Bind all 36 named observations to their rendered pixels and test missing, stale and false verdicts. Rebuild absent ICOs in scratch twice and check that a damaged frame fails without mutation. Stage and restore the six OS files by consumer path in scratch. Record the reconciliation owner.
+
 **Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 tools/shortcut_quality.py --check --render && python3 -m pytest -q tests/test_shortcut_quality.py && python3 scripts/todo-graph.py plan --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 11. Brand mark and promotional artwork
