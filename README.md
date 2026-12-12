@@ -12,7 +12,7 @@ The art of Impossible OS and its programs: colour icons, cursors, the logo and w
 
 [defaults.json](defaults.json) selects the Silk wallpaper pair and Windows 11 cursors. The OS reads [pack/manifest.json](pack/manifest.json) from a pinned commit. Schema 1 lists wallpaper names with light and dark paths, themes with a folder and licence path, and asset hashes. All paths start at the repository root. Read the 59 filenames in [cursors/names.json](cursors/names.json) directly under each theme folder. Linux keeps the original loose Adwaita files and COPYING. A new drawn theme uses the same src layout as Mac, including its hotspot map and numbered animation frames with millisecond delays.
 
-Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and librsvg 2.61.3). Run `python3 tools/pack.py build` to regenerate drawn Xcursors and the manifest, including after an interrupted build. Run `python3 tools/pack.py check` to compare without writing. Stage the sources and outputs together, then run `python3 -m pytest -q tests/test_os_pack.py` to test the staged archive.
+Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and librsvg 2.61.3). Run `python3 tools/pack.py build` to regenerate drawn Xcursors and the manifest, including after an interrupted build. Builds reuse unchanged frames in the ignored `build/cursor-frames/` cache. Run `python3 tools/pack.py check` to render from source and compare without reading the cache or writing. Stage the sources and outputs together, then run `python3 -m pytest -q tests/test_os_pack.py` to test the staged archive.
 
 ## How do I release a pack?
 
