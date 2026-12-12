@@ -311,6 +311,8 @@ Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. 
 
 ## 11. Checkout-relative policy through symlinks
 
+> **Started:** 2026-12-12T20:21:20Z
+
 > **Spawned-by:** D01 T01 §1 (completion review)
 
 Keep the system configuration relative to the same checkout Git enters, including when the configured absolute path contains a symlink followed by `..`.
