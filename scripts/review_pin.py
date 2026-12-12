@@ -409,6 +409,15 @@ def route_for(pin, writer):
     return chain[0] if chain else None
 
 
+def pass_pin(held, writer, candidate_pin):
+    """For a handoff after plan review, accept only the committed addition of Codex to the same Astra."""
+    if writer == "codex" and writer not in held["routes"] and route_for(held, "claude") == "astra":
+        extended = {**held, "routes": {**held["routes"], "codex": ["astra"]}}
+        if candidate_pin() == extended:
+            return extended
+    return held
+
+
 def _one_of(value, allowed):
     """`value in allowed` for a value that may be unhashable or of another type (a TOML table, a number)."""
     return isinstance(value, str) and value in allowed

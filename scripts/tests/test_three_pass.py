@@ -207,6 +207,21 @@ class ThreePass(Harness):
 
 
 class Chain(ThreePass):
+    def test_codex_handoff_requires_committed_route_to_unchanged_astra(self):
+        path = ".conclave/reviewers.toml"
+        old = PIN.replace("sol", "astra")
+        self.base = self.commit("historical pin", {path: old})
+        self.to_completion()
+        new = old.replace("[routes]", '[routes]\ncodex = ["astra"]')
+        repaired = self.commit("repair")
+        self.resolve(repaired)
+        (self.repo / path).write_text(new, encoding="utf-8")
+        self.refused("reconciliation", repaired, "no route", writer="codex")
+        changed = self.commit("changed model", {path: new.replace("6.1", "6.2")})
+        self.refused("reconciliation", changed, "no route", writer="codex")
+        added = self.commit("route alone", {path: new})
+        self.ok("reconciliation", added, writer="codex")
+
     def test_a_whole_chain_runs_and_reads_back(self):
         plan = self.ok("plan", self.base, gaps=True, top="P2")
         self.assertEqual((plan["kind"], plan["candidate"], plan["lenses"], plan["effort"]),

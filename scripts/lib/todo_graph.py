@@ -1045,7 +1045,10 @@ def three_pass_ok(root, data, ref, found):
              *[("reconciliation", e) for e in passed]]
     for name, entry in chain:
         writer = entry["writer"]
-        routed = dispatch.review_pin.route_for(pin, writer)
+        # Replay a handoff at this pass's candidate, never at the later stamp commit.
+        active = pin if entry is plan else dispatch.review_pin.pass_pin(
+            pin, writer, lambda: committed_pin(root, entry["candidate"], ref))
+        routed = dispatch.review_pin.route_for(active, writer)
         require(routed is not None, f"the {name} names writer {writer!r}, which the section's pin does not route: {ref}")
         want = (routed, pin["reviewers"][routed]["cli"], pin["reviewers"][routed]["model"])
         got = (entry["reviewer"], entry["cli"], entry["model"])

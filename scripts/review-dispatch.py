@@ -1058,12 +1058,12 @@ def current_schedule(candidate):
     return held.get("schedule") if held else None
 
 
-def section_pin(pin_path, record_path, kind, candidate):
+def section_pin(pin_path, record_path, kind, candidate, writer=None):
     """The pin a pass runs under.
 
     A three-pass section keeps the pin its plan review read: the plan review runs under the three-pass pin committed
     at its own candidate, and every later pass under the one at its returned plan review's candidate, schedule and
-    route both, so a pin change (or a broken working-tree pin) never moves a section already under review. That pin
+    existing routes both. A later candidate may add only the Codex handoff described by review_pin.pass_pin. That pin
     is never replaced by the working tree's: when the working tree's pin is three-pass but the plan review's
     candidate does not hold it, the plan review is refused until the pin is committed, so no section starts unfrozen.
 
@@ -1077,6 +1077,8 @@ def section_pin(pin_path, record_path, kind, candidate):
     sha = candidate if kind == "plan" else plan["candidate"] if plan else None
     held = committed_pin(sha) if sha else None
     if is_three_pass(held):
+        if kind != "plan":
+            return review_pin.pass_pin(held, writer, lambda: committed_pin(candidate))
         return held
     working = load_pin(pin_path)
     if not is_three_pass(working) or sha is None:
@@ -3219,7 +3221,7 @@ def main(argv=None):
             raise Refused(f"{args.record} is a kept earlier review chain (todo-graph.py replan): record the pass in "
                           "the section's own findings file")
         # A section keeps the pin its plan review read, schedule and route both.
-        pin = section_pin(args.pin, args.record, args.kind, args.candidate)
+        pin = section_pin(args.pin, args.record, args.kind, args.candidate, args.writer)
         schedule = pin.get("schedule", {})
         three_pass = schedule.get("policy") == THREE_PASS
         paths = [p.replace("\\", "/") for p in args.paths]
