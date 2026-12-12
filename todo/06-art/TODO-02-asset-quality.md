@@ -39,7 +39,7 @@ title: "TODO-02 -- Asset Quality"
 | 6 | §6 | System icons from 32 to 256 px | -- | [x] |
 | 7 | §7 | Wallpaper pairs | -- | [x] |
 | 8 | §8 | Adwaita cursors | -- | [x] |
-| 9 | §9 | OS logo and wordmarks | -- | [ ] |
+| 9 | §9 | OS logo and wordmarks | -- | [x] |
 | 10 | §10 | Boot shortcuts | -- | [ ] |
 | 11 | §11 | Brand mark and promotional artwork | -- | [ ] |
 | 12 | §12 | Windows cursor correction evidence | §1 | [x] |
@@ -305,13 +305,16 @@ Inspect the logo, all OS PNG sizes, both wordmark sources and their exports. For
 - [x] Inspect `identity/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
 - [x] Repair measured defects at the source of `identity/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/os-identity.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify os logo and wordmarks`
+- [x] Commit: `art: verify os logo and wordmarks`
 
 **Corrected 2026-12-12:** A nonempty report cannot prove export parity. Anchor to Brand 2264d57d6b6b235340fea1db1c7a95027f3f712a. In step 1 add `tools/os_identity_quality.py` and `tests/test_os_identity_quality.py`. Compare decoded RGBA from rsvg-convert at 16, 24, 32, 48, 64, 128 and 256 with identity/png. Reproduce both wordmarks using the 2x Chromium and alpha trim contract of OS 35688c5f scripts/site/render-brand.sh. Require real Plus Jakarta Sans 800 and 700 and reject fallback, missing sources, swapped treatments and stale pixels. Verify the logo, text, gradient and margins separately before and after trim. In step 2 bind named light and dark measurements, native inspection decisions, timing and repeatability to the report. Check portable evidence offline, with full source replay via --render. Compare OS resources at the pin separately from pack delivery. Preserve selected designs and original paths. Record visual changes needing approval.
 
 **Corrected after plan review:** Verify pinned OS README dark, light and fallback mappings and inspect both at width 420. Replay the converter in scratch, compare all compiled arrays, both splash selections and closed/open Start backgrounds. Record Chromium version, recoverable hash-verified font URL and the loaded faces for both runs. Refuse exchanged sources, a stale compiled array and an unavailable weight. Run standalone checks in a tool-free archive, rejecting missing, altered or misassigned view records, and guard against rewriting evidence. Record each defect at its owning revision. Verify any OS change at the resulting pin or keep it pending for phase 4. Visual replacements require selection.
 
 **Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 tools/os_identity_quality.py --check && python3 tools/os_identity_quality.py --check --render && python3 -m pytest -q tests/test_os_identity_quality.py` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+> **Verified:** 2026-12-13 | §9 | 75a3967389f3b154742bf9847fe22414596ceeb9
+> **Review:** `docs/reviews/d06-t02-s9.json`
 
 ## 10. Boot shortcuts
 
