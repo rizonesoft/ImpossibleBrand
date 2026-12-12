@@ -1,0 +1,87 @@
+{
+  "ref": "D06 T02 \u00a710",
+  "title": "Boot shortcuts",
+  "implementation_sha": "61b7f8393b0eabfe8b97f5a71c1315075b0a0eb9",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/06-art/D06-T02-s10.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 scripts/todo-graph.py validate && python3 tools/shortcut_quality.py --check --render && python3 -m pytest -q tests/test_shortcut_quality.py && python3 scripts/todo-graph.py plan --check -> exit 0, 67 sections valid, 36 views in 1.104 seconds including two clean builds, 38 tests passed, plan current. Offline check 0.150 seconds. No CI workflow."
+  ],
+  "completion": {
+    "report": "docs/reviews/06-art/D06-T02-s10.md",
+    "verdict": "reconciled",
+    "candidate": "61b7f8393b0eabfe8b97f5a71c1315075b0a0eb9",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/06-art/D06-T02-s10.md",
+    "candidate": "c3a999151edff8372d627cbe9d5db861688fb1e1",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "c3a999151edff8372d627cbe9d5db861688fb1e1",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}
