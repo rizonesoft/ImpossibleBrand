@@ -28,7 +28,7 @@ Sections: 23 | Checklist items: 116
 | [x]    | D06 T02 §3  | Application icons                                    | none        | 4     |
 | [x]    | D06 T02 §4  | System icons at 16 px                                | none        | 4     |
 | [x]    | D06 T02 §5  | System icons at 24 px                                | none        | 5     |
-| [ ]    | D06 T02 §6  | System icons from 32 to 256 px                       | none        | 4     |
+| [x]    | D06 T02 §6  | System icons from 32 to 256 px                       | none        | 4     |
 | [ ]    | D06 T02 §7  | Wallpaper pairs                                      | none        | 4     |
 | [ ]    | D06 T02 §8  | Adwaita cursors                                      | none        | 4     |
 | [ ]    | D06 T02 §9  | OS logo and wordmarks                                | none        | 4     |
@@ -114,6 +114,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 9/66 verified sections, 8 ready to run now.
+Progress: 10/66 verified sections, 7 ready to run now.
 
-Checklist: 58/390 items completed (includes Commit items).
+Checklist: 59/390 items completed (includes Commit items).

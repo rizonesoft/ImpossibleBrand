@@ -36,7 +36,7 @@ title: "TODO-02 -- Asset Quality"
 | 3 | §3 | Application icons | -- | [x] |
 | 4 | §4 | System icons at 16 px | -- | [x] |
 | 5 | §5 | System icons at 24 px | -- | [x] |
-| 6 | §6 | System icons from 32 to 256 px | -- | [ ] |
+| 6 | §6 | System icons from 32 to 256 px | -- | [x] |
 | 7 | §7 | Wallpaper pairs | -- | [ ] |
 | 8 | §8 | Adwaita cursors | -- | [ ] |
 | 9 | §9 | OS logo and wordmarks | -- | [ ] |
@@ -214,13 +214,16 @@ Inspect every main drawing at 32, 48, 64, 72, 96, 128 and 256 px. For this famil
 - [x] Inspect `icons/src/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
 - [x] Repair measured defects at the source of `icons/src/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/system-main.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify system icons from 32 to 256 px`
+- [x] Commit: `art: verify system icons from 32 to 256 px`
 
 **Corrected 2026-12-12:** Use Brand 2dfb7931be1dc04b09457b44deb1a276ace7f01d and the approved 88 names in `design/system-icons.json`. Step 1 extends `tools/icon_quality.py` and `tests/test_icon_quality.py` to all 616 system-main views (32, 48, 64, 72, 96, 128 and 256 px). Reconcile approved paths, SHA-256 entries and fresh RGBA against all exports. Prove all size and name pairs, distinct bin states, expanded-canvas checks for edge contacts and the existing profile live-area check. Retain all earlier CLI checks. Step 2 records native inspection against #F3F3F3 and #202020 with a structured seven-size verdict per ground for each name, an explicit visual comparison per name on each ground and separate evidence for any size-specific anomaly. Anchor each record to the measurement CSV. Compare gradients, seams, silhouettes, overshoot, alignment, weight, gaps, clipping and contrast across each strip. Independently review the full family, with native sheets and candidate measurements. Reject missing views and stale pixels, stale or incomplete inspection records and identical state pixels in tests. Keep natural-language assessment with the inspector and reviewer. Record timings and byte-stable replay. Test and correct Brand defects from source, compare before and after, regenerate only affected PNGs and all fingerprints, verify the exact changed path set. Reinspect §5 and renew its evidence if a 48 px reference changes. Trace ownership to the pinned OS and distinguish Brand Git delivery from the schema 1 manifest. Assign live integration to OS D08 T01 §12 and §13, reconciliation to Brand D03 T01 §2. Request any OS-owned repair through Heliograph with a pending entry until verified.
 
 **Corrected after plan review:** At OS 7eb26f01 inspect the actual bitmap for each of the ten registered names and seven requests on both grounds, separating the sixteen stored-only names. Compare both bin and both folder states with their named meanings and reject swapped states. Test the full sheet layout with labelled, non-overlapping native rectangles. Exercise a failed aspect with a false pass and a valid assigned pending repair through the CLI, identifying the exact view. Bind §4 to the 48 px reference pixels too and recheck both earlier comparisons whenever main artwork changes.
 
 **Test checkpoint:** `python3 tools/icon_quality.py apps --check && python3 tools/icon_quality.py system-16 --check && python3 tools/icon_quality.py system-24 --check && python3 tools/check_icons.py && python3 tools/icon_quality.py system-main --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0 from a Git archive of the candidate. Reopen the native inspection sheets and compare any corrections at actual size.
+
+> **Verified:** 2026-12-13 | §6 | 9ae5eededa73908d0a4ea685a5c9a05268ce7247
+> **Review:** `docs/reviews/d06-t02-s6.json`
 
 
 ## 7. Wallpaper pairs
