@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# codex-runner.sh start|attach|stop|status|install -- the Codex runner: a Codex session (the model and effort in
+# ~/.codex/config.toml) that builds this repository's ready TODO rows beside Claude, in its own worktree
+# ../Brand-codex on a detached HEAD, with the brief docs/codex-runner-prompt.md. It commits there and pushes to main
+# itself; Astra reviews its sections (owner, 2026-12-12; the same shape as Impossible OS's Codex lanes 5 and 14).
+# Only the operator starts it; nothing restarts it.
+#
+#   bash scripts/codex-runner.sh start      # worktree + tmux session, then attach (detach: Ctrl-b d)
+#   bash scripts/codex-runner.sh attach     # attach to the live session
+#   bash scripts/codex-runner.sh stop       # end the session (the worktree and its work stay)
+#   bash scripts/codex-runner.sh status
+#   bash scripts/codex-runner.sh install    # the "Impossible Brand Codex runner" desktop shortcut
+set -uo pipefail
+# The shortcut starts this script from the runner's own worktree, which start moves to origin/main, so the launcher
+# that runs is always main's. bash reads a script as it runs, so it runs from a copy, never the file the checkout
+# replaces.
+if [ -z "${CODEX_RUNNER_COPY:-}" ]; then
+  copy=$(mktemp) && cp "${BASH_SOURCE[0]}" "$copy" || exit 1
+  CODEX_RUNNER_COPY=$copy CODEX_RUNNER_HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P) exec bash "$copy" "$@"
+fi
+trap 'rm -f "$CODEX_RUNNER_COPY"' EXIT
+HERE=$CODEX_RUNNER_HERE
+ROOT=$(cd "$HERE" && git rev-parse --path-format=absolute --git-common-dir) || exit 1; ROOT=${ROOT%/.git}
+BRIEF=docs/codex-runner-prompt.md
+WT=${CODEX_RUNNER_WORKTREE:-$(cd "$ROOT/.." && pwd -P)/Brand-codex}
+SESSION=${CODEX_RUNNER_SESSION:-impossible-brand-codex}
+NAME="Impossible Brand Codex runner"
+T() { tmux -S "/tmp/tmux-$(id -u)/default" "$@"; }
+
+# The worktree is kept between sessions. A clean one is moved to origin/main at start; one with work in it is left
+# as it is and reported, never reset.
+worktree() {
+  git -C "$ROOT" fetch -q origin main || { echo "could not fetch origin/main" >&2; return 1; }
+  if [ ! -e "$WT/.git" ]; then
+    git -C "$ROOT" worktree add -q --detach "$WT" origin/main || return 1
+  elif [ -z "$(git -C "$WT" status --porcelain)" ]; then
+    git -C "$WT" checkout -q --detach origin/main || return 1
+  else
+    echo "the Codex runner's worktree has work in it; left as it is:"; git -C "$WT" status --short | head -10
+  fi
+}
+
+install() {
+  command -v powershell.exe >/dev/null 2>&1 || { echo "powershell.exe not found: run this from WSL on Windows" >&2; return 1; }
+  local distro=${WSL_DISTRO_NAME:-Ubuntu} wtexe desktop appdata icodir icon tmp ico
+  # shellcheck disable=SC2016  # PowerShell source
+  wtexe=$(powershell.exe -NoProfile -Command '$a = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\wt.exe"; if (Test-Path $a) { $a }' | tr -d '\r')
+  desktop=$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("Desktop")' | tr -d '\r')
+  appdata=$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("LocalApplicationData")' | tr -d '\r')
+  [ -n "$wtexe" ] && [ -n "$desktop" ] && [ -n "$appdata" ] || { echo "Windows Terminal, Desktop or AppData not found" >&2; return 1; }
+  worktree || return 1
+  # The brand icon with Codex's corner mark, beside the project's other campaign icons.
+  icodir=$(wslpath -u "$appdata\\impossible-brand"); icon='%SystemRoot%\System32\wsl.exe,0'; tmp=$(mktemp -d)
+  if mkdir -p "$icodir" && python3 "$ROOT/scripts/campaign-icon.py" frames "$ROOT/identity/impossible-brand/png/icon-256.png" \
+       "$ROOT/identity/impossible-brand/png/icon-16.png" "$tmp/base.ico" >/dev/null \
+     && python3 "$ROOT/scripts/campaign-icon.py" badge "$tmp/base.ico" codex "$tmp/runner.ico" >/dev/null; then
+    # Windows caches a shortcut's icon by its path, so the icon is named for its content: a changed one shows.
+    ico="codex-runner-$(sha256sum "$tmp/runner.ico" | cut -c1-8).ico"
+    rm -f "$icodir"/codex-runner-*.ico && mv "$tmp/runner.ico" "$icodir/$ico" && icon="$appdata\\impossible-brand\\$ico,0"
+  else
+    echo "the icon could not be made: using the WSL icon" >&2
+  fi
+  rm -rf "$tmp"
+  # shellcheck disable=SC2016  # PowerShell source: its $env: names are PowerShell's
+  SC_PATH="$desktop\\$NAME.lnk" SC_TARGET="$wtexe" SC_ICON="$icon" \
+  SC_TIP="Start or attach the Codex runner (detach: Ctrl-b d)" \
+  SC_ARGS="--title \"$NAME\" wsl.exe -d $distro --cd $WT -- bash -l scripts/codex-runner.sh start" \
+  WSLENV="SC_PATH/w:SC_TARGET/w:SC_ARGS/w:SC_TIP/w:SC_ICON/w" \
+    powershell.exe -NoProfile -Command '
+      $s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:SC_PATH)
+      $s.TargetPath = $env:SC_TARGET
+      $s.Arguments = $env:SC_ARGS
+      $s.Description = $env:SC_TIP
+      $s.IconLocation = $env:SC_ICON
+      $s.Save()' || { echo "could not create: $NAME" >&2; return 1; }
+  echo "created: $desktop\\$NAME.lnk"
+}
+
+case "${1:-}" in
+  start)
+    if ! T has-session -t "$SESSION" 2>/dev/null; then
+      worktree || exit 1
+      [ -f "$WT/$BRIEF" ] || { echo "no brief in the worktree: $WT/$BRIEF" >&2; exit 2; }
+      T new-session -d -s "$SESSION" -x 200 -y 50 -c "$WT" -e RUN_ENGINE=codex \
+        "codex 'Read $BRIEF and work as it says.'" || exit 1
+    fi
+    T attach -t "$SESSION" ;;
+  attach) T attach -t "$SESSION" ;;
+  stop) T kill-session -t "$SESSION" 2>/dev/null; echo "the Codex runner stopped (its worktree stays: $WT)" ;;
+  status)
+    T has-session -t "$SESSION" 2>/dev/null && echo "session: alive ($SESSION)" || echo "session: dead ($SESSION)"
+    if [ -e "$WT/.git" ]; then echo "worktree: $WT at $(git -C "$WT" log --oneline -1 2>/dev/null)"; else echo "worktree: none ($WT)"; fi ;;
+  install) install ;;
+  *) sed -n 2,12p "$CODEX_RUNNER_HERE/codex-runner.sh"; exit 2 ;;
+esac

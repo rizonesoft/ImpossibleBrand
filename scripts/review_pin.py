@@ -60,6 +60,18 @@ CLIS = ("codex", "agy", "claude")
 # A reviewer is never of the writer's own model family: its CLI names the family, and so does the writer.
 FAMILY = {"codex": "openai", "agy": "google", "claude": "anthropic"}
 WRITER_FAMILY = {"claude": "anthropic", "codex": "openai", "agy": "google", "gemini": "google"}
+# The one exception: Codex's work may be reviewed by its own family, Astra (owner, 2026-12-12, as in Impossible OS,
+# whose Codex lanes 5 and 14 Astra reviews). The Codex runner (scripts/codex-runner.sh) writes, Astra reviews it.
+OWN_FAMILY_REVIEW = frozenset({"codex"})
+
+
+def counts_as_review(writer, cli):
+    """True when a reviewer run through `cli` can review `writer`'s work: a known writer, a known CLI, and another
+    model family, or the writer's own for a writer in OWN_FAMILY_REVIEW. The route check, the dispatcher's recorded
+    passes and the todo kit's stamp all ask this one question."""
+    family = FAMILY.get(cli)
+    return writer in WRITER_FAMILY and family is not None \
+        and (family != WRITER_FAMILY[writer] or writer in OWN_FAMILY_REVIEW)
 # Antigravity carries the effort in its model name, so it takes none.
 EFFORTS = {"codex": ("low", "medium", "high", "xhigh"), "claude": ("low", "medium", "high", "xhigh", "max")}
 MODEL = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
@@ -185,7 +197,7 @@ def check_route(writer, chain, reviewers):
         raise Refused(f"route {writer!r} must list exactly one reviewer")
     if chain[0] not in reviewers:
         raise Refused(f"route {writer!r} must list a defined reviewer")
-    if FAMILY[reviewers[chain[0]]["cli"]] == WRITER_FAMILY[writer]:
+    if not counts_as_review(writer, reviewers[chain[0]]["cli"]):
         raise Refused(f"route {writer!r} names {chain[0]}, of the writer's own family; "
                       f"a review comes from a different family")
 
@@ -872,8 +884,7 @@ def returned_review(entry):
     writer's own family, or of no known family) and a reply without that line are recorded rounds, not reviews. The
     todo kit's stamp uses this same predicate, so the schedule and the receipt count the same rounds."""
     lines = [x.strip() for x in (entry.get("review") or "").splitlines() if x.strip()]
-    return bool(entry.get("reviewer")) and entry.get("writer") in WRITER_FAMILY \
-        and FAMILY.get(entry.get("cli")) not in (None, WRITER_FAMILY[entry["writer"]]) \
+    return bool(entry.get("reviewer")) and counts_as_review(entry.get("writer"), entry.get("cli")) \
         and bool(lines) and lines[-1] in ("OVERALL: approve", "OVERALL: needs-attention")
 
 

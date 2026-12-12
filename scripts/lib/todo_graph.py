@@ -710,9 +710,9 @@ def completion_record(root, completion, ref, stamp_sha, commits=None):
 
 
 def _other_family(dispatch, entry):
-    """A review returned by a reviewer of another model family than the writer: not an outage, not a self-review."""
-    return bool(entry["reviewer"]) and entry["writer"] in dispatch.WRITER_FAMILY \
-        and dispatch.FAMILY.get(entry["cli"]) not in (None, dispatch.WRITER_FAMILY[entry["writer"]])
+    """A review returned by a reviewer of another model family than the writer (or Astra for Codex, the one exception
+    `review_pin.OWN_FAMILY_REVIEW` holds): not an outage, not a self-review."""
+    return bool(entry["reviewer"]) and dispatch.review_pin.counts_as_review(entry["writer"], entry["cli"])
 
 
 def section_text(text, number):
@@ -1168,8 +1168,7 @@ def receipt_data_ok(data, ref, stamp_sha, root=None, building=False, commits=Non
                 for r in claimed:
                     e = reviewed.get(r["round"])
                     last = ([x.strip() for x in e["review"].splitlines() if x.strip()] or [""])[-1] if e else ""
-                    require(e is not None and e["writer"] in dispatch.WRITER_FAMILY
-                            and dispatch.FAMILY.get(e["cli"]) not in (None, dispatch.WRITER_FAMILY[e["writer"]])
+                    require(e is not None and dispatch.review_pin.counts_as_review(e["writer"], e["cli"])
                             and last == ("OVERALL: approve" if r["verdict"] == "clean" else "OVERALL: needs-attention"),
                             f"round {r['round']} is not a review returned by another model family with a verdict "
                             f"matching {r['verdict']} (clean needs OVERALL: approve, any other needs-attention) in "
