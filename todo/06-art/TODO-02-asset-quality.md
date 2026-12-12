@@ -115,10 +115,10 @@ Inspect every main, 16 and 24 px drawing and all nine shipped sizes. For this fa
 1. Inventory `icons/apps/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
 2. Record the inspection and fixes in `docs/quality/apps.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
 
-- [ ] Inspect `icons/apps/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
-- [ ] Repair measured defects at the source of `icons/apps/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
-- [ ] Time the family render and check in `docs/quality/apps.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify application icons`
+- [x] Inspect `icons/apps/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [x] Repair measured defects at the source of `icons/apps/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [x] Time the family render and check in `docs/quality/apps.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [x] Commit: `art: verify application icons`
 
 **Corrected 2026-12-12:** Anchor the family to 9579a11 and design/apps.json. Reconcile 40 names, 120 SVGs and 360 PNGs at 16, 24, 32, 48, 64, 72, 96, 128 and 256 px, including every source and export SHA-256. Compare fresh rsvg-convert output with the checked-in pixels. Record each bounding box, alpha weight, edge clearance and contrast against light and dark in docs/quality/apps.csv. Reopen both native contact sheets per group in scratch and record per-icon observations in docs/quality/apps.md across all sizes, including silhouette, alignment, spacing, baseline, overlays, clipping and letter counters where present. Verify the checker rejects a stale export with a regression. Record timings and byte-stable replay. Keep other families unchanged.
 
