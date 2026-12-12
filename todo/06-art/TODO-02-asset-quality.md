@@ -161,6 +161,8 @@ Inspect every .16.svg and its 16 px PNG. For this family, check one-pixel stroke
 
 ## 5. System icons at 24 px
 
+> **Started:** 2026-12-12T20:56:36Z
+
 Inspect every .24.svg and its 24 px PNG, including its 20 px use. For this family, check inner gaps, hard edges, legibility and agreement with the 16 px drawing. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -177,7 +179,10 @@ Inspect every .24.svg and its 24 px PNG, including its 20 px use. For this famil
 - [ ] Time the family render and check in `docs/quality/system-24.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify system icons at 24 px`
 
-**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/system-24.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** Use Brand fdd3139ae95cff44e67758f363966ea7d0def8b8 and the approved 88 names in `design/system-icons.json`. Step 1 extends `tools/icon_quality.py` and `tests/test_icon_quality.py` to system-24 at 20 and 24 px. Verify each selected SVG and each shipped PNG fingerprint and compare fresh RGBA pixels. At 20 px use the 24 px drawing for display only. Step 2 records every icon and size on both #202020 and #F3F3F3, including one explicit observation per view in `docs/quality/system-24.md`, bound to the recomputed size, pixel and measurement CSV. Reject stale pixels, absent assets, observations or altered measurements in tests. Preserve every other family. Compare the icon at native sizes with its named meaning and both 16 and 48 px references, including separate Recycle Bin states. Exercise each CLI against an altered report and verify both fresh renders after any repair. Record OS revision and source-to-consumer paths, ownership and delivery status. Identify repair ownership against the OS origin/main tree. For a shared OS-owned drawing request authoritative regeneration through Heliograph and record the phase 4 transfer. Keep before and after native pixels and hashes for both 20 and 24 px and a failing regression for Brand repairs. State Git delivery separately from the schema 1 pack and note any intentional colour deviations with measured contrast. Record timings, inspected sizes and byte-stable replay from a named candidate archive.
+
+**Test checkpoint:** `python3 tools/icon_quality.py apps --check && python3 tools/icon_quality.py system-16 --check && python3 tools/check_icons.py && python3 tools/icon_quality.py system-24 --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0 from a Git archive of the candidate. Reopen the native inspection sheets and compare any corrections at actual size.
+
 
 ## 6. System icons from 32 to 256 px
 
