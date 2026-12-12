@@ -1,0 +1,877 @@
+{
+  "files": {
+    "boot-tcg.svg": "4278372e91cb158388e3f087b4518ccdba62870f0406b576040a7193f7384e1b",
+    "boot-tcg.ico": "a3f79125053d80a2219ad45281e50acf275e19e97e6840df966e2c8cb9dbf901",
+    "boot-vbox.svg": "8ffb239c1a21fdabb07add410a939970afb42b73ffa4d658d23f80297574262b",
+    "boot-vbox.ico": "f7db97a2fef2c5d9ceb31e0bbbd5c1c2e89712a6ae803bf90f44a2b61d27f381",
+    "boot-whpx.svg": "07c8cb376373466f089a6d25c8e4485033741f6687d5889da0e73056dbe0863a",
+    "boot-whpx.ico": "29e7b8296364b4a7663ce3c90c39b9a5dfe23c62df818a803f238bf4872c138a"
+  },
+  "views": {
+    "boot-tcg/16/light": {
+      "rgb": "734353153720a3531880c8f3628eef49e07275d99f38c2ee3a737ba89102d3af",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "solid": 198,
+      "original": {
+        "rgb": "9edefa73861d091366040c55604c883c8c39fb5e689ea8d9e0529724db6b7686",
+        "gaps": 32,
+        "bounds": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "solid": 157
+      },
+      "verdict": "limited detail",
+      "observation": "Green dot with pale centre, pins merge. White rim soft against light, coloured edge distinct."
+    },
+    "boot-tcg/16/dark": {
+      "rgb": "1fd9cd9b5fec818fcc92c4cf6f758b06ca4db58d5543e9456608ef3fb521a2c7",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "solid": 198,
+      "original": {
+        "rgb": "53b7515a51748d1db101e2a47dafe6d6846086734dc62ab310fe101c57362f3c",
+        "gaps": 32,
+        "bounds": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "solid": 157
+      },
+      "verdict": "limited detail",
+      "observation": "Green dot with pale centre, pins merge. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-tcg/24/light": {
+      "rgb": "8017ff0005d681f6cb1b5d8701eae8193cdab4fd4fa73c539c0550a7d2026f92",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "solid": 463,
+      "original": {
+        "rgb": "f5e1c9740bc73f024c512e3ac230bb9a90039c9b69561cfaa5a22d29733bad33",
+        "gaps": 48,
+        "bounds": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "solid": 404
+      },
+      "verdict": "limited detail",
+      "observation": "Chip square emerges, pins crowd. White rim soft against light, coloured edge distinct."
+    },
+    "boot-tcg/24/dark": {
+      "rgb": "c6a339afee4276ededf0dfc8a34ad740ffc8bc02f2dff983d94152f7d1deac18",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "solid": 463,
+      "original": {
+        "rgb": "890fd880b1894ae54786ed8946ecb093d4ec7da61953dd7cd84e2e88b07f4e91",
+        "gaps": 48,
+        "bounds": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "solid": 404
+      },
+      "verdict": "limited detail",
+      "observation": "Chip square emerges, pins crowd. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-tcg/32/light": {
+      "rgb": "bbcde7aa172ef3fbad6a191ff1009c8ce647ebc7f4e1d7afba6a92c9b5311c41",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "solid": 847,
+      "original": {
+        "rgb": "2de58a827d6b9601b2e212b45dc23713445a5979c9c07bfbe5d99be1c8bec944",
+        "gaps": 66,
+        "bounds": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "solid": 759
+      },
+      "verdict": "keep",
+      "observation": "Chip centre separate, short pins. White rim soft against light, coloured edge distinct."
+    },
+    "boot-tcg/32/dark": {
+      "rgb": "2776e8734cab453695e5a82961bb7876f2a76f3a1c889d254b5d25b59b5a1d07",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "solid": 847,
+      "original": {
+        "rgb": "11b5c09e096e0406c4d9c74e488b48baf993972099af60d8252eed2eee2b206c",
+        "gaps": 66,
+        "bounds": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "solid": 759
+      },
+      "verdict": "keep",
+      "observation": "Chip centre separate, short pins. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-tcg/48/light": {
+      "rgb": "ccc47efc32d847bf35e9957e2773bf559196ea61ba5e42bb5ca352577277c423",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "solid": 1900,
+      "original": {
+        "rgb": "73258ecd36139726e6acc46240843a96dbc212f1423b539ccd8f3311116c4e26",
+        "gaps": 105,
+        "bounds": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "solid": 1777
+      },
+      "verdict": "keep",
+      "observation": "All four banks of pins legible. White rim soft against light, coloured edge distinct."
+    },
+    "boot-tcg/48/dark": {
+      "rgb": "05a7916bff6db7d7f893ee93cad2a112c62efdea43be0c08e49ef9d28fbc142c",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "solid": 1900,
+      "original": {
+        "rgb": "02c1c9b7e14377c2d6d49ca91b9f9b1da51c10717857287305909e3bd9ea2462",
+        "gaps": 105,
+        "bounds": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "solid": 1777
+      },
+      "verdict": "keep",
+      "observation": "All four banks of pins legible. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-tcg/64/light": {
+      "rgb": "bf94ad313af6ad030569a44adf2ade849e12e86e6a9489a0fcf5885cd0be898a",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "solid": 3435,
+      "original": {
+        "rgb": "0c91ae7297a3138a904ce722ddfea93958fe60cf8b69b0403e545f0597687525",
+        "gaps": 141,
+        "bounds": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "solid": 3269
+      },
+      "verdict": "keep",
+      "observation": "Square core and even pins. White rim soft against light, coloured edge distinct."
+    },
+    "boot-tcg/64/dark": {
+      "rgb": "1353957aba8238dd1aaed781e2c2c31e5b9d1c51f10bff3389cd2a3ca8759f02",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "solid": 3435,
+      "original": {
+        "rgb": "5b4d23c7c02e2484bf71ff3238c225e3eaabbaef28d6efd26ecf012f7546029b",
+        "gaps": 141,
+        "bounds": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "solid": 3269
+      },
+      "verdict": "keep",
+      "observation": "Square core and even pins. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-tcg/256/light": {
+      "rgb": "8fffe67c678110b0ba3a3a6b24f67cc410551dacf2769b579b89a219eb791632",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "solid": 55868,
+      "original": {
+        "rgb": "7b66d2bd65c0034b7280e26b94bfd50f418923be25ee1b630506703c514acc2b",
+        "gaps": 593,
+        "bounds": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "solid": 55214
+      },
+      "verdict": "keep",
+      "observation": "Crisp core, even pin spacing and rounded stroke ends. White rim soft against light, coloured edge distinct."
+    },
+    "boot-tcg/256/dark": {
+      "rgb": "c2ce4d233e1eaef94da6cc5668ab5f9acac5fe1fc97d8ac4db087961e08d4971",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "solid": 55868,
+      "original": {
+        "rgb": "465841456c8eea67e827a401a5e0c84ccfdb1fd6c83c150572d648fd5ed88cec",
+        "gaps": 593,
+        "bounds": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "solid": 55214
+      },
+      "verdict": "keep",
+      "observation": "Crisp core, even pin spacing and rounded stroke ends. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-vbox/16/light": {
+      "rgb": "8b19e2f7df7e930c98465e26e0f266edde42dfebae6e037e32cdf7c172392ba6",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "solid": 198,
+      "original": {
+        "rgb": "1a3682c3f1a80d9af6b110beb2a75f7c21d16beeaea133890ce138ae5cb6b556",
+        "gaps": 32,
+        "bounds": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "solid": 157
+      },
+      "verdict": "limited detail",
+      "observation": "Purple disc, cube faces merge. White rim soft against light, coloured edge distinct."
+    },
+    "boot-vbox/16/dark": {
+      "rgb": "ddd1923215c186fb953f6ca98b4ac3a112a317558e5610b30690e23648a8f834",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "solid": 198,
+      "original": {
+        "rgb": "fb1ee596583f33ada942664bc847ce65b00e9fb65e95af144053d22e9261d6a5",
+        "gaps": 32,
+        "bounds": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "solid": 157
+      },
+      "verdict": "limited detail",
+      "observation": "Purple disc, cube faces merge. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-vbox/24/light": {
+      "rgb": "6904b3537eeb4afd6d4823b9990b707bb1f56d58692431afff543dd3e073f0e7",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "solid": 463,
+      "original": {
+        "rgb": "b62662754ebc6b4eef76e6d55ef3006105a2acf5c9f2ab86ce727431ff9b2f72",
+        "gaps": 48,
+        "bounds": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "solid": 404
+      },
+      "verdict": "limited detail",
+      "observation": "Outline visible, thin face joins. White rim soft against light, coloured edge distinct."
+    },
+    "boot-vbox/24/dark": {
+      "rgb": "9b989232cb86cb4280fb09f9b73ebb9ef3d19a9dd8e4a1d242d9df5ba7ae6ecc",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "solid": 463,
+      "original": {
+        "rgb": "390b7ac8e9db5b86460e63da988ce823d6e4c0025cb25f26d88bf33edd027495",
+        "gaps": 48,
+        "bounds": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "solid": 404
+      },
+      "verdict": "limited detail",
+      "observation": "Outline visible, thin face joins. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-vbox/32/light": {
+      "rgb": "97123300a24ad0555e629689595d506b5f616312a882c9771b94743a323767e0",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "solid": 847,
+      "original": {
+        "rgb": "209e5cc07c57058c89819adcdb39be058f35ea2b65e184c93908735792ec26f5",
+        "gaps": 66,
+        "bounds": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "solid": 759
+      },
+      "verdict": "keep",
+      "observation": "Three faces resolve. White rim soft against light, coloured edge distinct."
+    },
+    "boot-vbox/32/dark": {
+      "rgb": "be9c5ca900fcca05cee01acd2c80178045c5e60c92a996a40decabf78f09fc01",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "solid": 847,
+      "original": {
+        "rgb": "c9edc13a180b03e747c75839880049318823f128b91f7435ca67cca165022539",
+        "gaps": 66,
+        "bounds": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "solid": 759
+      },
+      "verdict": "keep",
+      "observation": "Three faces resolve. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-vbox/48/light": {
+      "rgb": "3bd88e44b771bdc0ce43799d3ef9012c688958dff92b054d439ae23928d8c144",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "solid": 1900,
+      "original": {
+        "rgb": "ed86ca9a03453761e939d4aad6fc78c5c41a0b7c109aa7d4131f1526b9f7c90b",
+        "gaps": 105,
+        "bounds": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "solid": 1777
+      },
+      "verdict": "keep",
+      "observation": "Clear ridge and aligned vertical. White rim soft against light, coloured edge distinct."
+    },
+    "boot-vbox/48/dark": {
+      "rgb": "92c2f9e3d7ae34e1f39c5983870c030af47af9cc8824ec2df7d97d65b608b461",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "solid": 1900,
+      "original": {
+        "rgb": "d14de7b2d4e0a7092b983f7dcf39529541c61237e47df4d9a0390c4b0b53b2ad",
+        "gaps": 105,
+        "bounds": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "solid": 1777
+      },
+      "verdict": "keep",
+      "observation": "Clear ridge and aligned vertical. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-vbox/64/light": {
+      "rgb": "912f1d1b99f37ddacea678b08886c7420257dea5fc4cb6f59092f2d556348efe",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "solid": 3435,
+      "original": {
+        "rgb": "dbe7283d1b6eb33cb78bb5629c7371c2b07352cdd76c5132a7a716320f800dca",
+        "gaps": 141,
+        "bounds": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "solid": 3269
+      },
+      "verdict": "keep",
+      "observation": "Balanced sides and even edges. White rim soft against light, coloured edge distinct."
+    },
+    "boot-vbox/64/dark": {
+      "rgb": "fc90ef018a5b89789f4086b605c44645eca2bbfd75e1d7f9d40ffe7b65c1e8b5",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "solid": 3435,
+      "original": {
+        "rgb": "5eddd2b52a8dd3905ea1c2dcc1ef6c26ffdf3a90ea9d474ba0a4fe103e4d222e",
+        "gaps": 141,
+        "bounds": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "solid": 3269
+      },
+      "verdict": "keep",
+      "observation": "Balanced sides and even edges. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-vbox/256/light": {
+      "rgb": "ca8b29640c869c7f1c28df57149c5b8a470af903d4e3ee16d8067afc9a2c2c31",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "solid": 55868,
+      "original": {
+        "rgb": "6f5bb30249a1d4694389e1f55968ec91882e8313b172d09c0bddcae99f80310d",
+        "gaps": 593,
+        "bounds": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "solid": 55214
+      },
+      "verdict": "keep",
+      "observation": "Smooth joins, separate faces and consistent border. White rim soft against light, coloured edge distinct."
+    },
+    "boot-vbox/256/dark": {
+      "rgb": "8c821c24ef40cb0d92e205df944af66ecb9cc2f2ab79ddb0fe520f586fe2d923",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "solid": 55868,
+      "original": {
+        "rgb": "947cad3ba88345057188cded8a4b824fd901cc244db0edc03a6e95110f6f094a",
+        "gaps": 593,
+        "bounds": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "solid": 55214
+      },
+      "verdict": "keep",
+      "observation": "Smooth joins, separate faces and consistent border. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-whpx/16/light": {
+      "rgb": "247518da2fc472bf13f7fedc783a1990e2b75b40a94faab9262e868735bc8c75",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "solid": 198,
+      "original": {
+        "rgb": "21cf0c0265babb8fe75fdf927b55e083e0c0bc8a28009dbda54f7ef46f47ccda",
+        "gaps": 32,
+        "bounds": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "solid": 157
+      },
+      "verdict": "limited detail",
+      "observation": "Amber spot, soft bolt tips. White rim soft against light, coloured edge distinct."
+    },
+    "boot-whpx/16/dark": {
+      "rgb": "f291880b944951d84d5ef7722ab7622dac53988c5862390b656a2e4586533511",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "solid": 198,
+      "original": {
+        "rgb": "b84f7736eb3969131e3dc1f6ba6ff4b5475b9076eefd0eb911efe287b66cb595",
+        "gaps": 32,
+        "bounds": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "solid": 157
+      },
+      "verdict": "limited detail",
+      "observation": "Amber spot, soft bolt tips. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-whpx/24/light": {
+      "rgb": "3d50109dfe81475946e365ebda4305bc9829414493d544195eeb0818cd505525",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "solid": 463,
+      "original": {
+        "rgb": "041264a4b1352389fa516455bfdb60d5a84d586583c58be709b75904f703c9d3",
+        "gaps": 48,
+        "bounds": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "solid": 404
+      },
+      "verdict": "limited detail",
+      "observation": "Bolt visible, short middle step. White rim soft against light, coloured edge distinct."
+    },
+    "boot-whpx/24/dark": {
+      "rgb": "9bd82e5cb6108da377bf0a2e0c99b9a8b3a63f5d0b4165df5d02fdb759d5ab31",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "solid": 463,
+      "original": {
+        "rgb": "275b05afbb3184625cd645c599deb4e4c97ad69ccfb6167733fd4be74382cf69",
+        "gaps": 48,
+        "bounds": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "solid": 404
+      },
+      "verdict": "limited detail",
+      "observation": "Bolt visible, short middle step. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-whpx/32/light": {
+      "rgb": "8450e19d687555590657b959eb290f507f67e35648aa62c2d1bd2460272d75ce",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "solid": 847,
+      "original": {
+        "rgb": "36e0b44e32e9a7d3f7f5c1bc93e3f0f3d00112f3e6b23cfb6a12c9fbb8df813b",
+        "gaps": 66,
+        "bounds": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "solid": 759
+      },
+      "verdict": "keep",
+      "observation": "Both tips distinguishable. White rim soft against light, coloured edge distinct."
+    },
+    "boot-whpx/32/dark": {
+      "rgb": "d638eb2b360a9c76f382c97438e961f3947e0440dad3e682deb2042136cfb1aa",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "solid": 847,
+      "original": {
+        "rgb": "341f3dcceb4f8fc321297dec21d30d4649cf4ba42f07c1fe15dd222e79559b0b",
+        "gaps": 66,
+        "bounds": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "solid": 759
+      },
+      "verdict": "keep",
+      "observation": "Both tips distinguishable. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-whpx/48/light": {
+      "rgb": "0e0433f117d5e1eae41ef05f8fc1d865aa01b42b31a5141288e932e506b222c2",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "solid": 1900,
+      "original": {
+        "rgb": "f5482c94f51ee34591bc2564149e4e50521c71e37b559528836d5b96a987ec9a",
+        "gaps": 105,
+        "bounds": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "solid": 1777
+      },
+      "verdict": "keep",
+      "observation": "Clean diagonal and notch. White rim soft against light, coloured edge distinct."
+    },
+    "boot-whpx/48/dark": {
+      "rgb": "39972f81c9dfaf31775bbc7b3c0e6b089069e19ece53cbb240998fe00e70a2ad",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "solid": 1900,
+      "original": {
+        "rgb": "1119007715092b13d6f6f2d2576658bd83fbacc3e49c493f69785c56424c5e61",
+        "gaps": 105,
+        "bounds": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "solid": 1777
+      },
+      "verdict": "keep",
+      "observation": "Clean diagonal and notch. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-whpx/64/light": {
+      "rgb": "eee730202802cc13180ec4e97e737ccd7722afadc66559d18ae7581f5567d17c",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "solid": 3435,
+      "original": {
+        "rgb": "c125db0e63638fd773c2dcd632abaa6630492875f14a16a078566dace4286e0a",
+        "gaps": 141,
+        "bounds": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "solid": 3269
+      },
+      "verdict": "keep",
+      "observation": "Even clearance around tapered bolt. White rim soft against light, coloured edge distinct."
+    },
+    "boot-whpx/64/dark": {
+      "rgb": "b801f51f92549d25e6818f43599ed56048ec612b695e72a208d398f44873b6d6",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "solid": 3435,
+      "original": {
+        "rgb": "e02a8c549cc9c28d2e0671e921f8448fb4ed05f85e551dae3862747ebb61dcb4",
+        "gaps": 141,
+        "bounds": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "solid": 3269
+      },
+      "verdict": "keep",
+      "observation": "Even clearance around tapered bolt. White rim distinct against dark, lower blue fold quieter."
+    },
+    "boot-whpx/256/light": {
+      "rgb": "35dbcb6770c0c74b73a9b377eef59ac8deb4befe9b24dc165bcd66041ff999c0",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "solid": 55868,
+      "original": {
+        "rgb": "ba56f746504aefef0dfff1664dd6d021b46354df16930b16bde5971965e2b066",
+        "gaps": 593,
+        "bounds": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "solid": 55214
+      },
+      "verdict": "keep",
+      "observation": "Sharp tips, centered bolt and uninterrupted outline. White rim soft against light, coloured edge distinct."
+    },
+    "boot-whpx/256/dark": {
+      "rgb": "e455a968bdb470e66d7f7f822f915ae60a4db7736ad408e8b097f52460de39f3",
+      "gaps": 0,
+      "bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "solid": 55868,
+      "original": {
+        "rgb": "de5536cdfd6052f2a29d9f25aaa73eb8f77e8e22e96942362c0a64149db3edd7",
+        "gaps": 593,
+        "bounds": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "solid": 55214
+      },
+      "verdict": "keep",
+      "observation": "Sharp tips, centered bolt and uninterrupted outline. White rim distinct against dark, lower blue fold quieter."
+    }
+  },
+  "report": "3c6e4437e80b624d8197bf86a6066047f2c340bebabb0bc2747f1fa8394c5f68"
+}
