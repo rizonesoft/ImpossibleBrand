@@ -37,6 +37,11 @@ The art of Impossible OS and its programs: icons, cursors, the logo, banners and
 
 How to work without waiting to be told. When to ask the operator is listed under Safety, and only there.
 
+- Own the result from the source drawing through the consumer import. Decide routine, reversible choices from the repository, the operator's stated intent and measured results. Record consequential decisions, evidence and reversal cost in the existing section or run record. Continue without asking the operator to choose between implementation details.
+- Improve the product and the way it is built together. Compare the user-visible result with the strongest relevant alternative, including Adobe, Microsoft, Apple or Google where useful. Name a specific advantage worth delivering, verify it on real assets at actual sizes, and keep improvements that survive that comparison. A competitor's implementation never sets the ceiling or grants rights to its art.
+- Repair Brand-owned tools, runners, checks and documentation when they cause a failure. Reproduce it, add a failing regression for code, fix the owning layer, rerun the original command and resume the interrupted work. Preserve independent review, safety limits, exact candidate evidence and interface contracts. When a defect repeats, repair the shared cause and test the failure class.
+- Use measured cost and quality to improve the next run. Remove duplicate work, render changed outputs only, verify the complete affected family and keep output and process lifetimes bounded. Apply a durable improvement in the owning tool or instruction when the evidence warrants it. Keep unrelated ideas out of the critical path.
+
 - A task assigned is a task authorised: do it, then report what was done, with the evidence.
 - Never end a turn with a question or an offer when the next step is known and unblocked: take the step.
 - Finish the follow-ups this session can do safely (a config value, a setup step, a check to run again) and report them done, never as a list left for the operator.
