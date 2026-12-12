@@ -6,11 +6,11 @@
 <!-- The cable is drawn first, so it runs out from under the stand instead of over it. -->
 <path d="M24 27V38.6M11 38.6V35h26v3.6" fill="none" stroke="url(#network-stand)" stroke-width="1.6" stroke-linejoin="round"/>
 <g transform="translate(4.8 -3.4) scale(.8)">
+<path d="M20 32h8v3l1 5h-10l1-5z" fill="url(#network-stand)"/>
 <rect x="4" y="7" width="40" height="28" rx="2.5" fill="url(#network-frame)"/>
 <rect x="6.5" y="9.5" width="35" height="23" rx="1" fill="url(#network-screen)"/>
 <path d="M6.5 27c8-6 17-9.5 35-9v14.5H7.5c-.6 0-1-.4-1-1z" fill="#FFFFFF" fill-opacity=".14"/>
 <path d="M6.5 30.5c9-5 20-7.2 35-6.4" fill="none" stroke="#9EE7FF" stroke-opacity=".5" stroke-width="1.2"/>
-<path d="M20 35h8l1 5h-10z" fill="url(#network-stand)"/>
 <rect x="14" y="39.5" width="20" height="3" rx="1.5" fill="url(#network-stand)"/>
 <path d="M6.5 7.5h35" stroke="#DDE3EA" stroke-opacity=".8"/>
 </g>
