@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 21 | Checklist items: 108
+Sections: 22 | Checklist items: 112
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -22,7 +22,7 @@ Sections: 21 | Checklist items: 108
 | [ ]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 5     |
 | [ ]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
 | [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
-| [ ]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
+| [x]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
 | [ ]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
 | [ ]    | D06 T02 §3  | Application icons                                    | none        | 4     |
 | [ ]    | D06 T02 §4  | System icons at 16 px                                | none        | 4     |
@@ -33,6 +33,7 @@ Sections: 21 | Checklist items: 108
 | [ ]    | D06 T02 §9  | OS logo and wordmarks                                | none        | 4     |
 | [ ]    | D06 T02 §10 | Boot shortcuts                                       | none        | 4     |
 | [ ]    | D06 T02 §11 | Brand mark and promotional artwork                   | none        | 4     |
+| [ ]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
 
 ### Phase 3: Engine
 
@@ -112,6 +113,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 1/64 verified sections, 13 ready to run now.
+Progress: 2/65 verified sections, 13 ready to run now.
 
-Checklist: 30/382 items completed (includes Commit items).
+Checklist: 31/386 items completed (includes Commit items).

@@ -1,0 +1,91 @@
+{
+  "ref": "D06 T02 \u00a71",
+  "title": "Windows 11 cursors",
+  "implementation_sha": "8499f1dbf0c403ebd3f3992be3f55fe422ffd33a",
+  "date": "2026-12-12",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/06-art/D06-T02-s1.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest -q tests/test_os_pack.py -> 17 passed in 10.77s",
+    "python3 tools/pack.py check -> OS pack verified",
+    "python3 tools/cursor_quality.py windows-11 --check -> 470 views verified in 0.036s"
+  ],
+  "completion": {
+    "report": "docs/reviews/06-art/D06-T02-s1.md",
+    "verdict": "filed",
+    "candidate": "8499f1dbf0c403ebd3f3992be3f55fe422ffd33a",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D06 T02 \u00a712"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/06-art/D06-T02-s1.md",
+    "candidate": "70e2a450f5bc3ab5442436d8412c94d82f740a55",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "70e2a450f5bc3ab5442436d8412c94d82f740a55",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}

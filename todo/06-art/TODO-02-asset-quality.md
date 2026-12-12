@@ -31,7 +31,7 @@ title: "TODO-02 -- Asset Quality"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Windows 11 cursors | -- | [ ] |
+| 1 | §1 | Windows 11 cursors | -- | [x] |
 | 2 | §2 | Mac cursors | -- | [ ] |
 | 3 | §3 | Application icons | -- | [ ] |
 | 4 | §4 | System icons at 16 px | -- | [ ] |
@@ -42,6 +42,7 @@ title: "TODO-02 -- Asset Quality"
 | 9 | §9 | OS logo and wordmarks | -- | [ ] |
 | 10 | §10 | Boot shortcuts | -- | [ ] |
 | 11 | §11 | Brand mark and promotional artwork | -- | [ ] |
+| 12 | §12 | Windows cursor correction evidence | §1 | [ ] |
 
 ## 1. Windows 11 cursors
 
@@ -61,11 +62,14 @@ Inspect 25 drawings, 59 names, both animation sequences and every delay at 24, 3
 - [x] Inspect `cursors/windows-11/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
 - [x] Repair measured defects at the source of `cursors/windows-11/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/windows-11.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify windows 11 cursors`
+- [x] Commit: `art: verify windows 11 cursors`
 
 **Corrected 2026-12-12:** The original checkpoint checked only for a nonempty report and generator agreement. Decode the shipped files on both grounds and verify the independent archive. Compare all 59 mappings with 7fb01f6 and preserve other themes. Require both animations in order, 12 distinct frames of 60 ms per size including the wrap. Reproduce all 470 views from the recorded revision, checking every result including passes against the report. Include before and after references for every correction.
 
 **Test checkpoint:** `python3 tools/pack.py check && python3 -m pytest -q tests/test_os_pack.py::test_import && python3 tools/cursor_quality.py windows-11 --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+> **Verified:** 2026-12-12 | §1 | 8499f1dbf0c403ebd3f3992be3f55fe422ffd33a
+> **Review:** `docs/reviews/d06-t02-s1.json`
 
 ## 2. Mac cursors
 
@@ -266,6 +270,28 @@ Inspect both SVG drawings, all PNG and ICO sizes, both banners, the social and d
 - [ ] Commit: `art: verify brand mark and promotional artwork`
 
 **Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/brand.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 12. Windows cursor correction evidence
+
+> **Spawned-by:** D06 T02 §1 (completion review)
+
+Keep the three evidence findings for the six Windows cursor targets together in the family report. The corrected production assets are unchanged.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce the regression against the old and new exports in scratch. Done when: `test_windows_pixel_centres` fails at 4e49381 with the later test and passes at 8499f1d.
+2. Complete `docs/quality/windows-11.md` with measured times and a detailed comparison. Done when: the six changes can be seen as well as read.
+
+- [ ] Record the failing and passing invocations and results in `docs/quality/windows-11.md`. Done when: the report distinguishes the initial run from a replay against archived exports. Cheaper substitute: assert the old result without reproducing it.
+- [ ] Label original timings with their revision and include the clean archive timings for `8499f1d` in the report. Done when: all four times identify their revision and cache state. Cheaper substitute: carry forward older measurements.
+- [ ] Keep the native pairs and link a nearest-neighbour detail in `docs/quality/windows-11.md`. Done when: the click pixel and source centre can be distinguished for all six pairs. Cheaper substitute: rely on coordinate labels alone.
+- [ ] Commit: `docs: show and reproduce the six Windows hotspot corrections`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_os_pack.py::test_windows_pixel_centres && python3 tools/cursor_quality.py windows-11 --check` passes. Verify the linked details against the six exported coordinates.
 
 ## Verification
 
