@@ -6,7 +6,25 @@
 
 # Impossible Brand
 
-The art of Impossible OS and its programs: colour icons, cursors, the logo and wordmarks, boot shortcuts, banners and wallpapers. Everything is drawn to one standard. The plan is a pinned pack that Impossible OS, Impossible SDK and every program repository import, so no program has to depend on the OS to look like it. Today the repository holds the art seeded from the OS; the pack, the engine and the imports follow the phases in the design below.
+The art of Impossible OS and its programs: colour icons, cursors, the logo and wordmarks, boot shortcuts, banners and wallpapers. Everything is drawn to one standard. The plan is a pinned pack that Impossible OS, Impossible SDK and every program repository import, so no program has to depend on the OS to look like it. The OS pack currently publishes wallpaper pairs and cursor themes. The full asset inventory, engine and consumer imports follow the phases below.
+
+## How does the OS pick its defaults?
+
+[defaults.json](defaults.json) selects the Silk wallpaper pair and Windows 11 cursors. The OS reads [pack/manifest.json](pack/manifest.json) from a pinned commit. Schema 1 lists wallpaper names with light and dark paths, themes with a folder and licence path, and asset hashes. All paths start at the repository root. Read the 59 filenames in [cursors/names.json](cursors/names.json) directly under each theme folder. Linux keeps the original loose Adwaita files and COPYING. A new drawn theme uses the same src layout as Mac, including its hotspot map and numbered animation frames with millisecond delays.
+
+Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and librsvg 2.61.3). Run `python3 tools/pack.py build` to regenerate drawn Xcursors and the manifest, including after an interrupted build. Run `python3 tools/pack.py check` to compare without writing. Stage the sources and outputs together, then run `python3 -m pytest -q tests/test_os_pack.py` to test the staged archive.
+
+## How do I release a pack?
+
+The owner of each approved pack update runs these commands after its reviewed commit has reached main. Use a new tag and describe the change. Check that Heliograph is using the Impossible store before sending.
+
+```sh
+git tag "$tag" "$commit"
+git push origin "refs/tags/$tag"
+python3 tools/release.py "$tag" "$changes"
+```
+
+The command checks the remote tag, main ancestry and archived pack, then tells impossible/main once per tag. If delivery fails after push, rerun only the last command with the same tag and description. Verify the notice with `helio log`. Keep the previous verified tag and commit from the last successful import. To roll back, pin that commit again. On the first import retain the existing OS assets until validation succeeds. Never move a published tag.
 
 ## What is here?
 
@@ -15,7 +33,7 @@ The art of Impossible OS and its programs: colour icons, cursors, the logo and w
 | [`icons/src/`](icons/src/) | 88 system icons with main, 24 px and 16 px SVG drawings |
 | [`icons/apps/`](icons/apps/) | 40 app icons with main, 24 px and 16 px SVG drawings |
 | [`icons/color/`](icons/color/) | Both sets rendered as PNGs at nine sizes from 16 to 256 pixels |
-| [`cursors/`](cursors/) | The cursor set (Adwaita for now, see [CREDITS.md](CREDITS.md)) |
+| [`cursors/`](cursors/) | Windows 11, Mac and Adwaita (see [credits](CREDITS.md)) |
 | [`identity/`](identity/) | The logo, wordmarks and their sources, logo PNGs, boot shortcuts and the desktop preview |
 | [`wallpapers/`](wallpapers/) | Five 2560 x 1440 JPEG wallpaper pairs, with Silk Dark as the default |
 | [`identity/impossible-brand/`](identity/impossible-brand/) | This repository's own icon, banners and social preview; `python3 tools/identity.py` renders them |

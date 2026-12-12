@@ -51,7 +51,7 @@ Only `colour` names are this repository's work; a `glyph` name is drawn by the F
 
 ## What is the brand pack?
 
-A pack is a commit on `main` of this repository; there is no separate release step. `pack/manifest.json` is generated from the sources and lists every asset:
+A pack is a commit on `main` of this repository; the release owner tags each approved pack update and announces it to Impossible OS through `tools/release.py` after pushing. The first OS import publishes the wallpaper and cursor subset with `wallpapers` and `themes` lists before the full inventory and contract metadata land. `pack/manifest.json` is generated from the sources and lists every asset:
 
 ```json
 {"schema": 1, "contract": "<OS commit>", "assets": [

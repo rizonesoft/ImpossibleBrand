@@ -282,11 +282,11 @@ Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. 
 2. Publish `pack/manifest.json` with `tools/pack.py`. Done when: the OS can resolve both defaults and enumerate every theme and wallpaper pair.
 3. Document and test `tools/release.py`. Done when: a pushed tag can be announced once and retried after a failed delivery.
 
-- [ ] Encode `cursors/names.json` aliases as full files under each drawn theme's `xcursor/` using the approved SVGs, scaled hotspots and frame delays. Done when: independent decoding verifies all names at 24, 32, 48, 64 and 96 with premultiplied ARGB. Cheaper substitute: static busy cursors.
-- [ ] Set `defaults.json` to Silk and windows-11 and generate schema 1 in `tools/pack.py` from the wallpaper catalogue and discovered themes, retaining Adwaita. Done when: build rejects missing pair members and incomplete sources, check also rejects stale renders and unknown defaults by name. Cheaper substitute: hardcode defaults in the OS.
-- [ ] Write validated outputs atomically per file with readback in `tools/pack.py`. Done when: two builds agree and rerunning repairs interrupted output. Cheaper substitute: partial writes to live files.
-- [ ] Document the release command in `README.md` and implement `tools/release.py` using a pushed tag on main and a stable Heliograph key. Done when: every release tells impossible/main its tag, commit and changes only after remote verification, with safe retry and rollback by pinning the previous release. Cheaper substitute: manual notice.
-- [ ] Test the pack and release path in `tests/test_os_pack.py` with a local remote and recording messenger. Done when: an unpushed tag never announces and missing assets fail the check.
+- [x] Encode `cursors/names.json` aliases as full files under each drawn theme's `xcursor/` using the approved SVGs, scaled hotspots and frame delays. Done when: independent decoding verifies all names at 24, 32, 48, 64 and 96 with premultiplied ARGB. Cheaper substitute: static busy cursors.
+- [x] Set `defaults.json` to Silk and windows-11 and generate schema 1 in `tools/pack.py` from the wallpaper catalogue and discovered themes, retaining Adwaita. Done when: build rejects missing pair members and incomplete sources, check also rejects stale renders and unknown defaults by name. Cheaper substitute: hardcode defaults in the OS.
+- [x] Write validated outputs atomically per file with readback in `tools/pack.py`. Done when: two builds agree and rerunning repairs interrupted output. Cheaper substitute: partial writes to live files.
+- [x] Document the release command in `README.md` and implement `tools/release.py` using a pushed tag on main and a stable Heliograph key. Done when: every release tells impossible/main its tag, commit and changes only after remote verification, with safe retry and rollback by pinning the previous release. Cheaper substitute: manual notice.
+- [x] Test the pack and release path in `tests/test_os_pack.py` with a local remote and recording messenger. Done when: an unpushed tag never announces and missing assets fail the check.
 - [ ] Commit: `pack: ship Silk, Windows 11 and Mac for OS import`
 
 **Corrected 2026-12-12:** The first checkpoint omitted archive, loader, recovery and delivery evidence. The following requirements apply to the steps above.
