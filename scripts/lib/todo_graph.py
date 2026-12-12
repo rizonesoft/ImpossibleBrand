@@ -634,7 +634,7 @@ def capped_lines(dispatch, found, final):
 
 def completion_record(root, completion, ref, stamp_sha, commits=None):
     """The receipt's record of the section's completion review, from `--completion <findings file>:<verdict>`: the
-    findings file holds exactly one completion review returned by a reviewer of another model family, its last line
+    findings file holds exactly one completion review returned by a reviewer of another model family (or GPT Astra, for Codex), its last line
     `COMPLETION: complete` (verdict complete) or `COMPLETION: gaps` (completed or filed), its candidate a commit at or
     before the stamped one, and, for filed, the `- Filed: DNN TNN §N` lines the writer added under it. Whether each
     filed section resolves is checked against the whole graph by the caller."""
@@ -768,7 +768,7 @@ def section_findings(root, ref):
 def plan_record(root, report, ref, commits=None, start=None):
     """The receipt's record of the section's one-pass plan review, from `--plan <findings file>`: the file is the
     section's own findings file (so another section's plan review cannot stand in for it), holds exactly one plan
-    review returned by a reviewer of another model family, ending in the plan prompt's `PLAN:` and `OVERALL:` verdict
+    review returned by a reviewer of another model family (or GPT Astra, for Codex), ending in the plan prompt's `PLAN:` and `OVERALL:` verdict
     lines, and its candidate is the commit the build began at (`start`) or an ancestor of it, except when the section has
     a kept chain from `replan` (`kept_chain_files`), where its candidate must equal `start` (the correction commit)."""
     require(isinstance(report, str), f"receipt plan is malformed: {ref}")

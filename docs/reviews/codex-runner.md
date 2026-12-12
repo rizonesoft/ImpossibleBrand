@@ -384,3 +384,58 @@ LENS quality: findings
 LENS optimization: clean  
 HIGHEST: P1  
 OVERALL: needs-attention
+
+## Round 8: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:37:17Z
+- Candidate: 6fd42d994f143a84553635108ab3c9273b8b1e90
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 44
+- Digest: 039bcc019294a85c
+
+## adversarial
+
+**Verdict `needs-attention`**
+
+1. **P2** `scripts/codex-runner.sh:145` can kill a replacement tmux session. **Path:** An operator runs `stop` while the checked session exits and another launcher reuses its name for a different worktree. **Evidence:** `traced`. Line 35 verifies the worktree, but line 145 resolves the session name again for `kill-session`. If the replacement appears between those calls, the kill targets the replacement. The attach calls at lines 136 and 141 have the same race. Carry the verified tmux session ID through to the action.
+2. **P2** `scripts/codex-runner.sh:79` treats a failed Git query with empty stdout as proof that the worktree can move. **Path:** Restart a runner with an unpushed detached commit while an object read fails during `git rev-list`. **Evidence:** `traced`. Line 79 tests the length of command output and discards the exit status. With a clean index and no row marker, line 85 can move `HEAD` to `origin/main`, leaving the unpublished commit recoverable only through Git history such as the reflog. Reproduce by making only `rev-list` return nonzero with empty stdout on the unpushed-work restart path.
+
+## integration
+
+**Verdict `needs-attention`**
+
+3. **P2** `docs/codex-runner-prompt.md:7` makes restart bypass claim arbitration. **Path:** Two writers announce the same row. The later claimant records its current row and is interrupted before it checks the claim log or publishes its withdrawal. **Evidence:** `traced`. Line 7 directs a restarted runner to resume the recorded row. Line 12 checks ownership only after a new announcement. Following the restart instruction lets the losing writer build alongside the winner. Restart must reconcile the recorded row against outstanding claims before resuming it.
+4. **P2** `.claude/skills/process-phase/SKILL.md:52` can leave an open row claimed indefinitely. **Path:** Claude wins a claim, then parks the row under the documented `at_cap = "hold"` path and proceeds to another row. **Evidence:** `traced`. Line 52 prescribes withdrawal for a losing claimant but gives the winning claimant no release step when it leaves a row unstamped. Under `docs/codex-runner-prompt.md:12`, that claim still owns the row. A later runner skips it even after the condition that caused the hold clears.
+
+## source-defect
+
+**Verdict `needs-attention`**
+
+5. **P2** `docs/unattended-prompt.md:11` still permits the unattended writer to overwrite ignored local data during a merge. **Path:** The main worktree has an ignored file and another writer pushes a commit that starts tracking that path. **Evidence:** `traced`. The prescribed `git pull --no-rebase --no-edit origin main` uses Git’s default overwrite behavior for ignored files. The Codex runner’s equivalent merge at `docs/codex-runner-prompt.md:24` explicitly protects them. This leaves the second writer exposed to the same data loss identified in round 7, contrary to `AGENTS.md:51`.
+
+## consistency
+
+**Verdict `needs-attention`**
+
+6. **P3** `.codex/skills/independent-review/agents/openai.yaml:3` still advertises a different-family reviewer for every writer. Compare the displayed skill description with `.codex/skills/independent-review/SKILL.md:16` and the installed Codex-to-Astra route. The receipt documentation at `scripts/lib/todo_graph.py:637` and `:771` repeats the obsolete restriction.
+
+## quality
+
+**Verdict `needs-attention`**
+
+7. **P2** `scripts/tests/test_codex_runner.py:120` lets the launcher omit its tmux ownership marker while every launch test stays green. **Path:** Remove `-e "CODEX_RUNNER_WORKTREE=$WT"` from `new-session` at `scripts/codex-runner.sh:132`. A real runner then starts, but subsequent `status`, `attach`, and `stop` refuse it as foreign. **Evidence:** `traced`. The launch fake at lines 120 to 124 records only `started` and discards the arguments. The control fake at line 20 supplies the expected marker from the test environment independently of launch. A start followed by status against the same fake session would exercise the broken contract.
+
+## optimization
+
+**Verdict `approve`**
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention

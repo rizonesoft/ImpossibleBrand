@@ -17,6 +17,7 @@ FAKE_TMUX = textwrap.dedent('''\
     echo "$*" >> "$FAKE_TMUX_LOG"
     case "$FAKE_TMUX:$3" in
       alive:has-session|alive:kill-session|killfail:has-session|foreign:has-session) exit 0 ;;
+      alive:display-message|killfail:display-message|foreign:display-message) echo '$7'; exit 0 ;;
       alive:show-environment|killfail:show-environment) echo "CODEX_RUNNER_WORKTREE=$CODEX_RUNNER_WORKTREE"; exit 0 ;;
       foreign:show-environment) echo "-CODEX_RUNNER_WORKTREE"; exit 1 ;;
       dead:has-session) echo "can't find session: x" >&2; exit 1 ;;
@@ -61,8 +62,8 @@ class SessionControl(unittest.TestCase):
         self.assertIn("the Codex runner stopped", out)
         self.assertEqual([c.split(" ", 2)[2] for c in self.calls()],
                          ["has-session -t =impossible-brand-codex",
-                          "show-environment -t =impossible-brand-codex CODEX_RUNNER_WORKTREE",
-                          "kill-session -t =impossible-brand-codex"])
+                          "display-message -p -t =impossible-brand-codex: #{session_id}",
+                          "show-environment -t $7 CODEX_RUNNER_WORKTREE", "kill-session -t $7"])
 
     def test_a_session_of_the_same_name_that_is_not_the_runners_is_left_alone(self):
         for action in ("stop", "status", "start", "attach"):
@@ -118,7 +119,7 @@ class WorktreeOwnership(unittest.TestCase):
         self.dir = pathlib.Path(tmp.name).resolve()
         (self.dir / "bin").mkdir()
         for name, body in (("tmux", "#!/bin/sh\ncase $3 in has-session) echo \"can't find session\" >&2; exit 1;; "
-                                    "new-session) echo started >> \"$FAKE_TMUX_LOG\";; esac\nexit 0\n"),
+                                    "new-session) echo \"started $*\" >> \"$FAKE_TMUX_LOG\";; esac\nexit 0\n"),
                            ("codex", "#!/bin/sh\nexit 0\n")):
             (self.dir / "bin" / name).write_text(body)
             (self.dir / "bin" / name).chmod(0o755)
@@ -151,7 +152,9 @@ class WorktreeOwnership(unittest.TestCase):
         return proc.returncode, out + err
 
     def started(self):
-        return self.log.exists() and "started" in self.log.read_text()
+        # A launch counts only with the mark the other commands check: the worktree and the session name.
+        text = self.log.read_text() if self.log.exists() else ""
+        return "started" in text and "-e CODEX_RUNNER_WORKTREE=" in text and "-e CODEX_RUNNER_SESSION=" in text
 
     def test_a_branch_worktree_or_the_main_tree_is_refused(self):
         self.git("worktree", "add", "-q", "-b", "dev", str(self.dir / "Dev"), "origin/main", cwd=self.repo)

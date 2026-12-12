@@ -29,10 +29,14 @@ T() { tmux -S "/tmp/tmux-$(id -u)/default" "$@"; }
 # 0 the session is alive, 1 it is not, 2 tmux could not be asked (missing, or its socket refused) or a session of
 # that name is not this runner's (it carries no CODEX_RUNNER_WORKTREE of this worktree). Targets are exact (`=name`):
 # tmux would otherwise match a sibling session whose name starts with this one.
+# On 0 it sets SID, the session's tmux id ($N), which later commands target, so a session that replaced this one
+# under the same name between the check and the act is never the one attached to or killed.
+SID=
 session() {
   local err
   if err=$(T has-session -t "=$SESSION" 2>&1 >/dev/null); then
-    [ "$(T show-environment -t "=$SESSION" CODEX_RUNNER_WORKTREE 2>/dev/null)" = "CODEX_RUNNER_WORKTREE=$WT" ] \
+    SID=$(T display-message -p -t "=$SESSION:" '#{session_id}' 2>/dev/null)
+    [ -n "$SID" ] && [ "$(T show-environment -t "$SID" CODEX_RUNNER_WORKTREE 2>/dev/null)" = "CODEX_RUNNER_WORKTREE=$WT" ] \
       && return 0
     echo "a tmux session named $SESSION is not this runner's (worktree $WT), left alone" >&2; return 2
   fi
@@ -76,8 +80,11 @@ worktree() {
   [ "$owner" = "$SESSION" ] || { echo "the worktree belongs to session $owner, not $SESSION, left alone: $WT" >&2; return 1; }
   [ "${1:-}" = create ] && return 0
   # A row on file is unfinished even when everything is pushed (between a candidate's push and its review).
-  if [ -n "$(git -C "$WT" status --porcelain)" ] || [ -n "$(git -C "$WT" rev-list -1 HEAD --not origin/main)" ] \
-     || [ -s "$gitdir/codex-runner-row" ]; then
+  local dirty ahead
+  if ! dirty=$(git -C "$WT" status --porcelain) || ! ahead=$(git -C "$WT" rev-list -1 HEAD --not origin/main); then
+    echo "could not read the worktree's state, left as it is: $WT" >&2; return 1
+  fi
+  if [ -n "$dirty" ] || [ -n "$ahead" ] || [ -s "$gitdir/codex-runner-row" ]; then
     echo "the Codex runner's worktree has work in it; left as it is:"
     [ -s "$gitdir/codex-runner-row" ] && echo "row in progress: $(cat "$gitdir/codex-runner-row")"
     git -C "$WT" status --short | head -10; git -C "$WT" log --oneline HEAD --not origin/main | head -10
@@ -133,16 +140,16 @@ case "${1:-}" in
         -e "CODEX_RUNNER_SESSION=$SESSION" \
         "codex 'Read $BRIEF and work as it says.'" || exit 1
     fi
-    T attach -t "=$SESSION" ;;
+    T attach -t "$SID" ;;
   attach)
     session; alive=$?
     [ "$alive" = 1 ] && { echo "the Codex runner is not running ($SESSION)" >&2; exit 1; }
     [ "$alive" = 0 ] || exit 1
-    T attach -t "=$SESSION" ;;
+    T attach -t "$SID" ;;
   stop)
     session; alive=$?
     if [ "$alive" = 1 ]; then echo "the Codex runner is not running ($SESSION)"
-    elif [ "$alive" = 0 ] && T kill-session -t "=$SESSION"; then echo "the Codex runner stopped (its worktree stays: $WT)"
+    elif [ "$alive" = 0 ] && T kill-session -t "$SID"; then echo "the Codex runner stopped (its worktree stays: $WT)"
     else echo "could not stop the Codex runner ($SESSION)" >&2; exit 1; fi ;;
   status)
     session; alive=$?
