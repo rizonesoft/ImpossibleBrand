@@ -1,0 +1,87 @@
+{
+  "ref": "D06 T02 \u00a77",
+  "title": "Wallpaper pairs",
+  "implementation_sha": "3d80d62b4f1c85793f91e4914bfec10a2b642856",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/06-art/D06-T02-s7.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/pack.py check && test -s docs/quality/wallpapers.md && python3 tools/wallpaper_quality.py --check --verify-os && python3 -m pytest -q tests/test_wallpaper_quality.py tests/test_os_pack.py::test_import -> OS pack verified, pinned OS replay matched 70 views, 10 masters, 18 passed in 7.43s"
+  ],
+  "completion": {
+    "report": "docs/reviews/06-art/D06-T02-s7.md",
+    "verdict": "reconciled",
+    "candidate": "3d80d62b4f1c85793f91e4914bfec10a2b642856",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/06-art/D06-T02-s7.md",
+    "candidate": "ea27f8d2eb27623f95b703ea0acc3e144e11a18f",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "ea27f8d2eb27623f95b703ea0acc3e144e11a18f",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

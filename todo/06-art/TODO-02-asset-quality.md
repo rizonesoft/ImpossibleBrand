@@ -37,7 +37,7 @@ title: "TODO-02 -- Asset Quality"
 | 4 | §4 | System icons at 16 px | -- | [x] |
 | 5 | §5 | System icons at 24 px | -- | [x] |
 | 6 | §6 | System icons from 32 to 256 px | -- | [x] |
-| 7 | §7 | Wallpaper pairs | -- | [ ] |
+| 7 | §7 | Wallpaper pairs | -- | [x] |
 | 8 | §8 | Adwaita cursors | -- | [ ] |
 | 9 | §9 | OS logo and wordmarks | -- | [ ] |
 | 10 | §10 | Boot shortcuts | -- | [ ] |
@@ -244,7 +244,7 @@ Inspect both modes of all five pairs at native size and desktop scale. For this 
 - [x] Inspect `wallpapers/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
 - [x] Repair measured defects at the source of `wallpapers/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/wallpapers.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify wallpaper pairs`
+- [x] Commit: `art: verify wallpaper pairs`
 
 **Corrected 2026-12-12:** A nonempty report alone could pass for the wrong images. Anchor the ten original JPEG masters to Brand 28501bcabc56def06e733fe313d5d483b0a5308a, reconcile design/wallpapers.json with the manifest, defaults, hashes and OS import, and retain GPL-3.0-only. In step 1 add `tools/wallpaper_quality.py` and `tests/test_wallpaper_quality.py` to replay the measurements and reject missing, swapped or stale evidence. Inspect each decoded 2560 x 1440 master, 1920 x 1080 stretch and 1024 x 768 fill crop, including edge detail, gradients, JPEG blocks and foreground contrast at the right-hand icon labels against OS 35688c5f (desktop.c and image_scale.c). Separate OS rendering issues from source defects. Record per-view visual decisions keyed to pixel hashes, timings, repeatability and any before/after evidence in step 2. Use local previews for inspection.
 
@@ -253,6 +253,9 @@ Inspect both modes of all five pairs at native size and desktop scale. For this 
 **Corrected after advice:** Keep the archive check portable. Explicitly replay the OS scaling and label evidence with `--verify-os` at the section checkpoint. Verify the selected JPEG profile and keep Silk banner refresh in §11 if the master changes. OS §12 defines the mappings.
 
 **Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/wallpapers.md && python3 tools/wallpaper_quality.py --check --verify-os && python3 -m pytest -q tests/test_wallpaper_quality.py tests/test_os_pack.py::test_import` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+> **Verified:** 2026-12-13 | §7 | 3d80d62b4f1c85793f91e4914bfec10a2b642856
+> **Review:** `docs/reviews/d06-t02-s7.json`
 
 ## 8. Adwaita cursors
 
