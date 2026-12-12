@@ -409,6 +409,8 @@ Verify both low-severity findings on the follow-up in 556c435. The §9 review co
 
 **Corrected 2026-12-13:** Run original, staged and restored conversion in one scratch tree. Compare both generated files and compiled arrays after restoration, test a stale file and exercise the actual Chromium selection via the pinned picture. Keep both browser captures verifiable offline.
 
+**Corrected after plan review:** Stage and restore all ten changed assets under their OS paths. Compare every file and the staged arrays. Remove both generated outputs in scratch before regeneration and reject either stale output independently. Bind each capture path, selected resource, size and digest to its scheme offline. Test missing, altered and swapped files. Regenerate and inspect `docs/quality/os-identity.json` after the report and captures, then commit the evidence together.
+
 **Test checkpoint:** `python3 tools/os_identity_quality.py --check && python3 tools/os_identity_quality.py --check --render && python3 -m pytest -q tests/test_os_identity_quality.py` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## Verification
