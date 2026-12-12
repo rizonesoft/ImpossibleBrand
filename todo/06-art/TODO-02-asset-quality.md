@@ -33,7 +33,7 @@ title: "TODO-02 -- Asset Quality"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Windows 11 cursors | -- | [x] |
 | 2 | §2 | Mac cursors | -- | [x] |
-| 3 | §3 | Application icons | -- | [ ] |
+| 3 | §3 | Application icons | -- | [x] |
 | 4 | §4 | System icons at 16 px | -- | [ ] |
 | 5 | §5 | System icons at 24 px | -- | [ ] |
 | 6 | §6 | System icons from 32 to 256 px | -- | [ ] |
@@ -125,6 +125,9 @@ Inspect every main, 16 and 24 px drawing and all nine shipped sizes. For this fa
 **Corrected 2026-12-12 after plan review:** Step 1 builds `tools/icon_quality.py` and `tests/test_icon_quality.py`. Include 40 display-only 20 px views from the 24 px sources, making 400 sizes on each of #202020 and #F3F3F3. Recompute and compare the complete CSV, inventory and decoded exports and require a per-name visual observation for every size. Test altered measurements, missing observations and stale exports. Run the checkpoint in an exact candidate archive and record its SHA. Before the engine transfer, identify any OS-owned defect at its authoritative OS revision and request regeneration there via Heliograph for phase 4 reconciliation. No edit in a sibling tree. Record the owner and delivery status for each repair.
 
 **Test checkpoint:** `python3 tools/check_icons.py && python3 tools/icon_quality.py apps --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+> **Verified:** 2026-12-12 | §3 | eb6f819c04a65e87bde6698acae319e825cd5a62
+> **Review:** `docs/reviews/d06-t02-s3.json`
 
 ## 4. System icons at 16 px
 
