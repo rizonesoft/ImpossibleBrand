@@ -49,23 +49,15 @@ main_checkout() {
 # Map tmux writers to session names, including panes below the repository root.
 # The unattended kit uses its own tmux server. Interactive writers may run outside tmux.
 check_writers() {
-  local panes name command cwd marked
-  if ! panes=$(T list-panes -a -F $'#{session_name}\t#{pane_current_command}\t#{pane_current_path}\t#{CODEX_RUNNER_ROOT}' 2>&1); then
+  local panes
+  if ! panes=$(T list-panes -a -F $'#{session_name}\t#{pane_current_command}\t#{pane_current_path}\t#{pane_pid}\t#{CODEX_RUNNER_ROOT}' 2>&1); then
     case $panes in
       *"no server running"* | *"error connecting to"*"No such file or directory"*) panes= ;;
       *) echo "could not list tmux writers: $panes" >&2; return 1 ;;
     esac
   fi
-  while IFS=$'\t' read -r name command cwd marked; do
-    if [ "$marked" = "$ROOT" ] || {
-      [[ $cwd == "$ROOT" || $cwd == "$ROOT/"* ]] &&
-      [[ $command == claude* || $command == codex* || $command == agy || $command == antigravity* ]]
-    }; then
-      echo "Writer session $name is live in $ROOT" >&2
-      return 1
-    fi
-  done <<< "$panes"
-  python3 -B - "$ROOT" <<'PY'
+  python3 -B - "$ROOT" "$SESSION" 3<<<"$panes" <<'PY'
+import os
 from pathlib import Path
 import sys
 
@@ -73,10 +65,31 @@ root = Path(sys.argv[1])
 sys.path.insert(0, str(root / "scripts"))
 from lib.unattended import read_claim
 
+# Include both the CLI wrapper and its engine, even through intermediate shells.
+ancestors = set()
+pid = os.getpid()
+while pid and str(pid) not in ancestors:
+    ancestors.add(str(pid))
+    status = Path(f"/proc/{pid}/status").read_text().splitlines()
+    pid = int(next(line.split()[1] for line in status if line.startswith("PPid:")))
+
+with os.fdopen(3) as panes:
+    for line in panes:
+        if not line.strip():
+            continue
+        name, command, cwd, pane_pid, marked = line.rstrip("\n").split("\t", 4)
+        if name == sys.argv[2] and pane_pid in ancestors:
+            continue
+        writer = command.startswith(("claude", "codex", "antigravity")) or command == "agy"
+        if marked == str(root) or (writer and Path(cwd).is_relative_to(root)):
+            sys.exit(f"Writer session {name} is live in {root}")
+
 _, live, reason = read_claim(root)
 if live is not False:
     sys.exit(reason)
 for proc in Path("/proc").glob("[0-9]*"):
+    if proc.name in ancestors:
+        continue
     try:
         command = (proc / "comm").read_text(errors="replace").strip()
         if command in ("claude", "codex", "agy", "antigravity") and (proc / "cwd").resolve(strict=True).is_relative_to(root):

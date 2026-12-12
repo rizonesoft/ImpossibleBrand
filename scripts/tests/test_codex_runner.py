@@ -132,9 +132,14 @@ case "$3" in
     echo "can't find session" >&2; exit 1 ;;
   list-panes)
     case "$FAKE_TMUX" in
-      writer) printf 'brand-claude\tclaude\t%s/docs\n' "$FAKE_ROOT" ;;
-      runner) printf 'runner-second\tcodex\t%s\n' "$FAKE_ROOT" ;;
-      other) printf 'sibling\tclaude\t%s-other\nshell\tbash\t%s\n' "$FAKE_ROOT" "$FAKE_ROOT" ;;
+      self|peer)
+        printf 'runner-test\tcodex\t%s\t%s\t%s\n' "$FAKE_ROOT" "$FAKE_PARENT" "$FAKE_ROOT"
+        if [ "$FAKE_TMUX" = peer ]; then
+          printf 'runner-test\tclaude\t%s\t%s\t%s\n' "$FAKE_ROOT" "$$" "$FAKE_ROOT"
+        fi ;;
+      writer) printf 'brand-claude\tclaude\t%s/docs\t1\t\n' "$FAKE_ROOT" ;;
+      runner) printf 'runner-second\tcodex\t%s\t1\t\n' "$FAKE_ROOT" ;;
+      other) printf 'sibling\tclaude\t%s-other\t1\t\nshell\tbash\t%s\t2\t\n' "$FAKE_ROOT" "$FAKE_ROOT" ;;
       broken) echo "Permission denied" >&2; exit 1 ;;
     esac ;;
   new-session) if [ "$FAKE_TMUX" != noid ]; then echo '$42'; fi ;;
@@ -162,7 +167,12 @@ esac
     def start(self, state="dead", cwd=None, action="start"):
         env = dict(os.environ, PATH=f"{self.dir / 'bin'}:{os.environ['PATH']}", FAKE_TMUX_LOG=str(self.log),
                    CODEX_RUNNER_SESSION="runner-test", FAKE_TMUX=state, FAKE_ROOT=str(self.repo))
-        proc = subprocess.Popen(["bash", "scripts/codex-runner.sh", action], cwd=cwd or self.repo, env=env,
+        command = ["bash", "scripts/codex-runner.sh", action]
+        if state in ("self", "peer", "outside"):
+            parent = self.dir / "bin/codex"
+            parent.symlink_to("/bin/bash")
+            command = [parent, "-c", 'export FAKE_PARENT=$$; "$@"; exit $?', "codex", *command]
+        proc = subprocess.Popen(command, cwd=cwd or self.repo, env=env,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                 start_new_session=True)
         try:
@@ -220,6 +230,19 @@ esac
         self.assertIn("-e CODEX_RUNNER_SESSION=runner-test", self.calls())
         self.assertIn("attach -t $42", self.calls())
         self.assertEqual(self.git("worktree", "list", cwd=self.repo).stdout.count(b"\n"), 1)
+
+    def test_runner_excludes_its_own_pane_and_process(self):
+        code, output = self.start("self")
+        self.assertEqual(code, 0, output)
+
+    def test_runner_excludes_its_own_process_outside_tmux(self):
+        code, output = self.start("outside")
+        self.assertEqual(code, 0, output)
+
+    def test_another_pane_in_the_same_session_is_a_writer(self):
+        code, output = self.start("peer")
+        self.assertNotEqual(code, 0)
+        self.assertIn("Writer session runner-test", output)
 
     def test_writer_in_subdirectory_is_named_before_updating_main(self):
         self.advance_origin()
