@@ -1,0 +1,268 @@
+---
+schema_version: 1
+id: asset-quality
+domain: 06-art
+status: active
+title: "TODO-02 -- Asset Quality"
+---
+
+# TODO-02 -- Asset Quality
+
+> **Goal:** Every shipped drawing has a measured, reviewed record at its real sizes. Corrections preserve OS import paths.
+
+> **Current state:** Measured 2026-12-12. The first OS pack has three 59-name cursor themes and five wallpaper pairs. The icon checker covers 40 app and 88 system icons. Structural checks alone do not judge real pixels across themes.
+
+## Inputs
+
+- Impossible OS request 1797101451243670-c9ad1d, 2026-12-12. Inspect one family at a time, preserving every consumer name and path.
+- `docs/icons.md`, `design/`, `CREDITS.md` and the brand split design govern the artwork. Inspect imported and exported pixels on both light and dark backgrounds.
+- The verified tag and announcement procedure in `README.md` applies to every asset release. Keep the previous verified pin for recovery.
+
+## Outcome
+
+- Each family has a reproducible inventory, measured defects and verified corrections or evidence that no correction was needed.
+- A consumer can update or revert its pin without changing asset paths.
+
+**Adjacency:** all=not-applicable (asset inspection records, with delivery owned by the pack release command)
+
+**Adjacency rationale:** These checks inspect static resources. The OS owns user settings and theme selection. Keep the release command and existing pin rollback procedure.
+
+## Implementation Order
+
+| Order | Section | Deliverable | Depends On | Status |
+| ----- | ------- | ----------- | ---------- | ------ |
+| 1 | §1 | Windows 11 cursors | -- | [ ] |
+| 2 | §2 | Mac cursors | -- | [ ] |
+| 3 | §3 | Application icons | -- | [ ] |
+| 4 | §4 | System icons at 16 px | -- | [ ] |
+| 5 | §5 | System icons at 24 px | -- | [ ] |
+| 6 | §6 | System icons from 32 to 256 px | -- | [ ] |
+| 7 | §7 | Wallpaper pairs | -- | [ ] |
+| 8 | §8 | Adwaita cursors | -- | [ ] |
+| 9 | §9 | OS logo and wordmarks | -- | [ ] |
+| 10 | §10 | Boot shortcuts | -- | [ ] |
+| 11 | §11 | Brand mark and promotional artwork | -- | [ ] |
+
+## 1. Windows 11 cursors
+
+Inspect 25 drawings, 59 names, both animation sequences and every delay at 24, 32, 48, 64 and 96 px. For this family, check pointer tips, centre hotspots, busy ring clearance and stationary click targets against the 32 grid. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `cursors/windows-11/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/windows-11.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `cursors/windows-11/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `cursors/windows-11/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/windows-11.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify windows 11 cursors`
+
+**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/windows-11.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 2. Mac cursors
+
+Inspect 25 drawings, 59 names and both animation sequences at 24, 32, 48, 64 and 96 px. For this family, check the pointer outline and shadow, animated disc clearance, hotspot positions, delays and stationary click targets. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `cursors/mac/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/mac.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `cursors/mac/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `cursors/mac/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/mac.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify mac cursors`
+
+**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/mac.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 3. Application icons
+
+Inspect every main, 16 and 24 px drawing and all nine shipped sizes. For this family, check silhouette, overlay placement, letter counters and baseline alignment across sizes. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `icons/apps/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/apps.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `icons/apps/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `icons/apps/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/apps.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify application icons`
+
+**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/apps.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 4. System icons at 16 px
+
+Inspect every .16.svg and its 16 px PNG. For this family, check one-pixel strokes, small counters, badge spacing and live area. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `icons/src/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/system-16.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `icons/src/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `icons/src/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/system-16.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify system icons at 16 px`
+
+**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/system-16.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 5. System icons at 24 px
+
+Inspect every .24.svg and its 24 px PNG, including its 20 px use. For this family, check inner gaps, hard edges, legibility and agreement with the 16 px drawing. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `icons/src/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/system-24.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `icons/src/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `icons/src/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/system-24.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify system icons at 24 px`
+
+**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/system-24.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 6. System icons from 32 to 256 px
+
+Inspect every main drawing at 32, 48, 64, 72, 96, 128 and 256 px. For this family, check gradients, overshoot, seams and silhouette continuity across the large sizes. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `icons/src/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/system-main.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `icons/src/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `icons/src/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/system-main.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify system icons from 32 to 256 px`
+
+**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/system-main.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 7. Wallpaper pairs
+
+Inspect both modes of all five pairs at native size and desktop scale. For this family, check crops, banding, compression, seams, mode assignment and desktop foreground contrast. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `wallpapers/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/wallpapers.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `wallpapers/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `wallpapers/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/wallpapers.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify wallpaper pairs`
+
+**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/wallpapers.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 8. Adwaita cursors
+
+Inspect every loose licensed cursor, alias and embedded frame. For this family, check selection, premultiplied edges, hotspot placement and preservation of the upstream licence. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `cursors/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/linux.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `cursors/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `cursors/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/linux.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify adwaita cursors`
+
+**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/linux.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 9. OS logo and wordmarks
+
+Inspect the logo, all OS PNG sizes, both wordmark sources and their exports. For this family, check aspect ratio, text bounds, clear space, light and dark treatments and export parity. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `identity/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/os-identity.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `identity/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `identity/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/os-identity.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify os logo and wordmarks`
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/os-identity.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 10. Boot shortcuts
+
+Inspect each SVG and every embedded ICO size. For this family, check boot badges, alpha edges, clipping and source to frame alignment. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `identity/shortcuts/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/shortcuts.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `identity/shortcuts/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `identity/shortcuts/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/shortcuts.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify boot shortcuts`
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/shortcuts.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## 11. Brand mark and promotional artwork
+
+Inspect both SVG drawings, all PNG and ICO sizes, both banners, the social and desktop previews. For this family, check small-size alignment, typography, contrast, crops and composition including identity/desktop-preview.png. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Inventory `identity/impossible-brand/` and render the family at actual sizes. Done when: missing states or sizes are identified by path and all expected drawings are accounted for.
+2. Record the inspection and fixes in `docs/quality/brand.md`. Done when: the record identifies the input commit, scope, commands, measurements and reproducible evidence for each finding.
+
+- [ ] Inspect `identity/impossible-brand/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
+- [ ] Repair measured defects at the source of `identity/impossible-brand/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
+- [ ] Time the family render and check in `docs/quality/brand.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
+- [ ] Commit: `art: verify brand mark and promotional artwork`
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/brand.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+## Verification
+
+Run every family checkpoint. Compare all recorded paths with the shipped tree and verify each changed release and its OS notice.

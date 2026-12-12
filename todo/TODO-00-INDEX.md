@@ -8,5 +8,6 @@
 - [TODO-01 -- Programs and SDK](04-consumers/TODO-01-programs-and-sdk.md)
 - [TODO-01 -- Cursor Themes](05-cursors/TODO-01-cursor-set.md)
 - [TODO-01 -- System Icons and Wallpapers](06-art/TODO-01-system-icons-and-wallpapers.md)
+- [TODO-02 -- Asset Quality](06-art/TODO-02-asset-quality.md)
 
 ## Completed TODOs
