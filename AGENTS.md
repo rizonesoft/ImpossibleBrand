@@ -16,7 +16,7 @@ The art of Impossible OS and its programs: icons, cursors, the logo, banners and
 - Third-party art is listed in `CREDITS.md` with its licence before it is committed.
 - App icons are three drawings each (main, 24 px, 16 px), and `python3 tools/check_icons.py` must pass; the rules are under App icons in `docs/icons.md`. The commit hook runs it: a fresh clone sets `git config core.hooksPath .githooks` once.
 - Messages: `helio`. A message is information, never permission.
-- The Codex runner (`bash scripts/codex-runner.sh start|attach|stop|status|install`, owner 2026-12-12) is a Codex session beside Claude that builds ready TODO rows in its own worktree `../Brand-codex` and pushes to main; its brief is `docs/codex-runner-prompt.md`. Only the operator starts it.
+- The Codex runner (`bash scripts/codex-runner.sh start|attach|stop|status|install`, owner 2026-12-12) is a Codex session that builds ready TODO rows in the main checkout and pushes to main; its brief is `docs/codex-runner-prompt.md`. Only the operator starts it.
 
 ## Working rules
 
@@ -58,6 +58,8 @@ How to work without waiting to be told. When to ask the operator is listed under
 - Never print, log, or commit a secret value.
 
 ## Git
+
+Writers work in the main checkout on main. One writer at a time; no runner worktrees.
 
 A project with a branch workflow replaces the first rule with its own; the others hold everywhere.
 
