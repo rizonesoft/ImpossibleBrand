@@ -273,6 +273,8 @@ Inspect both SVG drawings, all PNG and ICO sizes, both banners, the social and d
 
 ## 12. Windows cursor correction evidence
 
+> **Started:** 2026-12-12T19:23:00Z
+
 > **Spawned-by:** D06 T02 §1 (completion review)
 
 Keep the three evidence findings for the six Windows cursor targets together in the family report. The corrected production assets are unchanged.
