@@ -42,7 +42,7 @@ title: "TODO-02 -- Asset Quality"
 | 9 | §9 | OS logo and wordmarks | -- | [ ] |
 | 10 | §10 | Boot shortcuts | -- | [ ] |
 | 11 | §11 | Brand mark and promotional artwork | -- | [ ] |
-| 12 | §12 | Windows cursor correction evidence | §1 | [ ] |
+| 12 | §12 | Windows cursor correction evidence | §1 | [x] |
 
 ## 1. Windows 11 cursors
 
@@ -293,9 +293,12 @@ Keep the three evidence findings for the six Windows cursor targets together in 
 - [x] Record the failing and passing invocations and results in `docs/quality/windows-11.md`. Done when: the report distinguishes the initial run from a replay against archived exports. Cheaper substitute: assert the old result without reproducing it.
 - [x] Label original timings with their revision and include the clean archive timings for `8499f1d` in the report. Done when: all four times per revision identify their operation and cache state. Cheaper substitute: carry forward older measurements.
 - [x] Keep the native pairs and link a nearest-neighbour detail in `docs/quality/windows-11.md`. Done when: the click pixel and source centre can be distinguished for all six pairs. Cheaper substitute: rely on coordinate labels alone.
-- [ ] Commit: `docs: show and reproduce the six Windows hotspot corrections`
+- [x] Commit: `docs: show and reproduce the six Windows hotspot corrections`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_os_pack.py::test_windows_pixel_centres && python3 tools/cursor_quality.py windows-11 --check` passes. Read the committed report, match the initial failure and replay to the observed assertion, verify all eight measurements by revision and operation, and compare the linked details with both sets of six exported coordinates.
+
+> **Verified:** 2026-12-12 | §12 | a766765acf6af4a1c88e3ca979c45f0cc04d75a6
+> **Review:** `docs/reviews/d06-t02-s12.json`
 
 ## Verification
 

@@ -33,7 +33,7 @@ Sections: 22 | Checklist items: 112
 | [ ]    | D06 T02 §9  | OS logo and wordmarks                                | none        | 4     |
 | [ ]    | D06 T02 §10 | Boot shortcuts                                       | none        | 4     |
 | [ ]    | D06 T02 §11 | Brand mark and promotional artwork                   | none        | 4     |
-| [ ]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
+| [x]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
 
 ### Phase 3: Engine
 
@@ -113,6 +113,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 2/65 verified sections, 13 ready to run now.
+Progress: 3/65 verified sections, 12 ready to run now.
 
-Checklist: 34/386 items completed (includes Commit items).
+Checklist: 35/386 items completed (includes Commit items).
