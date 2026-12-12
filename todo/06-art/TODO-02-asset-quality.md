@@ -73,6 +73,8 @@ Inspect 25 drawings, 59 names, both animation sequences and every delay at 24, 3
 
 ## 2. Mac cursors
 
+> **Started:** 2026-12-12T19:27:42Z
+
 Inspect 25 drawings, 59 names and both animation sequences at 24, 32, 48, 64 and 96 px. For this family, check the pointer outline and shadow, animated disc clearance, hotspot positions, delays and stationary click targets. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -89,7 +91,9 @@ Inspect 25 drawings, 59 names and both animation sequences at 24, 32, 48, 64 and
 - [ ] Time the family render and check in `docs/quality/mac.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify mac cursors`
 
-**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/mac.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** Replace the nonempty report check with the independent archive and decoded measurements. Compare all 59 mappings, names, licences and other themes to 11a4576. Reopen all 470 views, including both 12-frame sequences at 60 ms per frame in source order and the wrap. Check pixel-centred hotspots against rendered geometry at all sizes. Record initial test failures, revision-specific timings, and native and enlarged before and after evidence for any repair.
+
+**Test checkpoint:** `python3 tools/pack.py check && python3 -m pytest -q tests/test_os_pack.py && python3 tools/cursor_quality.py mac --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 3. Application icons
 
