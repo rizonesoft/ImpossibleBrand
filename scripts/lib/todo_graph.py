@@ -653,7 +653,7 @@ def completion_record(root, completion, ref, stamp_sha, commits=None):
     require(bool(found), f"{report} holds no ## Completion review; run review-dispatch.py --kind completion: {ref}")
     returned = [e for e in found if dispatch.returned_one_pass(e, "completion")]
     require(len(returned) == 1, f"{report} must hold exactly one completion review returned by another model family "
-                                f"and ending COMPLETION: complete or COMPLETION: gaps, not {len(returned)}: {ref}")
+                                f"(or Astra, for Codex) and ending COMPLETION: complete or COMPLETION: gaps, not {len(returned)}: {ref}")
     (entry,) = returned
 
     def ending(e):
@@ -788,8 +788,8 @@ def plan_record(root, report, ref, commits=None, start=None):
         return len(lines) >= 2 and lines[-2] in ("PLAN: complete", "PLAN: gaps") \
             and lines[-1] in ("OVERALL: approve", "OVERALL: needs-attention")
     returned = [e for e in found if _other_family(dispatch, e) and verdict(e)]
-    require(len(returned) == 1, f"{report} must hold exactly one plan review returned by another model family and "
-                                f"ending PLAN: complete or gaps, then OVERALL: approve or needs-attention, not "
+    require(len(returned) == 1, f"{report} must hold exactly one plan review returned by another model family (or "
+                                f"Astra, for Codex) and ending PLAN: complete or gaps, then OVERALL: approve or needs-attention, not "
                                 f"{len(returned)}: {ref}")
     (entry,) = returned
     candidate = entry["candidate"]

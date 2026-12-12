@@ -160,9 +160,20 @@ class WorktreeOwnership(unittest.TestCase):
         self.git("add", "f", cwd=tree)
         self.git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "local", cwd=tree)
         local = self.git("rev-parse", "HEAD", cwd=tree).stdout
+        self.log.unlink()
         code, text = self.start(tree)
+        self.assertEqual(code, 0, text)
         self.assertIn("has work in it; left as it is", text)
+        self.assertTrue(self.started(), "the restart must launch the runner to resume the kept work")
         self.assertEqual(self.git("rev-parse", "HEAD", cwd=tree).stdout, local)
+
+    def test_a_detached_worktree_the_runner_did_not_make_is_refused(self):
+        other = self.dir / "Review"
+        self.git("worktree", "add", "-q", "--detach", str(other), "origin/main", cwd=self.repo)
+        code, text = self.start(other)
+        self.assertNotEqual(code, 0)
+        self.assertIn("a worktree the Codex runner did not make", text)
+        self.assertFalse(self.started())
 
 if __name__ == "__main__":
     unittest.main()

@@ -218,3 +218,60 @@ LENS quality: findings
 LENS optimization: clean  
 HIGHEST: P1  
 OVERALL: needs-attention
+
+## Round 5: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:30:00Z
+- Candidate: 10a1e5cd923939da18a3deb4242ddcc610570fca
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 46
+- Digest: 8ced64dd15d9e562
+
+## adversarial
+
+Verdict `needs-attention`
+
+1. **P1** `docs/codex-runner-prompt.md:7` misses an unfinished row immediately after a successful candidate push. **Path:** Stop the runner after it pushes row A’s completion candidate but before the completion review starts. Restart it while row B is ready review debt. **Evidence:** `traced`. Line 23 requires that pre-review push. At this point the tree can be clean and `HEAD` equal to `origin/main`, so both recovery checks at line 7 are empty. Lines 9 and 10 then prioritize B while A still needs review and a stamp. Restart needs to reconcile the outstanding claim with the row’s stamp before selecting new work.
+
+2. **P2** `scripts/codex-runner.sh:54` accepts another writer’s detached worktree as its own. **Path:** Set the supported `CODEX_RUNNER_WORKTREE` override to a detached sibling checkout being used to review an older commit. **Evidence:** `traced`. Lines 49 through 57 establish only that the directory is a linked, detached worktree of this repository. With a clean ancestor of `origin/main`, line 63 moves the reviewer’s checkout. With local edits, lines 59 and 110 instead launch the writer among those edits. Neither path establishes runner ownership.
+
+## integration
+
+Verdict `needs-attention`
+
+3. **P2** `docs/codex-runner-prompt.md:12` uses the Helio inbox to decide who won a claim, but that inbox can omit the earlier claim. **Path:** Leave 99 older fresh messages in the lane, then have Claude and Codex announce the same ready row. **Evidence:** `ran` `helio help`, which describes an inbox showing the oldest 99 fresh rows and grouping held messages by kind. Both announcements can therefore fall outside the displayed rows on the second read. Both writers can proceed. The ownership decision needs a lookup that returns the claims for the specific row.
+
+4. **P2** `scripts/codex-runner.sh:91` drops the configured session name from the desktop shortcut. **Path:** Install with both a custom worktree and `CODEX_RUNNER_SESSION=brand-second`, then open the shortcut from Windows while the default session is alive. **Evidence:** `traced`. Line 91 restores only `CODEX_RUNNER_WORKTREE`. Line 26 selects the default session name, and lines 105 through 113 attach to that existing session without consulting the configured worktree. The shortcut opens the wrong writer.
+
+## source-defect
+
+Verdict `needs-attention`
+
+5. **P2** `scripts/codex-runner.sh:63` can overwrite a local file during the automatic checkout, contrary to `AGENTS.md:62`. **Path:** Keep an ignored local file in the runner worktree, then advance `origin/main` to a commit that tracks that path. Restart the runner. **Evidence:** `traced`. The porcelain check at line 59 omits ignored files. Line 63 uses Git checkout’s default overwrite-ignore behavior, so the incoming tracked copy can replace the local contents. `git checkout --no-overwrite-ignore` would make this transition refuse safely.
+
+## consistency
+
+Verdict `needs-attention`
+
+6. **P3** `scripts/lib/todo_graph.py:655` and `scripts/lib/todo_graph.py:791` still tell the operator that a completion or plan review must come from another model family. Reproduce by submitting a Codex/Astra record with a malformed verdict footer. The stamp rejects the footer but its diagnostic also presents the authorized reviewer family as invalid. The stamp instructions repeat the obsolete requirement at `.codex/skills/review-todo-section/SKILL.md:171`.
+
+## quality
+
+Verdict `needs-attention`
+
+7. **P2** `scripts/tests/test_codex_runner.py:163` does not verify that restart launches a session to resume preserved work. **Path:** Change the dirty-or-ahead branch of `worktree()` to print its existing preservation message and return failure before launching Codex. **Evidence:** `traced`. The first start writes `started` to the fake tmux log. The second start’s exit code is ignored, and lines 164 and 165 check only the message and unchanged SHA. The test still passes with restart broken. Assert a successful second exit and a second `new-session` call.
+
+## optimization
+
+Verdict `approve`
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P1  
+OVERALL: needs-attention
