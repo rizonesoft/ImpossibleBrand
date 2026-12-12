@@ -1,38 +1,51 @@
 # System drawings from 32 to 256 px
 
-Brand input `2dfb7931be1dc04b09457b44deb1a276ace7f01d`. Repairs `b548a55` and `9264a6d`. All 88 main drawings in `design/system-icons.json` resolve from `icons/src/NAME.svg` to `icons/color/SIZE/NAME.png` at 32, 48, 64, 72, 96, 128 and 256 px. All 616 fresh RGBA arrays match the shipped PNGs and both source and export fingerprints verify.
+Brand input `2dfb7931be1dc04b09457b44deb1a276ace7f01d`. Repairs `b548a55` and `9264a6d`, followed by `6e80686`. All 88 main drawings in `design/system-icons.json` resolve from `icons/src/NAME.svg` to `icons/color/SIZE/NAME.png` at 32, 48, 64, 72, 96, 128 and 256 px. All 616 fresh RGBA arrays match the shipped PNGs and both source and export fingerprints verify.
 
-Measurement SHA-256 `443490ba666960ba09732e4db30fcf9fa364bd6eb88ac50f9f809cfb797f2e24`
+Measurement SHA-256 `63323e87cacbb1afb3f983052d3fe042438a114bc34a2b5423d0dca0cfaec9cb`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
-The CSV records nonzero alpha bounds with exclusive right and bottom limits, nearest edge distance, mean alpha fraction and mean absolute greyscale difference from each ground over the nonzero mask. Weight ranges from 0.16718 to 0.70005. Minimum differences are 8.20 on light and 32.70 on dark. Clearance spans 1 to 32 pixels. No main export touched an edge to trigger the expanded canvas test. The profile checker also verifies live bounds.
+The CSV records nonzero alpha bounds with exclusive right and bottom limits, nearest edge distance, mean alpha fraction and mean absolute greyscale difference from each ground over the nonzero mask. Weight ranges from 0.16718 to 0.73195. Minimum differences are 8.20 on light and 32.70 on dark. Clearance spans 1 to 32 pixels. No main export touched an edge to trigger the expanded canvas test. The profile checker also verifies live bounds.
 
 ## Corrections
 
-Compare both revisions by extracting `icons/color/SIZE/NAME.png` with `git show REV:PATH` into scratch. These are the first twelve digits of decoded RGBA SHA-256 at 256. The CSV records every final size. The complete asset diff is nine SVGs, 63 PNGs and 72 changed fingerprint entries. Names, small drawings, licences and schema 1 manifest are unchanged.
+Compare 2dfb793 and 6e80686 by extracting `icons/color/SIZE/NAME.png` with `git show REV:PATH` into scratch. These are the first twelve digits of decoded RGBA SHA-256 at 256. The CSV records every final size. The complete asset diff is 19 SVGs, 112 PNGs and 131 changed fingerprint entries. The three drive exports at 48, 72 and 96 were already aligned and retain their bytes. Names, licences and schema 1 manifest are unchanged.
 
 | Drawing | Before | After |
 | --- | --- | --- |
+| computer | 957b26293a65 | 778fb5c47543 |
 | computer_management | cfc6c240be21 | 3bc17148e30a |
 | device_manager | 7ab2131fa372 | bb81d6a72c11 |
+| drive_removable | 6b098f4c97a9 | 27fa29ffe574 |
+| live_captions | 1bae1df27666 | 6bbf8afe52c8 |
 | network | 323d50f8b041 | 15cf7adb050a |
 | network_computer | df040238bdfe | 55c29bf22880 |
+| recycle_bin_empty | 09281f44c615 | 1a2e159909b8 |
+| recycle_bin_full | afd03c168e71 | 0319bf959318 |
 | registry_editor | 15e3d0eeba27 | 543f4aea8d48 |
+| resource_monitor | b4d8825d5ea0 | 669f3038538c |
 | settings_personalization | 1db99a4d4b9d | 4e27813066d9 |
 | settings_system | 095d50531646 | a42d6eccb5a5 |
+| start | d3168dd225d8 | c7a2f2311cf8 |
 | store | 8a4d5a63a09e | 115ba5553a2c |
 | system_information | f7af5740e299 | e596e61e1a8a |
 
 Abutting antialiased paths leaked the ground through opaque objects. Stand centres at 32 px measured alpha 223 on both management monitors and system_information, 230 on settings_system, 228 on settings_personalization and 198 on network_computer. Network measured 192 at 48. Store handle ends measured 206 at 32. Stands and handle now extend behind the adjoining surfaces. Three stand feet still measured 247, 238 and 244 in the second regression and now overlap the foot as well. The cube faces now share a teal base inside the existing silhouette clip. The first failing three-face junction was alpha 254 at (45,50) at 96. All sampled joins now reach 255. Run `python3 -m pytest -q tests/test_icon_quality.py -k 'opaque_joins or registry_cube'`. I compared corrected strips and the nine changed references on both grounds in the 16 and 20/24 sheets. The 48 px sample is now bound to both records.
 
-The first sheet run took 10.140 s. Two incremental export passes took 0.522 and 0.574 s, writing only changed bytes. Final sheet times were 6.632 s for main, 1.495 s for 16 and 3.078 s for 20/24. The [section record](../reviews/06-art/D06-T02-s6.md) records archive check time and identical SHA-256 on replay.
+The first sheet run took 10.140 s. Two incremental export passes took 0.522 and 0.574 s, writing only changed bytes. Review corrections took another 0.493 s for the first export pass, followed by targeted plug, backing and stand adjustments. Final sheet times were 8.110 s for main, 2.057 s for 16 and 4.017 s for 20/24. The [section record](../reviews/06-art/D06-T02-s6.md) records archive check time and identical SHA-256 on replay.
 
-## OS selections and pending work
+## OS selections and ownership
 
-I extracted `resources/icons/color/SIZE/NAME.png` from OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625` and compared all 70 native selections on both grounds. Makefile:1195, tools/irespack.c:76 and :96, src/kernel/icon_store.c:109 and :465 select the exact request for each of 32, 48, 64, 72, 96, 128 and 256 for computer, control_panel, dll_default, exe_default, file_default, folder_closed, folder_open, recycle_bin_empty, recycle_bin_full and text_file. All seven open folders differ from Brand with a wider leaning flap. Both versions expose the ruled page while closed shows only a thin pale strip. The remaining 63 arrays match Brand. Paper shows in the full mouth and the empty mouth stays dark on both grounds. The other sixteen names listed as skipped in [the 24 px record](system-24.md#os-bitmap-comparison) are storage only through this route. OS D08 T01 §12 and §13 own mapping and verification. Brand corrections ship in Git while schema 1 imports cursors and wallpapers.
+I extracted `resources/icons/color/SIZE/NAME.png` from OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625` and compared all 70 native selections on both grounds. Makefile:1195, tools/irespack.c:76 and :96, src/kernel/icon_store.c:109 and :465 select the exact request for each of 32, 48, 64, 72, 96, 128 and 256 for computer, control_panel, dll_default, exe_default, file_default, folder_closed, folder_open, recycle_bin_empty, recycle_bin_full and text_file. All seven open folders differ from Brand with a wider leaning flap. Both versions expose the ruled page while closed shows only a thin pale strip. The remaining 63 arrays match the Brand input, before repairs. Paper shows in the full mouth and the empty mouth stays dark on both grounds. The other sixteen names listed as skipped in [the 24 px record](system-24.md#os-bitmap-comparison) are storage only through this route. OS D08 T01 §12 and §13 own mapping and verification. Brand corrections ship in Git while schema 1 imports cursors and wallpapers.
 
-OS owns shared source corrections until transfer. At 256 the bin wall strokes end at grid y40.7 before the bottom starts at 41.1, leaving breaks near (71,218) and (184,218). The full rim restarts its gradient on the second arc near y66. See Heliograph 1797111923186632-fefbd3 for the OS generator and empty SVG. At 256 the Computer stand leaks at y186, the removable drive at x181 and Start along the four folds. Between opaque neighbours their minimum alpha values are 198, 205 and 191. See 1797112027780777-ce3f0b. The joins have no such dip at 48 and 96 for Computer and at 48, 72 and 96 for the removable drive. The network variant here diverged at 2faea92. Reconcile shared sources against the seed and repeat both grounds after the OS fixes.
+The OS confirmed Brand owns these sources in replies 1797112161907761-d72346 and 1797112161917748-9f9e50. The following measurements refer to the original exports. At 256 the bin wall strokes end at grid y40.7 before the bottom starts at 41.1, leaving breaks near (71,218) and (184,218). The full rim restarts its gradient on the second arc near y66. See Heliograph 1797111923186632-fefbd3 for the OS generator and empty SVG. At 256 the Computer stand leaks at y186, the removable drive at x181 and Start along the four folds. Between opaque neighbours their minimum alpha values are 198, 205 and 191. See 1797112027780777-ce3f0b. The joins have no such dip at 48 and 96 for Computer and at 48, 72 and 96 for the removable drive. The network variant here diverged at 2faea92. Brand D03 T01 §2 owns reconciliation. I compared all repairs again on both grounds. No drawing remains pending.
+
+## Review corrections
+
+OS 75c468c32 supplied the deterministic generator. Its unchanged run in scratch with SciPy 1.18.1 reproduced the input full bin SVG byte for byte. Brand now runs `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py`. Both bins have a continuous side and bottom stroke. The full bin uses one gradient in user coordinates and an unbroken rear ellipse behind the front arc. At 256, x44, the rim red channel jumped from 128 to 224 in successive rows. Both ends now pass the opaque and smooth rim test. The paper still sits behind the front lip.
+
+Computer and Resource Monitor have overlapping stands. The latter had alpha 226 at (36,49) at 72 and now reads 255. The removable plug extends under the case, including its dedicated small variants. Start retains the four original ribbons over continuous blue with a square opening. The regression checks for alpha below 255 between opaque neighbours in both directions at all ten sizes, including display 20. For small monitors only the neck is solid between bezel and foot. The caption bars at 32 used to read seven dark pixels across. Two groups of three now leave a full clear column. Run `python3 -m pytest -q tests/test_icon_quality.py -k 'solid_material or glass_outline or full_rim or main_caption'` for the eight regressions. The main disk image uses a painted white hub. At 16, 20 and 24 the hole reveals the page.
 
 ## Native strips
 
@@ -40,8 +53,8 @@ OS owns shared source corrections until transfer. At 256 the bin wall strokes en
 - camera | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Body edge and upper lip separate the dark housing from the ground
 - cloud_files | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Pale reflection follows the upper lobe without interrupting the blue fill
 - cloud_files | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Rounded shoulders lead into a flat deep blue base
-- computer | light | 32 pending seams, 48 pass ok, 64 pending seams, 72 pending seams, 96 pass ok, 128 pending seams, 256 pending seams | Silver neck keeps the blue display centred over its foot, with translucent join at stand | owner impossible/main | disposition D03 T01 §2 reconcile 1797112027780777-ce3f0b and repeat inspection
-- computer | dark | 32 pending seams, 48 pass ok, 64 pending seams, 72 pending seams, 96 pass ok, 128 pending seams, 256 pending seams | Curved highlight crosses the screen cleanly inside the bezel, with translucent join at stand | owner impossible/main | disposition D03 T01 §2 reconcile 1797112027780777-ce3f0b and repeat inspection
+- computer | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Silver neck keeps the blue display centred over its foot
+- computer | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Curved highlight crosses the screen cleanly inside the bezel
 - computer_management | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Gear sits in front of the lower corner with a clear centre
 - computer_management | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Open hub shows the ground and teeth remain distinct from the stand
 - control_panel | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three hollow stops sit at different points along the rails
@@ -72,8 +85,8 @@ OS owns shared source corrections until transfer. At 256 the bin wall strokes en
 - drive_network | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green light stays visible at the right of the dark slot
 - drive_optical | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Silver disc rises above the case with a clear white hub
 - drive_optical | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Cyan arc clears the slim second slot
-- drive_removable | light | 32 pending seams, 48 pass ok, 64 pending seams, 72 pass ok, 96 pass ok, 128 pending seams, 256 pending seams | Two square contacts stay apart on the silver tip at right, with translucent join at plug | owner impossible/main | disposition D03 T01 §2 reconcile 1797112027780777-ce3f0b and repeat inspection
-- drive_removable | dark | 32 pending seams, 48 pass ok, 64 pending seams, 72 pass ok, 96 pass ok, 128 pending seams, 256 pending seams | Pale dot reads against the rounded blue body, with translucent join at plug | owner impossible/main | disposition D03 T01 §2 reconcile 1797112027780777-ce3f0b and repeat inspection
+- drive_removable | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two square contacts stay apart on the silver tip at right
+- drive_removable | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Pale dot reads against the rounded blue body
 - drive_system | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Folded mark sits over the left of the slot
 - drive_system | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Grey centre shows between the coloured faces
 - event_viewer | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Five bullets remain separate left of the warning
@@ -90,7 +103,7 @@ OS owns shared source corrections until transfer. At 256 the bin wall strokes en
 - file_code | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Slash leans right at top between distinct chevrons
 - file_default | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Thin grey outline retains the pale page edge
 - file_default | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Upper right fold stays distinct from the bright sheet
-- file_disk_image | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White hub remains open below the page fold
+- file_disk_image | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Painted white hub sits below the page fold
 - file_disk_image | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Cyan arc separates from the silver disc
 - file_document | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue heading clears five narrow rules
 - file_document | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Short final line leaves white space at right
@@ -136,7 +149,7 @@ OS owns shared source corrections until transfer. At 256 the bin wall strokes en
 - home | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Knob stays visible on the right of the door
 - installer | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green arrow points down to the carton top
 - installer | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White ring frames the lower right blue badge
-- live_captions | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two open Cs fit tightly against the right of the yellow plate
+- live_captions | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two open Cs separated by yellow
 - live_captions | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Steel rim traces dark case and pale lines clear the letters
 - narrator | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two concentric arcs clear the four rules
 - narrator | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue waves separate from the white page
@@ -150,10 +163,10 @@ OS owns shared source corrections until transfer. At 256 the bin wall strokes en
 - obbrowse | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two cyan nodes align inside gold face
 - optimize_drives | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Five blue bars precede two grey ones
 - optimize_drives | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Small green lamp sits to the right of the slot
-- recycle_bin_empty | light | 32 pending seams, 48 pending seams, 64 pending seams, 72 pending seams, 96 pending seams, 128 pending seams, 256 pending seams | Unobstructed blue opening and clear glass with broken lower joins | owner impossible/main | disposition D03 T01 §2 reconcile 1797111923186632-fefbd3 and repeat inspection
-- recycle_bin_empty | dark | 32 pending seams, 48 pending seams, 64 pending seams, 72 pending seams, 96 pending seams, 128 pending seams, 256 pending seams | No paper behind the glass but sides stop above base | owner impossible/main | disposition D03 T01 §2 reconcile 1797111923186632-fefbd3 and repeat inspection
-- recycle_bin_full | light | 32 pending seams+gradients, 48 pending seams+gradients, 64 pending seams+gradients, 72 pending seams+gradients, 96 pending seams+gradients, 128 pending seams+gradients, 256 pending seams+gradients | White scraps reach the rim with a colour jump at either end and lower join breaks | owner impossible/main | disposition D03 T01 §2 reconcile 1797111923186632-fefbd3 and repeat inspection
-- recycle_bin_full | dark | 32 pending seams+gradients, 48 pending seams+gradients, 64 pending seams+gradients, 72 pending seams+gradients, 96 pending seams+gradients, 128 pending seams+gradients, 256 pending seams+gradients | Paper fills the tapered glass but rim gradient resets and sides stop short | owner impossible/main | disposition D03 T01 §2 reconcile 1797111923186632-fefbd3 and repeat inspection
+- recycle_bin_empty | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Clear blue opening above uninterrupted tapered glass
+- recycle_bin_empty | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | No paper behind the glass and sides meet base
+- recycle_bin_full | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White scraps reach the continuous blue rim
+- recycle_bin_full | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Paper fills the glass behind a smooth lip and connected base
 - registry_editor | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Small teal cubes step out at the right
 - registry_editor | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Bright top faces separate from dark fronts
 - resource_monitor | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green line reaches highest above the cyan trace
@@ -188,8 +201,8 @@ OS owns shared source corrections until transfer. At 256 the bin wall strokes en
 - settings_update | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Opposing tips clear the rounded tails
 - snapshot_manager | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three diamond layers step down towards the drive
 - snapshot_manager | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green lamp stays clear of the slate slot
-- start | light | 32 pending seams, 48 pending seams, 64 pending seams, 72 pending seams, 96 pending seams, 128 pending seams, 256 pending seams | Square centre remains open but fine pale rule crosses the lower fold | owner impossible/main | disposition D03 T01 §2 reconcile 1797112027780777-ce3f0b and repeat inspection
-- start | dark | 32 pending seams, 48 pending seams, 64 pending seams, 72 pending seams, 96 pending seams, 128 pending seams, 256 pending seams | Thin dark joint follows blue lower arm around square opening | owner impossible/main | disposition D03 T01 §2 reconcile 1797112027780777-ce3f0b and repeat inspection
+- start | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Square centre stays open with a clean lower fold
+- start | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Continuous blue bands wrap around the dark square
 - store | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Grey arch meets the blue bag above the white mark
 - store | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Pale folded symbol keeps its blue centre
 - system_information | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Circular badge overlaps only the right end of the foot

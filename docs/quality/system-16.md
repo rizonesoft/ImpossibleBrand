@@ -4,9 +4,9 @@ Brand input `a6886dc1279a88fce63095d95f13eb90d914f079`. Artwork and inspection t
 
 Run `python3 tools/icon_quality.py system-16 --check --sheets "$scratch"` with an empty scratch directory. Open the two numbered pages per background at 100 percent. Each pair shows the native 16 px drawing and the 48 px reference under its name. I checked silhouette and meaning against the main drawing, edge sharpness, stroke weight, alignment, negative space, badge and counter separation and contrast on #F3F3F3 and #202020. The two bin states differ in their actual pixels. The comparison verifies source and export fingerprints and fresh RGBA equality before composing on either background.
 
-Rechecked the nine changed 48 px references against the small sizes on both grounds at 9264a6d. The monitor feet, handles and cube faces retain the same identities. Small pixels and observations are unchanged. [Main inspection](system-main.md) lists the nine names. Each measurement now includes the 48 px RGBA digest.
+D06 T02 §6 reinspection at 6e80686 covered all sixteen revised main drawings against the small variants on both grounds. Fifteen 48 px references changed. The removable drive keeps its 48 px pixels but gains a continuous silver plug at 16, 20 and 24. Start now has a continuous backing at 20 and 24. The observed identities and verdicts stand. [Main inspection](system-main.md) lists all changes. Each measurement includes the 48 px RGBA digest.
 
-Measurement SHA-256 `bcde43d8e045e76b193d9b30c8e3d2b173848ea098bb2cac223da0b2a5381329`
+Measurement SHA-256 `cdeb0662200e5f72228d950bca15e6c943ddc7b4abfa2245d9d890f07a9c39ac`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15155 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
