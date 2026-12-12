@@ -102,6 +102,8 @@ Inspect 25 drawings, 59 names and both animation sequences at 24, 32, 48, 64 and
 
 ## 3. Application icons
 
+> **Started:** 2026-12-12T20:28:04Z
+
 Inspect every main, 16 and 24 px drawing and all nine shipped sizes. For this family, check silhouette, overlay placement, letter counters and baseline alignment across sizes. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -118,7 +120,9 @@ Inspect every main, 16 and 24 px drawing and all nine shipped sizes. For this fa
 - [ ] Time the family render and check in `docs/quality/apps.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify application icons`
 
-**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/apps.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** Anchor the family to 9579a11 and design/apps.json. Reconcile 40 names, 120 SVGs and 360 PNGs at 16, 24, 32, 48, 64, 72, 96, 128 and 256 px, including every source and export SHA-256. Compare fresh rsvg-convert output with the checked-in pixels. Record each bounding box, alpha weight, edge clearance and contrast against light and dark in docs/quality/apps.csv. Reopen both native contact sheets per group in scratch and record per-icon observations in docs/quality/apps.md across all sizes, including silhouette, alignment, spacing, baseline, overlays, clipping and letter counters where present. Verify the checker rejects a stale export with a regression. Record timings and byte-stable replay. Keep other families unchanged.
+
+**Test checkpoint:** `python3 tools/check_icons.py && python3 tools/icon_quality.py apps --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 4. System icons at 16 px
 
