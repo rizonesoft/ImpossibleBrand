@@ -41,7 +41,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 7 | §7 | Check wired into commits and runs | §6 | [ ] |
 | 8 | §8 | First contract pull | §2 | [ ] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [ ] |
-| 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [ ] |
+| 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [x] |
 
 ## 1. OS locator and Need probes
 
@@ -287,7 +287,7 @@ Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. 
 - [x] Write validated outputs atomically per file with readback in `tools/pack.py`. Done when: two builds agree and rerunning repairs interrupted output. Cheaper substitute: partial writes to live files.
 - [x] Document the release command in `README.md` and implement `tools/release.py` using a pushed tag on main and a stable Heliograph key. Done when: every release tells impossible/main its tag, commit and changes only after remote verification, with safe retry and rollback by pinning the previous release. Cheaper substitute: manual notice.
 - [x] Test the pack and release path in `tests/test_os_pack.py` with a local remote and recording messenger. Done when: an unpushed tag never announces and missing assets fail the check.
-- [ ] Commit: `pack: ship Silk, Windows 11 and Mac for OS import`
+- [x] Commit: `pack: ship Silk, Windows 11 and Mac for OS import`
 
 **Corrected 2026-12-12:** The first checkpoint omitted archive, loader, recovery and delivery evidence. The following requirements apply to the steps above.
 
@@ -301,6 +301,9 @@ Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. 
 8. Only `build` regenerates drawn files and the manifest. Test a changed source, read-only stale detection, interrupted replacement, fresh process recovery and valid and invalid default changes.
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_os_pack.py && python3 tools/pack.py check` exits 0 and a second build leaves the pack unchanged.
+
+> **Verified:** 2026-12-12 | §10 | 5ef7760953ff4903ab7ae70bca354af71a6fff7a
+> **Review:** `docs/reviews/d01-t01-s10.json`
 
 ## Verification
 

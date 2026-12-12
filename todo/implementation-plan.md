@@ -21,7 +21,7 @@ Sections: 10 | Checklist items: 64
 | [ ]    | D01 T01 §6  | Brand check                                          | none        | 8     |
 | [ ]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 5     |
 | [ ]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
-| [ ]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
+| [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
 
 ### Phase 3: Engine
 
@@ -101,6 +101,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 0/53 verified sections, 3 ready to run now.
+Progress: 1/53 verified sections, 2 ready to run now.
 
-Checklist: 26/338 items completed (includes Commit items).
+Checklist: 27/338 items completed (includes Commit items).
