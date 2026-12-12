@@ -8,6 +8,5 @@
 <path d="M9 21L25 21" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M9 27.5L21 27.5" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M30.4 17H37.6a2.4 2.4 0 0 1 2.4 2.4V28.6a2.4 2.4 0 0 1-2.4 2.4H30.4a2.4 2.4 0 0 1-2.4-2.4V19.4a2.4 2.4 0 0 1 2.4-2.4Z" fill="url(#live_captions-g2)"/>
-<path d="M33.900000000000006 21.6A2.6 2.6 0 1 0 33.900000000000006 26.4" fill="none" stroke="#3A2A00" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M38.900000000000006 21.6A2.6 2.6 0 1 0 38.900000000000006 26.4" fill="none" stroke="#3A2A00" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M33 20.5H31Q29 20.5 29 22.5V25.5Q29 27.5 31 27.5H33V26H31Q30.5 26 30.5 25.5V22.5Q30.5 22 31 22H33Z M39 20.5H37Q35 20.5 35 22.5V25.5Q35 27.5 37 27.5H39V26H37Q36.5 26 36.5 25.5V22.5Q36.5 22 37 22H39Z" fill="#3A2A00"/>
 </svg>
