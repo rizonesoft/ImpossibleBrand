@@ -28,11 +28,83 @@
     "identity/impossible-brand/png/icon-64.png": "8035932bd0c5d52280fb8f826b4dfff7c190c90388594da8f6de5a72cb0922e0",
     "identity/impossible-brand/social-preview.png": "1c137b949bca056c685c0ca8cd529904cd3bbda7d306f125ee39e2f7c75c1167",
     "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d",
-    "tools/identity.py": "d20566d487c2a4d71ab6a49730272db0fd95eede3b588f091d1ce4fd3577b1ff",
+    "tools/identity.py": "a98d78adb64fac5b7f06d161ebab861ff41bb87669d1497eb9885a1cd82abe47",
     "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
     "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69"
   },
   "views": {
+    "icon/icon.svg/light": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "46e5a899624a5fd40ce674e2ec437e1b8e90087a269b5e6091f7cd2b9cc33d72",
+      "bounds": [
+        3,
+        5,
+        45,
+        45
+      ],
+      "luma": [
+        82,
+        255
+      ],
+      "decision": "keep"
+    },
+    "icon/icon.svg/dark": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "b880001183b5d731e08c117669c592eddaaab1fc9718d54a00bbbe49e0dd452e",
+      "bounds": [
+        3,
+        5,
+        45,
+        45
+      ],
+      "luma": [
+        32,
+        255
+      ],
+      "decision": "keep"
+    },
+    "icon/icon-small.svg/light": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "ee5f14e7d6950ec8ae70a6506c84934936e7ee1844bc166392887e02bbced04e",
+      "bounds": [
+        3,
+        5,
+        45,
+        46
+      ],
+      "luma": [
+        81,
+        254
+      ],
+      "decision": "keep"
+    },
+    "icon/icon-small.svg/dark": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "c450dbac89a571d9811d9e05c0b1ddd1f87e3b86ead9b1241b34e8a1cace5fd3",
+      "bounds": [
+        3,
+        5,
+        45,
+        46
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
     "ico/16/light": {
       "size": [
         16,
@@ -826,5 +898,5 @@
       "decision": "pending OS reconciliation"
     }
   },
-  "report": "8c4c7b89382f63c234ac408251c6bb370224c7d62d84de65906620fd0dc31381"
+  "report": "453fa2cc0c377eee3e4ac0963bfcab74fb42d45cb2de15502286d57e088ffd7a"
 }
