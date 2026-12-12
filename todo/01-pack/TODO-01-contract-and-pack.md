@@ -326,9 +326,9 @@ Keep the system configuration relative to the same checkout Git enters, includin
 1. Reproduce gap 19 from the §1 reconciliation at 939ac74 with a real local transport refusal. Done when: the previous code allows the prohibited fetch.
 2. Preserve the filesystem interpretation of the configured checkout. Done when: Git and the probe both honor the same policy.
 
-- [ ] Add a failing symlink traversal regression to `tests/test_os_probe.py`. Done when: it verifies a policy denial and a permitted refresh against a changed remote commit. Cheaper substitute: test a path string alone.
-- [ ] Correct the include path in `tools/os_probe.py`. Done when: the same policy governs the direct checkout, its symlink traversal and the configured absolute path, without mutating the checkout settings. Cheaper substitute: ignore relative policy paths.
-- [ ] Commit: `probes: preserve checkout traversal for system policy`
+- [x] Add a failing symlink traversal regression to `tests/test_os_probe.py`. Done when: it verifies a policy denial and a permitted refresh against a changed remote commit. Cheaper substitute: test a path string alone.
+- [x] Correct the include path in `tools/os_probe.py`. Done when: the same policy governs the direct checkout, its symlink traversal and the configured absolute path, without mutating the checkout settings. Cheaper substitute: ignore relative policy paths.
+- [x] Commit: `probes: preserve checkout traversal for system policy`
 
 **Corrected 2026-12-12 after plan review:** Store an absolute link/../checkout spelling literally in local.toml. Prove lexical normalization differs from filesystem traversal. Require an OS-specific failure, unchanged origin/main on denial and the new remote commit on allowance. Compare the checkout Git config and locator settings byte for byte after both outcomes.
 
