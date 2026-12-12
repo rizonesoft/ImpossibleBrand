@@ -387,6 +387,8 @@ Keep the three evidence findings for the six Windows cursor targets together in 
 
 ## 13. OS identity browser and reversal evidence
 
+> **Started:** 2026-12-12T23:31:29Z
+
 > **Spawned-by:** D06 T02 §9 (completion review)
 
 Verify both low-severity findings on the follow-up in 556c435. The §9 review covered 75a3967. The nine artwork exports did not change between the two.
@@ -405,7 +407,9 @@ Verify both low-severity findings on the follow-up in 556c435. The §9 review co
 - [ ] Record the commands, measurements and recovery results in `docs/quality/os-identity.md`. Done when: a reader can reproduce both findings and distinguish the reviewed commit from the follow-up. Cheaper substitute: cite only the latest commit.
 - [ ] Commit: `docs: verify OS identity browser and rollback evidence`
 
-**Test checkpoint:** `python3 tools/os_identity_quality.py --check --render && python3 -m pytest -q tests/test_os_identity_quality.py` exits 0. Compare the captures and verify the restored compiled files against the original pin.
+**Corrected 2026-12-13:** Run original, staged and restored conversion in one scratch tree. Compare both generated files and compiled arrays after restoration, test a stale file and exercise the actual Chromium selection via the pinned picture. Keep both browser captures verifiable offline.
+
+**Test checkpoint:** `python3 tools/os_identity_quality.py --check && python3 tools/os_identity_quality.py --check --render && python3 -m pytest -q tests/test_os_identity_quality.py` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## Verification
 
