@@ -330,6 +330,8 @@ Keep the system configuration relative to the same checkout Git enters, includin
 - [ ] Correct the include path in `tools/os_probe.py`. Done when: the same policy governs the direct checkout, its symlink traversal and the configured absolute path, without mutating the checkout settings. Cheaper substitute: ignore relative policy paths.
 - [ ] Commit: `probes: preserve checkout traversal for system policy`
 
+**Corrected 2026-12-12 after plan review:** Store an absolute link/../checkout spelling literally in local.toml. Prove lexical normalization differs from filesystem traversal. Require an OS-specific failure, unchanged origin/main on denial and the new remote commit on allowance. Compare the checkout Git config and locator settings byte for byte after both outcomes.
+
 **Test checkpoint:** `python3 -m pytest tests/test_os_probe.py -q` passes including the fetch through a symlink.
 
 ## Verification
