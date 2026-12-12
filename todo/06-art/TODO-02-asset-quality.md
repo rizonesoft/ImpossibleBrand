@@ -34,7 +34,7 @@ title: "TODO-02 -- Asset Quality"
 | 1 | §1 | Windows 11 cursors | -- | [x] |
 | 2 | §2 | Mac cursors | -- | [x] |
 | 3 | §3 | Application icons | -- | [x] |
-| 4 | §4 | System icons at 16 px | -- | [ ] |
+| 4 | §4 | System icons at 16 px | -- | [x] |
 | 5 | §5 | System icons at 24 px | -- | [ ] |
 | 6 | §6 | System icons from 32 to 256 px | -- | [ ] |
 | 7 | §7 | Wallpaper pairs | -- | [ ] |
@@ -147,13 +147,16 @@ Inspect every .16.svg and its 16 px PNG. For this family, check one-pixel stroke
 - [x] Inspect `icons/src/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
 - [x] Repair measured defects at the source of `icons/src/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/system-16.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify system icons at 16 px`
+- [x] Commit: `art: verify system icons at 16 px`
 
 **Corrected 2026-12-12:** Use Brand a6886dc1279a88fce63095d95f13eb90d914f079 and the approved 88 names in `design/system-icons.json`. Step 1 extends `tools/icon_quality.py` and `tests/test_icon_quality.py` to system-16 at 16 px. Verify each selected SVG and each shipped PNG fingerprint and compare fresh RGBA pixels. Section 5 owns both 20 and 24 px, including all repairs to their shared source. Step 2 records every icon and size on both #202020 and #F3F3F3, including one explicit observation per view in `docs/quality/system-16.md`, bound to the recomputed size, pixel and measurement CSV. Reject stale pixels, absent assets, observations or altered measurements in tests. Preserve every other family. Identify repair ownership against the OS origin/main tree. For a shared OS-owned drawing request authoritative regeneration through Heliograph and record the phase 4 transfer. Keep before and after evidence and a failing regression for Brand repairs. Record timings, inspected sizes and byte-stable replay from a named candidate archive.
 
 **Corrected 2026-12-12 after plan review:** Compare each native 16 px icon against its named meaning and main drawing, and reject identical Recycle Bin states with a regression. Pin OS source-to-consumer mapping and revision and record repair owner and delivery status. Verify any OS-owned repair at the consumer path or explicitly defer its integration to D03 T01 §2. Test both CLI routes with altered family reports.
 
 **Test checkpoint:** `python3 tools/icon_quality.py apps --check && python3 tools/check_icons.py && python3 tools/icon_quality.py system-16 --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0 from a Git archive of the candidate. Reopen the native inspection sheets and compare any corrections at actual size.
+
+> **Verified:** 2026-12-12 | §4 | 69c3eb182a51105d11623984ddca26a4e109979b
+> **Review:** `docs/reviews/d06-t02-s4.json`
 
 
 ## 5. System icons at 24 px
