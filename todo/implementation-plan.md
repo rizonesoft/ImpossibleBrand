@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 23 | Checklist items: 116
+Sections: 24 | Checklist items: 120
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -35,6 +35,7 @@ Sections: 23 | Checklist items: 116
 | [ ]    | D06 T02 §10 | Boot shortcuts                                       | none        | 4     |
 | [ ]    | D06 T02 §11 | Brand mark and promotional artwork                   | none        | 4     |
 | [x]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
+| [ ]    | D06 T02 §13 | OS identity browser and reversal evidence            | none        | 4     |
 
 ### Phase 3: Engine
 
@@ -114,6 +115,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 12/66 verified sections, 5 ready to run now.
+Progress: 12/67 verified sections, 5 ready to run now.
 
-Checklist: 70/390 items completed (includes Commit items).
+Checklist: 70/394 items completed (includes Commit items).

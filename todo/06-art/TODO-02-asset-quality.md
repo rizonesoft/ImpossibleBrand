@@ -43,6 +43,7 @@ title: "TODO-02 -- Asset Quality"
 | 10 | §10 | Boot shortcuts | -- | [ ] |
 | 11 | §11 | Brand mark and promotional artwork | -- | [ ] |
 | 12 | §12 | Windows cursor correction evidence | §1 | [x] |
+| 13 | §13 | OS identity browser and reversal evidence | §9 | [ ] |
 
 ## 1. Windows 11 cursors
 
@@ -380,6 +381,28 @@ Keep the three evidence findings for the six Windows cursor targets together in 
 
 > **Verified:** 2026-12-12 | §12 | a766765acf6af4a1c88e3ca979c45f0cc04d75a6
 > **Review:** `docs/reviews/d06-t02-s12.json`
+
+## 13. OS identity browser and reversal evidence
+
+> **Spawned-by:** D06 T02 §9 (completion review)
+
+Verify both low-severity findings on the follow-up in 556c435. The §9 review covered 75a3967. The nine artwork exports did not change between the two.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Replay the README presentation and original converter in scratch. Done when: both selected images and the original compiled pair match.
+2. Update `docs/quality/os-identity.md` with the reversal and browser replay evidence. Done when: each result names the revision and can be reproduced.
+
+- [ ] Check `tools/os_identity_quality.py` against the pinned README in Chromium. Done when: the light and dark resources selected at 420 CSS pixels match the recorded captures, including the dots, counters and cyan suffix. Cheaper substitute: inspect a resized PNG.
+- [ ] Rehearse restoring the original `src/kernel/os_logo.c` and `include/kernel/os_logo.h` in scratch. Done when: regeneration restores both pinned files and their compiled arrays after a staged change. Cheaper substitute: check only restored PNGs.
+- [ ] Record the commands, measurements and recovery results in `docs/quality/os-identity.md`. Done when: a reader can reproduce both findings and distinguish the reviewed commit from the follow-up. Cheaper substitute: cite only the latest commit.
+- [ ] Commit: `docs: verify OS identity browser and rollback evidence`
+
+**Test checkpoint:** `python3 tools/os_identity_quality.py --check --render && python3 -m pytest -q tests/test_os_identity_quality.py` exits 0. Compare the captures and verify the restored compiled files against the original pin.
 
 ## Verification
 
