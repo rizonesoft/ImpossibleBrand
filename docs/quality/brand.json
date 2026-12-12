@@ -1,0 +1,830 @@
+{
+  "files": {
+    "icons/color/64/computer.png": "8de26fa9eb1e8b3a93d170557ae29018e676699480cd2d96bae8596f1892fe89",
+    "icons/color/64/file_image.png": "b302759a8c41a823901b0cd37cecf41c9e6ea88c5811b421e7596cc8a36ab26d",
+    "icons/color/64/folder_closed.png": "832a7644758b1d20c96180049ad84fce4ee750ca8c083fa7b1f8bca6027460d3",
+    "icons/color/64/recycle_bin_full.png": "ce12cfe2662944622e7fa630e82593698e636a6d83da4a5b75a362703e00cbda",
+    "icons/color/64/settings.png": "6fc2e554c6831b58cbb802adde905b27b655b33db267dd2317220f8920bac619",
+    "icons/color/64/terminal.png": "dd75fd0dcb1322374bf749e0ac0e41fb11c2308a5e165d2c7809bb19fbd143d4",
+    "icons/color/96/computer.png": "0ac397695a78dda58e215aa521119bc3f0dbc21976dcbfb2423ee72782056902",
+    "icons/color/96/file_image.png": "d8e58a8bdc93d521a9334d8d6f9760df7a1776de6a9a7dd91cefeeeb8962a709",
+    "icons/color/96/folder_closed.png": "9d12b7cac8ab8b137f4dbafeb7ddc6bef69764179bcacaa6eabf49b6667a3688",
+    "icons/color/96/recycle_bin_full.png": "1a46458a7e821f86836dea0a6638ea1cc0a80b412a63c1239396911b9b365952",
+    "icons/color/96/settings.png": "39162734bfdcf3f3356ef21895476878786d871ccaef5c9c548c17da26899d4f",
+    "icons/color/96/terminal.png": "1a65bf435b38915130bda0fcf7fc1197cb39cc34005e60332945eeb630c645b6",
+    "identity/desktop-preview.png": "055c16afed746da02e240fb27c426091ca4d5055a32b88bb820b4d704e6a1ffc",
+    "identity/impossible-brand/banner-dark.png": "c140c219d23719dbc3c75b243ff5957247aa62daa774c8cf58d0338cb15927a4",
+    "identity/impossible-brand/banner-light.png": "7babb74265d4da6ce8b6827190b1035b67e68344aa897e2266593f88cebae4c4",
+    "identity/impossible-brand/icon/icon-small.svg": "918b9cab2d3a759cad9cf857c27512ac912633057f7347506bf52c6ba7b661ac",
+    "identity/impossible-brand/icon/icon.svg": "9b43f6e5dec6ccd3771e5cfe2f83982f357610a06ba2abc79e83dd1d5515c2b2",
+    "identity/impossible-brand/icon.ico": "13019acd7df90a6b5a2dad641eb511ba25fa22712c683024093789539dd21668",
+    "identity/impossible-brand/png/icon-128.png": "2606674865eb09fd5811d445bd501b71f9d81fa9244f69dbb6cafa1fb1061b5c",
+    "identity/impossible-brand/png/icon-16.png": "e22f2ec5f7cde0eb1e4afb04777aca8535ccb9a69e534de91900ccff4d0e65aa",
+    "identity/impossible-brand/png/icon-20.png": "38a96264626771ce21680183583f16cabd6eefe647bcf9044ef15bf3a6c20147",
+    "identity/impossible-brand/png/icon-24.png": "1e3d3aee6b6359783245f42f176555d03ea6fc4e3d1c644c078e7f3a77ac1a16",
+    "identity/impossible-brand/png/icon-256.png": "41df3eb91371ad994f3c490fb42e2f71d5c1f81a0a2eba6f39f21bb750897379",
+    "identity/impossible-brand/png/icon-32.png": "7293d85638dec625419267d14c5b7537bdb9142f6f797ba02d7596430fdfdd27",
+    "identity/impossible-brand/png/icon-48.png": "521552a69fef6955ad3b7d5882bcecdab7881dbd909171675076d189e31b92e5",
+    "identity/impossible-brand/png/icon-64.png": "8035932bd0c5d52280fb8f826b4dfff7c190c90388594da8f6de5a72cb0922e0",
+    "identity/impossible-brand/social-preview.png": "1c137b949bca056c685c0ca8cd529904cd3bbda7d306f125ee39e2f7c75c1167",
+    "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d",
+    "tools/identity.py": "d20566d487c2a4d71ab6a49730272db0fd95eede3b588f091d1ce4fd3577b1ff",
+    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
+    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69"
+  },
+  "views": {
+    "ico/16/light": {
+      "size": [
+        16,
+        16
+      ],
+      "rgb": "5d5d0bb6bded518689f865e08278e83d61a02a224a90f2c0c0429a0a90a92059",
+      "bounds": [
+        1,
+        1,
+        15,
+        16
+      ],
+      "luma": [
+        84,
+        252
+      ],
+      "decision": "keep"
+    },
+    "ico/16/dark": {
+      "size": [
+        16,
+        16
+      ],
+      "rgb": "36214fbd3090c67dcafd8c67c01ecb69718a93ef5dd2dc3c4982757bdbbcf8e3",
+      "bounds": [
+        1,
+        1,
+        15,
+        16
+      ],
+      "luma": [
+        32,
+        251
+      ],
+      "decision": "keep"
+    },
+    "ico/20/light": {
+      "size": [
+        20,
+        20
+      ],
+      "rgb": "bdb6ba114b01d3ba79cd4e49aac1ab3200530b938a1300772062f1f7392570d8",
+      "bounds": [
+        1,
+        2,
+        19,
+        19
+      ],
+      "luma": [
+        88,
+        252
+      ],
+      "decision": "keep"
+    },
+    "ico/20/dark": {
+      "size": [
+        20,
+        20
+      ],
+      "rgb": "a339197e2f3d64f336452429999aa06c43065ebd707965f12656db5391118f88",
+      "bounds": [
+        1,
+        2,
+        19,
+        19
+      ],
+      "luma": [
+        32,
+        252
+      ],
+      "decision": "keep"
+    },
+    "ico/24/light": {
+      "size": [
+        24,
+        24
+      ],
+      "rgb": "6632954e56b5d928dd6d0d56ed2dcb21515c813ecf10477b55a2d5329bd663ae",
+      "bounds": [
+        1,
+        2,
+        23,
+        23
+      ],
+      "luma": [
+        82,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/24/dark": {
+      "size": [
+        24,
+        24
+      ],
+      "rgb": "7e8dcab828c78672d996ccbd6def08a3c2065ae3521c2afd9840e66dbdc9fc18",
+      "bounds": [
+        1,
+        2,
+        23,
+        23
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/32/light": {
+      "size": [
+        32,
+        32
+      ],
+      "rgb": "7c30a2cb84b1b7e91f4be81f586b313b2531d094b0dafcab522b482ba3aafc48",
+      "bounds": [
+        2,
+        3,
+        30,
+        31
+      ],
+      "luma": [
+        81,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/32/dark": {
+      "size": [
+        32,
+        32
+      ],
+      "rgb": "ab74b44e9edaf40a03f0f8e643468b59bd067867730dcfa522bcf4eee2750510",
+      "bounds": [
+        2,
+        3,
+        30,
+        31
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/40/light": {
+      "size": [
+        40,
+        40
+      ],
+      "rgb": "23bb6bdeda5677ae949932ec6db05932c295421095b9807c54796be69db0d6d7",
+      "bounds": [
+        2,
+        4,
+        38,
+        38
+      ],
+      "luma": [
+        81,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/40/dark": {
+      "size": [
+        40,
+        40
+      ],
+      "rgb": "f21554d28d7014c653443f022740fd22128e7e09422d557f35419aab3fc04781",
+      "bounds": [
+        2,
+        4,
+        38,
+        38
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/48/light": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "f696589fec09bd1895a33193586192faa74b343652fa257dfd6c26f56e28229c",
+      "bounds": [
+        3,
+        5,
+        45,
+        46
+      ],
+      "luma": [
+        80,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/48/dark": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "22c9f6731d37adfb8459df3036a93a92eb5848e6a46a1b7481402dcdd46d53a0",
+      "bounds": [
+        3,
+        5,
+        45,
+        46
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/64/light": {
+      "size": [
+        64,
+        64
+      ],
+      "rgb": "3e6434b4ca79a97d71534b789174511b1fe4287be6acda151759f6c386cc0458",
+      "bounds": [
+        4,
+        7,
+        60,
+        61
+      ],
+      "luma": [
+        78,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/64/dark": {
+      "size": [
+        64,
+        64
+      ],
+      "rgb": "29718da5614c6e9cb263a83316a00e6e968d2bac545155ea18217f1871ce57f2",
+      "bounds": [
+        4,
+        7,
+        60,
+        61
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "ico/96/light": {
+      "size": [
+        96,
+        96
+      ],
+      "rgb": "1482c500cdfd3855ea9c055505d18af8d00e0fccf3842def3b62a001d39de5f4",
+      "bounds": [
+        6,
+        10,
+        90,
+        90
+      ],
+      "luma": [
+        79,
+        255
+      ],
+      "decision": "keep"
+    },
+    "ico/96/dark": {
+      "size": [
+        96,
+        96
+      ],
+      "rgb": "279618120d7853c4b1535ad11b288b98449d1e0e067c6db9726d1a7be78939e1",
+      "bounds": [
+        6,
+        10,
+        90,
+        90
+      ],
+      "luma": [
+        32,
+        255
+      ],
+      "decision": "keep"
+    },
+    "ico/128/light": {
+      "size": [
+        128,
+        128
+      ],
+      "rgb": "6b72bae2ebee92e9fe6348045074b59cd98670f4d8ad44fcb39f6b0623b78cd9",
+      "bounds": [
+        9,
+        14,
+        119,
+        120
+      ],
+      "luma": [
+        77,
+        255
+      ],
+      "decision": "keep"
+    },
+    "ico/128/dark": {
+      "size": [
+        128,
+        128
+      ],
+      "rgb": "e3584a32587b39cb7dbbce2be5c9c742f31d9edbe4ac25aa43e1c93fd02c1d20",
+      "bounds": [
+        9,
+        14,
+        119,
+        120
+      ],
+      "luma": [
+        32,
+        255
+      ],
+      "decision": "keep"
+    },
+    "ico/256/light": {
+      "size": [
+        256,
+        256
+      ],
+      "rgb": "4960d0904fc3790636edd2cc3d26ceb512c582259f7de0892c15db8a3013382c",
+      "bounds": [
+        18,
+        29,
+        238,
+        239
+      ],
+      "luma": [
+        77,
+        255
+      ],
+      "decision": "keep"
+    },
+    "ico/256/dark": {
+      "size": [
+        256,
+        256
+      ],
+      "rgb": "1f9073a833a2e3f79e1db54cf06a3acfe569217ec32263ef30eaf06b647775f4",
+      "bounds": [
+        18,
+        29,
+        238,
+        239
+      ],
+      "luma": [
+        32,
+        255
+      ],
+      "decision": "keep"
+    },
+    "png/16/light": {
+      "size": [
+        16,
+        16
+      ],
+      "rgb": "c5028314d16b5ec207c61996cfc74e961429324b6a476e2e257c5f232895198c",
+      "bounds": [
+        1,
+        1,
+        15,
+        16
+      ],
+      "luma": [
+        84,
+        251
+      ],
+      "decision": "keep"
+    },
+    "png/16/dark": {
+      "size": [
+        16,
+        16
+      ],
+      "rgb": "b10cc949cb913caa4c4a111947ede92cb8150d4a41b880063b15b566073aca4a",
+      "bounds": [
+        1,
+        1,
+        15,
+        16
+      ],
+      "luma": [
+        32,
+        250
+      ],
+      "decision": "keep"
+    },
+    "png/20/light": {
+      "size": [
+        20,
+        20
+      ],
+      "rgb": "c07e1bbe933145b3e37d065fcdcf58101ee6bdfe3472eff712471d7537b29d78",
+      "bounds": [
+        1,
+        2,
+        19,
+        19
+      ],
+      "luma": [
+        88,
+        252
+      ],
+      "decision": "keep"
+    },
+    "png/20/dark": {
+      "size": [
+        20,
+        20
+      ],
+      "rgb": "b83e6995bc959a420e4595af60216ef705648677834a14794bb7566e1d96b9d6",
+      "bounds": [
+        1,
+        2,
+        19,
+        19
+      ],
+      "luma": [
+        32,
+        252
+      ],
+      "decision": "keep"
+    },
+    "png/24/light": {
+      "size": [
+        24,
+        24
+      ],
+      "rgb": "92f72842b86d30a3cc31f0960f5ce1baa6eeb83293eb5ee0fe4b950cf7a49b19",
+      "bounds": [
+        1,
+        2,
+        23,
+        23
+      ],
+      "luma": [
+        82,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/24/dark": {
+      "size": [
+        24,
+        24
+      ],
+      "rgb": "6550b234a64246bfeeb02c3d2c68046b1cd7d5c0ad4e1605be2d837c4afa9ccd",
+      "bounds": [
+        1,
+        2,
+        23,
+        23
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/32/light": {
+      "size": [
+        32,
+        32
+      ],
+      "rgb": "e706fbd80fc6da030144597fe9c7db6a949d3b0747b1ccccf5302caf52766393",
+      "bounds": [
+        2,
+        3,
+        30,
+        31
+      ],
+      "luma": [
+        81,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/32/dark": {
+      "size": [
+        32,
+        32
+      ],
+      "rgb": "64e26979a0e3ee12e4aa50dc0ee65087cfc9e7d3dc45ac40a22035b50937eeca",
+      "bounds": [
+        2,
+        3,
+        30,
+        31
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/48/light": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "ee5f14e7d6950ec8ae70a6506c84934936e7ee1844bc166392887e02bbced04e",
+      "bounds": [
+        3,
+        5,
+        45,
+        46
+      ],
+      "luma": [
+        81,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/48/dark": {
+      "size": [
+        48,
+        48
+      ],
+      "rgb": "c450dbac89a571d9811d9e05c0b1ddd1f87e3b86ead9b1241b34e8a1cace5fd3",
+      "bounds": [
+        3,
+        5,
+        45,
+        46
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/64/light": {
+      "size": [
+        64,
+        64
+      ],
+      "rgb": "9aa0dae5b3408f71a22745a19e2092768228b6a998dd480785189dca85b7288f",
+      "bounds": [
+        4,
+        7,
+        60,
+        61
+      ],
+      "luma": [
+        77,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/64/dark": {
+      "size": [
+        64,
+        64
+      ],
+      "rgb": "1d3242cf0a1b6c3794641077d5fb6affddb9da68903310a50d1c8444760996f5",
+      "bounds": [
+        4,
+        7,
+        60,
+        61
+      ],
+      "luma": [
+        32,
+        254
+      ],
+      "decision": "keep"
+    },
+    "png/128/light": {
+      "size": [
+        128,
+        128
+      ],
+      "rgb": "41c1e82f2cf9d608b26aaf6e35095ce0f7133766050c3dc0002f9784880db243",
+      "bounds": [
+        9,
+        14,
+        119,
+        120
+      ],
+      "luma": [
+        77,
+        255
+      ],
+      "decision": "keep"
+    },
+    "png/128/dark": {
+      "size": [
+        128,
+        128
+      ],
+      "rgb": "553b09ed8fe67ba767e5ab293c85dc84c1692a18dcb960895d7e404f566415c3",
+      "bounds": [
+        9,
+        14,
+        119,
+        120
+      ],
+      "luma": [
+        32,
+        255
+      ],
+      "decision": "keep"
+    },
+    "png/256/light": {
+      "size": [
+        256,
+        256
+      ],
+      "rgb": "4960d0904fc3790636edd2cc3d26ceb512c582259f7de0892c15db8a3013382c",
+      "bounds": [
+        18,
+        29,
+        238,
+        239
+      ],
+      "luma": [
+        77,
+        255
+      ],
+      "decision": "keep"
+    },
+    "png/256/dark": {
+      "size": [
+        256,
+        256
+      ],
+      "rgb": "1f9073a833a2e3f79e1db54cf06a3acfe569217ec32263ef30eaf06b647775f4",
+      "bounds": [
+        18,
+        29,
+        238,
+        239
+      ],
+      "luma": [
+        32,
+        255
+      ],
+      "decision": "keep"
+    },
+    "banner-light.png": {
+      "size": [
+        2560,
+        720
+      ],
+      "rgb": "456571bb78d8abbcc8f98519a0556ebd256c541810be781adfd44a1381d7f4cc",
+      "bounds": [
+        0,
+        0,
+        2560,
+        720
+      ],
+      "luma": [
+        27,
+        255
+      ],
+      "decision": "keep"
+    },
+    "banner-light.png/half": {
+      "size": [
+        1280,
+        360
+      ],
+      "rgb": "76b45d1c2cf603ef6c9c98c4cd3803518668d7b088afa61e69c813b888c1d338",
+      "bounds": [
+        0,
+        0,
+        1280,
+        360
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "keep"
+    },
+    "banner-dark.png": {
+      "size": [
+        2560,
+        720
+      ],
+      "rgb": "7d36872930c4668699a460033f0f2d0d6e68f00b25c1e05cf3f4f936a60f0bca",
+      "bounds": [
+        0,
+        0,
+        2560,
+        720
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "keep"
+    },
+    "banner-dark.png/half": {
+      "size": [
+        1280,
+        360
+      ],
+      "rgb": "7440278fd8e0401bca29cf45af507cea98c2d6325005cf416e006fbe396d08c7",
+      "bounds": [
+        0,
+        0,
+        1280,
+        360
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "keep"
+    },
+    "social-preview.png": {
+      "size": [
+        1280,
+        640
+      ],
+      "rgb": "0c08de75bddb7b30d733e459ce27f774484d1b0f15ab69680f5c25bf0a7f9d00",
+      "bounds": [
+        0,
+        0,
+        1280,
+        640
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "keep"
+    },
+    "social-preview.png/half": {
+      "size": [
+        640,
+        320
+      ],
+      "rgb": "ba057536332b8cded714f91a64eba89eb4f31dcaffd5f0408f05c0b3af927cdb",
+      "bounds": [
+        0,
+        0,
+        640,
+        320
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "keep"
+    },
+    "desktop/1600": {
+      "size": [
+        1600,
+        960
+      ],
+      "rgb": "b73d64a3fc66d2e76a5b2754e74732c5abf9e553568c7555d602edb5daf07332",
+      "bounds": [
+        0,
+        0,
+        1600,
+        960
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "pending OS reconciliation"
+    },
+    "desktop/860": {
+      "size": [
+        860,
+        516
+      ],
+      "rgb": "874b391e6fae329f3d06893fe745469cc2b415d81d35eef537974ee32369e65c",
+      "bounds": [
+        0,
+        0,
+        860,
+        516
+      ],
+      "luma": [
+        0,
+        255
+      ],
+      "decision": "pending OS reconciliation"
+    }
+  },
+  "report": "8c4c7b89382f63c234ac408251c6bb370224c7d62d84de65906620fd0dc31381"
+}
