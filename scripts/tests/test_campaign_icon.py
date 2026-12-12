@@ -306,6 +306,30 @@ class NumberPillTest(unittest.TestCase):
         self.assertTrue(any(close(p, (*icon.hex_colour(icon.RUNNERS["claude"][0]), 255), 12) for p in row))
         self.assertEqual(pixel(frame, size, 10, size - 10), (*TILE, 255), "nothing drawn outside the pill")
 
+    def test_sixteen_draws_both_digits(self):
+        # "16" must not render as "6" or "1": the pill differs from each single digit's, and its left half carries
+        # the 1 while its right half carries the 6.
+        size = 128
+
+        def pill(number):
+            frame = solid(size)
+            icon.number_pill_digits(frame, size, icon.RUNNERS["codex"][0], number)
+            return frame
+
+        sixteen, six, one = pill("16"), pill("6"), pill("1")
+        self.assertNotEqual(sixteen, six)
+        self.assertNotEqual(sixteen, one)
+        radius, margin = size * 0.20, max(0.25, size * 0.01)
+        cx, cy = size - radius - margin, radius + margin
+
+        def ink(frame, lo, hi):
+            return sum(close(pixel(frame, size, x, y), (255, 255, 255, 255), 40)
+                       for x in range(int(lo), int(hi)) for y in range(int(cy - radius * 0.5), int(cy + radius * 0.5)))
+
+        left, right = (cx - radius * 0.7, cx - 1), (cx + 1, cx + radius * 0.7)
+        self.assertGreater(ink(sixteen, *left), 0, "the 1 is drawn on the left")
+        self.assertGreater(ink(sixteen, *right), ink(sixteen, *left), "the 6 on the right has more ink than the 1")
+
     def test_the_command_writes_an_icon_and_refuses_numbers_out_of_range(self):
         with tempfile.TemporaryDirectory() as d:
             base, out = Path(d) / "base.png", Path(d) / "out.ico"

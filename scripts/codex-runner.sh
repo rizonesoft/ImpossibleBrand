@@ -105,16 +105,21 @@ install() {
   worktree create || return 1
   # The brand icon with Codex's corner mark and its lane number 16 (operator, 2026-12-12: Impossible OS's lanes run to
   # 14, the SDK's links are 15 and this project's 16), beside the project's other campaign icons.
-  icodir=$(wslpath -u "$appdata\\impossible-brand"); icon='%SystemRoot%\System32\wsl.exe,0'; tmp=$(mktemp -d)
+  # A failed icon fails the install: a shortcut without its number is not the shortcut. The old icon is removed only
+  # after the new shortcut is saved, so an interrupted install leaves the old shortcut and its icon whole.
+  icodir=$(wslpath -u "$appdata\\impossible-brand"); tmp=$(mktemp -d)
   if mkdir -p "$icodir" && python3 "$ROOT/scripts/campaign-icon.py" frames "$ROOT/identity/impossible-brand/png/icon-256.png" \
        "$ROOT/identity/impossible-brand/png/icon-16.png" "$tmp/base.ico" >/dev/null \
      && python3 "$ROOT/scripts/campaign-icon.py" badge "$tmp/base.ico" codex "$tmp/badged.ico" >/dev/null \
      && python3 "$ROOT/scripts/campaign-icon.py" number "$tmp/badged.ico" codex "$LANE" "$tmp/runner.ico" >/dev/null; then
     # Windows caches a shortcut's icon by its path, so the icon is named for its content: a changed one shows.
     ico="codex-runner-$(sha256sum "$tmp/runner.ico" | cut -c1-8).ico"
-    rm -f "$icodir"/codex-runner-*.ico && mv "$tmp/runner.ico" "$icodir/$ico" && icon="$appdata\\impossible-brand\\$ico,0"
+    if ! { mv "$tmp/runner.ico" "$icodir/$ico.tmp" && mv "$icodir/$ico.tmp" "$icodir/$ico"; }; then
+      rm -rf "$tmp"; echo "could not place the icon in $icodir" >&2; return 1
+    fi
+    icon="$appdata\\impossible-brand\\$ico,0"
   else
-    echo "the icon could not be made: using the WSL icon" >&2
+    rm -rf "$tmp"; echo "the icon could not be made, nothing installed" >&2; return 1
   fi
   rm -rf "$tmp"
   # shellcheck disable=SC2016  # PowerShell source: its $env: names are PowerShell's
@@ -129,6 +134,7 @@ install() {
       $s.Description = $env:SC_TIP
       $s.IconLocation = $env:SC_ICON
       $s.Save()' || { echo "could not create: $NAME" >&2; return 1; }
+  find "$icodir" -maxdepth 1 -name 'codex-runner-*.ico' ! -name "$ico" -delete
   echo "created: $desktop\\$NAME.lnk"
 }
 

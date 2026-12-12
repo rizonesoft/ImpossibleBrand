@@ -439,3 +439,43 @@ LENS quality: findings
 LENS optimization: clean  
 HIGHEST: P2  
 OVERALL: needs-attention
+
+## Round 9: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T18:43:07Z
+- Candidate: 4d532ce7c5884ffea595eef296ce3fc42d5fecb6
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 29
+- Digest: 78abbaead61c6242
+
+### adversarial: needs-attention
+
+1. **P2** `scripts/codex-runner.sh:115` A reinstall deletes the icon referenced by the existing shortcut before it publishes the replacement. **Path:** The operator reinstalls the runner and the move into Windows AppData fails, or the install is interrupted between `rm` and `mv`. **Evidence:** traced. With an existing shortcut, stop execution after the `rm` on line 115. The old `.lnk` still references the deleted ICO because the shortcut is saved only at line 131. Publish the new icon and save the shortcut before removing obsolete icons.
+
+### integration: needs-attention
+
+2. **P2** `scripts/codex-runner.sh:112` The installer can report success after the `number` command fails, even though the installed shortcut has no lane number. **Path:** The operator runs `install` and the temporary filesystem fills while Python writes `runner.ico`. **Evidence:** traced. A nonzero exit at line 112 takes the warning branch at line 117. The installer then saves the generic WSL icon initialized at line 108 and prints `created` at line 132. Propagate the rendering failure before saving the shortcut.
+
+### source-defect: approve
+
+### consistency: needs-attention
+
+3. **P2** `scripts/campaign-icon.py:67` The port embeds Inter Bold outlines without adding Inter and its licence to `CREDITS.md`, as `AGENTS.md:16` requires for third-party art. **Path:** The committed renderer distributes the outlines with every checkout. **Evidence:** ran `git show 4d532ce:CREDITS.md`. Its third-party art table lists only Adwaita. The SIL OFL comment beside the outlines does not update that table.
+
+### quality: needs-attention
+
+4. **P2** `scripts/tests/test_campaign_icon.py:305` The two-digit regression passes when the renderer drops the first digit. **Path:** A glyph-selection regression makes lane `16` display as `6` on the installed shortcut. **Evidence:** ran the candidate’s test in memory with `number_pill_digits` forwarded to the original renderer using `digits[-1:]`. It reported `Ran 1 test ... OK`. A single `0` has white strokes on both sides of the sampled midpoint. The command test at line 316 checks only the ICO signature, so it also permits the wrong number. Compare the rendered lane `16` pill against an expected `16` image.
+5. **P3** `scripts/campaign-icon.py:534` The ported docstring refers maintainers to `number_pill` for its geometry, but that function exists only in the upstream OS renderer. Reproduce with `git grep -n 'def number_pill(' 4d532ce -- scripts/campaign-icon.py`. The module’s command examples at lines 4 to 6 also omit `number`.
+
+### optimization: approve
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
