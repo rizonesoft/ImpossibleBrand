@@ -218,7 +218,7 @@ measurement,name,size,ground,result,note,owner,disposition,edges,spacing,contras
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,network_share,20,light,pass,Yellow tab above rail,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,network_share,20,dark,pass,Blue endpoints stay distinct,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,network_share,24,light,pass,Three nodes aligned,,,clear,separate,visible,matches,normal,centred,inside
-181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,network_share,24,dark,pass,Gold folder floats above blue bus,,,clear,separate,visible,matches,normal,centred,inside
+181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,network_share,24,dark,pass,Grey stem joins gold folder to grey rail with blue endpoints,,,clear,separate,visible,matches,normal,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,obbrowse,20,light,pass,Fork contrasts with gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,obbrowse,20,dark,pass,Branch visible below tab,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,obbrowse,24,light,pass,Connected blue nodes stay apart,,,clear,separate,visible,matches,bold,centred,inside
@@ -293,7 +293,7 @@ measurement,name,size,ground,result,note,owner,disposition,edges,spacing,contras
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_system,24,dark,pass,Light neck aligned with stand,,,clear,separate,visible,matches,normal,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_time_language,20,light,pass,Purple letter tile below clock,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_time_language,20,dark,pass,Dark hands remain clear,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_time_language,24,light,pass,Clock face retains angle,,,clear,separate,visible,matches,normal,offset,inside
+181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_time_language,24,light,pass,Clock hands point up and down-right,,,clear,separate,visible,matches,normal,offset,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_time_language,24,dark,pass,White A separates from dial,,,clear,separate,visible,matches,normal,offset,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_update,20,light,pass,Open centre between arcs,,,soft-readable,separate,visible,matches,light,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,settings_update,20,dark,pass,Arrowheads face opposite ways,,,soft-readable,separate,visible,matches,light,centred,inside

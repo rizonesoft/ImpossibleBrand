@@ -151,7 +151,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 - network_computer | 20 px | light pass | Single node offset right | dark pass | Stepped link under stand | light soft-readable separate visible matches normal offset edge-contained | dark soft-readable separate visible matches normal offset edge-contained
 - network_computer | 24 px | light pass | Blue endpoint clear of foot | dark pass | Silver neck above link | light clear separate visible matches normal offset inside | dark clear separate visible matches normal offset inside
 - network_share | 20 px | light pass | Yellow tab above rail | dark pass | Blue endpoints stay distinct | light soft-readable separate visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
-- network_share | 24 px | light pass | Three nodes aligned | dark pass | Gold folder floats above blue bus | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
+- network_share | 24 px | light pass | Three nodes aligned | dark pass | Grey stem joins gold folder to grey rail with blue endpoints | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
 - obbrowse | 20 px | light pass | Fork contrasts with gold | dark pass | Branch visible below tab | light soft-readable separate visible matches bold centred edge-contained | dark soft-readable separate visible matches bold centred edge-contained
 - obbrowse | 24 px | light pass | Connected blue nodes stay apart | dark pass | Separate endpoints sit inside front | light clear separate visible matches bold centred inside | dark clear separate visible matches bold centred inside
 - optimize_drives | 20 px | light pass | Blue stripes above drive slot | dark pass | Pale margin frames row | light soft-readable separate subtle-visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
@@ -189,7 +189,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 - settings_system | 20 px | light pass | Hill curves inside display | dark pass | Foot visible below bezel | light soft-readable separate visible matches normal centred inside | dark soft-readable separate visible matches normal centred inside
 - settings_system | 24 px | light pass | Blue arch fills lower half | dark pass | Light neck aligned with stand | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
 - settings_time_language | 20 px | light pass | Purple letter tile below clock | dark pass | Dark hands remain clear | light soft-readable separate visible matches normal offset edge-contained | dark soft-readable separate visible matches normal offset edge-contained
-- settings_time_language | 24 px | light pass | Clock face retains angle | dark pass | White A separates from dial | light clear separate visible matches normal offset inside | dark clear separate visible matches normal offset inside
+- settings_time_language | 24 px | light pass | Clock hands point up and down-right | dark pass | White A separates from dial | light clear separate visible matches normal offset inside | dark clear separate visible matches normal offset inside
 - settings_update | 20 px | light pass | Open centre between arcs | dark pass | Arrowheads face opposite ways | light soft-readable separate visible matches light centred inside | dark soft-readable separate visible matches light centred inside
 - settings_update | 24 px | light pass | Tips clear opposing strokes | dark pass | Two blue arcs remain distinct | light clear separate visible matches light centred inside | dark clear separate visible matches light centred inside
 - snapshot_manager | 20 px | light pass | Layer edges above drive | dark pass | Blue diamond separates levels | light soft-readable separate subtle-visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
@@ -438,7 +438,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 <!-- inspected network_share 20 light 195dabab3b6f6ee9e2ca24aca18aa0890bad52e4b3020259c1534e3dbe46abd4 -->
 <!-- inspected network_share 20 dark a6533a793061f2dfa34f184b4828d9b71efc9e9651556e5579da3fd156e5c3c9 -->
 <!-- inspected network_share 24 light 5da8b4a6f977762102edb13893337e76ce89a4b9ef748a9b8df2173187c9c5b8 -->
-<!-- inspected network_share 24 dark f0cfba12c5670b69b242a6394e554aa0d6c8f8ede46f258177bed41427a9c407 -->
+<!-- inspected network_share 24 dark b7280a8c476b9b260bdc17b2c7126059fcbe654fdf6a737d5680401fd1ec51e3 -->
 <!-- inspected obbrowse 20 light de77c894ab6beadc65c72b42832ed52b1135da8ee4ef7ca8164d777eb4409e3c -->
 <!-- inspected obbrowse 20 dark 62dfc954fb608fa583693ffc049ff1da16528f51f30695038100f0d25de86346 -->
 <!-- inspected obbrowse 24 light 1269ed41ea8e7e71b398578082cd7ae93048af678e7eb89c5c0ca14ef585bfb2 -->
@@ -513,7 +513,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 <!-- inspected settings_system 24 dark 74dadb9a46d64184fd2d3b0a54784472cbe2b76f07ad4f1d503dcfe2a3c5b9f1 -->
 <!-- inspected settings_time_language 20 light f1b75a398f013dbb04e1ba2f4d947bd74fa802fadb683718671c84a6e4acdc50 -->
 <!-- inspected settings_time_language 20 dark 3d301194ec2df5dce60c0e819f730c117e96a4e3e430b8ad0a321eb879710bea -->
-<!-- inspected settings_time_language 24 light 8450a738416779d28d9066b36f847e74e1182b6327038df7f230183fb2ece4b0 -->
+<!-- inspected settings_time_language 24 light 26bf14dd79bf009b3fd568d70b8065142452daebfe08680e9a5fc7a149866030 -->
 <!-- inspected settings_time_language 24 dark bbbd09c5b6ff442111d1cbb8eeed1c6be171c311ae587bd3e7df6ac4fec55f43 -->
 <!-- inspected settings_update 20 light d0c62aa78a79c3a5c9822a230175d7455243889cf211202d252ffb7672b16b6a -->
 <!-- inspected settings_update 20 dark 8f5ddb45efb0c093016806b6bb8260cc319a0de93499aa953b3d205df6deb6a6 -->
