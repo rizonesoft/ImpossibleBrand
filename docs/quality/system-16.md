@@ -1,0 +1,114 @@
+# System icons at 16 px
+
+Brand input `a6886dc1279a88fce63095d95f13eb90d914f079`. Artwork and inspection tool at `d5faafe`. All 88 names from `design/system-icons.json` have a dedicated 16 px drawing and a matching PNG. Section 5 checks 20 and 24 together.
+
+Run `python3 tools/icon_quality.py system-16 --check --sheets "$scratch"` with an empty scratch directory. Open the two numbered pages per background at 100 percent. Each pair shows the native 16 px drawing and the 48 px reference under its name. I checked silhouette and meaning against the main drawing, edge sharpness, stroke weight, alignment, negative space, badge and counter separation and contrast on #F3F3F3 and #202020. The two bin states differ in their actual pixels. The comparison verifies source and export fingerprints and fresh RGBA equality before composing on either background.
+
+Measurement SHA-256 `4cc7db4a5ff2b83b253a067b88d4212ae4a0ecad16ef515c65c6a85348abc8cd`
+
+The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15155 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
+
+## Corrections and replay
+
+The one-pixel stroke regression failed on four strokes before the repair and passed afterwards. Run `python3 -m pytest -q tests/test_icon_quality.py -k strokes`. Compare the same files under `icons/color/16/` with `git show a6886dc:icons/color/16/NAME.png` and `git show d5faafe:icons/color/16/NAME.png` redirected to scratch. For each revision composite over both grounds at native size. Reproduce each export with `rsvg-convert -w 16 -h 16 icons/src/NAME.16.svg`. Only these drawings and PNGs changed in the asset tree, with all fingerprints regenerated from disk.
+
+- drive_optical.png had a weak outer curve on light and a dim hub edge on dark. Increasing the ring from 1.25 to 3 grid units yields a one-pixel rim. Increasing the hub radius from 3 to 4.5 leaves a two-pixel opening.
+- file_disk_image.png had the same 0.42 px rim against pale paper on both grounds. The same ring and hub correction keeps the hole open and separates the disc from the page.
+- live_captions.png had two 0.8 px arcs that read as dots. The 9 by 6 px badge now holds two three-pixel-wide Cs with one-pixel stems, an open right side and a one-pixel gap. The two text rules stay separate. The bar spans 16 px with no spill.
+
+The original inspection including sheets took 1.845 s. The corrected render including sheets took 1.770 s. The archive replay and check times are in the section review record. Without `--check`, a repeat measures again and leaves an identical CSV untouched.
+
+## Ownership
+
+At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` maps `resources/icons/src/NAME.svg` to `resources/icons/color/16/NAME.png`. The 26 shared basenames are computer, control_panel, dll_default, drive_removable, drive_system, exe_default, file_archive, file_default, file_explorer, file_image, folder_closed, folder_desktop, folder_documents, folder_downloads, folder_music, folder_open, folder_pictures, folder_videos, network, recycle_bin_empty, recycle_bin_full, settings, start, terminal, text_file and user_folder. Brand maps `icons/src/NAME.16.svg` to `icons/color/16/NAME.png`. None of the three repairs has an OS source there. Brand owns and supplies all three in the pack. No shared drawing required a repair or operator authority. OS integration belongs to D03 T01 §2 and is unverified here.
+
+## Native observations against the 48 px drawings
+
+- camera | 16 px | light pass | dark pass | Blue lens holds its ring inside the black body, distinct from the webcam on a foot.
+- cloud_files | 16 px | light pass | dark pass | Blue cloud retains the raised centre and flat base without the larger shine.
+- computer | 16 px | light pass | dark pass | Blue screen sits square above a fine neck and centred foot.
+- computer_management | 16 px | light pass | dark pass | Cog stays on the lower right of the blue monitor without obscuring the screen.
+- control_panel | 16 px | light pass | dark pass | Three slider stops keep their stagger across the pale panel.
+- device_camera | 16 px | light pass | dark pass | Dark round lens separates from the webcam foot, with blue glass still visible.
+- device_generic | 16 px | light pass | dark pass | Upright blue stick leaves the pale USB plug clear at the top.
+- device_keyboard | 16 px | light pass | dark pass | Dark key dots reverse the large white keys but preserve separate rows in the grey frame.
+- device_manager | 16 px | light pass | dark pass | Blue chip core and light pins mark the lower right of the monitor even on charcoal.
+- device_mouse | 16 px | light pass | dark pass | Thin cable curves above the pale mouse and the blue wheel stays central.
+- device_printer | 16 px | light pass | dark pass | Paper projects above and below the case with a blue printed line.
+- device_scanner | 16 px | light pass | dark pass | Fine blue scan band separates the flat lid from the base.
+- device_speakers | 16 px | light pass | dark pass | Two cones remain vertically spaced inside the narrow dark tower.
+- disk_management | 16 px | light pass | dark pass | Partition strip preserves three colour blocks above the drive slot.
+- dll_default | 16 px | light pass | dark pass | Cog has a pale central hole inside the folded page.
+- drive_fixed | 16 px | light pass | dark pass | Green dot stays apart from the long dark slot on the plain drive.
+- drive_network | 16 px | light pass | dark pass | Three blue endpoints hang below the drive on a crisp horizontal rail.
+- drive_optical | 16 px | light pass | dark pass | Round disc rises above the case with its dark hub still distinct.
+- drive_removable | 16 px | light pass | dark pass | Horizontal blue stick keeps the silver connector on the right.
+- drive_system | 16 px | light pass | dark pass | Blue Start badge occupies the left end above the drive slot.
+- event_viewer | 16 px | light pass | dark pass | Yellow warning triangle leaves the list bullets visible down the left.
+- exe_default | 16 px | light pass | dark pass | Window retains the blue title strip and left pane with space for lines at right.
+- file_archive | 16 px | light pass | dark pass | Dark zipper teeth run down the yellow page to the outlined pull.
+- file_audio | 16 px | light pass | dark pass | Single purple note keeps a curved flag with room below the fold.
+- file_calendar | 16 px | light pass | dark pass | Blue header caps a small date grid inside the document edge.
+- file_code | 16 px | light pass | dark pass | Opposing angle brackets keep an open gap where the large slash sits.
+- file_default | 16 px | light pass | dark pass | Blank page shows a thin grey edge on light and a distinct folded corner on dark.
+- file_disk_image | 16 px | light pass | dark pass | Disc hub stays clear of the fold and bottom edge.
+- file_document | 16 px | light pass | dark pass | Short blue heading separates from the longer blue rules below.
+- file_email | 16 px | light pass | dark pass | Blue envelope flap points down inside a pale frame.
+- file_explorer | 16 px | light pass | dark pass | Blue foot runs the full width below the gold folder.
+- file_font | 16 px | light pass | dark pass | Blue A keeps an open counter between diagonal legs.
+- file_image | 16 px | light pass | dark pass | Green peak and blue sky stay inside the lower part of the page.
+- file_package | 16 px | light pass | dark pass | Green arrow points down onto the tan box with its two faces distinct.
+- file_pdf | 16 px | light pass | dark pass | White P and D retain counters on the red band across the page.
+- file_recovery | 16 px | light pass | dark pass | Green circular badge sits clear of the pale bin mouth.
+- file_video | 16 px | light pass | dark pass | White play triangle remains centred in the blue film panel.
+- folder_closed | 16 px | light pass | dark pass | Flat gold front and pale paper stripe keep the closed profile.
+- folder_desktop | 16 px | light pass | dark pass | Blue monitor stands inside the gold front with the tab clear.
+- folder_documents | 16 px | light pass | dark pass | Blue sheet holds a white rule and stays below the paper stripe.
+- folder_downloads | 16 px | light pass | dark pass | Downward arrow has separate shoulders above its landing line.
+- folder_libraries | 16 px | light pass | dark pass | Upright coloured spines separate from the slanted last book.
+- folder_music | 16 px | light pass | dark pass | One blue note retains a curved flag and distinct foot on gold.
+- folder_open | 16 px | light pass | dark pass | Sloping front exposes the paper and preserves the open silhouette.
+- folder_pictures | 16 px | light pass | dark pass | White peak sits within a blue landscape inset.
+- folder_screenshots | 16 px | light pass | dark pass | Blue corner marks stay separated around the centred capture area.
+- folder_videos | 16 px | light pass | dark pass | White play wedge points right inside the blue badge.
+- gallery | 16 px | light pass | dark pass | Offset grey print peeks out behind the green hill and blue sky.
+- home | 16 px | light pass | dark pass | Broad blue roof overhangs both sides of the light wall and blue door.
+- installer | 16 px | light pass | dark pass | Green arrow lands on the box with a separate blue corner badge.
+- live_captions | 16 px | light pass | dark pass | Yellow CC panel sits beside two light caption strokes on a dark screen.
+- narrator | 16 px | light pass | dark pass | Two blue waves leave a gap beside the lined page.
+- network | 16 px | light pass | dark pass | Three terminals spread below the blue monitor on a thin bus.
+- network_computer | 16 px | light pass | dark pass | Single blue terminal below the monitor distinguishes one machine from the network.
+- network_share | 16 px | light pass | dark pass | Gold folder sits above three blue network nodes with the rail visible.
+- obbrowse | 16 px | light pass | dark pass | Blue branch forks across the gold folder leaving the tab free.
+- optimize_drives | 16 px | light pass | dark pass | Vertical blue bars remain spaced across the top of the drive.
+- recycle_bin_empty | 16 px | light pass | dark pass | Pale tapered bin has a clean interior under the dark oval rim.
+- recycle_bin_full | 16 px | light pass | dark pass | White scraps break up the interior of the same taper on both grounds.
+- registry_editor | 16 px | light pass | dark pass | Stepped teal blocks keep a projecting cube and light upper faces.
+- resource_monitor | 16 px | light pass | dark pass | Cyan and green traces cross on the dark display above its foot.
+- security | 16 px | light pass | dark pass | White tick in a green circle overlaps the shield edge without hiding the blue field.
+- services | 16 px | light pass | dark pass | Small grey cog clears the coloured list markers at left.
+- settings | 16 px | light pass | dark pass | Individual steel teeth surround an unbroken blue hub, darker at the foot.
+- settings_accessibility | 16 px | light pass | dark pass | White figure keeps its head separate and legs splayed inside the blue disc.
+- settings_accounts | 16 px | light pass | dark pass | Blue head sits above rounded shoulders with a clear gap.
+- settings_apps | 16 px | light pass | dark pass | Coloured markers and aligned blue rows fit below the title bar.
+- settings_devices | 16 px | light pass | dark pass | Blue ear pads and pale mouse share the width without merging.
+- settings_gaming | 16 px | light pass | dark pass | Cross and coloured buttons remain on opposite ends of the dark pad.
+- settings_network | 16 px | light pass | dark pass | Blue arcs leave a gap above the Wi-Fi dot.
+- settings_personalization | 16 px | light pass | dark pass | Diagonal gold brush clears the stand of the pink and blue screen.
+- settings_privacy_security | 16 px | light pass | dark pass | White check stays within the shield, distinct from the green security badge.
+- settings_system | 16 px | light pass | dark pass | Blue hill fills the framed display over a centred stand.
+- settings_time_language | 16 px | light pass | dark pass | Purple A tile sits at the clock edge without covering the hands.
+- settings_update | 16 px | light pass | dark pass | Two curved arrows leave an open centre and separate tips.
+- snapshot_manager | 16 px | light pass | dark pass | Stacked diamonds stay separate above the drive slot.
+- start | 16 px | light pass | dark pass | Interlocking blue bands preserve the square opening on both backgrounds.
+- store | 16 px | light pass | dark pass | Blue bag retains an open handle and centred pale mark.
+- system_information | 16 px | light pass | dark pass | Blue information circle meets the screen corner while the stand stays clear.
+- task_manager | 16 px | light pass | dark pass | Green zigzag sits below a green header on the light chart.
+- task_scheduler | 16 px | light pass | dark pass | Clock hands remain distinct from the rows on the schedule.
+- terminal | 16 px | light pass | dark pass | Cyan chevron and short baseline stay apart against the dark window.
+- text_file | 16 px | light pass | dark pass | Grey text rules retain the shorter last line inside the pale page.
+- user_avatar_default | 16 px | light pass | dark pass | Blue bust remains framed by the circular light field.
+- user_folder | 16 px | light pass | dark pass | Blue head and shoulders sit below the paper stripe on gold.
+- voice_access | 16 px | light pass | dark pass | White microphone has a visible cradle and foot inside the blue disc.
+- widgets | 16 px | light pass | dark pass | Tall blue panel and two shorter coloured tiles retain their gutters.
+- windows_tools | 16 px | light pass | dark pass | Diagonal wrench retains its open jaw on gold with the large companion cog omitted.
