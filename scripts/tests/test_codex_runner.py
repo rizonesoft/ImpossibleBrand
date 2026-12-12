@@ -16,7 +16,9 @@ FAKE_TMUX = textwrap.dedent('''\
     #!/bin/sh
     echo "$*" >> "$FAKE_TMUX_LOG"
     case "$FAKE_TMUX:$3" in
-      alive:has-session|alive:kill-session|killfail:has-session) exit 0 ;;
+      alive:has-session|alive:kill-session|killfail:has-session|foreign:has-session) exit 0 ;;
+      alive:show-environment|killfail:show-environment) echo "CODEX_RUNNER_WORKTREE=$CODEX_RUNNER_WORKTREE"; exit 0 ;;
+      foreign:show-environment) echo "-CODEX_RUNNER_WORKTREE"; exit 1 ;;
       dead:has-session) echo "can't find session: x" >&2; exit 1 ;;
       noserver:has-session) echo "no server running on /tmp/tmux-1000/default" >&2; exit 1 ;;
       refused:has-session) echo "error connecting to /tmp/tmux-1000/default (Permission denied)" >&2; exit 1 ;;
@@ -58,7 +60,18 @@ class SessionControl(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("the Codex runner stopped", out)
         self.assertEqual([c.split(" ", 2)[2] for c in self.calls()],
-                         ["has-session -t =impossible-brand-codex", "kill-session -t =impossible-brand-codex"])
+                         ["has-session -t =impossible-brand-codex",
+                          "show-environment -t =impossible-brand-codex CODEX_RUNNER_WORKTREE",
+                          "kill-session -t =impossible-brand-codex"])
+
+    def test_a_session_of_the_same_name_that_is_not_the_runners_is_left_alone(self):
+        for action in ("stop", "status", "start", "attach"):
+            with self.subTest(action=action):
+                code, out, err = self.run_runner("foreign", action)
+                self.assertEqual(code, 1, (out, err))
+                self.assertNotIn("kill-session", self.log.read_text())
+        code, out, err = self.run_runner("foreign", "stop")
+        self.assertIn("is not this runner's", err)
 
     def test_stop_of_a_dead_session_says_so(self):
         for state in ("dead", "noserver"):
@@ -179,6 +192,7 @@ class WorktreeOwnership(unittest.TestCase):
         gitdir = pathlib.Path(self.git("rev-parse", "--path-format=absolute", "--git-dir", cwd=tree).stdout.decode()
                               .strip())
         (gitdir / "codex-runner-row").write_text("D01 T01 §2\n")
+        self.log.unlink()
         (self.repo / "g").write_text("y\n")
         self.git("add", "g", cwd=self.repo)
         self.git("-c", "user.email=t@t", "-c", "user.name=t", "pull", "-q", "--no-rebase", "origin", "main", cwd=self.repo)
@@ -187,6 +201,7 @@ class WorktreeOwnership(unittest.TestCase):
         code, text = self.start(tree)
         self.assertEqual(code, 0, text)
         self.assertIn("row in progress: D01 T01 §2", text)
+        self.assertTrue(self.started(), "the restart must launch the runner to resume the row")
         self.assertEqual(self.git("rev-parse", "HEAD", cwd=tree).stdout, candidate)
 
     def test_another_session_cannot_share_the_worktree(self):

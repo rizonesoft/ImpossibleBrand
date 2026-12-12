@@ -329,3 +329,58 @@ LENS quality: findings
 LENS optimization: clean  
 HIGHEST: P1  
 OVERALL: needs-attention
+
+## Round 7: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:34:34Z
+- Candidate: 1f12488dd2ed5601cb3ba0d5f666a6511cd20db6
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 44
+- Digest: 25635893510e8a0d
+
+## adversarial
+
+Verdict `needs-attention`
+
+1. **P1** `scripts/codex-runner.sh:129` can kill an unrelated tmux session. **Path:** An operator has a live session named `impossible-brand-codex`, or sets `CODEX_RUNNER_SESSION` to the name of another project’s session, then runs `stop`. **Evidence:** `traced`. Line 33 checks only that the exact name exists. Line 129 kills it without checking the worktree, owner marker, or whether this launcher created the session. The same collision makes `start` skip the ownership check at line 119 and attach to the unrelated session at line 124.
+2. **P2** `scripts/codex-runner.sh:48` can leave a newly created worktree permanently refused by the launcher. **Path:** Interrupt the first `start` after `git worktree add` succeeds but before the owner marker is written, or exhaust disk space during the marker write. **Evidence:** `traced`. On retry, the directory exists, so line 46 skips initialization. Lines 63 to 65 refuse the missing or empty marker. Both `start` and `install` then require manual recovery.
+
+## integration
+
+Verdict `needs-attention`
+
+3. **P2** `.claude/skills/process-phase/SKILL.md:52` tells a losing claimant to leave the row without publishing a withdrawal. **Path:** Codex claims a row first, Claude announces a competing claim and steps aside, then Codex withdraws while the row is still open. **Evidence:** `traced`. Under the ownership rule at `docs/codex-runner-prompt.md:12`, Claude’s claim is now the earliest outstanding one. Claude has moved on, while the next writer sees the row as taken. The Codex brief specifies a withdrawal message for the loser, but the Claude procedure omits it.
+4. **P2** `docs/codex-runner-prompt.md:11` gives every Codex runner the same claimant identity. **Path:** Launch two sessions with distinct `CODEX_RUNNER_SESSION` and `CODEX_RUNNER_WORKTREE` values and have both select the same ready row. **Evidence:** `traced`. `scripts/codex-runner.sh:25` and line 26 support distinct worktrees and sessions. Both claims nevertheless say `taken by the Codex runner`. Within the same second they also have identical deduplication keys. Neither runner can identify the other as the winner from the prescribed log lookup, and both can build the row.
+
+## source-defect
+
+Verdict `needs-attention`
+
+5. **P2** `docs/codex-runner-prompt.md:24` leaves ignored files exposed during the other automatic Git transition. **Path:** Keep an ignored local file in the runner worktree, then have another writer push a commit that tracks that path before the runner integrates `main`. **Evidence:** `traced`. Line 13 uses `--no-overwrite-ignore` for checkout, but line 24 directs the runner to use `git merge` with its default `--overwrite-ignore` behavior. The merge can replace the local file without the confirmation required by `AGENTS.md:51`. The same issue applies to the merge-based pull at `docs/unattended-prompt.md:11`.
+
+## consistency
+
+Verdict `needs-attention`
+
+6. **P3** `scripts/review-dispatch.py:147` still documents `returned_one_pass` as requiring another model family. Reproduce by comparing its docstring with the predicate at line 151 and the Codex/Astra acceptance test at `scripts/tests/test_review_dispatch.py:494`. `scripts/review_pin.py:889` repeats the obsolete contract for recorded rounds.
+
+## quality
+
+Verdict `needs-attention`
+
+7. **P2** `scripts/tests/test_codex_runner.py:187` can pass when restart preserves the pushed candidate but never resumes the runner. **Path:** Make `start` return success before `new-session` whenever the current-row marker exists. **Evidence:** `traced`. Lines 187 to 190 assert exit status, the preservation message and the candidate SHA. All three still match. The fake tmux log already contains `started` from line 173, and the test never checks for a second launch. The neighboring unpushed-work test clears the log and checks that restart actually launches.
+
+## optimization
+
+Verdict `approve`
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P1  
+OVERALL: needs-attention

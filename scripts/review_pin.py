@@ -886,7 +886,8 @@ def declared_highest(review):
 
 
 def returned_review(entry):
-    """A recorded round that is a review: a reviewer of another model family than the writer ran and replied with the
+    """A recorded round that is a review: a reviewer of another model family than the writer (or GPT Astra, for
+    Codex: counts_as_review) ran and replied with the
     prompt's final `OVERALL: approve` or `OVERALL: needs-attention` line. An outage, a self-review (a reviewer of the
     writer's own family, or of no known family) and a reply without that line are recorded rounds, not reviews. The
     todo kit's stamp uses this same predicate, so the schedule and the receipt count the same rounds."""

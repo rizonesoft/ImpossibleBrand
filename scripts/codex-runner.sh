@@ -26,11 +26,16 @@ WT=${CODEX_RUNNER_WORKTREE:-$(cd "$ROOT/.." && pwd -P)/Brand-codex}
 SESSION=${CODEX_RUNNER_SESSION:-impossible-brand-codex}
 NAME="Impossible Brand Codex runner"
 T() { tmux -S "/tmp/tmux-$(id -u)/default" "$@"; }
-# 0 the session is alive, 1 it is not, 2 tmux could not be asked (missing, or its socket refused). Targets are exact
-# (`=name`): tmux would otherwise match a sibling session whose name starts with this one.
+# 0 the session is alive, 1 it is not, 2 tmux could not be asked (missing, or its socket refused) or a session of
+# that name is not this runner's (it carries no CODEX_RUNNER_WORKTREE of this worktree). Targets are exact (`=name`):
+# tmux would otherwise match a sibling session whose name starts with this one.
 session() {
   local err
-  err=$(T has-session -t "=$SESSION" 2>&1 >/dev/null) && return 0
+  if err=$(T has-session -t "=$SESSION" 2>&1 >/dev/null); then
+    [ "$(T show-environment -t "=$SESSION" CODEX_RUNNER_WORKTREE 2>/dev/null)" = "CODEX_RUNNER_WORKTREE=$WT" ] \
+      && return 0
+    echo "a tmux session named $SESSION is not this runner's (worktree $WT), left alone" >&2; return 2
+  fi
   case $err in
     *"can't find session"* | *"no server running"* | *"error connecting to"*"No such file or directory"*) return 1 ;;
   esac
@@ -44,8 +49,14 @@ session() {
 worktree() {
   git -C "$ROOT" fetch -q origin main || { echo "could not fetch origin/main" >&2; return 1; }
   if [ ! -e "$WT" ]; then
-    git -C "$ROOT" worktree add -q --detach "$WT" origin/main || return 1
-    echo "$SESSION" > "$(git -C "$WT" rev-parse --path-format=absolute --git-dir)/codex-runner-owner" || return 1
+    # Made under a temporary name and moved into place only once marked, so an interrupted start leaves no unmarked
+    # worktree at $WT for the next start to refuse.
+    local part="$WT.partial-$$"
+    git -C "$ROOT" worktree add -q --detach "$part" origin/main || return 1
+    if ! { echo "$SESSION" > "$(git -C "$part" rev-parse --path-format=absolute --git-dir)/codex-runner-owner" \
+           && git -C "$ROOT" worktree move "$part" "$WT"; }; then
+      git -C "$ROOT" worktree remove --force "$part"; return 1
+    fi
     return 0
   fi
   local common top
@@ -118,11 +129,16 @@ case "${1:-}" in
     if [ "$alive" = 1 ]; then
       worktree || exit 1
       [ -f "$WT/$BRIEF" ] || { echo "no brief in the worktree: $WT/$BRIEF" >&2; exit 2; }
-      T new-session -d -s "$SESSION" -x 200 -y 50 -c "$WT" -e RUN_ENGINE=codex \
+      T new-session -d -s "$SESSION" -x 200 -y 50 -c "$WT" -e RUN_ENGINE=codex -e "CODEX_RUNNER_WORKTREE=$WT" \
+        -e "CODEX_RUNNER_SESSION=$SESSION" \
         "codex 'Read $BRIEF and work as it says.'" || exit 1
     fi
     T attach -t "=$SESSION" ;;
-  attach) T attach -t "=$SESSION" ;;
+  attach)
+    session; alive=$?
+    [ "$alive" = 1 ] && { echo "the Codex runner is not running ($SESSION)" >&2; exit 1; }
+    [ "$alive" = 0 ] || exit 1
+    T attach -t "=$SESSION" ;;
   stop)
     session; alive=$?
     if [ "$alive" = 1 ]; then echo "the Codex runner is not running ($SESSION)"
