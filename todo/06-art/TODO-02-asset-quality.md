@@ -131,6 +131,8 @@ Inspect every main, 16 and 24 px drawing and all nine shipped sizes. For this fa
 
 ## 4. System icons at 16 px
 
+> **Started:** 2026-12-12T20:42:15Z
+
 Inspect every .16.svg and its 16 px PNG. For this family, check one-pixel strokes, small counters, badge spacing and live area. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -147,7 +149,10 @@ Inspect every .16.svg and its 16 px PNG. For this family, check one-pixel stroke
 - [ ] Time the family render and check in `docs/quality/system-16.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify system icons at 16 px`
 
-**Test checkpoint:** `python3 tools/check_icons.py && test -s docs/quality/system-16.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** Use Brand a6886dc1279a88fce63095d95f13eb90d914f079 and the approved 88 names in `design/system-icons.json`. Step 1 extends `tools/icon_quality.py` and `tests/test_icon_quality.py` to system-16 at 16 px. Verify each selected SVG and each shipped PNG fingerprint and compare fresh RGBA pixels. At 20 px use the 24 px drawing for display only. Step 2 records every icon and size on both #202020 and #F3F3F3, including one explicit observation per view in `docs/quality/system-16.md`, bound to the recomputed size, pixel and measurement CSV. Reject stale pixels, absent assets, observations or altered measurements in tests. Preserve every other family. Identify repair ownership against the OS origin/main tree. For a shared OS-owned drawing request authoritative regeneration through Heliograph and record the phase 4 transfer. Keep before and after evidence and a failing regression for Brand repairs. Record timings, inspected sizes and byte-stable replay from a named candidate archive.
+
+**Test checkpoint:** `python3 tools/check_icons.py && python3 tools/icon_quality.py system-16 --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0 from a Git archive of the candidate. Reopen the native inspection sheets and compare any corrections at actual size.
+
 
 ## 5. System icons at 24 px
 
