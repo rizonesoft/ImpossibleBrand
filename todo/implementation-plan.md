@@ -23,7 +23,7 @@ Sections: 22 | Checklist items: 112
 | [ ]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
 | [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
 | [x]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
-| [ ]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
+| [x]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
 | [ ]    | D06 T02 §3  | Application icons                                    | none        | 4     |
 | [ ]    | D06 T02 §4  | System icons at 16 px                                | none        | 4     |
 | [ ]    | D06 T02 §5  | System icons at 24 px                                | none        | 4     |
@@ -113,6 +113,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 3/65 verified sections, 12 ready to run now.
+Progress: 4/65 verified sections, 11 ready to run now.
 
-Checklist: 38/386 items completed (includes Commit items).
+Checklist: 39/386 items completed (includes Commit items).
