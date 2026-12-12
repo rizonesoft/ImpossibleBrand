@@ -3,6 +3,6 @@
 <path d="M10.0 2.0H32.0L40.0 10.0V44.0a2.0 2.0 0 0 1-2.0 2.0H10.0a2.0 2.0 0 0 1-2.0-2.0V4.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#file_disk_image-24-g1)"/>
 <path d="M11.0 3.0H31.6L39.0 10.4V43.0a2.0 2.0 0 0 1-2.0 2.0H11.0a2.0 2.0 0 0 1-2.0-2.0V5.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.0" stroke-linejoin="round"/>
 <path d="M32.0 2.0V10.0H40.0Z" fill="#C3CEDA"/>
-<path d="M13 29a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z M21.3 29a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0Z" fill="url(#file_disk_image-24-g2)" fill-rule="evenodd" stroke="#8293A7" stroke-width="1"/>
+<path d="M13 29a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z M20 29a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" fill="url(#file_disk_image-24-g2)" fill-rule="evenodd" stroke="#8293A7" stroke-width="2"/>
 <path d="M15 26Q16 21 20 20L22 24Q20 24 19 27Z" fill="#DBF3FF"/>
 </svg>
