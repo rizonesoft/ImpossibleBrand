@@ -204,8 +204,9 @@ def check_route(writer, chain, reviewers):
     if chain[0] not in reviewers:
         raise Refused(f"route {writer!r} must list a defined reviewer")
     if not counts_as_review(writer, reviewers[chain[0]]["cli"], reviewers[chain[0]]["model"]):
+        exception = f" (or for {writer!r}, GPT Astra)" if writer in OWN_FAMILY_REVIEW else ""
         raise Refused(f"route {writer!r} names {chain[0]}, of the writer's own family; "
-                      f"a review comes from a different family")
+                      f"a review comes from a different family{exception}")
 
 
 def load_pin(path=PIN, data=None):

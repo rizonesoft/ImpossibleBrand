@@ -85,8 +85,12 @@ class SessionControl(unittest.TestCase):
                 self.assertIn("could not ask tmux", err)
 
     def test_status_reports_alive_and_dead(self):
-        self.assertIn("session: alive (impossible-brand-codex)", self.run_runner("alive", "status")[1])
-        self.assertIn("session: dead (impossible-brand-codex)", self.run_runner("dead", "status")[1])
+        for state, line in (("alive", "session: alive (impossible-brand-codex)"),
+                            ("dead", "session: dead (impossible-brand-codex)")):
+            with self.subTest(state=state):
+                code, out, err = self.run_runner(state, "status")
+                self.assertEqual(code, 0, err)
+                self.assertIn(line, out)
         code, out, _ = self.run_runner("refused", "status")
         self.assertEqual(code, 1)
         self.assertNotIn("session:", out)

@@ -105,3 +105,59 @@ LENS quality: findings
 LENS optimization: clean
 HIGHEST: P1
 OVERALL: needs-attention
+
+## Round 3: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:24:18Z
+- Candidate: 783143782b836d1eab98020d7e20e6c9ac8f3014
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 45
+- Digest: 60891bcc9b5235bf
+
+## adversarial
+
+Verdict `needs-attention`
+
+1. **P1** `docs/codex-runner-prompt.md:17` parks only committed work. **Path:** Row A fails a gate before its implementation is committed, and the runner moves on to row B. **Evidence:** traced. The prescribed `git branch ... HEAD` records only the current commit. With `HEAD` already at `origin/main`, the following `git checkout --detach origin/main` succeeds and leaves A’s staged, unstaged, and untracked files in place. B’s next commit can therefore include A’s staged changes even if the runner stages only B’s paths. The parked branch also lacks the changes needed to resume A.
+2. **P2** `scripts/codex-runner.sh:51` accepts another writer’s linked worktree. **Path:** An operator sets `CODEX_RUNNER_WORKTREE` to an existing sibling worktree on a development branch. **Evidence:** traced. The check accepts any top-level linked checkout sharing this repository’s Git directory. If its clean branch points at `origin/main`, line 59 detaches it. If it has local commits, line 55 preserves the branch attachment and line 106 starts the Codex writer on that branch. Both outcomes violate the runner’s dedicated, detached-worktree boundary.
+
+## integration
+
+Verdict `needs-attention`
+
+3. **P1** `docs/codex-runner-prompt.md:22` gives an executable merge-and-push command that skips the gate rerun required on the very next line. **Path:** Claude advances `main` while Codex is preparing its completion candidate. **Evidence:** traced. Following line 22 literally runs `git push origin HEAD:main` immediately after a successful merge. A conflict-free merge can combine incompatible changes, and the resulting commit is already on `main` before line 23’s gate rerun can catch them.
+4. **P1** `.claude/skills/process-phase/SKILL.md:52` coordinates row selection with Claude but leaves Claude’s push procedure incompatible with the new runner. **Path:** Codex pushes while the unattended Claude writer has locally reviewed commits awaiting its first push. **Evidence:** traced. `docs/unattended-prompt.md:11` directs Claude to run `git pull --rebase origin main` before every push. On diverged histories this rewrites Claude’s local candidates. The review record still names the old SHAs, and `scripts/lib/todo_graph.py:1085` requires successive reviewed candidates to share ancestry. Distinct row claims do not prevent this failure.
+5. **P2** `docs/codex-runner-prompt.md:9` uses a repeatable notification as a fresh ownership claim. **Path:** Codex yields a contested row as instructed at line 10, then retries that row after the earlier writer leaves it open. **Evidence:** traced. Both attempts use the identical `--key 'codex-runner <row>'`. Installed `helio help` states that sending the same key again sends nothing new. The retry therefore produces no fresh announcement for a competing writer to observe, and the earlier withdrawal remains the latest Codex message about ownership.
+
+## source-defect
+
+Verdict `needs-attention`
+
+6. **P2** `docs/codex-runner-prompt.md:23` incorrectly requires the last reviewed SHA to equal the stamped SHA for a capped section. **Path:** A section reaches the reconciliation cap with a final finding that needs a code fix. **Evidence:** traced. `.codex/skills/review-todo-section/SKILL.md:96` requires the writer to commit that fix after the last pass and stamp without another pass. `scripts/lib/todo_graph.py:1093` requires the fix commit to follow the reviewed commit, and line 1096 explicitly accepts that ancestry for `capped`. Following the brief’s unconditional equality rule leaves this section unable to finish.
+
+## consistency
+
+Verdict `needs-attention`
+
+7. **P3** `scripts/review_pin.py:207` still tells the operator that a rejected Codex route requires a different family. Reproduce by validating a Codex-to-Sol route, as `scripts/tests/test_review_dispatch.py:514` does. The diagnostic omits Astra, the installed and intended same-family correction.
+
+## quality
+
+Verdict `needs-attention`
+
+8. **P3** `scripts/tests/test_codex_runner.py:88` checks only stdout for the healthy `status` cases. Change `status` to print the expected alive or dead line and then exit `1`. Both assertions still pass, although callers now receive failure for a successful probe.
+
+## optimization
+
+Verdict `approve`
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P1  
+OVERALL: needs-attention

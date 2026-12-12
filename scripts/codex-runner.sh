@@ -51,6 +51,10 @@ worktree() {
   if [ "${common%/.git}" != "$ROOT" ] || [ "$top" != "$(cd "$WT" && pwd -P)" ] || [ "$top" = "$ROOT" ]; then
     echo "not a worktree of $ROOT beside its main tree, left alone: $WT" >&2; return 1
   fi
+  if git -C "$WT" symbolic-ref -q HEAD >/dev/null; then
+    echo "a worktree on a branch is another writer's, left alone: $WT ($(git -C "$WT" symbolic-ref --short HEAD))" >&2
+    return 1
+  fi
   [ "${1:-}" = create ] && return 0
   if [ -n "$(git -C "$WT" status --porcelain)" ] || [ -n "$(git -C "$WT" rev-list -1 HEAD --not origin/main)" ]; then
     echo "the Codex runner's worktree has work in it; left as it is:"

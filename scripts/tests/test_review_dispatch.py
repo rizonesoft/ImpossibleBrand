@@ -510,8 +510,8 @@ class Dispatch(Harness):
         pin.write_text(astra + 'codex = ["sol"]\n', encoding="utf-8")
         with self.assertRaises(module.Refused) as refused:
             module.load_pin(pin)
-        self.assertEqual(str(refused.exception),
-                         "route 'codex' names sol, of the writer's own family; a review comes from a different family")
+        self.assertEqual(str(refused.exception), "route 'codex' names sol, of the writer's own family; a review comes "
+                                                 "from a different family (or for 'codex', GPT Astra)")
 
     def test_a_pin_that_cannot_be_read_is_refused_not_a_crash(self):
         pin = self.repo / ".conclave/reviewers.toml"
