@@ -10,17 +10,17 @@ The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge
 
 ## Corrections and replay
 
-The one-pixel stroke regression failed on four strokes before the repair and passed afterwards. Run `python3 -m pytest -q tests/test_icon_quality.py -k strokes`. Compare the same files under `icons/color/16/` with `git show a6886dc:icons/color/16/NAME.png` and `git show d5faafe:icons/color/16/NAME.png` redirected to scratch. For each revision composite over both grounds at native size. Reproduce each export with `rsvg-convert -w 16 -h 16 icons/src/NAME.16.svg`. Only these drawings and PNGs changed in the asset tree, with all fingerprints regenerated from disk.
+The one-pixel stroke regression failed on four strokes before the repair and passed afterwards. A second regression reads the 7 by 4 pixel letter area and requires two open Cs with a clear column between. It failed on the original SVG from a6886dc and passed on the repair. Run `python3 -m pytest -q tests/test_icon_quality.py -k strokes`. Compare the same files under `icons/color/16/` with `git show a6886dc:icons/color/16/NAME.png` and `git show d5faafe:icons/color/16/NAME.png` redirected to scratch. For each revision composite over both grounds at native size. Reproduce each export with `rsvg-convert -w 16 -h 16 icons/src/NAME.16.svg`. Only these drawings and PNGs changed in the asset tree, with all fingerprints regenerated from disk.
 
 - drive_optical.png had a weak outer curve on light and a dim hub edge on dark. Increasing the ring from 1.25 to 3 grid units yields a one-pixel rim. Increasing the hub radius from 3 to 4.5 leaves a two-pixel opening.
 - file_disk_image.png had the same 0.42 px rim against pale paper on both grounds. The same ring and hub correction keeps the hole open and separates the disc from the page.
 - live_captions.png had two 0.8 px arcs that read as dots. The 9 by 6 px badge now holds two three-pixel-wide Cs with one-pixel stems, an open right side and a one-pixel gap. The two text rules stay separate. The bar spans 16 px with no spill.
 
-The original inspection including sheets took 1.845 s. The corrected render including sheets took 1.770 s. The archive replay and check times are in the section review record. Without `--check`, a repeat measures again and leaves an identical CSV untouched.
+The original inspection including sheets took 1.845 s. The corrected render including sheets took 1.770 s. Archive `6123d6a3060211715b783918ba3e3238d19ab419` checked in 0.613 s and rendered again in 0.747 s. Both CSV hashes match the measurement above and `cmp` against the working copy returned 0. The section review record includes the output. Without `--check`, a repeat measures again and leaves an identical CSV untouched.
 
 ## Ownership
 
-At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` maps `resources/icons/src/NAME.svg` to `resources/icons/color/16/NAME.png`. The 26 shared basenames are computer, control_panel, dll_default, drive_removable, drive_system, exe_default, file_archive, file_default, file_explorer, file_image, folder_closed, folder_desktop, folder_documents, folder_downloads, folder_music, folder_open, folder_pictures, folder_videos, network, recycle_bin_empty, recycle_bin_full, settings, start, terminal, text_file and user_folder. Brand maps `icons/src/NAME.16.svg` to `icons/color/16/NAME.png`. None of the three repairs has an OS source there. Brand owns and supplies all three in the pack. No shared drawing required a repair or operator authority. OS integration belongs to D03 T01 §2 and is unverified here.
+At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` maps `resources/icons/src/NAME.svg` to `resources/icons/color/16/NAME.png`. The 26 shared basenames are computer, control_panel, dll_default, drive_removable, drive_system, exe_default, file_archive, file_default, file_explorer, file_image, folder_closed, folder_desktop, folder_documents, folder_downloads, folder_music, folder_open, folder_pictures, folder_videos, network, recycle_bin_empty, recycle_bin_full, settings, start, terminal, text_file and user_folder. Brand maps `icons/src/NAME.16.svg` to `icons/color/16/NAME.png`. None of the three repairs has an OS source there. Brand owns all three. The corrected PNGs are available in the Brand Git tree only. The schema 1 pack manifest lists cursors and wallpapers only. Icon pack delivery is pending. No shared drawing required a repair or operator authority. OS integration belongs to D03 T01 §2 and is unverified here.
 
 ## Native observations against the 48 px drawings
 
@@ -31,7 +31,7 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - control_panel | 16 px | light pass | dark pass | Three slider stops keep their stagger across the pale panel.
 - device_camera | 16 px | light pass | dark pass | Dark round lens separates from the webcam foot, with blue glass still visible.
 - device_generic | 16 px | light pass | dark pass | Upright blue stick leaves the pale USB plug clear at the top.
-- device_keyboard | 16 px | light pass | dark pass | Dark key dots reverse the large white keys but preserve separate rows in the grey frame.
+- device_keyboard | 16 px | light pass | dark pass | Design deviation for contrast. Dark keys reverse the white main keys, matching the 24 px drawing. At (3,6) the grey value of 108 differs from the adjacent deck at 213 by 105 levels. White would give only 42. The rows and space bar remain distinct.
 - device_manager | 16 px | light pass | dark pass | Blue chip core and light pins mark the lower right of the monitor even on charcoal.
 - device_mouse | 16 px | light pass | dark pass | Thin cable curves above the pale mouse and the blue wheel stays central.
 - device_printer | 16 px | light pass | dark pass | Paper projects above and below the case with a blue printed line.
