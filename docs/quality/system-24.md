@@ -84,7 +84,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 - drive_system | 24 px | light pass | Blue square holds open centre | dark pass | Ribbon sits above dark slot | light clear separate visible matches normal offset inside | dark clear separate visible matches normal offset inside
 - event_viewer | 20 px | light pass | Warning triangle clears dots | dark pass | Yellow base anchors list | light soft-readable separate visible matches normal offset edge-contained | dark soft-readable separate visible matches normal offset edge-contained
 - event_viewer | 24 px | light pass | Exclamation stem visible | dark pass | Orange warning clear of blue bullets | light clear separate visible matches normal offset edge-contained | dark clear separate visible matches normal offset edge-contained
-- exe_default | 20 px | light pass | Blue left pane stays square | dark pass | White panel divided into rows | light soft-readable separate visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
+- exe_default | 20 px | light pass | Blue left pane twice as tall as wide | dark pass | White panel divided into rows | light soft-readable separate visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
 - exe_default | 24 px | light pass | Title stripe clears blue pane | dark pass | Grey lines separate on white | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
 - file_archive | 20 px | light pass | Zipper contrasts with gold | dark pass | Small pull marks foot | light soft-readable separate visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
 - file_archive | 24 px | light pass | Alternating teeth stay aligned | dark pass | Pull opening shows yellow | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
@@ -112,7 +112,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 - file_package | 24 px | light pass | Arrow centred over seam | dark pass | Tan parcel stands off page | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
 - file_pdf | 20 px | light pass | Red sash retains white letter shapes | dark pass | White strokes legible in red | light soft-readable separate visible matches normal offset edge-contained | dark soft-readable separate visible matches normal offset edge-contained
 - file_pdf | 24 px | light pass | Letter openings survive | dark pass | Band clear of paper fold | light clear separate visible matches normal offset inside | dark clear separate visible matches normal offset inside
-- file_recovery | 20 px | light pass | Green arrow overlaps bin foot | dark pass | Pale mouth clear | light soft-readable separate subtle-visible matches normal offset edge-contained | dark soft-readable separate visible matches normal offset edge-contained
+- file_recovery | 20 px | light pass | Green badge with white arrow overlaps bin foot | dark pass | Pale mouth clear | light soft-readable separate subtle-visible matches normal offset edge-contained | dark soft-readable separate visible matches normal offset edge-contained
 - file_recovery | 24 px | light pass | Round badge has white arrow | dark pass | Rim and lower edge distinct | light clear separate subtle-visible matches normal offset inside | dark clear separate visible matches normal offset inside
 - file_video | 20 px | light pass | White wedge in blue | dark pass | Blue inset below page fold | light soft-readable separate visible matches normal centred edge-contained | dark soft-readable separate visible matches normal centred edge-contained
 - file_video | 24 px | light pass | Point faces right with clear space | dark pass | Wedge separates from white frame | light clear separate visible matches normal centred inside | dark clear separate visible matches normal centred inside
@@ -124,7 +124,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 - folder_documents | 24 px | light pass | White rules fit inside sheet | dark pass | Blue page stays clear of gold edge | light clear separate visible matches bold centred inside | dark clear separate visible matches bold centred inside
 - folder_downloads | 20 px | light pass | Arrow shoulders visible | dark pass | Blue shaft clear on gold | light soft-readable separate visible matches bold centred edge-contained | dark soft-readable separate visible matches bold centred edge-contained
 - folder_downloads | 24 px | light pass | Arrow points to horizontal line | dark pass | Shaft stays centred above foot | light clear separate visible matches bold centred inside | dark clear separate visible matches bold centred inside
-- folder_libraries | 20 px | light pass | Blue and purple spines spaced | dark pass | Orange volume leans right | light soft-readable separate visible matches bold centred edge-contained | dark soft-readable separate visible matches bold centred edge-contained
+- folder_libraries | 20 px | light pass | Blue and purple spines spaced | dark pass | Orange spine tilts left at the top | light soft-readable separate visible matches bold centred edge-contained | dark soft-readable separate visible matches bold centred edge-contained
 - folder_libraries | 24 px | light pass | Tall books bounded by gold | dark pass | Separate spine tops visible | light clear separate visible matches bold centred inside | dark clear separate visible matches bold centred inside
 - folder_music | 20 px | light pass | Single note has blue foot | dark pass | Flag projects right | light soft-readable separate visible matches bold centred edge-contained | dark soft-readable separate visible matches bold centred edge-contained
 - folder_music | 24 px | light pass | Note head stays above base | dark pass | Blue curve distinct on yellow | light clear separate visible matches bold centred inside | dark clear separate visible matches bold centred inside
@@ -303,7 +303,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 <!-- inspected event_viewer 20 dark f13c1c081b4e3e1fa11ef20bc1933fde04480dc81a23d9585bcdd98373b96ff4 -->
 <!-- inspected event_viewer 24 light 392c3e938d75c5a94d610f594c88971a258c04816c576f034fce8d3fbf7158e1 -->
 <!-- inspected event_viewer 24 dark a7ca5b29313e3cd4340248ee7464d2ce713fc06e132f67c74dd1ed0060f7036e -->
-<!-- inspected exe_default 20 light 82f988d39db99a8013b5b2782edebc7cb12e12e3f1b5c3b9883a4c408fdad562 -->
+<!-- inspected exe_default 20 light 56714602308d710f93b6af4a0341761cc56436b2f8b9ee1e145aa8bb144f771d -->
 <!-- inspected exe_default 20 dark a34ff7d4080840453f212983fa9de5107bcf84736669a04cbd06f46ac104d763 -->
 <!-- inspected exe_default 24 light f6ab48e5b390dcf225b115d29d99e37dde6b629380e651495d459b6c7754a2d9 -->
 <!-- inspected exe_default 24 dark e7431df1d9f9c62d26254cf9ed514cae5897571f4c6efb0c512764f4d3b45b64 -->
@@ -359,7 +359,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 <!-- inspected file_pdf 20 dark e3fb4363053e8b3738a53c3304e4c5ad5e20a6a1ec782f1c9bbbd961b9f52f68 -->
 <!-- inspected file_pdf 24 light aa8038eb6755fadfcf2ec4d4c8c1eca4e540bf7d9726d6ffe4d6eb5d513a68ab -->
 <!-- inspected file_pdf 24 dark 5c464314ee410c28176e0c5b2c1c769c6e3f9f9fe37a5191f7565eba3548a74b -->
-<!-- inspected file_recovery 20 light 2b475302c142919d72168d284b201799521702d629aa59cce7182861100c7f9b -->
+<!-- inspected file_recovery 20 light bef57b74b94dc93d7adecdcd4f34226838338f419d896f75cb732fb60687320a -->
 <!-- inspected file_recovery 20 dark bfc48b13ce25e90c1db7b6323d4e86fd7a9afc73c3b58ad76a10ef44a584a939 -->
 <!-- inspected file_recovery 24 light a44f7e5975d78d4795e099e21eb83feeabce93198927816d943f1c732a7d9965 -->
 <!-- inspected file_recovery 24 dark bba423628d969a928c6967d365d92f800c621e018fecc15e75694e7aa2980f45 -->
@@ -384,7 +384,7 @@ The independent [field notes](system-24-inspections.csv) are the record of the n
 <!-- inspected folder_downloads 24 light 0076d758163029501afee32b3daf8836647083eed3472ef2b5a7160d13e1fe4c -->
 <!-- inspected folder_downloads 24 dark 2d2a2f8f4e979a5712d7092a19bd47ed40ec1ee6c47a7daad29aebed514524a5 -->
 <!-- inspected folder_libraries 20 light c4f5a419ea4e86af0d68e5ec8262a8ac1b538bedcf247df113db4ba55bafaf20 -->
-<!-- inspected folder_libraries 20 dark 2f1d2351149280aec35a30a3ebc4f38fcdbaadc8c316d2e6a98b719a8a488c7d -->
+<!-- inspected folder_libraries 20 dark 7b8cff72ca44f89585f762c9ec479d8a1bef6928649f7907413149c068fe7b1f -->
 <!-- inspected folder_libraries 24 light ba7b0f92aa746f13d69491aa887f01b196ec2d76ece0a2d4412d542f9c24aab7 -->
 <!-- inspected folder_libraries 24 dark 81555c7c9700e0df53488baa39864382e85ef905b1e1a0eaeadb1875c4b34289 -->
 <!-- inspected folder_music 20 light 3bca4f8e4b993c34aebbd61538a128535cffa09b6650ed92118f433ddfd06def -->

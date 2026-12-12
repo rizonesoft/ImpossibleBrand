@@ -83,7 +83,7 @@ measurement,name,size,ground,result,note,owner,disposition,edges,spacing,contras
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,event_viewer,20,dark,pass,Yellow base anchors list,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,event_viewer,24,light,pass,Exclamation stem visible,,,clear,separate,visible,matches,normal,offset,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,event_viewer,24,dark,pass,Orange warning clear of blue bullets,,,clear,separate,visible,matches,normal,offset,edge-contained
-181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,exe_default,20,light,pass,Blue left pane stays square,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,exe_default,20,light,pass,Blue left pane twice as tall as wide,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,exe_default,20,dark,pass,White panel divided into rows,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,exe_default,24,light,pass,Title stripe clears blue pane,,,clear,separate,visible,matches,normal,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,exe_default,24,dark,pass,Grey lines separate on white,,,clear,separate,visible,matches,normal,centred,inside
@@ -139,7 +139,7 @@ measurement,name,size,ground,result,note,owner,disposition,edges,spacing,contras
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_pdf,20,dark,pass,White strokes legible in red,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_pdf,24,light,pass,Letter openings survive,,,clear,separate,visible,matches,normal,offset,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_pdf,24,dark,pass,Band clear of paper fold,,,clear,separate,visible,matches,normal,offset,inside
-181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_recovery,20,light,pass,Green arrow overlaps bin foot,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
+181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_recovery,20,light,pass,Green badge with white arrow overlaps bin foot,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_recovery,20,dark,pass,Pale mouth clear,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_recovery,24,light,pass,Round badge has white arrow,,,clear,separate,subtle-visible,matches,normal,offset,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,file_recovery,24,dark,pass,Rim and lower edge distinct,,,clear,separate,visible,matches,normal,offset,inside
@@ -164,7 +164,7 @@ measurement,name,size,ground,result,note,owner,disposition,edges,spacing,contras
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_downloads,24,light,pass,Arrow points to horizontal line,,,clear,separate,visible,matches,bold,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_downloads,24,dark,pass,Shaft stays centred above foot,,,clear,separate,visible,matches,bold,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_libraries,20,light,pass,Blue and purple spines spaced,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_libraries,20,dark,pass,Orange volume leans right,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_libraries,20,dark,pass,Orange spine tilts left at the top,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_libraries,24,light,pass,Tall books bounded by gold,,,clear,separate,visible,matches,bold,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_libraries,24,dark,pass,Separate spine tops visible,,,clear,separate,visible,matches,bold,centred,inside
 181c19f97fea1a101d1cee9268019a87bdfb60e206523afcbd2d1847b0c7d993,folder_music,20,light,pass,Single note has blue foot,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
