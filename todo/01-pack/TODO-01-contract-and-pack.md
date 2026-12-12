@@ -41,6 +41,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 7 | §7 | Check wired into commits and runs | §6 | [ ] |
 | 8 | §8 | First contract pull | §2 | [ ] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [ ] |
+| 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [ ] |
 
 ## 1. OS locator and Need probes
 
@@ -176,7 +177,7 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 - [ ] Create `icons/status.json` mapping each icon to `draft`, `generated` or `hand-authored` and its `requested_by` list. Done when: every file in `icons/src/` has an entry and no entry lacks a file. Cheaper substitute: deriving status from file names.
 - [ ] List every asset in `pack/manifest.json`: icons, cursors, identity files and wallpapers, each with `name`, `kind`, `status`, `source`, `sizes`, `sha256` and `requested_by`, sorted by kind and name. Done when: the manifest of the seed lists 26 icons, 59 cursors, every identity file and 3 wallpapers. Cheaper substitute: icons only.
-- [ ] Write the manifest's `defaults` map from `defaults.json` at the repository root: `{"wallpaper": "silk", "cursor_theme": "linux"}` until D05 T01 §8 and D06 T01 §3 change them, each value checked against an existing wallpaper pair and cursor theme. Done when: a default naming no pair or theme fails `check` naming it. Cheaper substitute: defaults hardcoded in consumers.
+- [ ] Write the manifest's `defaults` map from `defaults.json` at the repository root: `{"wallpaper": "silk", "cursor_theme": "windows-11"}` as shipped by §10, each value checked against an existing wallpaper pair and cursor theme. Done when: a default naming no pair or theme fails `check` naming it. Cheaper substitute: defaults hardcoded in consumers.
 - [ ] Record the pulled contract commit from `contract/source.json` in the manifest's `contract` field. Done when: changing `contract/source.json` makes `check` fail. Cheaper substitute: leaving it null.
 - [ ] Write the manifest with sorted keys and a trailing newline. Done when: two builds are byte-identical. Cheaper substitute: insertion order.
 - [ ] Write `tests/test_pack.py`. Done when: `python3 -m pytest tests/test_pack.py -q` passes and fails when one source byte changes without a rebuild.
@@ -264,6 +265,31 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 - [ ] Commit: `tests: the replacement regression holds whatever the caller exports`
 
 **Test checkpoint:** `GIT_NO_REPLACE_OBJECTS=1 python3 -m pytest tests/test_contract.py -q -k replacement` exits 0, and so does the same command without the variable.
+
+## 10. OS pack defaults, cursor themes and release notices
+
+> **Started:** 2026-12-12T18:50:04Z
+
+Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. Ship the OS import first from the approved drawings. This advances the defaults and Xcursor parts of §5 and the cursor roadmap. The full asset inventory and pulled contract metadata remain in §5. No drawings change.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Render the two approved sets with `tools/xcursor.py`. Done when: each name has a multi-size Xcursor including all animation frames.
+2. Publish `pack/manifest.json` with `tools/pack.py`. Done when: the OS can resolve both defaults and enumerate every theme and wallpaper pair.
+3. Document and test `tools/release.py`. Done when: a pushed tag can be announced once and retried after a failed delivery.
+
+- [ ] Encode `cursors/names.json` aliases as full files under each drawn theme's `xcursor/` using the approved SVGs, scaled hotspots and frame delays. Done when: independent decoding verifies all names at 24, 32, 48, 64 and 96 with premultiplied ARGB. Cheaper substitute: static busy cursors.
+- [ ] Set `defaults.json` to Silk and windows-11 and generate schema 1 in `tools/pack.py` from the wallpaper catalogue and discovered themes, retaining Adwaita. Done when: build and check reject missing pair members, incomplete sets, stale renders and unknown defaults by name. Cheaper substitute: hardcode defaults in the OS.
+- [ ] Write validated outputs atomically per file with readback in `tools/pack.py`. Done when: two builds agree and rerunning repairs interrupted output. Cheaper substitute: partial writes to live files.
+- [ ] Document the release command in `README.md` and implement `tools/release.py` using a pushed tag on main and a stable Heliograph key. Done when: every release tells impossible/main its tag, commit and changes only after remote verification, with safe retry and rollback by pinning the previous release. Cheaper substitute: manual notice.
+- [ ] Test the pack and release path in `tests/test_os_pack.py` with a local remote and recording messenger. Done when: an unpushed tag never announces and missing assets fail the check.
+- [ ] Commit: `pack: ship Silk, Windows 11 and Mac for OS import`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_os_pack.py && python3 tools/pack.py check` exits 0 and a second build leaves the pack unchanged.
 
 ## Verification
 
