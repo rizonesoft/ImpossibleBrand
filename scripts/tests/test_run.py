@@ -579,8 +579,8 @@ class RunTest(unittest.TestCase):
         fake = Path(self._tmp.name) / "fake-scripts"
         fake.mkdir()
         (fake / "unattended-preflight.py").write_text(
-            "import time\nend = time.monotonic() + 20\n"
-            "while time.monotonic() < end: print('x' * 4000, flush=True)\n", encoding="utf-8")
+            # The slow sink needs over five seconds to drain these lines. Bound the fake even if the sink breaks.
+            "for _ in range(1024): print('x' * 4000, flush=True)\n", encoding="utf-8")
         out = unittest.mock.Mock()
         out.flush.side_effect = lambda: time.sleep(0.005)  # slower than the writer, so the pipe is never empty
         started = time.monotonic()
