@@ -283,11 +283,22 @@ Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. 
 3. Document and test `tools/release.py`. Done when: a pushed tag can be announced once and retried after a failed delivery.
 
 - [ ] Encode `cursors/names.json` aliases as full files under each drawn theme's `xcursor/` using the approved SVGs, scaled hotspots and frame delays. Done when: independent decoding verifies all names at 24, 32, 48, 64 and 96 with premultiplied ARGB. Cheaper substitute: static busy cursors.
-- [ ] Set `defaults.json` to Silk and windows-11 and generate schema 1 in `tools/pack.py` from the wallpaper catalogue and discovered themes, retaining Adwaita. Done when: build and check reject missing pair members, incomplete sets, stale renders and unknown defaults by name. Cheaper substitute: hardcode defaults in the OS.
+- [ ] Set `defaults.json` to Silk and windows-11 and generate schema 1 in `tools/pack.py` from the wallpaper catalogue and discovered themes, retaining Adwaita. Done when: build rejects missing pair members and incomplete sources, check also rejects stale renders and unknown defaults by name. Cheaper substitute: hardcode defaults in the OS.
 - [ ] Write validated outputs atomically per file with readback in `tools/pack.py`. Done when: two builds agree and rerunning repairs interrupted output. Cheaper substitute: partial writes to live files.
 - [ ] Document the release command in `README.md` and implement `tools/release.py` using a pushed tag on main and a stable Heliograph key. Done when: every release tells impossible/main its tag, commit and changes only after remote verification, with safe retry and rollback by pinning the previous release. Cheaper substitute: manual notice.
 - [ ] Test the pack and release path in `tests/test_os_pack.py` with a local remote and recording messenger. Done when: an unpushed tag never announces and missing assets fail the check.
 - [ ] Commit: `pack: ship Silk, Windows 11 and Mac for OS import`
+
+**Corrected 2026-12-12:** The first checkpoint omitted archive, loader, recovery and delivery evidence. The following requirements apply to the steps above.
+
+1. Test a Git archive independently. Schema 1 carries `defaults`, `wallpapers` (name, light, dark), `themes` (name, folder, licence, status) and `assets` (name, kind, source, status, sha256). Paths are repository relative. §5 extends assets and adds contract metadata. Verify the exact defaults, all five pairs, all themes and discovery of a fourth fixture theme.
+2. Require windows-11, mac and linux. Linux reads the original loose names in `cursors/` with `cursors/COPYING`. Test loss of a theme and licence.
+3. Compare decoded frames with mapped SVG pixels, half-up scaled hotspots, frame order, unequal fixture delays and byte-identical aliases.
+4. Test the OS selection nearest 24 px within 524288 bytes, including an animated file with selected pixels beyond the limit.
+5. Verify the peeled local and remote tag match, remote main ancestry and archived pack at that commit. Test annotated tags, valid ancestors, mismatches, invalid packs and off-main tags.
+6. Release owners tag each approved pack update after its push and run the notice command. After stamping, verify the first remote tag, notice and landed reply with tag and defaults commit in Heliograph.
+7. Test exact notice content, failures before and after acceptance, fresh retries and a second release. Document previous pin recovery and first installation.
+8. Only `build` regenerates drawn files and the manifest. Test a changed source, read-only stale detection, interrupted replacement, fresh process recovery and valid and invalid default changes.
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_os_pack.py && python3 tools/pack.py check` exits 0 and a second build leaves the pack unchanged.
 
