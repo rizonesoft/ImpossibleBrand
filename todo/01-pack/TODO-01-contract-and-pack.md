@@ -42,7 +42,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 8 | §8 | First contract pull | §2 | [ ] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [ ] |
 | 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [x] |
-| 11 | §11 | Checkout-relative policy through symlinks | §1 | [ ] |
+| 11 | §11 | Checkout-relative policy through symlinks | §1 | [x] |
 
 ## 1. OS locator and Need probes
 
@@ -333,6 +333,9 @@ Keep the system configuration relative to the same checkout Git enters, includin
 **Corrected 2026-12-12 after plan review:** Store an absolute link/../checkout spelling literally in local.toml. Prove lexical normalization differs from filesystem traversal. Require an OS-specific failure, unchanged origin/main on denial and the new remote commit on allowance. Compare the checkout Git config and locator settings byte for byte after both outcomes.
 
 **Test checkpoint:** `python3 -m pytest tests/test_os_probe.py -q` passes including the fetch through a symlink.
+
+> **Verified:** 2026-12-12 | §11 | 0e821c89797884e4ca1b589a84e7973d634fb922
+> **Review:** `docs/reviews/d01-t01-s11.json`
 
 ## Verification
 
