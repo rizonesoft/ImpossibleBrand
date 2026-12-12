@@ -318,6 +318,8 @@ Inspect the logo, all OS PNG sizes, both wordmark sources and their exports. For
 
 ## 10. Boot shortcuts
 
+> **Started:** 2026-12-12T23:38:06Z
+
 Inspect each SVG and every embedded ICO size. For this family, check boot badges, alpha edges, clipping and source to frame alignment. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -334,7 +336,9 @@ Inspect each SVG and every embedded ICO size. For this family, check boot badges
 - [ ] Time the family render and check in `docs/quality/shortcuts.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify boot shortcuts`
 
-**Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/shortcuts.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-13:** Replace the nonempty-file check with tools/shortcut_quality.py and tests/test_shortcut_quality.py. At Brand 9007839 compare all six files with OS 35688c5f resources/brand/shortcuts. Verify the ICO directory and each 16, 24, 32, 48, 64 and 256 PNG against its native rsvg-convert render. Inspect every badge on two grounds. Test the shared ribbon seam first, keep the logo in sync with identity/logo.svg and leave badge geometry intact. Bind measurements and verdicts to docs/quality/shortcuts.json, inspect before and after views, test stale frames and idempotent regeneration. Record any OS handoff separately.
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 tools/shortcut_quality.py --check --render && python3 -m pytest -q tests/test_shortcut_quality.py && python3 scripts/todo-graph.py plan --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 11. Brand mark and promotional artwork
 
