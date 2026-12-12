@@ -161,3 +161,60 @@ LENS quality: findings
 LENS optimization: clean  
 HIGHEST: P1  
 OVERALL: needs-attention
+
+## Round 4: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:27:11Z
+- Candidate: 105b4b48d9ee09fc41f52c647f60035e8467164d
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 46
+- Digest: e2418189d049c389
+
+## adversarial
+
+Verdict `needs-attention`
+
+1. **P1** `docs/codex-runner-prompt.md:24` sends the runner to its next row with the rejected row’s commits still on `HEAD`. **Path:** A pre-push hook rejects row A. The runner reports the refusal and starts row B. If the hook accepts B’s tip, pushing B also publishes A. **Evidence:** traced. Line 24 omits the parking procedure at line 17. The rebase at line 11 retains A’s local commits, and line 22 pushes the entire resulting history to `main`. The refusal needs the same isolation and clean-worktree check as a gate failure.
+
+2. **P1** `docs/codex-runner-prompt.md:11` can rewrite reviewed work after a supported stop and restart. **Path:** Stop the runner after its round review and before its first push. Let Claude advance `main`, then restart the runner. **Evidence:** traced. `scripts/codex-runner.sh:59` preserves the local commits, but line 110 launches a fresh session with the row-selection brief. If that session selects a new row, line 11 tells it to rebase the existing commits. The review still names their original SHAs, and `scripts/lib/todo_graph.py:1085` requires those SHAs to remain in the review chain’s ancestry. Startup needs to resume or isolate the interrupted section before selecting another row.
+
+## integration
+
+Verdict `needs-attention`
+
+3. **P2** `docs/codex-runner-prompt.md:17` depends on the failing gate succeeding in order to park the work. **Path:** The staged icon checker or TODO validator itself breaks while a row has uncommitted changes. The runner follows the documented instruction for a failure in the gate machinery. **Evidence:** traced. The parking command invokes ordinary `git commit`. `.githooks/pre-commit:6` runs the TODO hook and line 7 runs the staged icon checker. A repeated refusal stops the `&&` chain before either the parked branch or the clean checkout exists. The runner cannot continue to another ready row as instructed.
+
+4. **P2** `.claude/skills/process-phase/SKILL.md:52` still gives repeat claims the same Helio key. **Path:** Claude announces a row, yields to an earlier claimant, then takes the still-open row again in the same session after that claimant withdraws. **Evidence:** traced. Both announcements use `<this session> <row>`. The installed `helio help` states that resending a key sends nothing new. Codex therefore cannot observe Claude’s second claim. The fresh key at `docs/codex-runner-prompt.md:9` fixes only the Codex sender.
+
+## source-defect
+
+Verdict `needs-attention`
+
+5. **P2** `docs/codex-runner-prompt.md:17` instructs the writer to run `git add -A` before examining what it will commit. **Path:** An operator stops a session with an unrelated untracked file in its retained worktree. A later gate failure triggers parking. **Evidence:** traced. `AGENTS.md:60` requires inspection of every dirty file before staging, and line 61 requires the writer to stop before touching unsafe or secret-bearing changes. The parking command stages the entire worktree and commits it to a persistent local branch. Its only status check comes afterward, when the unrelated file is already in Git history.
+
+## consistency
+
+Verdict `needs-attention`
+
+6. **P3** `scripts/lib/todo_graph.py:1172` still tells a Codex writer that a round must come from another model family. Reproduce with an Astra round whose footer disagrees with the claimed verdict. The combined validation emits the old family requirement even though line 1171 applies the new Astra exception. The same obsolete rule remains in the operator-facing module documentation at `scripts/review_pin.py:16`.
+
+## quality
+
+Verdict `needs-attention`
+
+7. **P2** `scripts/tests/test_codex_runner.py:56` leaves the repaired worktree ownership check without a regression test. **Path:** A later launcher edit removes the branch-worktree refusal, allowing `start` to detach another writer’s clean branch worktree. **Evidence:** traced. Every launcher invocation in the test class at lines 56 through 96 uses `stop` or `status`. Removing `scripts/codex-runner.sh:54` through line 57 leaves every assertion unchanged. A `start` test should supply a branch-backed sibling worktree and verify refusal, the original branch attachment, and no `new-session` call.
+
+## optimization
+
+Verdict `approve`
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P1  
+OVERALL: needs-attention

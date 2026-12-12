@@ -1171,8 +1171,8 @@ def receipt_data_ok(data, ref, stamp_sha, root=None, building=False, commits=Non
                     last = ([x.strip() for x in e["review"].splitlines() if x.strip()] or [""])[-1] if e else ""
                     require(e is not None and dispatch.review_pin.counts_as_review(e["writer"], e["cli"], e["model"])
                             and last == ("OVERALL: approve" if r["verdict"] == "clean" else "OVERALL: needs-attention"),
-                            f"round {r['round']} is not a review returned by another model family with a verdict "
-                            f"matching {r['verdict']} (clean needs OVERALL: approve, any other needs-attention) in "
+                            f"round {r['round']} is not a review returned by another model family (or Astra, for "
+                            f"Codex) with a verdict matching {r['verdict']} (clean needs OVERALL: approve, any other needs-attention) in "
                             f"{report}: {ref}")
                     # A severity stop is for a round whose findings are all P3 or advisory. The reviewer, who tags each
                     # finding (an untagged one counts as P1), declares the highest on the line before OVERALL; reading

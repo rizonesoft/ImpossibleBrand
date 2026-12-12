@@ -96,5 +96,73 @@ class SessionControl(unittest.TestCase):
         self.assertNotIn("session:", out)
 
 
+class WorktreeOwnership(unittest.TestCase):
+    """start moves only the runner's own detached worktree, and never one with work in it."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = pathlib.Path(tmp.name).resolve()
+        (self.dir / "bin").mkdir()
+        for name, body in (("tmux", "#!/bin/sh\ncase $3 in has-session) echo \"can't find session\" >&2; exit 1;; "
+                                    "new-session) echo started >> \"$FAKE_TMUX_LOG\";; esac\nexit 0\n"),
+                           ("codex", "#!/bin/sh\nexit 0\n")):
+            (self.dir / "bin" / name).write_text(body)
+            (self.dir / "bin" / name).chmod(0o755)
+        self.log = self.dir / "calls"
+        git = lambda *a, cwd=self.dir: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True)
+        self.git = git
+        git("init", "-q", "--bare", "origin.git")
+        git("clone", "-q", "origin.git", "Brand")
+        self.repo = self.dir / "Brand"
+        (self.repo / "scripts").mkdir()
+        (self.repo / "docs").mkdir()
+        (self.repo / "scripts/codex-runner.sh").write_text(SCRIPT.read_text())
+        (self.repo / "docs/codex-runner-prompt.md").write_text("brief\n")
+        git("add", "-A", cwd=self.repo)
+        git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "init", cwd=self.repo)
+        git("push", "-q", "origin", "HEAD:main", cwd=self.repo)
+
+    def start(self, worktree):
+        env = dict(os.environ, PATH=f"{self.dir / 'bin'}:{os.environ['PATH']}", FAKE_TMUX_LOG=str(self.log),
+                   CODEX_RUNNER_SESSION="runner-test", CODEX_RUNNER_WORKTREE=str(worktree))
+        proc = subprocess.Popen(["bash", "scripts/codex-runner.sh", "start"], cwd=self.repo, env=env,
+                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                start_new_session=True)
+        try:
+            out, err = proc.communicate(timeout=60)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.communicate()
+            raise
+        return proc.returncode, out + err
+
+    def started(self):
+        return self.log.exists() and "started" in self.log.read_text()
+
+    def test_a_branch_worktree_or_the_main_tree_is_refused(self):
+        self.git("worktree", "add", "-q", "-b", "dev", str(self.dir / "Dev"), "origin/main", cwd=self.repo)
+        for tree, said in ((self.dir / "Dev", "a worktree on a branch is another writer's"),
+                           (self.repo, "not a worktree of")):
+            with self.subTest(tree=tree.name):
+                code, text = self.start(tree)
+                self.assertNotEqual(code, 0)
+                self.assertIn(said, text)
+                self.assertFalse(self.started())
+        head = self.git("symbolic-ref", "--short", "HEAD", cwd=self.dir / "Dev").stdout.decode().strip()
+        self.assertEqual(head, "dev")
+
+    def test_unpushed_work_is_kept(self):
+        tree = self.dir / "Brand-codex"
+        code, text = self.start(tree)
+        self.assertTrue(self.started(), text)
+        (tree / "f").write_text("x\n")
+        self.git("add", "f", cwd=tree)
+        self.git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "local", cwd=tree)
+        local = self.git("rev-parse", "HEAD", cwd=tree).stdout
+        code, text = self.start(tree)
+        self.assertIn("has work in it; left as it is", text)
+        self.assertEqual(self.git("rev-parse", "HEAD", cwd=tree).stdout, local)
+
 if __name__ == "__main__":
     unittest.main()

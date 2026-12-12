@@ -13,8 +13,8 @@ beyond the pin's conventional place beside this file's folder, so a project can 
     python3 scripts/review_pin.py --caps [--pin <path>]             pass_cap, at_cap and the other caps
 
 The pin (`schema_version = 1`) holds `[reviewers.<name>]` (`cli`, `model`, optional `effort`), `[routes]` (one reviewer
-per writer, never of the writer's own model family; the writers are `claude`, `codex` and `agy`, with `gemini` as
-another name for `agy`) and an optional `[schedule]` in one of two shapes.
+per writer, never of the writer's own model family except GPT Astra for `codex`; the writers are `claude`, `codex`
+and `agy`, with `gemini` as another name for `agy`) and an optional `[schedule]` in one of two shapes.
 
 Rotation (no `policy` key): `plan`, `completion`, `rounds`, `rotation`, `escalation` and `severity_stop_after`. Fixed
 rounds, then one lens per round in rotation, until a round has no P1 or P2 finding.
