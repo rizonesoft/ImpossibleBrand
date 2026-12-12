@@ -47,6 +47,10 @@ OS 75c468c32 supplied the deterministic generator. Its unchanged run in scratch 
 
 Computer and Resource Monitor have overlapping stands. The latter had alpha 226 at (36,49) at 72 and now reads 255. The removable plug extends under the case, including its dedicated small variants. Start retains the four original ribbons over continuous blue with a square opening. The regression checks for alpha below 255 between opaque neighbours in both directions at all ten sizes, including display 20. For small monitors only the neck is solid between bezel and foot. The caption bars at 32 used to read seven dark pixels across. Two groups of three now leave a full clear column. Run `python3 -m pytest -q tests/test_icon_quality.py -k 'solid_material or glass_outline or full_rim or main_caption'` for the eight regressions. The main disk image uses a painted white hub. At 16, 20 and 24 the hole reveals the page.
 
+## Rechecking an observation
+
+The separate `system-main-inspections.csv` records SHA-256 of the measurement digest in lowercase hex, a line feed and the exact UTF-8 strip line including its bullet without a trailing newline. Reinspect the strips on both grounds before recording new digests. Neither measurement nor check updates this ledger. The review record ties the independent inspection to the candidate.
+
 ## Native strips
 
 - camera | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue lens stays round inside the silver rim, with the dot clear at right
