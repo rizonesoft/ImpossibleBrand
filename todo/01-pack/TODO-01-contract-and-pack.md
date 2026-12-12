@@ -32,7 +32,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | OS locator and Need probes | -- | [ ] |
+| 1 | §1 | OS locator and Need probes | -- | [x] |
 | 2 | §2 | Contract pull at a pinned OS commit | §1 | [ ] |
 | 3 | §3 | Art palette file | -- | [ ] |
 | 4 | §4 | Named colours in every seeded source | §3 | [ ] |
@@ -42,6 +42,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 8 | §8 | First contract pull | §2 | [ ] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [ ] |
 | 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [x] |
+| 11 | §11 | Checkout-relative policy through symlinks | §1 | [ ] |
 
 ## 1. OS locator and Need probes
 
@@ -78,6 +79,9 @@ The Needs `os-contract`, `app-pulls-brand`, `sdk-pulls-brand` and the five `desi
 - [x] Commit: `tools: OS locator and Need probes`
 
 **Test checkpoint:** `python3 -m pytest tests/test_os_probe.py -q` exits 0, and on this machine `python3 scripts/todo-graph.py detect` does not list `os-contract` while the OS `origin/main` lacks `docs/design/brand-contract.json`.
+
+> **Verified:** 2026-12-12 | §1 | 939ac74852a7072c2e7445c15544d5e36bca9592
+> **Review:** `docs/reviews/d01-t01-s1.json`
 
 ## 2. Contract pull at a pinned OS commit
 
@@ -304,6 +308,27 @@ Operator priority, 2026-12-12, impossible/main request 1797095099288692-59c99c. 
 
 > **Verified:** 2026-12-12 | §10 | 5ef7760953ff4903ab7ae70bca354af71a6fff7a
 > **Review:** `docs/reviews/d01-t01-s10.json`
+
+## 11. Checkout-relative policy through symlinks
+
+> **Spawned-by:** D01 T01 §1 (completion review)
+
+Keep the system configuration relative to the same checkout Git enters, including when the configured absolute path contains a symlink followed by `..`.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce gap 19 from the §1 reconciliation at 939ac74 with a real local transport refusal. Done when: the previous code allows the prohibited fetch.
+2. Preserve the filesystem interpretation of the configured checkout. Done when: Git and the probe both honor the same policy.
+
+- [ ] Add a failing symlink traversal regression to `tests/test_os_probe.py`. Done when: it verifies a policy denial and a permitted refresh against a changed remote commit. Cheaper substitute: test a path string alone.
+- [ ] Correct the include path in `tools/os_probe.py`. Done when: the same policy governs the direct checkout, its symlink traversal and the configured absolute path, without mutating the checkout settings. Cheaper substitute: ignore relative policy paths.
+- [ ] Commit: `probes: preserve checkout traversal for system policy`
+
+**Test checkpoint:** `python3 -m pytest tests/test_os_probe.py -q` passes including the fetch through a symlink.
 
 ## Verification
 

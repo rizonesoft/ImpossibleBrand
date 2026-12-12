@@ -8,11 +8,11 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 22 | Checklist items: 112
+Sections: 23 | Checklist items: 115
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
-| [ ]    | D01 T01 §1  | OS locator and Need probes                           | none        | 12    |
+| [x]    | D01 T01 §1  | OS locator and Need probes                           | none        | 12    |
 | [ ]    | D01 T01 §2  | Contract pull at a pinned OS commit                  | none        | 9     |
 | [ ]    | D01 T01 §3  | Art palette file                                     | none        | 6     |
 | [ ]    | D01 T01 §4  | Named colours in every seeded source                 | none        | 6     |
@@ -22,6 +22,7 @@ Sections: 22 | Checklist items: 112
 | [ ]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 5     |
 | [ ]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
 | [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
+| [ ]    | D01 T01 §11 | Checkout-relative policy through symlinks            | none        | 3     |
 | [x]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
 | [x]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
 | [ ]    | D06 T02 §3  | Application icons                                    | none        | 4     |
@@ -113,6 +114,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 4/65 verified sections, 11 ready to run now.
+Progress: 5/66 verified sections, 12 ready to run now.
 
-Checklist: 39/386 items completed (includes Commit items).
+Checklist: 39/389 items completed (includes Commit items).
