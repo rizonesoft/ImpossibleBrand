@@ -259,6 +259,8 @@ Inspect both modes of all five pairs at native size and desktop scale. For this 
 
 ## 8. Adwaita cursors
 
+> **Started:** 2026-12-12T22:57:06Z
+
 Inspect every loose licensed cursor, alias and embedded frame. For this family, check selection, premultiplied edges, hotspot placement and preservation of the upstream licence. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -275,7 +277,9 @@ Inspect every loose licensed cursor, alias and embedded frame. For this family, 
 - [ ] Time the family render and check in `docs/quality/linux.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify adwaita cursors`
 
-**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/linux.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** A nonempty report alone cannot verify the loose theme. In step 1 add `tools/adwaita_quality.py` and `tests/test_adwaita_quality.py`. Pin Brand e4b1b9c5207a21578b62323ce4f6e990115799b5, the 59 loose paths, COPYING, credits and pack entries. Verify each alias by selected bytes, not by the drawn themes' map. Inspect 34 distinct binaries, 760 unique-file frames at 24, 32, 48, 64 and 96 including all 60 frames per size of progress and wait, on both grounds. Check frame order, delays, bounds, premultiplication, expected click geometry and actual OS selection. In step 2 bind per-frame measurements, native contact sheets, visual decisions, timing and repeatability to the inspection. Compare the 11 installed paths, 512 KiB read, first closest nominal 24 px selection and blending to OS 35688c5f Makefile and src/kernel/drivers/cursor.c. Classify expected exceptions and consumer issues separately. Keep licensed artwork and notice byte-exact. Record upstream defects pending approval. Exercise missing, swapped, malformed and stale evidence failures by path and rerun on the clean candidate.
+
+**Test checkpoint:** `python3 tools/pack.py check && python3 tools/adwaita_quality.py --check && python3 -m pytest -q tests/test_adwaita_quality.py tests/test_os_pack.py::test_import` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 9. OS logo and wordmarks
 
