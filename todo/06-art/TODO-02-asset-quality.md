@@ -45,6 +45,8 @@ title: "TODO-02 -- Asset Quality"
 
 ## 1. Windows 11 cursors
 
+> **Started:** 2026-12-12T19:11:53Z
+
 Inspect 25 drawings, 59 names, both animation sequences and every delay at 24, 32, 48, 64 and 96 px. For this family, check pointer tips, centre hotspots, busy ring clearance and stationary click targets against the 32 grid. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
