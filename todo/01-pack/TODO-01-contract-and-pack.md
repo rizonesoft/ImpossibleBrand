@@ -24,9 +24,9 @@ title: "TODO-01 -- Contract, Palette and Pack"
 - `python3 tools/contract.py pull <OS commit>` writes `contract/os.json` and `contract/source.json` from that exact OS commit, and refuses anything else.
 - `python3 tools/check.py` exits 0 on the tree and names the file and rule for an off-profile element, a literal colour, an unprefixed gradient id, a stale render, a stale manifest or a contract name the pack lacks.
 
-**Adjacency:** list=not-applicable (assets are found by name in the manifest, which `tools/pack.py` writes); document=not-applicable (nothing here is carried or printed); settings=applicable @ D01 T01 §1; reporting=applicable @ D01 T01 §6; notifications=not-applicable (no lifecycle notices; consumers read the pack by pin); permissions=not-applicable (public repository, no roles); audit=applicable @ D01 T01 §2; exchange=applicable @ D01 T01 §5; reverse=applicable @ D01 T01 §4
+**Adjacency:** list=not-applicable (assets are found by name in the manifest, which `tools/pack.py` writes); document=not-applicable (nothing here is carried or printed); settings=applicable @ D01 T01 §1; reporting=applicable @ D01 T01 §6; notifications=applicable @ D01 T01 §10; permissions=not-applicable (public repository, no roles); audit=applicable @ D01 T01 §2; exchange=applicable @ D01 T01 §5; reverse=applicable @ D01 T01 §4
 
-**Adjacency rationale:** The one setting is where the OS checkout is (`.conclave/local.toml`, owned by §1). The check report is the reporting surface (§6). The pulled contract records the OS commit it came from, which is the audit trail (§2). The manifest is the export every consumer imports (§5). The colour migration must be reversible: resolving the named sources gives back the original bytes (§4).
+**Adjacency rationale:** The one setting is where the OS checkout is (`.conclave/local.toml`, owned by §1). The check report is the reporting surface (§6). Release notices go to Impossible OS via Heliograph (§10). The pulled contract records the OS commit it came from, which is the audit trail (§2). The manifest is the export every consumer imports (§5). The colour migration must be reversible: resolving the named sources gives back the original bytes (§4).
 
 ## Implementation Order
 
