@@ -59,3 +59,7 @@ The art was seeded from Impossible OS at commit `75c468c32`. Until the OS import
 ## Licence
 
 GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). Third-party art keeps its own licence, listed in [CREDITS.md](CREDITS.md).
+
+## How do I run the full suite?
+
+Run `bosun run -- bash scripts/test.sh` in WSL. The command starts a fresh pytest process for each of four batches and stops on failure. For separate queue slots, run `bosun run -- bash scripts/test.sh NAME` for each of `brand`, `review`, `runner` and `other`. All four must pass on the same revision.
