@@ -326,3 +326,30 @@ OS pack verified
 valid: 66 sections
 plan current
 ~~~
+
+## Reconciliation review: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-12T21:25:34Z
+- Candidate: d55f742f0d74febab9e9f99d347a62fa63c39aff
+- Effort: low
+- Lenses: adversarial, integration, plan-delivery, record
+- Lines: 12
+- Digest: fc43adf11bd1b0db
+
+1. **Open, P1. An unfinished inspection still earns a pass.** This is the gap raised at `docs/reviews/06-art/D06-T02-s5.md:119` and reopened at lines `docs/reviews/06-art/D06-T02-s5.md:163`, `docs/reviews/06-art/D06-T02-s5.md:205`, `docs/reviews/06-art/D06-T02-s5.md:252` and `docs/reviews/06-art/D06-T02-s5.md:295`. The latest implementation is recorded at `docs/reviews/06-art/D06-T02-s5.md:308`. **Path:** An inspector leaves `Come back to this` in the camera’s 20 px light field note, carries it into the report under `pass`, and refreshes the digest. **Evidence: ran** `verify()` on all 176 candidate views with that cell, its field record and its digest synchronized in memory. It returned `[]`, reporting zero pending repairs. As a control, `Inspection still needed` raised `expected descriptive visual observations: camera 20 px light`. The phrase filter at `tools/icon_quality.py:132` accepts the first reminder, and matching records then satisfy `tools/icon_quality.py:187`. The placeholder-rejection obligation at `todo/06-art/TODO-02-asset-quality.md:184` remains open.
+
+2. **Open, P2. The verifier still rejects concrete visual observations.** The finding at `docs/reviews/06-art/D06-T02-s5.md:207` was previously closed at `docs/reviews/06-art/D06-T02-s5.md:253` and reopened at `docs/reviews/06-art/D06-T02-s5.md:297`. The latest implementation at `docs/reviews/06-art/D06-T02-s5.md:309` covers the reported `encircles` example at `tests/test_icon_quality.py:366`. **Path:** An inspector describes the security icon’s visible white check, a feature documented at `docs/quality/system-24.md:163`, using the observation `White check can be seen against green`. **Evidence: ran** the same full-family verifier with the security 20 px light field note, report and digest synchronized. It raised `expected descriptive visual observations: security 20 px light`. The `can be` pattern at `tools/icon_quality.py:122` rejects ordinary visibility language.
+
+The section text is unchanged between `863bc05` and `d55f742`. The open Commit item at `todo/06-art/TODO-02-asset-quality.md:180` is expected before stamping. I found no separate new defect.
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS plan-delivery: findings  
+LENS record: findings  
+HIGHEST: P1  
+RECONCILIATION: gaps
+
+## Writer decision, 2026-12-12
+
+Consecutive passes require an unrestricted vocabulary for new descriptions and mechanical recognition of every unfinished statement in that same language, even with all evidence fields edited together. Positive word lists reject valid observations. Negative phrase lists admit reminders. Replan under the review skill's chain-cannot-settle rule. Preserve every artifact, finding and regression. Make the actual inspection an explicit, typed decision about the pixels on each ground. Require independent review of every narrative on the exact candidate. Neither a checksum nor arbitrary prose can supply the structured inspection.

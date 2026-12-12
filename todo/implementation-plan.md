@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 23 | Checklist items: 115
+Sections: 23 | Checklist items: 116
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -27,7 +27,7 @@ Sections: 23 | Checklist items: 115
 | [x]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
 | [x]    | D06 T02 §3  | Application icons                                    | none        | 4     |
 | [x]    | D06 T02 §4  | System icons at 16 px                                | none        | 4     |
-| [ ]    | D06 T02 §5  | System icons at 24 px                                | none        | 4     |
+| [ ]    | D06 T02 §5  | System icons at 24 px                                | none        | 5     |
 | [ ]    | D06 T02 §6  | System icons from 32 to 256 px                       | none        | 4     |
 | [ ]    | D06 T02 §7  | Wallpaper pairs                                      | none        | 4     |
 | [ ]    | D06 T02 §8  | Adwaita cursors                                      | none        | 4     |
@@ -116,4 +116,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 8/66 verified sections, 9 ready to run now.
 
-Checklist: 53/389 items completed (includes Commit items).
+Checklist: 53/390 items completed (includes Commit items).
