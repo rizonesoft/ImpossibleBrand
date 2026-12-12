@@ -63,7 +63,9 @@ Inspect 25 drawings, 59 names, both animation sequences and every delay at 24, 3
 - [ ] Time the family render and check in `docs/quality/windows-11.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify windows 11 cursors`
 
-**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/windows-11.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** The original checkpoint checked only for a nonempty report and generator agreement. Decode the shipped files on both grounds and verify the independent archive. Compare all 59 mappings with 7fb01f6 and preserve other themes. Require both animations in order, 12 distinct frames of 60 ms per size including the wrap. Reproduce all 470 views from the recorded revision, checking every result including passes against the report. Include before and after references for every correction.
+
+**Test checkpoint:** `python3 tools/pack.py check && python3 -m pytest -q tests/test_os_pack.py::test_import && python3 tools/cursor_quality.py windows-11 --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 2. Mac cursors
 
