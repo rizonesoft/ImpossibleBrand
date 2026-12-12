@@ -347,6 +347,8 @@ Inspect each SVG and every embedded ICO size. For this family, check boot badges
 
 ## 11. Brand mark and promotional artwork
 
+> **Started:** 2026-12-12T23:48:08Z
+
 Inspect both SVG drawings, all PNG and ICO sizes, both banners, the social and desktop previews. For this family, check small-size alignment, typography, contrast, crops and composition including identity/desktop-preview.png. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -363,7 +365,9 @@ Inspect both SVG drawings, all PNG and ICO sizes, both banners, the social and d
 - [ ] Time the family render and check in `docs/quality/brand.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify brand mark and promotional artwork`
 
-**Test checkpoint:** `python3 scripts/todo-graph.py validate && test -s docs/quality/brand.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-13:** Replace the file presence check with tools/brand_quality.py and tests/test_brand_quality.py. At Brand 74e04f1 replay tools/identity.py in scratch. Verify eight direct PNGs and ten campaign-icon.py ICO frames independently at the 64 px cutoff, including 40 and 96. Inspect both drawings and every size against light and dark. Check README mappings, six current pack icons, Silk walls, banner and social crops, loaded typography, margins, composition and observed contrasts. Compare the desktop preview at native and README width 860 to OS 35688c5f, leaving the OS mockup generator there. Bind the observations and measurements to docs/quality/brand.json, check offline, test stale exports, renderer failure and repeatability. Regenerate only affected Brand outputs. Preserve approved art and record pending decisions.
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 tools/brand_quality.py --check && python3 tools/brand_quality.py --check --render && python3 -m pytest -q tests/test_brand_quality.py && python3 scripts/todo-graph.py plan --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 12. Windows cursor correction evidence
 
