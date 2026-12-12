@@ -25,6 +25,7 @@ BRIEF=docs/codex-runner-prompt.md
 WT=${CODEX_RUNNER_WORKTREE:-$(cd "$ROOT/.." && pwd -P)/Brand-codex}
 SESSION=${CODEX_RUNNER_SESSION:-impossible-brand-codex}
 NAME="Impossible Brand Codex runner"
+LANE=16  # the number on the shortcut's icon, as Impossible OS's lanes carry theirs
 T() { tmux -S "/tmp/tmux-$(id -u)/default" "$@"; }
 # 0 the session is alive, 1 it is not, 2 tmux could not be asked (missing, or its socket refused) or a session of
 # that name is not this runner's (it carries no CODEX_RUNNER_WORKTREE of this worktree). Targets are exact (`=name`):
@@ -102,11 +103,13 @@ install() {
   appdata=$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("LocalApplicationData")' | tr -d '\r')
   [ -n "$wtexe" ] && [ -n "$desktop" ] && [ -n "$appdata" ] || { echo "Windows Terminal, Desktop or AppData not found" >&2; return 1; }
   worktree create || return 1
-  # The brand icon with Codex's corner mark, beside the project's other campaign icons.
+  # The brand icon with Codex's corner mark and its lane number 16 (operator, 2026-12-12: Impossible OS's lanes run to
+  # 14, the SDK's links are 15 and this project's 16), beside the project's other campaign icons.
   icodir=$(wslpath -u "$appdata\\impossible-brand"); icon='%SystemRoot%\System32\wsl.exe,0'; tmp=$(mktemp -d)
   if mkdir -p "$icodir" && python3 "$ROOT/scripts/campaign-icon.py" frames "$ROOT/identity/impossible-brand/png/icon-256.png" \
        "$ROOT/identity/impossible-brand/png/icon-16.png" "$tmp/base.ico" >/dev/null \
-     && python3 "$ROOT/scripts/campaign-icon.py" badge "$tmp/base.ico" codex "$tmp/runner.ico" >/dev/null; then
+     && python3 "$ROOT/scripts/campaign-icon.py" badge "$tmp/base.ico" codex "$tmp/badged.ico" >/dev/null \
+     && python3 "$ROOT/scripts/campaign-icon.py" number "$tmp/badged.ico" codex "$LANE" "$tmp/runner.ico" >/dev/null; then
     # Windows caches a shortcut's icon by its path, so the icon is named for its content: a changed one shows.
     ico="codex-runner-$(sha256sum "$tmp/runner.ico" | cut -c1-8).ico"
     rm -f "$icodir"/codex-runner-*.ico && mv "$tmp/runner.ico" "$icodir/$ico" && icon="$appdata\\impossible-brand\\$ico,0"
