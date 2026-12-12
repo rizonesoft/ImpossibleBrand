@@ -13,6 +13,26 @@
     "src/wordmark-dark-bg.html": "948d431481f09270a429b432480e450b792b11776ace3cc28577dbf31a06e0e5",
     "wordmark-dark-bg.png": "4c0119dde080981c4fa4805fc9e48595493d28227737e1284010fea5d3495ddd"
   },
+  "captures": {
+    "os-readme-light.png": {
+      "mode": "light",
+      "size": [
+        420,
+        67
+      ],
+      "sha256": "5fc9f4c56de5f2bca64ff2b8080b961420c699051a82ebba3f7e697f5b370139",
+      "source": "resources/brand/wordmark-light-bg.png"
+    },
+    "os-readme-dark.png": {
+      "mode": "dark",
+      "size": [
+        420,
+        67
+      ],
+      "sha256": "04a3a0f3e063999c756e454cb68e50003e5f317e96efced74b923e9f2ebbb064",
+      "source": "resources/brand/wordmark-dark-bg.png"
+    }
+  },
   "views": {
     "os_logo_16/light": {
       "size": [
@@ -551,5 +571,5 @@
       "decision": "intended"
     }
   },
-  "report": "214aaa3f43cdadb6ab9d253e2710c99e0d67cb53c8a70d4fad4aaaf3762c6e4f"
+  "report": "0aa1e359d403e98e747d50f9cc2cbce1d9e27513c63735b4bce0303114e5a996"
 }

@@ -402,9 +402,9 @@ Verify both low-severity findings on the follow-up in 556c435. The §9 review co
 1. Replay the README presentation and original converter in scratch. Done when: both selected images and the original compiled pair match.
 2. Update `docs/quality/os-identity.md` with the reversal and browser replay evidence. Done when: each result names the revision and can be reproduced.
 
-- [ ] Check `tools/os_identity_quality.py` against the pinned README in Chromium. Done when: the light and dark resources selected at 420 CSS pixels match the recorded captures, including the dots, counters and cyan suffix. Cheaper substitute: inspect a resized PNG.
-- [ ] Rehearse restoring the original `src/kernel/os_logo.c` and `include/kernel/os_logo.h` in scratch. Done when: regeneration restores both pinned files and their compiled arrays after a staged change. Cheaper substitute: check only restored PNGs.
-- [ ] Record the commands, measurements and recovery results in `docs/quality/os-identity.md`. Done when: a reader can reproduce both findings and distinguish the reviewed commit from the follow-up. Cheaper substitute: cite only the latest commit.
+- [x] Check `tools/os_identity_quality.py` against the pinned README in Chromium. Done when: the light and dark resources selected at 420 CSS pixels match the recorded captures, including the dots, counters and cyan suffix. Cheaper substitute: inspect a resized PNG.
+- [x] Rehearse restoring the original `src/kernel/os_logo.c` and `include/kernel/os_logo.h` in scratch. Done when: regeneration restores both pinned files and their compiled arrays after a staged change. Cheaper substitute: check only restored PNGs.
+- [x] Record the commands, measurements and recovery results in `docs/quality/os-identity.md`. Done when: a reader can reproduce both findings and distinguish the reviewed commit from the follow-up. Cheaper substitute: cite only the latest commit.
 - [ ] Commit: `docs: verify OS identity browser and rollback evidence`
 
 **Corrected 2026-12-13:** Run original, staged and restored conversion in one scratch tree. Compare both generated files and compiled arrays after restoration, test a stale file and exercise the actual Chromium selection via the pinned picture. Keep both browser captures verifiable offline.
