@@ -35,7 +35,7 @@ title: "TODO-02 -- Asset Quality"
 | 2 | §2 | Mac cursors | -- | [x] |
 | 3 | §3 | Application icons | -- | [x] |
 | 4 | §4 | System icons at 16 px | -- | [x] |
-| 5 | §5 | System icons at 24 px | -- | [ ] |
+| 5 | §5 | System icons at 24 px | -- | [x] |
 | 6 | §6 | System icons from 32 to 256 px | -- | [ ] |
 | 7 | §7 | Wallpaper pairs | -- | [ ] |
 | 8 | §8 | Adwaita cursors | -- | [ ] |
@@ -180,7 +180,7 @@ Inspect every .24.svg and its 24 px PNG, including its 20 px use. For this famil
 - [x] Repair measured defects at the source of `icons/src/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/system-24.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [x] Record a structured observation for every ground in `docs/quality/system-24-inspections.csv` and reconcile it with the report. Done when: the checker rejects omissions, unknown values, incomplete work, contradictions, stale measurements, report changes and missing handoffs, and independent review checks all 352 descriptions for meaningful observations. Cheaper substitute: treat matching checksums as proof of inspection.
-- [ ] Commit: `art: verify system icons at 24 px`
+- [x] Commit: `art: verify system icons at 24 px`
 
 **Corrected 2026-12-12:** Use Brand fdd3139ae95cff44e67758f363966ea7d0def8b8 and the approved 88 names in `design/system-icons.json`. Step 1 extends `tools/icon_quality.py` and `tests/test_icon_quality.py` to system-24 at 20 and 24 px. Verify each selected SVG and each shipped PNG fingerprint and compare fresh RGBA pixels. At 20 px use the 24 px drawing for display only. Step 2 records every icon and size on both #202020 and #F3F3F3, including one explicit observation per view in `docs/quality/system-24.md`, bound to the recomputed size, pixel and measurement CSV. Reject stale pixels, absent assets, observations or altered measurements in tests. Preserve every other family. Compare the icon at native sizes with its named meaning and both 16 and 48 px references, including separate Recycle Bin states. Exercise each CLI against an altered report and verify both fresh renders after any repair. Record OS revision and source-to-consumer paths, ownership and delivery status. Identify repair ownership against the OS origin/main tree. For a shared OS-owned drawing request authoritative regeneration through Heliograph and record the phase 4 transfer. Keep before and after native pixels and hashes for both 20 and 24 px and a failing regression for Brand repairs. State Git delivery separately from the schema 1 pack and note any intentional colour deviations with measured contrast. Record timings, inspected sizes and byte-stable replay from a named candidate archive.
 
@@ -191,6 +191,9 @@ Inspect every .24.svg and its 24 px PNG, including its 20 px use. For this famil
 **Corrected after the fresh plan review:** Inspect all seven aspects anew from the native sheets on the candidate artwork. Do not copy a pass into new fields. Require independent comparison of every row with its pixels and 16 and 48 px references on the exact candidate. Exercise the actual CLI with a synchronized failed aspect and false pass, checking its name, size and ground diagnostic. Then prove the assigned pending case is reported.
 
 **Test checkpoint:** `python3 tools/icon_quality.py apps --check && python3 tools/icon_quality.py system-16 --check && python3 tools/check_icons.py && python3 tools/icon_quality.py system-24 --check && python3 -m pytest -q tests/test_icon_quality.py` exits 0 from a Git archive of the candidate. Reopen the native inspection sheets and compare any corrections at actual size.
+
+> **Verified:** 2026-12-12 | §5 | f85abd723eb3c0e2b8f0e80cf22faff594d5a081
+> **Review:** `docs/reviews/d06-t02-s5.json`
 
 
 ## 6. System icons from 32 to 256 px
