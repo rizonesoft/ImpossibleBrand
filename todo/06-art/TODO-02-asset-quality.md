@@ -228,6 +228,8 @@ Inspect every main drawing at 32, 48, 64, 72, 96, 128 and 256 px. For this famil
 
 ## 7. Wallpaper pairs
 
+> **Started:** 2026-12-12T22:39:31Z
+
 Inspect both modes of all five pairs at native size and desktop scale. For this family, check crops, banding, compression, seams, mode assignment and desktop foreground contrast. Work on source artwork or the owning generator. Keep the consumer paths and existing licences intact.
 
 **Phase:** 2
@@ -244,7 +246,9 @@ Inspect both modes of all five pairs at native size and desktop scale. For this 
 - [ ] Time the family render and check in `docs/quality/wallpapers.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
 - [ ] Commit: `art: verify wallpaper pairs`
 
-**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/wallpapers.md` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+**Corrected 2026-12-12:** A nonempty report alone could pass for the wrong images. Anchor the ten original JPEG masters to Brand 28501bcabc56def06e733fe313d5d483b0a5308a, reconcile design/wallpapers.json with the manifest, defaults, hashes and OS import, and retain GPL-3.0-only. In step 1 add `tools/wallpaper_quality.py` and `tests/test_wallpaper_quality.py` to replay the measurements and reject missing, swapped or stale evidence. Inspect each decoded 2560 x 1440 master, 1920 x 1080 stretch and 1024 x 768 fill crop, including edge detail, gradients, JPEG blocks and foreground contrast at the right-hand icon labels against OS 35688c5f (desktop.c and image_scale.c). Separate OS rendering issues from source defects. Record per-view visual decisions keyed to pixel hashes, timings, repeatability and any before/after evidence in step 2. Use local previews for inspection.
+
+**Test checkpoint:** `python3 tools/pack.py check && test -s docs/quality/wallpapers.md && python3 tools/wallpaper_quality.py --check && python3 -m pytest -q tests/test_wallpaper_quality.py tests/test_os_pack.py::test_import` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
 
 ## 8. Adwaita cursors
 
