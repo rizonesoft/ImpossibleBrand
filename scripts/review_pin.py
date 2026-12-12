@@ -62,21 +62,22 @@ FAMILY = {"codex": "openai", "agy": "google", "claude": "anthropic"}
 WRITER_FAMILY = {"claude": "anthropic", "codex": "openai", "agy": "google", "gemini": "google"}
 # The one exception: Codex's work may be reviewed by Astra, of its own family (owner, 2026-12-12, as in Impossible
 # OS, whose Codex lanes 5 and 14 Astra reviews). The Codex runner (scripts/codex-runner.sh) writes, Astra reviews it.
-# The exception names the model line, so no other model of the writer's family counts: writer -> model-name token.
-OWN_FAMILY_REVIEW = {"codex": "astra"}
+# The exception names the model line, so no other model of the writer's family counts: writer -> the model names
+# it accepts (GPT Astra, any version: gpt-6.2-astra).
+OWN_FAMILY_REVIEW = {"codex": re.compile(r"gpt-\d+(?:\.\d+)*-astra")}
 
 
 def counts_as_review(writer, cli, model):
     """True when `model`, run through `cli`, can review `writer`'s work: a known writer, a known CLI, and another
-    model family, or for a writer in OWN_FAMILY_REVIEW the one model line it names (a `-astra` model, say
+    model family, or for a writer in OWN_FAMILY_REVIEW the one model line it names (GPT Astra, say
     `gpt-6.2-astra`). The route check, the dispatcher's recorded passes and the todo kit's stamp all ask this."""
     family = FAMILY.get(cli)
     if writer not in WRITER_FAMILY or family is None:
         return False
     if family != WRITER_FAMILY[writer]:
         return True
-    token = OWN_FAMILY_REVIEW.get(writer)
-    return token is not None and token in str(model or "").split("-")
+    accepted = OWN_FAMILY_REVIEW.get(writer)
+    return accepted is not None and isinstance(model, str) and accepted.fullmatch(model) is not None
 # Antigravity carries the effort in its model name, so it takes none.
 EFFORTS = {"codex": ("low", "medium", "high", "xhigh"), "claude": ("low", "medium", "high", "xhigh", "max")}
 MODEL = re.compile(r"^[a-z0-9][a-z0-9.-]*$")

@@ -26,6 +26,16 @@ WT=${CODEX_RUNNER_WORKTREE:-$(cd "$ROOT/.." && pwd -P)/Brand-codex}
 SESSION=${CODEX_RUNNER_SESSION:-impossible-brand-codex}
 NAME="Impossible Brand Codex runner"
 T() { tmux -S "/tmp/tmux-$(id -u)/default" "$@"; }
+# 0 the session is alive, 1 it is not, 2 tmux could not be asked (missing, or its socket refused). Targets are exact
+# (`=name`): tmux would otherwise match a sibling session whose name starts with this one.
+session() {
+  local err
+  err=$(T has-session -t "=$SESSION" 2>&1 >/dev/null) && return 0
+  case $err in
+    *"can't find session"* | *"no server running"* | *"error connecting to"*"No such file or directory"*) return 1 ;;
+  esac
+  echo "could not ask tmux about $SESSION: ${err:-no answer}" >&2; return 2
+}
 
 # The worktree is kept between sessions. One with nothing of its own (no uncommitted change, no commit main lacks) is
 # moved to origin/main at start; one with work in it is left as it is and reported, never reset. `create` only makes a
@@ -88,20 +98,24 @@ install() {
 
 case "${1:-}" in
   start)
-    if ! T has-session -t "$SESSION" 2>/dev/null; then
+    session; alive=$?
+    [ "$alive" = 2 ] && exit 1
+    if [ "$alive" = 1 ]; then
       worktree || exit 1
       [ -f "$WT/$BRIEF" ] || { echo "no brief in the worktree: $WT/$BRIEF" >&2; exit 2; }
       T new-session -d -s "$SESSION" -x 200 -y 50 -c "$WT" -e RUN_ENGINE=codex \
         "codex 'Read $BRIEF and work as it says.'" || exit 1
     fi
-    T attach -t "$SESSION" ;;
-  attach) T attach -t "$SESSION" ;;
+    T attach -t "=$SESSION" ;;
+  attach) T attach -t "=$SESSION" ;;
   stop)
-    if ! T has-session -t "$SESSION" 2>/dev/null; then echo "the Codex runner is not running ($SESSION)"
-    elif T kill-session -t "$SESSION"; then echo "the Codex runner stopped (its worktree stays: $WT)"
+    session; alive=$?
+    if [ "$alive" = 1 ]; then echo "the Codex runner is not running ($SESSION)"
+    elif [ "$alive" = 0 ] && T kill-session -t "=$SESSION"; then echo "the Codex runner stopped (its worktree stays: $WT)"
     else echo "could not stop the Codex runner ($SESSION)" >&2; exit 1; fi ;;
   status)
-    T has-session -t "$SESSION" 2>/dev/null && echo "session: alive ($SESSION)" || echo "session: dead ($SESSION)"
+    session; alive=$?
+    case $alive in 0) echo "session: alive ($SESSION)" ;; 1) echo "session: dead ($SESSION)" ;; *) exit 1 ;; esac
     if [ -e "$WT/.git" ]; then echo "worktree: $WT at $(git -C "$WT" log --oneline -1 2>/dev/null)"; else echo "worktree: none ($WT)"; fi ;;
   install) install ;;
   *) sed -n 2,12p "$CODEX_RUNNER_HERE/codex-runner.sh"; exit 2 ;;

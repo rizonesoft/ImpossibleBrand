@@ -500,11 +500,13 @@ class Dispatch(Harness):
         refused_cases = (("claude", "claude", "claude-opus-5-5"), ("agy", "agy", "gemini-4-neon-high"),
                          ("gemini", "agy", "gemini-4-neon-high"), ("codex", "bash", "gpt-6.2-astra"),
                          ("opus", "codex", "gpt-6.2-astra"), ("codex", "codex", "gpt-6.1-sol"),
-                         ("codex", "codex", "gpt-6.2-astral"), ("codex", "codex", None))
+                         ("codex", "codex", "gpt-6.2-astral"), ("codex", "codex", "not-astra-at-all"),
+                         ("codex", "codex", "gpt-6.2-astra-mini"), ("codex", "codex", None))
         for writer, cli, model in refused_cases:
             with self.subTest(writer=writer, cli=cli, model=model):
                 self.assertFalse(module.review_pin.counts_as_review(writer, cli, model))
-        self.assertTrue(module.review_pin.counts_as_review("codex", "codex", "gpt-6.2-astra"))
+        for model in ("gpt-6.2-astra", "gpt-7-astra"):
+            self.assertTrue(module.review_pin.counts_as_review("codex", "codex", model))
         pin.write_text(astra + 'codex = ["sol"]\n', encoding="utf-8")
         with self.assertRaises(module.Refused) as refused:
             module.load_pin(pin)

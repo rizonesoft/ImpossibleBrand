@@ -1,0 +1,107 @@
+## Round 1: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:17:37Z
+- Candidate: d46358fcfda17f7b1fab3283288ff74009c9fbdb
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 51
+- Digest: c5cfe1cfe828d073
+
+## adversarial
+
+Verdict `needs-attention`
+
+1. **P1** `scripts/codex-runner.sh:37` abandons unpushed commits on restart. **Path:** The operator stops the runner after it commits a section but before it pushes, then starts it again. **Evidence:** `traced`. A committed change leaves `git status --porcelain` empty. Lines 36-37 then move the detached HEAD to `origin/main`, leaving the commit outside the runner’s history. `install` can do the same to a live runner through line 51.
+2. **P2** `scripts/codex-runner.sh:34` accepts any existing checkout as the runner’s worktree. **Path:** An operator points `CODEX_RUNNER_WORKTREE` at the main checkout, or the default sibling path already contains a separate clone. **Evidence:** `traced`. Lines 34-39 check only for `.git`. A clean main checkout gets detached at line 37. A dirty checkout proceeds to the writer launch at lines 82-85 if it contains the brief.
+3. **P2** `docs/codex-runner-prompt.md:9` allows two writers to take the same row. **Path:** Claude and Codex select the first ready row before either has announced it. **Evidence:** `traced`. Both can read an empty inbox, send their announcement and pass the open-row check at line 10 while neither has shipped. `helio working` reports overlap but does not award ownership. Both writers can therefore start the same section and spend its review allowance.
+
+## integration
+
+Verdict `needs-attention`
+
+1. **P1** `docs/codex-runner-prompt.md:20` tells the runner to rebase reviewed commits and immediately push their replacements. **Path:** Claude pushes an unrelated section after Codex’s review but before its push. **Evidence:** `traced`. The prescribed rebase rewrites local commit IDs while the findings file retains the reviewed IDs. The command then pushes without reviewing the new candidate. `scripts/lib/todo_graph.py:798` checks plan-candidate ancestry and `scripts/lib/todo_graph.py:706` checks completion-candidate ancestry, so rewritten evidence can also prevent the eventual stamp.
+2. **P2** `scripts/codex-runner.sh:67` loses the configured worktree when launching an installed shortcut. **Path:** An operator installs with `CODEX_RUNNER_WORKTREE` set to a custom path and later opens the shortcut from Windows. **Evidence:** `traced`. The shortcut puts the path in `--cd` but does not pass the override to the new launcher. Line 25 recomputes the default `../Brand-codex`, and line 84 launches there. A space in the configured path also splits the unquoted `--cd` argument.
+3. **P2** `docs/codex-runner-prompt.md:26` requires green CI even though this repository has no configured CI workflow. **Path:** Every runner section reaches the post-push check at line 21. **Evidence:** `ran` `python3 -B scripts/ci_status.py --since-last` at the candidate tip. It exited zero with `ci-status: no CI workflow in this repository (.conclave/ci.json, .github/workflows/); nothing to watch`. The runner has no green run it can truthfully report.
+
+## source-defect
+
+Verdict `needs-attention`
+
+1. **P1** `scripts/review_pin.py:73` extends the owner’s Astra-only exception to every model invoked through the Codex CLI. **Path:** A maintainer changes the user-editable reviewer pin to use Sol for Codex-written work. **Evidence:** `ran` `check_route("codex", ["sol"], {"sol": {"cli": "codex", "model": "gpt-6.1-sol"}})` and `returned_review` with that reviewer and an approval footer. The route returned normally and the approval counted as `True`. The predicate receives neither the reviewer identity nor its model.
+2. **P2** `docs/codex-runner-prompt.md:20` says the section skill requires one push per section. **Path:** A runner follows the brief through a normal completion review and stamp. **Evidence:** `traced`. `.codex/skills/process-todo-section/SKILL.md:131` requires a push when completion review starts and explicitly covers later pushes for a repair and the stamp. Following the brief literally either leaves the stamp local or skips the pre-stamp push.
+
+## consistency
+
+Verdict `needs-attention`
+
+1. **P2** `docs/codex-runner-prompt.md:31` prohibits work that the same brief assigns. **Path:** The runner selects the pack-check section when it becomes ready. **Evidence:** `traced`. `todo/01-pack/TODO-01-contract-and-pack.md:225` requires an edit to `.conclave/unattended.json`. The ready-row selection at brief line 8 has no exclusion for that row, while line 31 forbids every `.conclave/` edit.
+2. **P2** `scripts/codex-runner.sh:89` reports a successful stop even when tmux fails. **Path:** The operator uses `stop` after the runner exits, or while its tmux socket is inaccessible. **Evidence:** `traced`. The arm discards `kill-session` stderr and unconditionally executes `echo`. The caller receives the success message and the exit status of `echo`, so it cannot distinguish a completed stop from a control failure.
+
+## quality
+
+Verdict `needs-attention`
+
+1. **P2** `scripts/tests/test_review_dispatch.py:489` makes the wrong reviewer a required success case. **Path:** A future change correctly restricts the own-family exception to Astra. **Evidence:** `traced`. The fixture at line 29 identifies Sol as `gpt-6.1-sol`. Lines 489-493 require both Sol’s route and its recorded completion to pass. A correct restriction would fail this test, while the present overbroad implementation satisfies it.
+2. **P3** `scripts/codex-runner.sh:15` incorrectly promises that the launcher running is always main’s. Lines 18-19 copy and execute the existing script before line 33 fetches main. Start from a worktree one launcher revision behind and that invocation still executes the older copy.
+
+## optimization
+
+Verdict `needs-attention`
+
+1. **P2** `docs/codex-runner-prompt.md:16` places plan advice on the section’s critical path. **Path:** A runner requests advice for an uncached section while the advisory service is slow. **Evidence:** `traced`. The brief directs a foreground invocation before building. `scripts/plan-advice.sh:34` waits for the adviser, with a default timeout of 1,800 seconds. `AGENTS.md:86` explicitly requires background execution so the build spends no time waiting for advice.
+
+LENS adversarial: findings
+LENS integration: findings
+LENS source-defect: findings
+LENS consistency: findings
+LENS quality: findings
+LENS optimization: findings
+HIGHEST: P1
+OVERALL: needs-attention
+
+## Round 2: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Run: 2026-12-12T17:21:07Z
+- Candidate: 5f062d46baed4362418f10cf462ee35bf1daca4b
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 35
+- Digest: a9cd0d6ead5a47eb
+
+### adversarial: needs-attention
+
+1. **P1** `scripts/codex-runner.sh:101` can stop another session. **Path:** The runner has exited, but a sibling such as `impossible-brand-codex-debug` is still running. **Evidence:** traced. tmux accepts a unique session-name prefix. Both `has-session` at line 100 and `kill-session` at line 101 use the same unqualified target, so both select the sibling. The start and attach paths use the same lookup. Use exact tmux targets for existing sessions.
+2. **P2** `scripts/codex-runner.sh:100` reports a successful stop when it cannot inspect tmux. **Path:** tmux is missing from `PATH`, or its socket is inaccessible. **Evidence:** ran the candidate’s `stop` case with `T() { return 127; }`. It printed `the Codex runner is not running (impossible-brand-codex)` and exited `0`. Line 104 likewise reports a dead session on a probe error.
+
+### integration: needs-attention
+
+3. **P1** `docs/codex-runner-prompt.md:17` can publish a section whose gate refused it. **Path:** Row A has local implementation commits when its gate fails. The brief directs the runner to set A aside and build row B in the same worktree. **Evidence:** traced. The rebase at line 11 retains A’s commits, B is committed on top of them, and the push at line 22 publishes all of `HEAD` to `main`. B’s successful review cannot clear A’s failed gate. The runner needs to isolate the parked commits before moving on.
+4. **P1** `docs/codex-runner-prompt.md:9` assumes Claude participates in the row-claim protocol. **Path:** Claude starts the first ready row before Codex polls Helio. **Evidence:** traced. `.claude/skills/process-phase/SKILL.md:52` tells Claude to process open rows in table order. `docs/unattended-prompt.md:9` tells it to check Helio between sections. Neither requires Claude to announce the row it selected. Codex sees no earlier claim, so both writers can build the same row. The second inbox read at line 10 cannot detect an announcement that was never sent.
+5. **P2** `docs/codex-runner-prompt.md:22` treats every rejected push as a concurrent push. **Path:** A server-side branch rule or pre-receive hook rejects `HEAD:main`. **Evidence:** traced. The instruction says to merge and retry. With `origin/main` already merged, that retries the identical rejected update indefinitely. Retry only a non-fast-forward rejection after the remote ref advances.
+
+### source-defect: needs-attention
+
+6. **P1** `docs/codex-runner-prompt.md:22` misstates the stamp’s candidate requirement. **Path:** Completion starts on commit A, another writer advances `main`, and the prescribed retry pushes conflict-free merge M while the review of A finishes. **Evidence:** traced. `scripts/lib/todo_graph.py:1096` requires the final reviewed SHA to equal the stamped SHA for an ordinary completion. A is an ancestor of M, so the brief says the review suffices, but the stamp refuses M. The schedule also accepts only one returned completion review per findings file (`.codex/skills/review-todo-section/SKILL.md:77`). The push and review instructions need to agree on the exact candidate before starting that pass.
+7. **P2** `docs/codex-runner-prompt.md:33` names `.conclave/launchers.json` as the runner’s protected launcher. **Path:** A ready TODO changes `scripts/codex-runner.sh` and the writer follows the brief’s file boundary. **Evidence:** traced. `AGENTS.md:19` identifies the shell script as the launcher, and `scripts/codex-runner.sh:77` makes the shortcut invoke that script directly. The prohibition names a different file, leaving the writer free to change its own launch behavior.
+
+### consistency: needs-attention
+
+8. **P2** `scripts/review-dispatch.py:1` and `scripts/review_pin.py:1` lose their executable bits. **Path:** An operator or existing caller invokes either CLI directly by its shebang. **Evidence:** ran `./scripts/review-dispatch.py --help` and `./scripts/review_pin.py --check` at the candidate. Both returned `Permission denied`. `git diff --summary` confirms both modes changed from `100755` to `100644`.
+
+### quality: needs-attention
+
+9. **P2** `scripts/review_pin.py:79` accepts any model identifier containing `astra` as a hyphen-delimited word. **Path:** An operator edits the reviewer model in `.conclave/reviewers.toml` and validates the route before use. **Evidence:** ran `check_route("codex", ["alias"], {"alias": {"cli": "codex", "model": "not-astra-at-all"}})`. It returned normally, and `counts_as_review("codex", "codex", "not-astra-at-all")` returned `True`. This establishes a false pass in the pin validator. It does not establish that the provider would run that model. The regression cases should cover an embedded `astra` token outside a supported model identifier.
+10. **P2** `scripts/codex-runner.sh:99` has no regression test for the changed stop behavior. **Path:** A future change to the shell case can report success on a failed probe or kill without failing the suite. **Evidence:** ran `git grep -n 'codex-runner' 5f062d46 -- 'scripts/tests/**'`, which returned no matches. The candidate’s added tests exercise Python review routing. A launcher test using a fake tmux would have caught finding 2 without touching a live session.
+
+### optimization: approve
+
+LENS adversarial: findings
+LENS integration: findings
+LENS source-defect: findings
+LENS consistency: findings
+LENS quality: findings
+LENS optimization: clean
+HIGHEST: P1
+OVERALL: needs-attention
