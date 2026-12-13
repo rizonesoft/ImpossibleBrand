@@ -92,11 +92,17 @@ depends_on: ["contract-and-pack"]
 - [ ] Stop on a path changed on both sides, write nothing for it, and list it as `conflict: <path>`. Done when: the fixture conflict leaves both versions untouched and exits 1. Cheaper substitute: taking the OS version.
 - [ ] Reconcile the `document` pair section by section. Done when: an OS edit to the Palette section is proposed for `docs/icons.md` without touching other sections. Cheaper substitute: replacing the whole file.
 - [ ] Write `tests/test_reconcile.py` with throwaway OS and brand repositories. Done when: `python3 -m pytest tests/test_reconcile.py -q` passes and fails when conflict detection is removed.
-- [ ] Commit: `reconcile: three-way reconciliation`
 
 **Comparison policy:** Read one pinned OS tip and verify ancestry. Compare the actual local files with the mapped OS base. An equal result is already applied. Preserve local content through a pure OS rename. Refuse an occupied destination, deletion versus edit, unsafe paths or types, index divergence on touched files and ambiguous mappings. Collect conflicts before writing anything. Never change the index, the OS or the reconciliation base here. State publication and the real switch-over run belong to §3.
 
 **Document policy:** Compare top-level headings with Markdown boundaries, preserve all unrelated local bytes, and propose a changed art section by heading. Report mixed authoring or engine changes for manual review. Changes confined to OS interface paragraphs are ignored. Exercise these paths plus protected notices, dirty OS files, post-seed additions and reruns in `tests/test_reconcile.py`. Document the command in `README.md`.
+
+**Corrected after plan review:** Apply clean art sections and verify the result, otherwise exit nonzero naming the heading and change. For divergent edits and manual sections offer a resolution token bound to the OS base, pinned tip, path and chosen local bytes. A rerun with the exact token keeps those bytes. Never accept an unsafe target or stale token. Test the actual CLI against configured checkouts, missing inputs and unrelated history. Check all conflict names, before and after trees, index and base.
+
+- [ ] Make `tools/reconcile.py` publish complete files by atomic replacement. Done when: an injected failure after an earlier write leaves complete bytes, preserves the index and base and converges on retry. Cheaper substitute: truncate in place.
+- [ ] Exercise pure and changed renames in `tests/test_reconcile.py`. Done when: an edited rename applies OS bytes only over unchanged source, a pure rename carries local edits on retry and unrelated targets are refused.
+- [ ] Verify affected icon families against `icons/color/SOURCES.sha256` before reporting success. Done when: a stale source or render names the family needing regeneration in a source, render and fingerprint fixture. Cheaper substitute: trusting the imported list.
+- [ ] Commit: `reconcile: three-way reconciliation`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reconcile.py -q` exits 0.
 
