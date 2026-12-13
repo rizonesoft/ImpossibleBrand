@@ -2,16 +2,19 @@
 PARAMS = {'layer': {'all', 'back', 'glass', 'rim'}}
 
 
-def _glass(p, full):
+def _glass(p, full, layer='all'):
     light, middle, dark = ('.55', '.22', '.6') if full else ('.92', '.62', '.9')
     # Both halves of the full rim sample one gradient across the opening.
     rim_axis = ('y1="8.4" x2="0" y2="16.4" gradientUnits="userSpaceOnUse"' if full else
                 'y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"')
-    defs = f'''<linearGradient id="{p}-inside" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:glass.interior.dark"/><stop offset="1" stop-color="palette:glass.interior.light"/></linearGradient>
-<linearGradient id="{p}-back" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:glass.wall.shade" stop-opacity=".55"/><stop offset="1" stop-color="palette:glass.rim.reflection" stop-opacity=".35"/></linearGradient>
-<linearGradient id="{p}-glass" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:glass.body.light" stop-opacity="{light}"/><stop offset="0.45" stop-color="palette:glass.wall.reflection" stop-opacity="{middle}"/><stop offset="1" stop-color="palette:glass.body.dark" stop-opacity="{dark}"/></linearGradient>
-<linearGradient id="{p}-rim" x1="0" {rim_axis}><stop offset="0" stop-color="palette:glass.rim.light"/><stop offset="1" stop-color="palette:glass.rim.dark"/></linearGradient>
-<linearGradient id="{p}-spec" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:paper.white" stop-opacity=".0"/><stop offset="0.45" stop-color="palette:paper.white" stop-opacity=".55"/><stop offset="1" stop-color="palette:paper.white" stop-opacity="0"/></linearGradient>'''
+    gradients = {
+        'back': f'''<linearGradient id="{p}-inside" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:glass.interior.dark"/><stop offset="1" stop-color="palette:glass.interior.light"/></linearGradient>
+<linearGradient id="{p}-back" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:glass.wall.shade" stop-opacity=".55"/><stop offset="1" stop-color="palette:glass.rim.reflection" stop-opacity=".35"/></linearGradient>''',
+        'glass': f'''<linearGradient id="{p}-glass" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:glass.body.light" stop-opacity="{light}"/><stop offset="0.45" stop-color="palette:glass.wall.reflection" stop-opacity="{middle}"/><stop offset="1" stop-color="palette:glass.body.dark" stop-opacity="{dark}"/></linearGradient>
+<linearGradient id="{p}-spec" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:paper.white" stop-opacity=".0"/><stop offset="0.45" stop-color="palette:paper.white" stop-opacity=".55"/><stop offset="1" stop-color="palette:paper.white" stop-opacity="0"/></linearGradient>''',
+        'rim': f'''<linearGradient id="{p}-rim" x1="0" {rim_axis}><stop offset="0" stop-color="palette:glass.rim.light"/><stop offset="1" stop-color="palette:glass.rim.dark"/></linearGradient>''',
+    }
+    defs = '\n'.join(gradients.values()) if layer == 'all' else gradients.get(layer, '')
     back = f'''<path d="M8.4 12.4 13.2 41c.2 1.3 4.9 2.3 10.8 2.3s10.6-1 10.8-2.3l4.8-28.6z" fill="url(#{p}-back)"/>
 <ellipse cx="24" cy="12.4" rx="15.6" ry="4" fill="url(#{p}-inside)"/>'''
     glass = f'''<path d="M8.4 12.4C8.4 14.6 15.4 16.4 24 16.4s15.6-1.8 15.6-4L34.8 41c-.2 1.3-4.9 2.3-10.8 2.3s-10.6-1-10.8-2.3z" fill="url(#{p}-glass)"/>
@@ -23,7 +26,7 @@ def _glass(p, full):
 
 
 def draw(p, *, layer='all'):
-    defs, back, glass, rim, shine = _glass(p, False)
+    defs, back, glass, rim, shine = _glass(p, False, layer)
     layers = {'back': back, 'glass': glass, 'rim': rim + '\n' + shine}
     return defs, '\n'.join(layers.values()) if layer == 'all' else layers[layer]
 
