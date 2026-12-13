@@ -118,6 +118,8 @@ depends_on: ["contract-and-pack"]
 
 ## 4. Seed licence comparison evidence
 
+> **Started:** 2026-12-13T09:07:07Z
+
 > **Spawned-by:** D03 T01 §1 (completion review)
 
 The only unequal seed blob is the icons licence notice. Account for both changes in the §1 evidence without altering either seed or its art.
