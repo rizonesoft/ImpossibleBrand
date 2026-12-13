@@ -111,6 +111,8 @@ depends_on: ["contract-and-pack"]
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-13:** Use the pinned SciPy command from the split design, including in a clean environment. Require two independent runs in empty output trees from an unrelated directory. Check the licence, path, header, every solid paint, committed bytes and resolved seed. A no-op, mixed literals or changed seed must fail. Test failed atomic publication, preservation and retry. Cover the same literal at the canonical path through the resolver, staged icon checker, pack check and renderer. Compare real dark and contrast renderer inputs and 48 px output against the pre-migration seed. Test current art with current tools and retain the historical archive case in `tests/test_render.py`.
+
 **Build order:**
 
 1. Verify the existing port at `tools/generators/recycle_bin_full.py`. Done when: run unchanged in scratch it reproduces the Brand seed.
@@ -118,14 +120,16 @@ depends_on: ["contract-and-pack"]
 
 - [x] Already in `6e80686`: Copy the generator with its licence header and the OS commit it came from in its docstring. Done when: the docstring names `75c468c32`. Cheaper substitute: rewriting it from memory.
 - [x] Already in `6e80686`: Point its output at `icons/src/recycle_bin_full.svg` and its header comment at the new path. Done when: the file's second line names `tools/generators/recycle_bin_full.py`. Cheaper substitute: leaving the OS path in the comment.
-- [ ] Emit `palette:` names instead of hex. Done when: `tools/palette.py resolve --theme light` of the output equals the seed byte for byte. Cheaper substitute: post-processing its output with `migrate`.
+- [ ] Emit `palette:` names instead of hex. Done when: `python3 tools/palette.py resolve --theme light icons/src/recycle_bin_full.svg` of the output equals the seed byte for byte. Cheaper substitute: post-processing its output with `migrate`.
 - [ ] Keep it deterministic (its fixed seed). Done when: two runs give identical bytes. Cheaper substitute: none.
 - [ ] Write `tests/test_gen_recycle_bin.py`. Done when: `python3 -m pytest tests/test_gen_recycle_bin.py -q` passes and fails when the seed changes.
 - [ ] Retire the temporary full-bin literal exceptions in `tools/palette.py`, `tools/render.py`, `tools/check.py` and `tools/check_icons.py`. Done when: system literals fail including in the full bin, generated-file protection remains and historical renderer seed coverage passes. Cheaper substitute: leaving the exceptions.
-- [ ] Document SciPy setup in `README.md` and run `tools/render.py` and `tools/pack.py build`. Done when: fingerprints are current, PNG bytes stay identical and `python3 tools/check.py` passes. Cheaper substitute: updating the source alone.
+- [ ] Document SciPy setup in `README.md` and remove the obsolete literal rule and run `python3 tools/render.py` and `python3 tools/pack.py build`. Done when: fingerprints are current, PNG bytes stay identical and `python3 tools/check.py` passes. Cheaper substitute: updating the source alone.
+- [ ] Publish with `palette.save` and show the pinned command if SciPy is missing. Done when: failed replacement leaves the previous file intact and retry works. Cheaper substitute: truncating the live SVG.
+- [ ] Refresh `docs/quality/system-main.csv` and inspection evidence. Done when: only the seven source hashes change in measurements, both grounds match the inspected pixels and the system-main check passes. Cheaper substitute: leaving stale evidence.
 - [ ] Commit: `generators: the full recycle bin`
 
-**Test checkpoint:** `python3 tools/generators/recycle_bin_full.py && git diff --exit-code icons/src/recycle_bin_full.svg` exits 0.
+**Test checkpoint:** `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py && python3 -m pytest tests/test_gen_recycle_bin.py -q && git diff --exit-code icons/src/recycle_bin_full.svg` exits 0.
 
 ## 3. Wallpaper raster masters
 
