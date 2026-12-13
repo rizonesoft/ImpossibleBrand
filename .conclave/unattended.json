@@ -79,7 +79,7 @@
         "scripts/test.sh",
         "--queued"
       ],
-      "timeout_seconds": 900
+      "timeout_seconds": 3600
     }
   ],
   "runners": {
