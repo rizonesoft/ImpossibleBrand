@@ -40,7 +40,7 @@ Sections: 25 | Checklist items: 136
 
 ### Phase 3: Engine
 
-Sections: 19 | Checklist items: 144
+Sections: 19 | Checklist items: 148
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
@@ -55,7 +55,7 @@ Sections: 19 | Checklist items: 144
 | [x]    | D02 T01 §9  | New part scaffold                              | none  | 10    |
 | [x]    | D02 T01 §10 | Mechanical score                               | none  | 9     |
 | [x]    | D02 T01 §11 | Review sheet                                   | none  | 9     |
-| [ ]    | D02 T01 §12 | Polish loop with a 5-round cap                 | none  | 6     |
+| [ ]    | D02 T01 §12 | Polish loop with a 5-round cap                 | none  | 10    |
 | [ ]    | D02 T01 §13 | Promotion and the drafts table                 | none  | 6     |
 | [ ]    | D02 T01 §14 | Rejection                                      | none  | 5     |
 | [ ]    | D02 T01 §15 | Pinned resolution and consumer sync            | none  | 7     |
@@ -123,4 +123,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 44/73 verified sections, 2 ready to run now.
 
-Checklist: 279/464 items completed (includes Commit items).
+Checklist: 279/468 items completed (includes Commit items).

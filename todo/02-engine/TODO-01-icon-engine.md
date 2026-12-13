@@ -456,6 +456,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [ ] Write the failing points into the icon's drafts row in `docs/icons.md` after a failed fifth round. Done when: the row lists them. Cheaper substitute: leaving the row unchanged.
 - [ ] Add "How is an icon polished?" to `docs/icons.md` with the exact commands per round. Done when: the section names `score`, `sheet`, the revision and the re-score. Cheaper substitute: none.
 - [ ] Write `tests/test_polish.py`. Done when: `python3 -m pytest tests/test_polish.py -q` passes and fails when the cap is removed.
+- [ ] Persist canonical per-key history at `icons/polish/<key>.json` and mirror it under build. Verify failed fifth round after losing build state. A new rejection after promotion starts a distinct attempt through §14, never by ordinary polish. Keep the prior record. Test the new attempt boundary with the rejected input state.
+- [ ] Bind retries to changed subject pixels, independent of peers and notes. Exercise unchanged and unrelated edits. Keep selected artwork out of the loop. Document part impact lookup and test a draft-only revision sharing a part with a finished family, preserving finished SVG and exports through build.
+- [ ] Recompute under one lock without publishing score or sheet. Count a measurable rubric failure, refuse unjudgeable or operational failures with prior artifacts intact. Atomically guard prior history. Exercise failed nonfinal write, exactly-once retry, and interrupted fifth annotation.
+- [ ] Test lossless failure annotation on a full-width row using a continuation when needed. Document and exercise first-round setup, submission schema, revision, exit states and recovery.
 - [ ] Commit: `engine: the polish loop`
 
 **Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` exits 0 and a sixth `polish` round is refused.
