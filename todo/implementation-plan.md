@@ -70,7 +70,7 @@ Sections: 5 | Checklist items: 31
 | [x]    | D03 T01 §2 | Three-way reconciliation tool                     | none  | 11    |
 | [x]    | D03 T01 §3 | Reconciled state and the switch-over check        | none  | 6     |
 | [x]    | D03 T01 §4 | Seed licence comparison evidence                  | none  | 4     |
-| [ ]    | D03 T01 §5 | Preserve ignored signals during state publication | none  | 4     |
+| [x]    | D03 T01 §5 | Preserve ignored signals during state publication | none  | 4     |
 
 ### Phase 5: Programs and SDK
 
@@ -117,6 +117,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 28/69 verified sections, 3 ready to run now.
+Progress: 29/69 verified sections, 2 ready to run now.
 
-Checklist: 161/417 items completed (includes Commit items).
+Checklist: 162/417 items completed (includes Commit items).

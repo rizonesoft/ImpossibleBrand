@@ -2,7 +2,7 @@
 schema_version: 1
 id: os-reconciliation
 domain: 03-switchover
-status: active
+status: done
 title: "TODO-01 -- OS Reconciliation"
 depends_on: ["contract-and-pack"]
 ---
@@ -36,7 +36,7 @@ depends_on: ["contract-and-pack"]
 | 2 | §2 | Three-way reconciliation tool | §1 | [x] |
 | 3 | §3 | Reconciled state and the switch-over check | §2 | [x] |
 | 4 | §4 | Seed licence comparison evidence | §1 | [x] |
-| 5 | §5 | Preserve ignored signals during state publication | §3 | [ ] |
+| 5 | §5 | Preserve ignored signals during state publication | §3 | [x] |
 
 ## 1. Path map between the OS and this repository
 
@@ -192,9 +192,12 @@ An operator using nohup expects a disconnect to leave reconciliation running. Th
 - [x] Exercise inherited SIG_IGN in `tests/test_reconcile_state.py`. Done when: a hangup during publication preserves the ignored disposition and the verified state is published.
 - [x] Correct `publication_signals` in `tools/reconcile.py`. Done when: ignored signals remain ignored and all other temporary handlers restore their prior dispositions on success and failure.
 - [x] Set explicit baseline dispositions in the ordinary cancellation tests and exercise each managed signal as ignored in a child. Done when: a real signal after exchange preserves SIG_IGN, state advances to the pinned tip and all prior handlers including a callable are restored on both successful publication and injected failure.
-- [ ] Commit: `reconcile: preserve inherited ignored signals`
+- [x] Commit: `reconcile: preserve inherited ignored signals`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reconcile_state.py -q` exits 0 including supervisor cancellation and ignored hangup.
+
+> **Verified:** 2026-12-13 | §5 | 24512e5b61b1da63ab6ba423a3679a33e943209e
+> **Review:** `docs/reviews/d03-t01-s5.json`
 
 ## Verification
 
