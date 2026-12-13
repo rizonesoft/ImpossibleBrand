@@ -653,6 +653,10 @@ The §4 reconciliation verified each repair but reported three missing implement
 > **Review:** `docs/reviews/d02-t01-s19.json`
 
 ## 20. Interrupted polish mirror recovery
+> **Started:** 2026-12-13T23:08:35Z
+
+**Corrected 2026-12-14:** All accepted rounds have canonical score inventories. Separate recovery from accepting another submission. Use the same recorded filename association and checked publication for every history length before requiring the live subject. Require a matching current filename again before a new round. Refuse divergent, unsafe or concurrently replaced mirror files and preserve malformed or mismatched guide and history inputs. Interrupt real publication after authoritative writes at rounds one and two, move the main drawing and exercise CLI retries for unpublished and application subjects. Verify exact bytes and repeated refusal, then restore and submit a changed subject. Document that recovery can succeed even when the requested new round cannot proceed.
+
 
 > **Spawned-by:** D02 T01 §12 (completion review)
 
