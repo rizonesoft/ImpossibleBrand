@@ -5,3 +5,4 @@
 root=$(git rev-parse --show-toplevel) || exit 1
 "$root/scripts/hooks/pre-commit" || exit 1
 python3 "$root/tools/check_icons.py" --staged || exit 1
+exec python3 "$root/tools/check.py" --staged

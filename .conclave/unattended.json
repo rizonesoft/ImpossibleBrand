@@ -19,6 +19,15 @@
   "stall_hours": 6,
   "preflight": [
     {
+      "name": "fetch",
+      "command": [
+        "python3",
+        "tools/os_probe.py",
+        "fetch"
+      ],
+      "timeout_seconds": 600
+    },
+    {
       "name": "todo-graph",
       "command": [
         "python3",
@@ -54,6 +63,23 @@
         "tools/check_icons.py"
       ],
       "timeout_seconds": 300
+    },
+    {
+      "name": "brand-check",
+      "command": [
+        "python3",
+        "tools/check.py"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "name": "tests",
+      "command": [
+        "bash",
+        "scripts/test.sh",
+        "--queued"
+      ],
+      "timeout_seconds": 900
     }
   ],
   "runners": {

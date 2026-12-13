@@ -22,6 +22,10 @@ Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and 
 
 Run `python3 tools/check.py` at the repository root. It uses the pinned OS contract without an OS checkout. It checks the SVG profile on main, 16 px and 24 px icon drawings, validates migrated paints in system icons, the logo and the shortcuts, and verifies fingerprints, outputs, colour providers and cursor coverage in each theme. The generated main Recycle Bin drawing and the app set still permit literal colours. The command reports failures by path or public name and exits 1. It leaves art and pack outputs unchanged. The contract loader can acquire its lock and recover an interrupted pull.
 
+Set `git config core.hooksPath .githooks` once per clone. After the kit and icon checks, the hook runs `python3 tools/check.py --staged` when pack inputs change. It reads raw Git index blobs in a temporary directory. Stage the matching manifest and fingerprints with the assets.
+
+Run `python3 scripts/unattended-preflight.py` to check an unattended start. It refreshes OS and consumer refs first among the project checks, then verifies the graph, plan, review pin, icons, pack and all four test batches. Resume keeps unfinished files and repeats the checks. If an interrupted edit fails a check, its owner can finish the edit in place, rerun the failed command and retry resume. The interactive Codex launcher is separate.
+
 Run `python3 -m pytest -q tests/test_check.py` for the contract and broken-input cases. The small files under `tests/fixtures/check/` supply individual mistakes. The recovery test copies the pack to an isolated directory.
 
 ## How do I release a pack?
@@ -72,4 +76,4 @@ GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). Third-party art keeps its
 
 ## How do I run the full suite?
 
-Run `bosun run -- bash scripts/test.sh` in WSL. The command starts a fresh pytest process for each of four batches and stops on failure. For separate queue slots, run `bosun run -- bash scripts/test.sh NAME` for each of `brand`, `review`, `runner` and `other`. All four must pass on the same revision.
+Run `bosun run -- bash scripts/test.sh` in WSL. Without Bosun use `bash scripts/test.sh`. Preflight selects the available command through `bash scripts/test.sh --queued`. The command starts a fresh pytest process for each of four batches and stops on failure. For separate queue slots, run `bosun run -- bash scripts/test.sh NAME` for each of `brand`, `review`, `runner` and `other`. All four must pass on the same revision.

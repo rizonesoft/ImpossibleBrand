@@ -2,6 +2,12 @@
 # Keep slow process fixtures in separate pytest invocations. A failed batch fails the run.
 set -eu
 cd "$(dirname "$0")/.."
+if [[ ${1:-} == --queued ]]; then
+    shift
+    if command -v bosun >/dev/null 2>&1; then
+        exec bosun run -- bash scripts/test.sh "$@"
+    fi
+fi
 case "${1:-all}" in
     all|brand|review|runner|other) ;;
     *) echo "usage: bash scripts/test.sh [all|brand|review|runner|other]" >&2; exit 2 ;;
