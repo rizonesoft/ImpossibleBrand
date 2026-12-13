@@ -70,6 +70,10 @@ Impossible OS owns the interface: the icon and cursor names its code asks for, t
 
 The art was seeded from Impossible OS at commit `75c468c32`. Until the OS imports this pack, the OS's own copies stay authoritative for anything its run changes.
 
+### Which paths correspond to OS resources?
+
+[The path map](reconcile/paths.json) lists Brand paths first and OS destinations second. `trees` maps descendants by relative path and `files` maps individual files. Reconciliation keeps `local_only` paths separate and protects the cursor licence from automatic removal. The two `derived` logos are OS site copies. The document pair is separate from imports. The authoring procedure and the icon-engine item require manual comparison. Install `markdown-it-py` for the Markdown reader. Run `python3 -m pytest tests/test_paths.py -q` in a clone with the seed history.
+
 ## Licence
 
 GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). Third-party art keeps its own licence, listed in [CREDITS.md](CREDITS.md).

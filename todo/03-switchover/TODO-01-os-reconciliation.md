@@ -17,7 +17,7 @@ depends_on: ["contract-and-pack"]
 
 - `docs/specs/2026-11-25-brand-split-design.md`, the phase 4 row: three-way reconciliation against the seed, deletions and renames included, the reconciled OS commit recorded and checked again at switch-over.
 - D01 T01 §1: `tools/os_probe.py locate`, which finds the OS checkout.
-- Impossible OS: its art paths and the mapping its importer uses, which `reconcile/paths.json` mirrors.
+- Impossible OS: its art paths and OS D08 T01 §12, which compares importer destinations with the pinned `reconcile/paths.json` resource pairs.
 
 ## Outcome
 
