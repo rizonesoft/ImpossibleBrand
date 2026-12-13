@@ -75,6 +75,20 @@ All seven judgements start as `pending`. A mechanical pass alone cannot approve 
 - **Recognition** passes when a reviewer can name the object or action with its label hidden and distinguish it from its closest match.
 - **Cohesion** passes when the icon fits beside its neighbours in perspective, colour, finish and detail without looking like a different set.
 
+### How do I read a review sheet?
+
+Run `python3 tools/icon_engine.py sheet folder_closed` using the public key. Open `build/icons/folder_closed.sheet.png` at 100 percent. Hide the terminal while judging recognition. Each half shows ten actual sizes, from 16 through 256 px. The first half uses the light theme and the second uses dark. The 20 px view uses the 24 drawing. The remaining sizes above 24 use the main drawing.
+
+The lower strip on each ground starts with the subject at 24 and 48 px, then up to six finished neighbours in category and key order. At 16 px the subject is on the left of its closest finished match across all categories, selected by the distance rule above. Ties use key order. At the right, check that the distinguishing detail remains visible where a white page crosses the icon. Read the keys in terminal output after judging. A draft can be the subject. Only generated and hand-authored icons qualify for comparison.
+
+For an unpublished Brand draft, place the single drawing at `icons/drafts/<name>.svg` and its record at `icons/drafts/<name>.json`. For example, a system floor tile from the draft command uses the following record.
+
+```json
+{"category":"system","definition":{"status":"draft","parts":[{"name":"tile","params":{"category":"system"}}]}}
+```
+
+The drawing must match the registered composition byte for byte. The sheet uses it at every size. Reserve its key for the draft until it has a complete published family. A published subject always needs both native drawings and its main. Correct any error and rerun before reviewing, since a failed command can leave the last successful sheet in place.
+
 ## The set
 
 | Icon | File | Used for |
@@ -300,7 +314,7 @@ Every program repository gets an app icon, drawn here: a free-standing, full-col
 
 ### Building a generated system icon
 
-Keep the icon's row in The set and its entry in `icons/status.json`. The entry owns the lifecycle status and the list of requesters. For a new generated main, set its status to `generated`, draw both native variants and add `icons/defs/<name>.json`. For example, a monitor with network detail and a check badge can use this definition.
+Keep the icon's row in The set and its entry in `icons/status.json`. The entry owns the lifecycle status, the list of requesters and a required `category` for review sheets. Choose `app` for application artwork, `drive` for drives, `folder` for folder silhouettes including File Explorer, `file` for file types and `system` for other system objects. For a new generated main, set its status to `generated`, draw both native variants and add `icons/defs/<name>.json`. For example, a monitor with network detail and a check badge can use this definition.
 
 ```json
 {

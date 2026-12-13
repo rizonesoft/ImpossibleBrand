@@ -419,14 +419,14 @@ The icons that share shapes become definitions, so This PC and Network share one
 1. Implement `sheet` with ImageMagick. Done when: `build/icons/<name>.sheet.png` exists and shows 16 to 256 on both backgrounds.
 2. Choose neighbours from `icons/status.json` categories. Done when: a folder's sheet shows the other folders.
 
-- [ ] Lay out sizes 16, 20, 24, 32, 48, 64, 128 and 256 on `#202020` and `#F3F3F3` rows in `tools/sheet.py`. Done when: the sheet's dimensions match the layout for a fixture. Cheaper substitute: one size.
-- [ ] Add a category to every entry in `icons/status.json` (folder, drive, file, system, app). Done when: every icon has one. Cheaper substitute: none.
-- [ ] Place up to six finished icons of the same category beside the subject at 24 and 48. Done when: a folder's sheet holds the other folders. Cheaper substitute: random neighbours.
-- [ ] Write `tests/test_sheet.py`. Done when: `python3 -m pytest tests/test_sheet.py -q` passes and fails when neighbours are removed.
-- [ ] Accept a Brand single-source draft outside the published inventory at `icons/drafts/<key>.svg` beside a JSON record with category and draft definition. Verify with validate.draft and use that one source at every size. Refuse ambiguity. Test both the actual draft command output and removal of a finished native.
-- [ ] Add separate closest finished comparisons on each ground at 16 px using the score distance and key tie break, even across categories. Show the subject at 16 through 48 against a bright vertical page edge. Assert exact crops including a closest match outside the first six.
-- [ ] Document and require valid categories on new records through shared engine and pack checks. Test unknown and absent categories, keeping the manifest format.
-- [ ] Discover ImageMagick, document setup, supervise with a process group timeout and test missing or hung converters with preservation and retry. Edit a drawing between CLI calls and verify changed and unaffected pixels.
+- [x] Lay out sizes 16, 20, 24, 32, 48, 64, 128 and 256 on `#202020` and `#F3F3F3` rows in `tools/sheet.py`. Done when: the sheet's dimensions match the layout for a fixture. Cheaper substitute: one size.
+- [x] Add a category to every entry in `icons/status.json` (folder, drive, file, system, app). Done when: every icon has one. Cheaper substitute: none.
+- [x] Place up to six finished icons of the same category beside the subject at 24 and 48. Done when: a folder's sheet holds the other folders. Cheaper substitute: random neighbours.
+- [x] Write `tests/test_sheet.py`. Done when: `python3 -m pytest tests/test_sheet.py -q` passes and fails when neighbours are removed.
+- [x] Accept a Brand single-source draft outside the published inventory at `icons/drafts/<key>.svg` beside a JSON record with category and draft definition. Verify with validate.draft and use that one source at every size. Refuse ambiguity. Test both the actual draft command output and removal of a finished native.
+- [x] Add separate closest finished comparisons on each ground at 16 px using the score distance and key tie break, even across categories. Show the subject at 16 through 48 against a bright vertical page edge. Assert exact crops including a closest match outside the first six.
+- [x] Document and require valid categories on new records through shared engine and pack checks. Test unknown and absent categories, keeping the manifest format.
+- [x] Discover ImageMagick, document setup, supervise with a process group timeout and test missing or hung converters with preservation and retry. Edit a drawing between CLI calls and verify changed and unaffected pixels.
 - [ ] Commit: `engine: review sheets`
 
 **Test checkpoint:** `python3 tools/icon_engine.py sheet folder_closed` writes `build/icons/folder_closed.sheet.png` and exits 0.

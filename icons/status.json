@@ -1,513 +1,641 @@
 {
   "app_browser": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_calculator": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_calendar": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_charactermap": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_chat": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_chess": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_clock": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_colophon": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_colorpicker": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_command": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_compare": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_diskmap": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_fonts": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_ftp": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_iconeditor": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_imprint": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_magnifier": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_mail": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_mediaplayer": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_minesweeper": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_music": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_newsreader": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_nibble": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_notepad": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_onscreenkeyboard": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_paint": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_perihelion": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_photos": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_remotedesktop": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_rename": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_screensavers": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_solitaire": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_soundrecorder": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_ssh": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_stickynotes": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_stillframe": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_sudoku": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_weather": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_wordpad": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "app_zip": {
+    "category": "app",
     "requested_by": [],
     "status": "hand-authored"
   },
   "camera": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "cloud_files": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "computer": {
+    "category": "system",
     "requested_by": [],
     "status": "generated"
   },
   "computer_management": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "control_panel": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_camera": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_generic": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_keyboard": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_manager": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_mouse": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_printer": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_scanner": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "device_speakers": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "disk_management": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "dll_default": {
+    "category": "file",
     "requested_by": [],
     "status": "generated"
   },
   "drive_fixed": {
+    "category": "drive",
     "requested_by": [],
     "status": "hand-authored"
   },
   "drive_network": {
+    "category": "drive",
     "requested_by": [],
     "status": "hand-authored"
   },
   "drive_optical": {
+    "category": "drive",
     "requested_by": [],
     "status": "hand-authored"
   },
   "drive_removable": {
+    "category": "drive",
     "requested_by": [],
     "status": "generated"
   },
   "drive_system": {
+    "category": "drive",
     "requested_by": [],
     "status": "generated"
   },
   "event_viewer": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "exe_default": {
+    "category": "file",
     "requested_by": [],
     "status": "generated"
   },
   "file_archive": {
+    "category": "file",
     "requested_by": [],
     "status": "generated"
   },
   "file_audio": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_calendar": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_code": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_default": {
+    "category": "file",
     "requested_by": [],
     "status": "generated"
   },
   "file_disk_image": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_document": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_email": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_explorer": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_font": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_image": {
+    "category": "file",
     "requested_by": [],
     "status": "generated"
   },
   "file_package": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_pdf": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_recovery": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "file_video": {
+    "category": "file",
     "requested_by": [],
     "status": "hand-authored"
   },
   "folder_closed": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_desktop": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_documents": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_downloads": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_libraries": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   },
   "folder_music": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_open": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_pictures": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "folder_screenshots": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   },
   "folder_videos": {
+    "category": "folder",
     "requested_by": [],
     "status": "generated"
   },
   "gallery": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "home": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "installer": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "live_captions": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "narrator": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "network": {
+    "category": "system",
     "requested_by": [],
     "status": "generated"
   },
   "network_computer": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "network_share": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   },
   "obbrowse": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   },
   "optimize_drives": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "recycle_bin_empty": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "recycle_bin_full": {
+    "category": "system",
     "requested_by": [],
     "status": "generated"
   },
   "registry_editor": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "resource_monitor": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "security": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "services": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_accessibility": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_accounts": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_apps": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_devices": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_gaming": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_network": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_personalization": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_privacy_security": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_system": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_time_language": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "settings_update": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "snapshot_manager": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "start": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "store": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "system_information": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "task_manager": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "task_scheduler": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "terminal": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "text_file": {
+    "category": "file",
     "requested_by": [],
     "status": "generated"
   },
   "user_avatar_default": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "user_folder": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   },
   "voice_access": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "widgets": {
+    "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
   "windows_tools": {
+    "category": "folder",
     "requested_by": [],
     "status": "hand-authored"
   }
