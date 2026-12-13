@@ -191,6 +191,7 @@ An operator using nohup expects a disconnect to leave reconciliation running. Th
 
 - [ ] Exercise inherited SIG_IGN in `tests/test_reconcile_state.py`. Done when: a hangup during publication preserves the ignored disposition and the verified state is published.
 - [ ] Correct `publication_signals` in `tools/reconcile.py`. Done when: ignored signals remain ignored and all other temporary handlers restore their prior dispositions on success and failure.
+- [ ] Set explicit baseline dispositions in the ordinary cancellation tests and exercise each managed signal as ignored in a child. Done when: a real signal after exchange preserves SIG_IGN, state advances to the pinned tip and all prior handlers including a callable are restored on both successful publication and injected failure.
 - [ ] Commit: `reconcile: preserve inherited ignored signals`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reconcile_state.py -q` exits 0 including supervisor cancellation and ignored hangup.

@@ -62,7 +62,7 @@ Sections: 16 | Checklist items: 102
 
 ### Phase 4: OS switch-over
 
-Sections: 5 | Checklist items: 30
+Sections: 5 | Checklist items: 31
 
 | Status | Reference  | Deliverable                                       | Needs | Items |
 | ------ | ---------- | ------------------------------------------------- | ----- | ----- |
@@ -70,7 +70,7 @@ Sections: 5 | Checklist items: 30
 | [x]    | D03 T01 §2 | Three-way reconciliation tool                     | none  | 11    |
 | [x]    | D03 T01 §3 | Reconciled state and the switch-over check        | none  | 6     |
 | [x]    | D03 T01 §4 | Seed licence comparison evidence                  | none  | 4     |
-| [ ]    | D03 T01 §5 | Preserve ignored signals during state publication | none  | 3     |
+| [ ]    | D03 T01 §5 | Preserve ignored signals during state publication | none  | 4     |
 
 ### Phase 5: Programs and SDK
 
@@ -119,4 +119,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 28/69 verified sections, 3 ready to run now.
 
-Checklist: 158/416 items completed (includes Commit items).
+Checklist: 158/417 items completed (includes Commit items).
