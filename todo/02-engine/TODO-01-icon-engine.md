@@ -37,7 +37,7 @@ depends_on: ["contract-and-pack"]
 | 2 | §2 | Recycle bin generator moved here | §1 | [x] |
 | 3 | §3 | Wallpaper raster masters | -- | [x] |
 | 4 | §4 | Parts library | §1 | [x] |
-| 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [ ] |
+| 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [x] |
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [ ] |
 | 7 | §7 | Per-icon validation | §5 | [ ] |
 | 8 | §8 | Local draft command | §7 | [ ] |
@@ -229,9 +229,12 @@ Every icon is hand-authored, generated from `icons/defs/<name>.json`, or a per-s
 - [x] Compare independent cold builds with expected compositions and pixels, including painter order and parameters. Refuse malformed, conflicting and unknown inputs with the offending path and unchanged outputs.
 - [x] Measure regeneration and conversion separately for two monitor definitions and an unrelated family. Change definition, part, used and unused palette entries and tokens, and engine version independently. Verify a warm no-op.
 - [x] Verify all nine sizes for generated and app sources including an app override edit. Refuse broken or absent variants. Prove the approved full bin digest survives refreshed render hashes as an independent check.
-- [ ] Commit: `engine: definitions, modes and fingerprints`
+- [x] Commit: `engine: definitions, modes and fingerprints`
 
 **Test checkpoint:** `python3 -m pytest tests/test_engine_build.py -q && python3 tools/icon_engine.py build && python3 tools/check.py && git diff --exit-code icons && test -z "$(git status --porcelain --untracked-files=all -- icons)"` exits 0 on the committed tree.
+
+> **Verified:** 2026-12-13 | §5 | b771248f179ed18a4dba351a6864c74616db4021
+> **Review:** `docs/reviews/d02-t01-s5.json`
 
 ## 6. Seeded icons rebuilt from shared parts
 
