@@ -158,6 +158,8 @@ The Needs `os-contract`, `app-pulls-brand`, `sdk-pulls-brand` and the five `desi
 
 ## 4. Named colours in every seeded source
 
+> **Started:** 2026-12-13T00:35:14Z
+
 Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette.py resolve` turns a source back into plain SVG for a theme, so the OS renderer only ever sees colours it can draw.
 
 **Phase:** 2
