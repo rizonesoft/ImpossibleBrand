@@ -1,0 +1,514 @@
+{
+  "app_browser": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_calculator": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_calendar": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_charactermap": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_chat": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_chess": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_clock": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_colophon": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_colorpicker": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_command": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_compare": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_diskmap": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_fonts": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_ftp": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_iconeditor": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_imprint": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_magnifier": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_mail": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_mediaplayer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_minesweeper": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_music": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_newsreader": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_nibble": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_notepad": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_onscreenkeyboard": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_paint": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_perihelion": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_photos": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_remotedesktop": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_rename": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_screensavers": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_solitaire": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_soundrecorder": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_ssh": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_stickynotes": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_stillframe": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_sudoku": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_weather": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_wordpad": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "app_zip": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "camera": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "cloud_files": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "computer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "computer_management": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "control_panel": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_camera": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_generic": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_keyboard": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_manager": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_mouse": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_printer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_scanner": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_speakers": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "disk_management": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "dll_default": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "drive_fixed": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "drive_network": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "drive_optical": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "drive_removable": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "drive_system": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "event_viewer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "exe_default": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_archive": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_audio": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_calendar": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_code": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_default": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_disk_image": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_document": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_email": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_explorer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_font": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_image": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_package": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_pdf": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_recovery": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_video": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_closed": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_desktop": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_documents": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_downloads": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_libraries": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_music": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_open": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_pictures": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_screenshots": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_videos": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "gallery": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "home": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "installer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "live_captions": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "narrator": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "network": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "network_computer": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "network_share": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "obbrowse": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "optimize_drives": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "recycle_bin_empty": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "recycle_bin_full": {
+    "requested_by": [],
+    "status": "generated"
+  },
+  "registry_editor": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "resource_monitor": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "security": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "services": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_accessibility": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_accounts": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_apps": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_devices": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_gaming": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_network": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_personalization": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_privacy_security": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_system": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_time_language": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "settings_update": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "snapshot_manager": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "start": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "store": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "system_information": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "task_manager": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "task_scheduler": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "terminal": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "text_file": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "user_avatar_default": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "user_folder": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "voice_access": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "widgets": {
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "windows_tools": {
+    "requested_by": [],
+    "status": "hand-authored"
+  }
+}

@@ -171,7 +171,7 @@ The session's Windows 11 style drawings (`design/cursors-windows-11.json`) are v
 - [ ] Check that `design/cursors-windows-11.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it and the section waits on the session for it. Cheaper substitute: falling back to Adwaita for missing drawings.
 - [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` for the operator instead of redrawing. Done when: every drawing is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
 - [ ] Run `python3 tools/cursors.py build --theme windows-11`. Done when: every contract name has an XCursor file and every Windows role a `.cur` or `.ani`. Cheaper substitute: XCursor only.
-- [ ] Mark the theme `hand-authored` in `icons/status.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
+- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style theme wired`
 
 **Test checkpoint:** `python3 tools/cursors.py build --theme windows-11 && python3 tools/check.py` exits 0, and a second build changes nothing.
@@ -192,7 +192,7 @@ The session's Mac style drawings (`design/cursors-mac.json`) are validated, rend
 - [ ] Check that `design/cursors-mac.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it. Cheaper substitute: falling back to Adwaita.
 - [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` instead of redrawing. Done when: none was changed by the run. Cheaper substitute: redrawing to pass.
 - [ ] Run `python3 tools/cursors.py build --theme mac`. Done when: every contract name and Windows role has a file. Cheaper substitute: XCursor only.
-- [ ] Mark the theme `hand-authored` in `icons/status.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
+- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Mac style theme wired`
 
 **Test checkpoint:** `python3 tools/cursors.py build --theme mac && python3 tools/check.py` exits 0, and a second build changes nothing.
