@@ -106,7 +106,7 @@ When adopting or grooming this system on a repository where code is already part
 
 Tick verified work items as you build. Leave the final `Commit:` item and the Implementation Order row open until `stamp` ticks both. A commit records the work. Its review and receipt establish that the section can close.
 
-If you ticked either field early, reopen just that field in the unstamped section, run `python3 scripts/todo-graph.py plan --sync` and commit the correction. Before review, submit the corrected SHA. If review has already started, preserve the original commit and review evidence. Use the pinned review schedule for the new candidate and rerun the checks. Never apply the old verdict to the changed SHA. If the schedule closes with a filed finding, record it against the original candidate and handle the correction in the follow-up. Leave shipped receipts and verified sections intact.
+If you ticked either field early, reopen just that field in the unstamped section, run `python3 scripts/todo-graph.py plan --sync` and commit the correction. Before review, submit the corrected SHA. If review has already started, preserve the original commit and review evidence. Rerun the checks and obtain the required review for the corrected SHA under the pinned schedule. At a shipping cap, follow the capped repair rule in [the workflow](../docs/todo-workflow.md). Never apply the old verdict to the changed SHA. If the schedule closes with a filed finding, record it against the original candidate and handle the correction in the follow-up. Leave shipped receipts and verified sections intact.
 
 To inspect a committed handoff, set `sha` to the full review commit. This example uses D02 T01 §18. Adjust the file, section number and expected number of ordinary items for another section. The check reads the Git object so later working edits cannot affect it.
 
@@ -117,11 +117,16 @@ import subprocess
 import sys
 
 sha, path, number, count = sys.argv[1:]
-text = subprocess.check_output(["git", "show", f"{sha}:{path}"], text=True)
+git = ["git", "--no-replace-objects"]
+if not re.fullmatch("[0-9a-f]{40}", sha) or subprocess.check_output(
+        [*git, "cat-file", "-t", sha], text=True).strip() != "commit":
+    sys.exit("Supply a full commit SHA")
+text = subprocess.check_output([*git, "show", f"{sha}:{path}"], text=True)
 body = re.split(r"^## ", text, flags=re.M)
 section, = [part for part in body if part.startswith(f"{number}. ")]
 items = re.findall(r"^- \[([ x])\] (.+)$", section, re.M)
-rows = re.findall(rf"^\| *\d+ *\| *§{int(number)} *\|.*\| *\[([ x])\] *\|$", text, re.M)
+table = text.split("## Implementation Order\n", 1)[1].split("\n## ", 1)[0]
+rows = re.findall(rf"^\| *\d+ *\| *§{int(number)} *\|.*\| *\[([ x])\] *\|$", table, re.M)
 states = [(mark, label.startswith("Commit:")) for mark, label in items]
 if rows != [" "] or states != [("x", False)] * int(count) + [(" ", True)]:
     sys.exit(f"Check §{number} at {sha}: row {rows}, checklist {items}")
