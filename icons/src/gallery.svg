@@ -12,6 +12,6 @@
 <path d="M14.5 14.6H41.5" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
 <path d="M16.5 17H39.5a1.5 1.5 0 0 1 1.5 1.5V35.5a1.5 1.5 0 0 1-1.5 1.5H16.5a1.5 1.5 0 0 1-1.5-1.5V18.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#gallery-g3)"/>
 <path d="M31.4 22a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z" fill="url(#gallery-g4)"/>
-<path d="M15 33C19 26 24 25 29 31L29 37H15Z" fill="palette:accent.green.dark" fill-opacity="1.0"/>
-<path d="M23 37C28 28 34 28 41 33V37Z" fill="palette:gallery.hill" fill-opacity="1.0"/>
+<path d="M15 33C19 26 24 25 29 31V37H16.5a1.5 1.5 0 0 1-1.5-1.5Z" fill="palette:accent.green.dark" fill-opacity="1.0"/>
+<path d="M23 37C28 28 34 28 41 33V35.5a1.5 1.5 0 0 1-1.5 1.5Z" fill="palette:gallery.hill" fill-opacity="1.0"/>
 </svg>

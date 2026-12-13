@@ -5,7 +5,7 @@
 <path d="M4 24a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M24 10H24a5 5 0 0 1 5 5V23a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" fill="url(#voice_access-g2)"/>
 <path d="M24 10H24a5 5 0 0 1 5 5V23a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M24 10.6H24" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+<path d="M21.2 11.6A4.4 4.4 0 0 1 26.8 11.6" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
 <path d="M14.5 23a9.5 9.5 0 0 0 19 0" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M24 32.5L24 37" stroke="palette:paper.white" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round"/>
 </svg>

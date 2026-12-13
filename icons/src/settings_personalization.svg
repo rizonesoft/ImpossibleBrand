@@ -11,7 +11,7 @@
 <path d="M12.6 35.5H29.4a1.6 1.6 0 0 1 1.6 1.6V37.4a1.6 1.6 0 0 1-1.6 1.6H12.6a1.6 1.6 0 0 1-1.6-1.6V37.1a1.6 1.6 0 0 1 1.6-1.6Z" fill="url(#settings_personalization-g4)"/>
 <path d="M12.6 35.5H29.4a1.6 1.6 0 0 1 1.6 1.6V37.4a1.6 1.6 0 0 1-1.6 1.6H12.6a1.6 1.6 0 0 1-1.6-1.6V37.1a1.6 1.6 0 0 1 1.6-1.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M12.6 36.1H29.4" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
-<path d="M5.5 22C11 15 18 14 24 18S33 23 36.5 20V28.5H5.5Z" fill="url(#settings_personalization-g5)" opacity=".9"/>
+<path d="M5.5 22C11 15 18 14 24 18S33 23 36.5 20V27.1a1.4 1.4 0 0 1-1.4 1.4H6.9a1.4 1.4 0 0 1-1.4-1.4Z" fill="url(#settings_personalization-g5)" opacity=".9"/>
 <path d="M45 5L32.35 18.75" stroke="url(#settings_personalization-g6)" stroke-width="4.2" stroke-linecap="round"/>
 <path d="M30.29 16.85L26.84 20.60L30.96 24.40L34.41 20.65Z" fill="url(#settings_personalization-g7)"/>
 <path d="M26.84 20.60Q22.50 23.99 22 30Q27.94 29.01 30.96 24.40Z" fill="url(#settings_personalization-g8)"/></g>

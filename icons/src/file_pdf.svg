@@ -4,7 +4,7 @@
 <path d="M12 4.5h16L37.5 14V42c0 .8-.7 1.5-1.5 1.5H12c-.8 0-1.5-.7-1.5-1.5V6c0-.8.7-1.5 1.5-1.5z" fill="none" stroke="palette:neutral.748" stroke-opacity=".35"/>
 <path d="M28.2 4v8c0 1 .8 1.8 1.8 1.8h8z" fill="palette:neutral.268"/>
 <path d="M14 24H34a2 2 0 0 1 2 2V33a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V26a2 2 0 0 1 2-2Z" fill="url(#file_pdf-g1)"/>
-<path d="M15.5 32V27H17.5a1.5 1.5 0 0 1 0 3H15.5" fill="none" stroke="palette:paper.white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M21.5 32V27H22.8a2.5 2.5 0 0 1 0 5Z" fill="none" stroke="palette:paper.white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M27.5 32V27H31M27.5 29.5H30" fill="none" stroke="palette:paper.white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.25 32V27H18.25a1.5 1.5 0 0 1 0 3H16.25" fill="none" stroke="palette:paper.white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.25 32V27H23.55a2.5 2.5 0 0 1 0 5Z" fill="none" stroke="palette:paper.white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.25 32V27H31.75M28.25 29.5H30.75" fill="none" stroke="palette:paper.white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

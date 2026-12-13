@@ -4,7 +4,7 @@
 <path d="M6 18L24 10L42 18V36L24 44L6 36Z" fill="url(#installer-g1)"/>
 <path d="M6 18L24 10L42 18V36L24 44L6 36Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M6 18L24 26L42 18L24 10Z" fill="palette:package.paper" fill-opacity="0.75"/>
-<path d="M24 26L24 44" stroke="palette:package.edge" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M24 26l0.6 -0.27V43.73L24 44l-0.6 -0.27V25.73Z" fill="palette:package.edge" fill-opacity=".6"/>
 <path d="M20 4H28V9H32.5L24 17L15.5 9H20Z" fill="palette:logo.shadow" fill-opacity="0.2" transform="translate(0 1.2)"/>
 <path d="M20 4H28V9H32.5L24 17L15.5 9H20Z" fill="url(#installer-g2)"/>
 <path d="M20 4H28V9H32.5L24 17L15.5 9H20Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>

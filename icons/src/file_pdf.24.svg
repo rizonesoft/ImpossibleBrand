@@ -3,33 +3,6 @@
 <path d="M10.0 2.0H32.0L40.0 10.0V44.0a2.0 2.0 0 0 1-2.0 2.0H10.0a2.0 2.0 0 0 1-2.0-2.0V4.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#file_pdf-24-g1)"/>
 <path d="M11.0 3.0H31.6L39.0 10.4V43.0a2.0 2.0 0 0 1-2.0 2.0H11.0a2.0 2.0 0 0 1-2.0-2.0V5.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.0" stroke-linejoin="round"/>
 <path d="M32.0 2.0V10.0H40.0Z" fill="palette:neutral.364"/>
-<path d="M10.0 20.0H34.0a2.0 2.0 0 0 1 2.0 2.0V32.0a2.0 2.0 0 0 1-2.0 2.0H10.0a2.0 2.0 0 0 1-2.0-2.0V22.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#file_pdf-24-g2)"/>
-<path d="M10.0 22.0H12.0V24.0H10.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M12.0 22.0H14.0V24.0H12.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M14.0 22.0H16.0V24.0H14.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M10.0 24.0H12.0V26.0H10.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M14.0 24.0H16.0V26.0H14.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M10.0 26.0H12.0V28.0H10.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M12.0 26.0H14.0V28.0H12.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M14.0 26.0H16.0V28.0H14.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M10.0 28.0H12.0V30.0H10.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M10.0 30.0H12.0V32.0H10.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M18.0 22.0H20.0V24.0H18.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M20.0 22.0H22.0V24.0H20.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M18.0 24.0H20.0V26.0H18.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M22.0 24.0H24.0V26.0H22.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M18.0 26.0H20.0V28.0H18.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M22.0 26.0H24.0V28.0H22.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M18.0 28.0H20.0V30.0H18.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M22.0 28.0H24.0V30.0H22.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M18.0 30.0H20.0V32.0H18.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M20.0 30.0H22.0V32.0H20.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M26.0 22.0H28.0V24.0H26.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M28.0 22.0H30.0V24.0H28.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M30.0 22.0H32.0V24.0H30.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M26.0 24.0H28.0V26.0H26.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M26.0 26.0H28.0V28.0H26.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M28.0 26.0H30.0V28.0H28.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M26.0 28.0H28.0V30.0H26.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M26.0 30.0H28.0V32.0H26.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
+<rect x="10" y="20" width="28" height="14" rx="2" fill="url(#file_pdf-24-g2)"/>
+<path fill-rule="evenodd" d="M12 22H18V28H14V32H12Z M14 24V26H16V24Z M20 22H24L26 24V30L24 32H20Z M22 24V30H24V24Z M28 22H36V24H30V26H34V28H30V32H28Z" fill="palette:paper.white"/>
 </svg>

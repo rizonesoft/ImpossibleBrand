@@ -9,8 +9,8 @@
 <path d="M20 32h8v3l1 5v1.5h-10v-1.5l1-5z" fill="url(#network-stand)"/>
 <rect x="4" y="7" width="40" height="28" rx="2.5" fill="url(#network-frame)"/>
 <rect x="6.5" y="9.5" width="35" height="23" rx="1" fill="url(#network-screen)"/>
-<path d="M6.5 27c8-6 17-9.5 35-9v14.5H7.5c-.6 0-1-.4-1-1z" fill="palette:paper.white" fill-opacity=".14"/>
-<path d="M6.5 30.5c9-5 20-7.2 35-6.4" fill="none" stroke="palette:blue.050" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M6.5 27c8-6 17-9.5 35-9v13.5a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1z" fill="palette:paper.white" fill-opacity=".14"/>
+<path d="M6.5 29.82C15.5 24.82 26.5 22.7 41.5 23.5V24.7C26.5 23.9 15.5 26.18 6.5 31.18Z" fill="palette:blue.050" fill-opacity=".5"/>
 <rect x="14" y="39.5" width="20" height="3" rx="1.5" fill="url(#network-stand)"/>
 <path d="M6.5 7.5h35" stroke="palette:neutral.196" stroke-opacity=".8"/>
 </g>

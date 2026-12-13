@@ -5,8 +5,8 @@
 <path d="M6 14a4 4 0 0 1 4-4H33L42 24L33 38H10a4 4 0 0 1-4-4Z" fill="none" stroke="#33465F" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M10 10.6H32.5" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
 <path d="M31.1 24a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#rename-g2)"/>
-<path d="M11 24L22 24" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M25 17L25 31" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M11 24H21" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M25 17.6V30.4" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M23 17L27 17" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M23 31L27 31" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

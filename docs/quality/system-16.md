@@ -6,9 +6,11 @@ Run `python3 tools/icon_quality.py system-16 --check --sheets "$scratch"` with a
 
 D06 T02 §6 reinspection at 6e80686 covered all sixteen revised main drawings against the small variants on both grounds. Fifteen 48 px references changed. The removable drive keeps its 48 px pixels but gains a continuous silver plug at 16, 20 and 24. Start now has a continuous backing at 20 and 24. The observed identities and verdicts stand. [Main inspection](system-main.md) lists all changes. Each measurement includes the 48 px RGBA digest.
 
-Measurement SHA-256 `7472f82de95f55d66b75d9ef73a7b9356cce76d572cafa55a4728b45a5c52b57`
+December 2026 inspection after `11cf232`. I compared all 88 small drawings against the current 48 px references on both grounds. The PDF band has equal overhang on each side. The carton has a solid base below its shaded faces. The Wi-Fi arcs sit centrally above the dot and the Update arrows keep a continuous blue gradient.
 
-The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15155 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
+Measurement SHA-256 `f3f97a6e3b18dbf35b715ed8669e779266c5e1b0136e59d7fd345797cc667f61`
+
+The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
 ## Corrections and replay
 
