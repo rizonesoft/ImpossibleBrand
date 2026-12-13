@@ -72,6 +72,8 @@ depends_on: ["contract-and-pack"]
 
 ## 2. Three-way reconciliation tool
 
+> **Started:** 2026-12-13T09:10:34Z
+
 `tools/reconcile.py run` compares the base (the last reconciled OS commit, first `75c468c32`), the OS `origin/main` and this repository, and applies only what changed on the OS side alone.
 
 **Phase:** 4
@@ -91,6 +93,10 @@ depends_on: ["contract-and-pack"]
 - [ ] Reconcile the `document` pair section by section. Done when: an OS edit to the Palette section is proposed for `docs/icons.md` without touching other sections. Cheaper substitute: replacing the whole file.
 - [ ] Write `tests/test_reconcile.py` with throwaway OS and brand repositories. Done when: `python3 -m pytest tests/test_reconcile.py -q` passes and fails when conflict detection is removed.
 - [ ] Commit: `reconcile: three-way reconciliation`
+
+**Comparison policy:** Read one pinned OS tip and verify ancestry. Compare the actual local files with the mapped OS base. An equal result is already applied. Preserve local content through a pure OS rename. Refuse an occupied destination, deletion versus edit, unsafe paths or types, index divergence on touched files and ambiguous mappings. Collect conflicts before writing anything. Never change the index, the OS or the reconciliation base here. State publication and the real switch-over run belong to §3.
+
+**Document policy:** Compare top-level headings with Markdown boundaries, preserve all unrelated local bytes, and propose a changed art section by heading. Report mixed authoring or engine changes for manual review. Changes confined to OS interface paragraphs are ignored. Exercise these paths plus protected notices, dirty OS files, post-seed additions and reruns in `tests/test_reconcile.py`. Document the command in `README.md`.
 
 **Test checkpoint:** `python3 -m pytest tests/test_reconcile.py -q` exits 0.
 
