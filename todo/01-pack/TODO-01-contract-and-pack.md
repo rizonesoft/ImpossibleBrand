@@ -258,6 +258,8 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 
 ## 9. Replacement-ref regression independent of the caller
 
+> **Started:** 2026-12-13T00:04:27Z
+
 `tests/test_contract.py::test_a_replacement_ref_never_changes_what_a_pinned_hash_means` first shows that ordinary git follows a replacement, through the fixture git helper, which inherits the caller's environment. Run where `GIT_NO_REPLACE_OBJECTS=1` is already exported, that control assertion fails before `pull` is exercised. Filed from D01 T01 §2's reconciliation (`docs/reviews/01-pack/D01-T01-s2.md`, finding 4, P3).
 
 **Phase:** 2
