@@ -242,7 +242,7 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 **Build order:**
 
-1. Write `tools/check.py` running every rule and printing one line per failure. Done when: the committed tree passes.
+1. Write `tools/check.py` running every rule and printing one line per failure. Done when: the pinned OS validator and the new check both reject the three original Registry Editor drawings.
 2. Write a fixture per rule in `tests/fixtures/check/`. Done when: each fixture fails with its rule named.
 
 - [ ] Enforce the system SVG profile from `contract/os.json` on every main and small icon source in `icons/src` and `icons/apps` after resolving Brand palette references. Adapt the published GPL OS validation semantics locally, including namespace, grammar, budgets, references and tokens, without requiring a live checkout. Done when: a fixture with a `<filter>` fails with `profile: filter in icons/src/x.svg`. Cheaper substitute: a hardcoded element list.
@@ -253,12 +253,17 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 - [ ] List every `colour` icon and every cursor in the contract that the manifest lacks, as `missing: icon printer (needed for <used_for>)`. Done when: a fixture contract naming `printer` lists it and exits 1. Cheaper substitute: ignoring the contract.
 - [ ] Write `tests/test_check.py` over the fixtures and the real tree. Done when: `python3 -m pytest tests/test_check.py -q` passes and fails when any rule is disabled.
 - [ ] Fix the three Registry Editor drawings at source. The pinned OS validator refuses all 126 gradient fallbacks. Keep each gradient and its ID, regenerate affected fingerprints and manifest, and compare all nine renders to approved PNG pixels. Preserve the historical §4 reversal test.
-- [ ] Test an isolated tree, changed contract, malformed input, a stale pack and simultaneous failures through the CLI. Keep the tree unchanged on failure. Require named diagnostics, exit 1 and no traceback. Document the command and fixture scope.
+- [ ] Test an isolated tree, changed contract, malformed input, a stale pack and simultaneous failures through the CLI. Keep artwork, renders, fingerprints and manifest unchanged on failure. Allow the contract lock and interrupted-pull recovery. Require named diagnostics, exit 1 and no traceback. Document the command and fixture scope.
+- [ ] Exercise namespace, prolog, attributes, geometry, paint, tokens, target kinds, cycles and budget boundaries with positive and negative fixtures. Change a valid pin and prove the same drawing changes verdict. Test a published theme token through shared Brand resolution and staged checks. Name the file and attribute for unknown tokens and roles.
+- [ ] Collect independently detectable failures in pack check mode, including two stale fingerprints alongside a stale manifest after pin recovery. Exercise a dual-provider name with missing colour, nullable purpose and a single missing cursor theme entry. Assert exact diagnostics.
+- [ ] Exercise literal restrictions on migrated logo, shortcut and system paints outside fill, the two documented exceptions, and size-specific gradient and clip IDs with valid references. Run the Registry Editor cube junction regression with the corrected gradient selector and the same 26 faces. Verify all three system inspection families after refreshing evidence.
 - [ ] Commit: `check: the brand check`
 
 **Scope:** The OS system profile governs icon drawings. Standalone identity and shortcut artwork is outside that renderer. Check migrated paints in the logo and shortcuts too. §4 migrated the system set except the generated main Recycle Bin drawing. Only that file and the unmigrated app set may still contain literal icon paints. Enforce the actual size suffix in IDs. Match every colour provider independently of glyphs, and match every contract cursor file in every published theme. The §5 pack verifier already compares both fingerprint bases. Reuse it and report fingerprint errors distinctly.
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 on the committed tree, and `python3 -m pytest tests/test_check.py -q` exits 0.
+**Corrected after plan review:** Repair the Brand-only named paint syntax in the Brand copies and the recipe in `docs/icons.md`. Keep all geometry, gradient IDs and delivered pixels, and leave the OS checkout untouched. Require green after this compatibility repair. Revert the three drawings, their generated records and the recipe together to reverse it.
+
+**Test checkpoint:** `python3 tools/check.py` exits 0 on the committed tree, and `python3 -m pytest tests/test_check.py tests/test_icon_quality.py -q` exits 0. Run `python3 tools/icon_quality.py FAMILY --check` for system-16, system-24 and system-main.
 
 ## 7. Check wired into commits and runs
 
