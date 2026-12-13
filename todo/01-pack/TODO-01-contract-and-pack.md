@@ -281,7 +281,7 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 
 - [x] Support the published schema in `tools/contract.py` and exercise it in `tests/test_contract.py`. Done when: the real nested profile, token values, icon providers and cursor files and shapes validate, unsupported versions and malformed data fail without replacing the previous pin, and existing unversioned tests pass. Cheaper substitute: accepting any object with a schema number.
 - [x] Run `python3 tools/contract.py pull $(git -C <os> rev-parse origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
-- [ ] Commit `contract/os.json` and `contract/source.json`. Done when: `git show HEAD:contract/source.json` names the OS commit. Cheaper substitute: leaving the pull uncommitted.
+- [x] Commit `contract/os.json` and `contract/source.json`. Done when: `git show HEAD:contract/source.json` names the OS commit. Cheaper substitute: leaving the pull uncommitted.
 - [ ] Commit: `contract: first pull of the OS contract`
 
 **Corrected after plan review:** Capture OS refs/remotes/origin/main once before the pull (67eaf06b1b26b04e6faf1709c635d92136beafea, equal to the advertised main). Check that exact SHA in both the committed receipt and show output, and compare the committed OS blob byte for byte. Require all 86 icon provider pairs including both settings records and all 11 cursor files. Test removal of just one provider, a fresh-process load and unchanged repeat pull with previous recorded. CLI refusal fixtures cover missing limits, unordered or excessive sizes and dangling cursor shapes, each naming its field and preserving the previous pair.
