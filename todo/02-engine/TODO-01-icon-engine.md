@@ -237,6 +237,10 @@ Every icon is hand-authored, generated from `icons/defs/<name>.json`, or a per-s
 > **Review:** `docs/reviews/d02-t01-s5.json`
 
 ## 6. Seeded icons rebuilt from shared parts
+> **Started:** 2026-12-13T20:07:35Z
+
+**Corrected 2026-12-13:** The seed at 0a43272 identifies 26 names including the eight original folders. The approved migration baseline is Brand 91df5e2d012e6de48abf1bda845fd9c11d10eb99 with native drawings, named paints and sealed joins. Keep all main and native SVG bytes and all 1,152 PNGs identical, preserving inspection evidence and the 109 remaining hand-authored icons. Generate from parts without reading the main as input. Use the published ID layout for existing drawings, retaining scoped IDs for ordinary compositions. Check duplicate IDs and protect generated mains in palette writes even without a notice. Split the §2 paper producer from shared glass and compare a fresh pinned SciPy run with its checked-in paper data and full drawing. Keep ordinary builds and staged verification offline. Replace the §5 temporary bin pin with definition ownership. Preserve every requester, check both cold and warm builds, direct edits and a real shared-part mutation, rebuild pack metadata and verify the pack.
+
 
 The icons that share shapes become definitions, so This PC and Network share one monitor, folders share one folder and the full bin is a definition (OS TODO-01 §8 "Migrate").
 
