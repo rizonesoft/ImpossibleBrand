@@ -317,7 +317,7 @@ The icons that share shapes become definitions, so This PC and Network share one
 
 **Build order:**
 
-1. Implement `draft` writing `<dir>/<name>.svg` and its renders. Done when: `draft printer --metaphor document,badge` gives a validated draft.
+1. Implement `draft` writing `<dir>/<name>.svg` and its renders. Done when: `draft printer --metaphor document,badge --needed-by T1` gives a validated draft.
 2. Implement the request append. Done when: the consumer's request file gains one entry with `draft_sha256`.
 
 - [ ] Compose the draft from parts in the pinned pack only, refusing an unknown part with the list of parts that exist. Done when: `--metaphor printer` is refused naming the available parts. Cheaper substitute: drawing a new shape in the consumer.
@@ -325,7 +325,11 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [ ] Write the draft and its nine renders into `--into` (default `brand-drafts/`) and never into `icons/`. Done when: running in this repository with `--into icons/src` is refused. Cheaper substitute: writing into the pack.
 - [ ] Append `{"name", "kind", "what", "metaphor", "needed_by", "draft_sha256"}` to the consumer's `brand.json` `requests`, or to the file `--requests` names (the OS uses `docs/design/brand-requests.json`). Done when: a second identical draft does not add a second entry. Cheaper substitute: printing the request for a person to copy.
 - [ ] Refuse a name whose contract provider is `glyph`. Done when: drafting a Fluent glyph name is refused saying it is font-drawn. Cheaper substitute: drafting a duplicate colour icon.
-- [ ] Write `tests/test_draft.py` in a throwaway consumer repository. Done when: `python3 -m pytest tests/test_draft.py -q` passes and fails when the request append is removed.
+- [ ] Write `tests/test_draft.py` in Brand using throwaway consumer repositories. Done when: `python3 -m pytest tests/test_draft.py -q` passes and fails when the request append is removed.
+- [ ] Use the registered strong document edge. Verify the saved SVG against document and badge, all PNGs against fresh renders of that SVG, and the six request fields including the digest. Support --category system, files, media or tools, testing a non-default floor and invalid values.
+- [ ] Persist the consumer-relative SVG location as draft_path and refuse a second location for the same name. Preserve other requests. Check lookup by name using the stored path. D04 T01 §12 owns the real program build and lookup test through the SDK, and phase 4 owns the OS build.
+- [ ] Match a Git archive revision from export-subst to the consumer pin. Prove two real extracted revisions, an immutable archive including contract reads, and refusal cases from a valid consumer before output.
+- [ ] Publish the request last and resume only byte-identical interrupted outputs. Test interruption after one installed output and at request exchange, preserving edits on retry.
 - [ ] Commit: `engine: local drafts and requests`
 
 **Test checkpoint:** `python3 -m pytest tests/test_draft.py -q` exits 0 and a second identical `draft` run changes nothing.
