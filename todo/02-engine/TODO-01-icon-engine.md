@@ -223,9 +223,15 @@ Every icon is hand-authored, generated from `icons/defs/<name>.json`, or a per-s
 - [ ] Never rewrite a hand-authored source; only validate and render it. Done when: a hand-authored icon is byte-identical after `build`. Cheaper substitute: none.
 - [ ] Support `icons/src/<name>.<size>.svg` per-size overrides that win at their size. Done when: 16 and 24 use their native drawings and every other size uses the main. Cheaper substitute: none.
 - [ ] Write `tests/test_engine_build.py`. Done when: `python3 -m pytest tests/test_engine_build.py -q` passes and fails when fingerprinting is removed.
+- [ ] Verify regenerated content and inputs read-only in tools/check.py, including raw staged blobs. Reject edited mains despite refreshed pack hashes, stale definitions and staged edits hidden by a clean checkout.
+- [ ] Publish source and generation records with conflict checks before rendering under one lock. Retry after interrupted publication or conversion and compare with a clean build. Preserve intervening hand edits and refuse unsafe names, links and special files before writing.
+- [ ] Document retiring the definition when changing status to hand-authored. Drop its record and retain requested_by, edits and native drawings across future part changes.
+- [ ] Compare independent cold builds with expected compositions and pixels, including painter order and parameters. Refuse malformed, conflicting and unknown inputs with the offending path and unchanged outputs.
+- [ ] Measure regeneration and conversion separately for two monitor definitions and an unrelated family. Change definition, part, used and unused palette entries and tokens, and engine version independently. Verify a warm no-op.
+- [ ] Verify all nine sizes for generated and app sources including an app override edit. Refuse broken or absent variants. Prove the approved full bin digest survives refreshed render hashes as an independent check.
 - [ ] Commit: `engine: definitions, modes and fingerprints`
 
-**Test checkpoint:** `python3 tools/icon_engine.py build && git diff --exit-code icons` exits 0 on the committed tree.
+**Test checkpoint:** `python3 -m pytest tests/test_engine_build.py -q && python3 tools/icon_engine.py build && python3 tools/check.py && git diff --exit-code icons && test -z "$(git status --porcelain --untracked-files=all -- icons)"` exits 0 on the committed tree.
 
 ## 6. Seeded icons rebuilt from shared parts
 

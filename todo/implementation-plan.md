@@ -40,7 +40,7 @@ Sections: 25 | Checklist items: 136
 
 ### Phase 3: Engine
 
-Sections: 19 | Checklist items: 117
+Sections: 19 | Checklist items: 123
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
@@ -48,7 +48,7 @@ Sections: 19 | Checklist items: 117
 | [x]    | D02 T01 §2  | Recycle bin generator moved here               | none  | 10    |
 | [x]    | D02 T01 §3  | Wallpaper raster masters                       | none  | 3     |
 | [x]    | D02 T01 §4  | Parts library                                  | none  | 9     |
-| [ ]    | D02 T01 §5  | Icon definitions, three modes and fingerprints | none  | 8     |
+| [ ]    | D02 T01 §5  | Icon definitions, three modes and fingerprints | none  | 14    |
 | [ ]    | D02 T01 §6  | Seeded icons rebuilt from shared parts         | none  | 7     |
 | [ ]    | D02 T01 §7  | Per-icon validation                            | none  | 7     |
 | [ ]    | D02 T01 §8  | Local draft command                            | none  | 7     |
@@ -123,4 +123,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 37/73 verified sections, 2 ready to run now.
 
-Checklist: 206/437 items completed (includes Commit items).
+Checklist: 206/443 items completed (includes Commit items).
