@@ -248,7 +248,7 @@ The starter tile has a top light and a line glyph. Pass `width` from 12 to 24 un
 
 ## How is an icon polished?
 
-Work in Brand on a draft. Use its public key throughout. A published draft has `status` set to `draft`, a category and three drawings. An unpublished draft has the matching SVG and definition record from the review sheet guide. Add one icon row below the drafts header, for example `| first_tile | first_tile.svg | T1 | 2026-12-14 |`. Use the real request reference and UTC date. Keep any same-name part row separate. Leave operator-selected art unchanged and record its failed points on its existing catalogue row.
+Work in Brand on a draft. Use its public key throughout. A published draft has `status` set to `draft`, a category and three drawings. An unpublished draft has the matching SVG and definition record from the review sheet guide. Add one icon row below the drafts header, for example `| first_tile | first_tile.svg | T1 | 2026-12-14 |`. Use the exact public key, the main SVG filename without directories, the real request reference and UTC date. For application key `app_browser` the published filename is `browser.svg`. Keep any same-name part row separate. Leave operator-selected art unchanged and record its failed points on its existing catalogue row.
 
 For each round, run these commands from Brand. Substitute the draft key for `first_tile`.
 
