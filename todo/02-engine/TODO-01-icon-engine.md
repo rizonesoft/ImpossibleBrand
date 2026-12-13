@@ -539,16 +539,18 @@ The §4 reconciliation verified each repair but reported three missing implement
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-13:** Verify both deliverables in the committed §19 candidate. A clean graph alone accepts missing guidance. Link the handoff from the shared writer rule in `AGENTS.md` and demonstrate a read-only comparison of the committed and local findings before dispatch. The runner brief reserves the dispatcher for the operator. The limitation was reported in Heliograph finding `1797190382600472-e73ec1`. This section owns the writer handoff.
+
 **Build order:**
 
 1. Check the shipped §4 findings against the repair and its parent. Done when: all three implementation lines in the committed report resolve to the repair and its relevant changes.
 2. Document how to publish reviewable evidence. Done when: a writer can distinguish the repair SHA cited by the notes from the tip containing those notes.
 
 - [ ] Verify the three `- Implemented:` lines in `docs/reviews/02-engine/D02-T01-s4.md` at the §4 stamp and record the result here. Done when: the bin roles and pixels, small glyph views and checkpoint evidence are each traced to the cited commit without editing the shipped report.
-- [ ] Record the reconciliation handoff in `docs/todo-workflow.md`. Done when: the repair is committed first, the findings citing it are committed next, gates are rerun on that tip and the same pushed tip goes to reconciliation. Cheaper substitute: relying on the reviewer to see uncommitted notes.
+- [ ] Record the reconciliation handoff in `docs/todo-workflow.md`. Done when: the repair is committed first, the findings citing it are committed next, the writer checks that the candidate includes the notes, gates are rerun on that tip and the same pushed tip goes to reconciliation. Cheaper substitute: relying on the reviewer to see uncommitted notes.
 - [ ] Commit: `docs: keep parts repair evidence visible at review`
 
-**Test checkpoint:** `python3 -m pytest tests/test_parts.py -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and Git read-back at the §4 stamp shows all three implementation lines absent at the repair SHA.
+**Test checkpoint:** `python3 -m pytest tests/test_parts.py -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and Git read-back at the §4 stamp shows the three lines missing from the repair SHA. The documented comparison must reject the repair with workspace-only notes and accept the descendant containing them. At the §19 candidate, read back all three evidence mappings from this section, the shared link and the instructions for committing notes, gates, push and reconciliation. Removing any of those items must fail that check.
 
 ## Verification
 
