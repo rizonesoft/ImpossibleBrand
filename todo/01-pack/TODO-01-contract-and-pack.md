@@ -205,16 +205,21 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 **Build order:**
 
-1. Extend the existing schema 1 `tools/pack.py build` and `check`. Done when: `build` twice gives identical bytes and `check` fails on a stale manifest.
-2. Record status per asset in `icons/status.json`. Done when: every seeded icon is `hand-authored` except `recycle_bin_full`, which is `generated`.
+1. Record status per asset in `icons/status.json`. Done when: every seeded icon is `hand-authored` except `recycle_bin_full`, which is `generated`.
+2. Extend the existing schema 1 `tools/pack.py build` and `check`. Done when: `build` twice gives identical bytes and `check` fails on a stale manifest.
 
 - [ ] Create `icons/status.json` mapping each icon to `draft`, `generated` or `hand-authored` and its `requested_by` list. Done when: each family in `icons/src/` and `icons/apps/` has one entry covering its main, 16 and 24 px sources and no entry lacks a family. Cheaper substitute: deriving status from file names.
 - [ ] List every asset in `pack/manifest.json`: icons, cursors, identity files and wallpapers, each with `name`, `kind`, `status`, `source`, `sizes`, `sha256` and `requested_by`, sorted by kind and name. Done when: the current manifest lists 128 icons with hashed variants, 59 aliases per theme across three themes, all 33 identity files and ten JPEGs across five pairs. Preserve schema 1 wallpaper and theme lists, names and paths. Verify the extended archive in `tools/release.py` and `tests/test_os_pack.py`. Cheaper substitute: icons only.
 - [ ] Write the manifest's `defaults` map from `defaults.json` at the repository root: `{"wallpaper": "silk", "cursor_theme": "windows-11"}` as shipped by §10, each value checked against an existing wallpaper pair and cursor theme. Done when: a default naming no pair or theme fails `check` naming it. Cheaper substitute: defaults hardcoded in consumers.
-- [ ] Record the pulled contract commit from `contract/source.json` in the manifest's `contract` field. Done when: changing `contract/source.json` makes `check` fail. Cheaper substitute: leaving it null.
+- [ ] Record the pulled contract commit from `contract/source.json` in the manifest's `contract` field. Done when: a different pinned commit makes `check` fail. Use `contract.load(root)` for build, check and archived releases. Preserve the manifest on missing or mismatched pins, verify exact commit read-back and ignore changes to pull time alone. Cheaper substitute: leaving it null.
 - [ ] Write the manifest with sorted keys and a trailing newline. Done when: two builds are byte-identical. Cheaper substitute: insertion order.
 - [ ] Write `tests/test_pack.py`. Done when: `python3 -m pytest tests/test_pack.py -q` passes and fails when one source byte changes without a rebuild.
+- [ ] Document and test exact lookup by public app name (`app_notepad` for `icons/apps/notepad.svg`), cursor alias and theme, and identity path relative to `identity/` including format. Verify archived paths and hashes independently for every family, variant and other asset. Open every advertised PNG at its contract size. Use nominal sizes for cursors, width and height for raster images, ICO widths for containers and empty sizes for scalable and HTML sources.
+- [ ] Exercise draft status and requester changes through stale check, rebuild and read-back. Refuse invalid status, bad requesters, missing or orphan entries and missing drawings by name. Document non-icon defaults. Verify both defaults can change independently in a rebuilt archive.
+- [ ] Verify a real subset release through its own format and the full inventory through a new tag. Bind compatibility to Git history so deleting fields or assets cannot downgrade a full release. Assert canonical JSON bytes and order by kind, name and source.
 - [ ] Commit: `pack: generate the manifest`
+
+**Corrected after plan review:** Validate the complete pin and archive, specify lookup and size semantics and test lifecycle edits, alternative defaults, deterministic ordering and historical release retries.
 
 **Test checkpoint:** `python3 -m pytest tests/test_pack.py tests/test_os_pack.py -q` exits 0 and `python3 tools/pack.py check` exits 0 on the committed tree.
 
