@@ -32,9 +32,10 @@ depends_on: ["contract-and-pack"]
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Path map between the OS and this repository | -- | [ ] |
+| 1 | §1 | Path map between the OS and this repository | -- | [x] |
 | 2 | §2 | Three-way reconciliation tool | §1 | [ ] |
 | 3 | §3 | Reconciled state and the switch-over check | §2 | [ ] |
+| 4 | §4 | Seed licence comparison evidence | §1 | [ ] |
 
 ## 1. Path map between the OS and this repository
 
@@ -56,7 +57,7 @@ depends_on: ["contract-and-pack"]
 - [x] Map the OS `docs/design/icons.md` art sections to `docs/icons.md` as a `document` pair, reconciled by section heading. Done when: the pair is listed with its headings. Cheaper substitute: skipping docs.
 - [x] Implement the path and heading rules in `tools/reconcile_paths.py`. Done when: unknown OS resources below `resources/brand` get a named refusal, additions inside known trees map, and a change in the icon-engine paragraph of the mixed rendering section surfaces for manual review while renderer-only changes stay in the OS. Cheaper substitute: assuming shared headings always belong wholly to Brand.
 - [x] Write `tests/test_paths.py` over the committed tree. Done when: `python3 -m pytest tests/test_paths.py -q` passes and fails when one mapping is removed.
-- [ ] Commit: `reconcile: the path map`
+- [x] Commit: `reconcile: the path map`
 
 **Corrected after plan review:** Both current cursor notices have blob `c2e01685a8c0cdf01f0e7577115691e0dbfabc48`. Protect deletion but compare content. OS D08 T01 §12 omitted the desktop preview. Heliograph finding `1797152323206022-41434f` assigns comparison of all import pairs and the exact preview path to Impossible OS. Map each direct identity file explicitly. Review the mixed rendering section’s engine paragraph manually in D03 T01 §2.
 
@@ -65,6 +66,9 @@ depends_on: ["contract-and-pack"]
 **Test checkpoint:** `python3 -m pytest tests/test_paths.py -q` exits 0.
 
 **Decision and evidence:** Use explicit file and directory pairs with a refusal for unlisted OS identity assets. Reversing the map costs a data edit and inventory verification before any state is written. A two-tree comparison found all 354 exact path pairs, 353 with identical blobs. Only `icons/color/LICENSE.md` has adapted links. The same nine headings and a separate 588-character engine item were present on both OS revisions. Preserve the mapped licence notice on conflict. The OS importer handoff is a finding, with no OS checkout changes here.
+
+> **Verified:** 2026-12-13 | §1 | 4415b6abdeef9a9bd7a6be2d599aaa0db5c05882
+> **Review:** `docs/reviews/d03-t01-s1.json`
 
 ## 2. Three-way reconciliation tool
 
@@ -111,6 +115,28 @@ depends_on: ["contract-and-pack"]
 - [ ] Commit: `reconcile: state and the switch-over check`
 
 **Test checkpoint:** `python3 tools/reconcile.py check <the recorded base>` exits 0 and `python3 -m pytest tests/test_reconcile_state.py -q` exits 0.
+
+## 4. Seed licence comparison evidence
+
+> **Spawned-by:** D03 T01 §1 (completion review)
+
+The only unequal seed blob is the icons licence notice. Account for both changes in the §1 evidence without altering either seed or its art.
+
+**Phase:** 4
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Compare the committed licence notices. Done when: both differences are identified from the two seed revisions.
+2. Append a dated correction at the §1 evidence sentence. Done when: the link and build wording differences are explicit.
+
+- [ ] Compare `icons/color/LICENSE.md` at Brand `0a43272` with `resources/icons/color/LICENSE.md` at OS `75c468c32`. Done when: the license, source and specification link differences are identified.
+- [ ] Check the `Rasters` lines for the renderer command and packing attribution. Done when: the two accounts of how PNGs are generated and packed are distinguished.
+- [ ] Record both differences at the §1 decision in `todo/03-switchover/TODO-01-os-reconciliation.md`. Done when: the record explains the sole unequal blob and preserves the historical contract. Cheaper substitute: mentioning links alone.
+- [ ] Commit: `docs: account for both seed notice changes`
+
+**Test checkpoint:** `python3 -m pytest tests/test_paths.py -q` exits 0 and the §1 correction matches the two committed notices.
 
 ## Verification
 

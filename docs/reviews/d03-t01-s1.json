@@ -1,0 +1,89 @@
+{
+  "ref": "D03 T01 \u00a71",
+  "title": "Path map between the OS and this repository",
+  "implementation_sha": "4415b6abdeef9a9bd7a6be2d599aaa0db5c05882",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/03-switchover/D03-T01-s1.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_paths.py -q: 20 passed. Both Git seed trees compared: 354 exact path pairs, 353 identical blobs, 9 headings and one engine paragraph. Evidence follow-up D03 T01 \u00a74."
+  ],
+  "completion": {
+    "report": "docs/reviews/03-switchover/D03-T01-s1.md",
+    "verdict": "filed",
+    "candidate": "4415b6abdeef9a9bd7a6be2d599aaa0db5c05882",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D03 T01 \u00a74"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/03-switchover/D03-T01-s1.md",
+    "candidate": "81a0b55d09831cdc64068478eef0f48fdbda7462",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "81a0b55d09831cdc64068478eef0f48fdbda7462",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
