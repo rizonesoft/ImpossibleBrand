@@ -482,6 +482,8 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 
 ## 18. Engine checklist handoff to stamp
 
+> **Started:** 2026-12-13T19:04:48Z
+
 > **Spawned-by:** D02 T01 §2 (completion review)
 
 The engine sections §17 and §2 marked the Commit item during implementation. At §2 candidate `12244b4` the commit existed but this obscured which checks the stamp performed. Clarify the shared workflow for future engine rows without rewriting reviewed history.
