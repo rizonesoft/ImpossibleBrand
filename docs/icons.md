@@ -275,6 +275,18 @@ Run `python3 tools/icon_engine.py polish first_tile`. A recorded round exits 0. 
 
 Commit `icons/polish/first_tile.json` with the draft and guide. It holds the complete round history. The ignored `build/icons/first_tile.polish.json` is a copy. If interrupted, inspect the tracked history and repeat the same submission. A retry restores a missing or older copy from the accepted history if its filename still matches the guide, even when a moved drawing prevents the next round. A divergent copy is preserved for inspection. Restore the drawing and regenerate the evidence before submitting a new revision. An already recorded round cannot be counted again. Repeating after the fifth failure repairs a missing annotation and reports the cap with exit 1. Resolve any conflicting edit before retrying. A later rejection after promotion starts a separate attempt while retaining earlier rounds. An existing icon can also enter its first recorded attempt after rejection. The score includes the rejection history. Read the reasons and regenerate the evidence before round one of each new attempt.
 
+### How do I promote an icon?
+
+Run `python3 tools/icon_engine.py promote folder_closed` with the draft's public key. The command checks the latest accepted round against a fresh score and sheet. Every mechanical point and every visual judgement must pass. An unjudged score alone leaves the visual points pending.
+
+For an unpublished draft, prepare the native family before the final judgement. Add its catalogue entry first. Keep the category from the draft record and copy the requester identifiers from the request into `requested_by` in `icons/status.json`. Set the status to `draft`. Move the original draft pair out of `icons/drafts/` together. Supply the main, 16 and 24 px drawings in `icons/src/` or `icons/apps/`. For a generated system main, put its definition with `status` set to `generated` in `icons/defs/` and let the build create the main. Keep that definition while polishing. An original hand drawing has no definition. For an application such as `app_nibble`, set the draft row's File to `nibble.svg`. Its catalogue entry uses the Repository cell `Nibble` in App icons.
+
+Run `python3 tools/icon_engine.py build` and `python3 tools/pack.py build` before scoring the family. Regenerate the score and sheet, inspect the actual sizes and submit a fresh judgement through polish. A changed score or sheet after a pass starts another attempt at round one and retains the prior pass. A failed round still requires a revised drawing and counts towards the five-round limit.
+
+Promotion removes the draft row. Read the score, round count and attempt directly below the icon in The set or App icons. Check the ownership in `icons/status.json` and `pack/manifest.json` with `python3 tools/check.py`. Commit those files with this guide, the artwork, renders, fingerprints and accepted history.
+
+If promotion reports stale evidence, regenerate and judge it again. If interrupted, keep `build/promotion.json` and repeat the same promotion. It restores the prior state before rechecking. If another edit conflicts, preserve it separately and reconcile the affected file before retrying.
+
 ### Drafts awaiting polish
 
 | Icon | File | Needed by | Drafted |

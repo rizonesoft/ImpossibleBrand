@@ -484,15 +484,15 @@ An icon that passes every rubric point becomes `generated` (or stays `hand-autho
 1. Implement `promote <name>`. Done when: it refuses unless every point passes.
 2. Make the check guard the table. Done when: a drafts row for a non-draft and a draft with no row each fail `tools/check.py`.
 
-- [ ] Implement `promote` updating `icons/status.json`, removing the drafts row and writing the score beside the row in The set. Done when: a passing fixture is promoted with all three changes. Cheaper substitute: changing status only.
-- [ ] Refuse promotion while any point fails or is `pending`. Done when: a fixture with one pending point is refused naming it. Cheaper substitute: none.
-- [ ] Add the two table rules to `tools/check.py`. Done when: both fixtures fail. Cheaper substitute: none.
-- [ ] Rebuild `pack/manifest.json` on promotion. Done when: the manifest shows the new status. Cheaper substitute: none.
-- [ ] Write `tests/test_promote.py`. Done when: `python3 -m pytest tests/test_promote.py -q` passes and fails when the pending check is removed.
-- [ ] Retain a stale pass in history. Only changed evidence permits a fresh attempt starting at round one after a pass. Keep the five-round cap per attempt, refusing a sixth after failure. Test stale refusal, new judgement and promotion after another draft changes status.
-- [ ] Exercise the artist handoff from a real floor pair to a native family. Transfer category and requester from the draft and request, retire the pair, update the guide filename and rebuild renders before judging. Match an app by source stem against Repository, including a different display name. Refuse missing or ambiguous catalogue entries without writes.
-- [ ] Name the missing judgement or failed visual or mechanical point through the CLI. Verify the three publication targets are unchanged. Check both table errors in staged guide-only edits with a valid worktree and passing index before and after repair.
-- [ ] Read back both ownership modes, including a second-round pass, score, requesters and category. Rebuild and check the pack, verifying original artwork and renders. Document invocation, outcomes and recovery.
+- [x] Implement `promote` updating `icons/status.json`, removing the drafts row and writing the score beside the row in The set. Done when: a passing fixture is promoted with all three changes. Cheaper substitute: changing status only.
+- [x] Refuse promotion while any point fails or is `pending`. Done when: a fixture with one pending point is refused naming it. Cheaper substitute: none.
+- [x] Add the two table rules to `tools/check.py`. Done when: both fixtures fail. Cheaper substitute: none.
+- [x] Rebuild `pack/manifest.json` on promotion. Done when: the manifest shows the new status. Cheaper substitute: none.
+- [x] Write `tests/test_promote.py`. Done when: `python3 -m pytest tests/test_promote.py -q` passes and fails when the pending check is removed.
+- [x] Retain a stale pass in history. Only changed evidence permits a fresh attempt starting at round one after a pass. Keep the five-round cap per attempt, refusing a sixth after failure. Test stale refusal, new judgement and promotion after another draft changes status.
+- [x] Exercise the artist handoff from a real floor pair to a native family. Transfer category and requester from the draft and request, retire the pair, update the guide filename and rebuild renders before judging. Match an app by source stem against Repository, including a different display name. Refuse missing or ambiguous catalogue entries without writes.
+- [x] Name the missing judgement or failed visual or mechanical point through the CLI. Verify the three publication targets are unchanged. Check both table errors in staged guide-only edits with a valid worktree and passing index before and after repair.
+- [x] Read back both ownership modes, including a second-round pass, score, requesters and category. Rebuild and check the pack, verifying original artwork and renders. Document invocation, outcomes and recovery.
 - [ ] Commit: `engine: promotion`
 
 **Test checkpoint:** `python3 -m pytest tests/test_promote.py -q` exits 0.
