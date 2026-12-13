@@ -392,9 +392,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [ ] Write `build/icons/<name>.score.json` with one entry per rubric point, mechanical or judged. Done when: the judged points are present as `pending`. Cheaper substitute: mechanical points only.
 - [ ] Exit 1 naming every failed point. Done when: the off-palette fixture prints `palette`. Cheaper substitute: always exiting 0.
 - [ ] Write `tests/test_score.py`. Done when: `python3 -m pytest tests/test_score.py -q` passes and fails when the sibling-distance point is removed.
+- [ ] When a drawing fails source checks, save the defect, mark its blocked measurements `not measured` with a reason and null value, and retain unaffected measurements. Test a bad 16 px paint and an independent fractional grid error.
+- [ ] Bind evidence to the subject, status membership, all peer natives, generation inputs, pin and palette. Recheck before publication. Test changed inputs, converter timeout and failed replacement separately. Diagnose operational errors, preserve the old score and prove a successful retry.
+- [ ] Prove exact per-size and per-theme source selection with distinct paints and stale exports.
 - [ ] Commit: `engine: the mechanical score`
 
-**Test checkpoint:** `python3 tools/icon_engine.py score <off-palette fixture>` exits 1 naming `palette`, and `python3 -m pytest tests/test_score.py -q` exits 0.
+**Test checkpoint:** `python3 -m pytest tests/test_score.py::test_off_palette -q` proves `python3 tools/icon_engine.py score sample` exits 1 naming `palette`, and `python3 -m pytest tests/test_score.py -q` exits 0.
 
 ## 11. Review sheet
 
