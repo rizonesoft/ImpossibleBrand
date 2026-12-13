@@ -51,7 +51,7 @@ depends_on: ["contract-and-pack"]
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
-| 19 | §19 | Parts repair evidence at review | §4 | [ ] |
+| 19 | §19 | Parts repair evidence at review | §4 | [x] |
 
 ## 1. Renderer for this repository's tree
 
@@ -548,7 +548,7 @@ The §4 reconciliation verified each repair but reported three missing implement
 
 - [x] Verify the three `- Implemented:` lines in `docs/reviews/02-engine/D02-T01-s4.md` at the §4 stamp and record the result here. Done when: the bin roles and pixels, small glyph views and checkpoint evidence are each traced to the cited commit without editing the shipped report.
 - [x] Record the reconciliation handoff in `docs/todo-workflow.md`. Done when: the repair is committed first, the findings citing it are committed next, the writer checks that the candidate includes the notes, gates are rerun on that tip and the same pushed tip goes to reconciliation. Cheaper substitute: relying on the reviewer to see uncommitted notes.
-- [ ] Commit: `docs: keep parts repair evidence visible at review`
+- [x] Commit: `docs: keep parts repair evidence visible at review`
 
 **Evidence:** The §4 stamp `cff73817d17107aae4c9b26f9c5b37dd760ce1bc` contains three notes missing from its parent, repair `d9cd0863edae7ced906f620db709b4375353fcf7`. Compared with the earlier reviewed `a956387`, the repair made these changes.
 
@@ -559,6 +559,9 @@ The §4 reconciliation verified each repair but reported three missing implement
 `docs/reviews/02-engine/D02-T01-s4.md:147` cites `d9cd086` for the checkpoint. At `docs/reviews/02-engine/D02-T01-s4.md:143` the writer recorded both 38-test results. The repair commit body confirms 38 passed in 1.60s.
 
 **Test checkpoint:** `python3 -m pytest tests/test_parts.py -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and Git read-back at the §4 stamp shows the three lines missing from the repair SHA. The documented comparison must reject the repair with workspace-only notes and accept the descendant containing them. At the §19 candidate, read back all three evidence mappings from this section, the shared link and the instructions for committing notes, gates, push and reconciliation. Removing any of those items must fail that check.
+
+> **Verified:** 2026-12-13 | §19 | ac5747dbabd57113745aa8b7a19974ffa39bed43
+> **Review:** `docs/reviews/d02-t01-s19.json`
 
 ## Verification
 
