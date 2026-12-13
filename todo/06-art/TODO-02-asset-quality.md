@@ -439,24 +439,26 @@ Verify both low-severity findings on the follow-up in 556c435. The §9 review co
 
 > **Started:** 2026-12-13T18:14:41Z
 
-Verify the operator's unfinished batch from 3219659 through 31f4683 including all five commits. Preserve the public inventory. Use the reviewed release procedure in README.md after the stamp reaches main.
+Verify the operator's unfinished batch in `3219659..31f4683` (five commits, baseline excluded). Preserve the public inventory. Use the reviewed release procedure in README.md after the stamp reaches main.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
+
+**Corrected 2026-12-13 after plan review:** OS main 7d1f1aa still plans the importer in D08 T01 §12. No installed Brand pin exists there. Compare the previous published pack, candidate and restored pack in isolated storage by path and hash, separately from the pinned guest replay. Require make, cc and the OS checkout found by `tools/os_probe.py locate` (paths.impossible_os in local config) containing 35688c5f. After stamping, record the remote tag, reviewed SHA, previous tag and verified notice ID in the shipping message. Retry a failed notice with the same tag before shipping.
 
 **Build order:**
 
 1. Inspect the changed families in `docs/quality`. Done when: the exported images and records agree at native sizes.
 2. Validate `pack/manifest.json`. Done when: the complete pack and import checks pass with the original public paths.
 
-- [ ] Verify changed app and system drawings with `tools/icon_quality.py`. Done when: apps, system-16, system-24 and system-main pass and the corrected edges are legible on both grounds. Cheaper substitute: count source files.
-- [ ] Decode the two animated themes with `tools/cursor_quality.py`. Done when: both loops have 24 distinct frames at 30 ms, stationary targets and no clipping at all five sizes. Cheaper substitute: inspect the first frame.
+- [ ] Verify changed app and system drawings with `tools/icon_quality.py`. Done when: apps, system-16, system-24 and system-main pass and release mode rejects valid pending repairs, and paired exports show each documented correction on both grounds including 20 px samples. Cheaper substitute: count source files.
+- [ ] Decode the two animated themes with `tools/cursor_quality.py`. Done when: both loops have 24 distinct frames at 30 ms, stationary targets and no clipping at all five sizes. Compare changed stills against the baseline on both grounds, reconcile alias counts and credit the two Adwaita changes. Exercise displaced targets, expanded bounds and wrong frame order including wraparound. Cheaper substitute: inspect the first frame.
 - [ ] Check `tools/adwaita_quality.py` against the pinned guest. Done when: copy and no-drop target their tips and the report distinguishes the guest subset from Brand files. Cheaper substitute: compare only hashes.
 - [ ] Record the evidence in `docs/quality`. Done when: the manifest path comparison, import results and rollback pin procedure are reproducible, including recovery after a failed notice. Cheaper substitute: trust an earlier release.
 - [ ] Commit: `docs: verify the icon and cursor redraw batch for release`
 
-**Test checkpoint:** `python3 tools/check.py && python3 tools/pack.py check && python3 tools/check_icons.py && python3 tools/cursor_quality.py windows-11 --check && python3 tools/cursor_quality.py mac --check && python3 tools/adwaita_quality.py --check --verify-os && python3 tools/icon_quality.py apps --check && python3 tools/icon_quality.py system-16 --check && python3 tools/icon_quality.py system-24 --check && python3 tools/icon_quality.py system-main --check && python3 -m pytest -q tests/test_adwaita_quality.py tests/test_icon_quality.py tests/test_os_pack.py tests/test_pack.py` exits 0. Compare native exports on both grounds and verify the manifest inventory against 3219659.
+**Test checkpoint:** On a clean identified commit with matching index, `python3 tools/check.py && python3 tools/pack.py check && python3 tools/check_icons.py && python3 tools/cursor_quality.py windows-11 --check && python3 tools/cursor_quality.py mac --check && python3 tools/adwaita_quality.py --check --verify-os && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_adwaita_quality.py tests/test_icon_quality.py tests/test_os_pack.py tests/test_pack.py` exits 0. Compare native exports on both grounds and verify the manifest inventory against 3219659.
 
 ## Verification
 
