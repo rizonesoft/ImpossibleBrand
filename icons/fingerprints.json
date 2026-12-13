@@ -1,5 +1,260 @@
 {
+  "computer": {
+    "colors": "aa76fbeacf4bc1dd905d10bc93b56b8c542d0f401db9b03774c249ed4b4db05a",
+    "inputs": {
+      "code": {
+        "parts/monitor.py": "0aa6732c8a843ff2903c8d89c3ff76b6b613294512f9d12688a1f56c269ab96e",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "198364488f38024d49d14636a1dc92a7f0acd547a30f5d5b4bf477d6f4b1d8f1",
+      "version": 1
+    },
+    "output": "1794de0d1e19d7be2dc208317ddbe7654703602f1d487428bf236568fa45b985"
+  },
+  "dll_default": {
+    "colors": "d57bd9531cb12e5df475f1e405f70425abafa9e697457e35136e123e76f56ab9",
+    "inputs": {
+      "code": {
+        "parts/document.py": "5a35f70708aecd28d3499dda5540a2cdacbee140b40270d73fdf5a77a7f5a706",
+        "parts/mark.py": "f56b8a908aed35fca635c08545eb7ac57a646a7aded0f3dcbfd52a3db867469b",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "7a781b3d1c1618af7a05162687d01b0923b40d404c11299bddc03269fc8284b5",
+      "version": 1
+    },
+    "output": "60b1251d8a1617abefdce269eb9e3d3524da6408c5d6f71dad20a2a1b2e30bba"
+  },
+  "drive_removable": {
+    "colors": "7825eb47dd39171da97a390270223e9ac36982fd1460439edc8b7b1b23b6c803",
+    "inputs": {
+      "code": {
+        "parts/drive.py": "60681d80c7391cc5d21f3fd12f146d2d47157b8e711c960fc4155c627e95bc57",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "a721f0734fe0e3bfcd363d97096afb7c6cedffa954b9929f6001a94ee189faa3",
+      "version": 1
+    },
+    "output": "cc3fd9a933c3efbbd3073a422c0c5c9887ccf79e9b8c1d35c0c3b7d522dd57e1"
+  },
+  "drive_system": {
+    "colors": "2e2aca3cc1960bdd400cbcd5b0aed209f61da1bb3a35212324c16185594ef053",
+    "inputs": {
+      "code": {
+        "parts/drive.py": "60681d80c7391cc5d21f3fd12f146d2d47157b8e711c960fc4155c627e95bc57",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "37e2715e14573a08fd0a3c8ff88ab4167a07892accda4fa2f37f5423fc1dc1e9",
+      "version": 1
+    },
+    "output": "c39bf7802a442ebb52b8d4d772dcfc09b032cefd620e61a1a024cc20fd9490aa"
+  },
+  "exe_default": {
+    "colors": "98ffc085e1d821c62e967eb1ba1cf9d6721dbdea85280075f08b67722849da37",
+    "inputs": {
+      "code": {
+        "parts/window.py": "c6afed3a681bc5154bf33d625d8465b51bd7e216216a63b54c9f125568ae7613",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "e4c3f10cffb522c9dc8d2ef6c338c825a2a086fc6fe1ffe1f2c3fd68402edbc6",
+      "version": 1
+    },
+    "output": "b1734cf415c04e9340e11d691cc6e040d4a4a9c18f4e947a52de4779b67e7d79"
+  },
+  "file_archive": {
+    "colors": "9822b9a2634a779effd2e7acd037b6ec65d3d971e40d559619f298412640feba",
+    "inputs": {
+      "code": {
+        "parts/document.py": "5a35f70708aecd28d3499dda5540a2cdacbee140b40270d73fdf5a77a7f5a706",
+        "parts/mark.py": "f56b8a908aed35fca635c08545eb7ac57a646a7aded0f3dcbfd52a3db867469b",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "d6254c10b3f639bc0095c480ab69a54354e218fc6e8fabd29c6f4e8a5cf0e6e7",
+      "version": 1
+    },
+    "output": "d2c0492255b7dd7f57518f55bd5713c620208371e4bf1377d2a17b004e6700d9"
+  },
+  "file_default": {
+    "colors": "b366335c467979e4f4a8bf98e46a94c7105ec1249eb667251bec796dfb8da804",
+    "inputs": {
+      "code": {
+        "parts/document.py": "5a35f70708aecd28d3499dda5540a2cdacbee140b40270d73fdf5a77a7f5a706",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "9b44cdb23eee4ce23bc4deccbe462a8ff344713d983fb22d3cd5ddb712a8e8a5",
+      "version": 1
+    },
+    "output": "c4f39e2655259e825cb8047bc7759886ef17a8538e38449b53fc16901dbc5ba1"
+  },
+  "file_image": {
+    "colors": "76ba2164be26eebe74169cd4fed55ad8a3105d330329508ebe5e67444c29f113",
+    "inputs": {
+      "code": {
+        "parts/document.py": "5a35f70708aecd28d3499dda5540a2cdacbee140b40270d73fdf5a77a7f5a706",
+        "parts/mark.py": "f56b8a908aed35fca635c08545eb7ac57a646a7aded0f3dcbfd52a3db867469b",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "aa80344ef324edcf18d16ac97805cfd02582436ea4e4595388769d188726a1e1",
+      "version": 1
+    },
+    "output": "f6ced879dfad68470b2ec4e27ab5ef791d97b7206087c86b0d9023ad101a2815"
+  },
+  "folder_closed": {
+    "colors": "88b4aca53aad515d4fbcb99b0c6c9db19c2867bd5dea26ab9c156f09256b4ef7",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "7925be5cae5ef9167d111c0fc993eda0bb89493375f9f75a1783b711db43ac4c",
+      "version": 1
+    },
+    "output": "8dee3b28d1b50ed7e2ca9256cfb02428a3366cd43aefe5ef3349dac93192bffe"
+  },
+  "folder_desktop": {
+    "colors": "ceb4ac75fb21556900f66436ccf635ea2bd780f119eb9ae0297648da37292ee7",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "cb9eb6932aa46eed7e028b4fb1c91cf6190aec5266791609d832fbd2c75dfaca",
+      "version": 1
+    },
+    "output": "d5f2ae7063b38f2eef2e8df1e496e9d9594f064026515dca9898af0807c9c9fa"
+  },
+  "folder_documents": {
+    "colors": "caf9854de00b39229ab0901c1301276e0cf7c9ae37a9e5d3abce9dd0927aafb6",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "3abfce0bf1ae8ad8db9a5ceee4fb7066973d7851d7487555ba0a362c1780e7c4",
+      "version": 1
+    },
+    "output": "db7d490aa1aa537090044914afbde5173d81b2181fc19fecaae9ac6382c95809"
+  },
+  "folder_downloads": {
+    "colors": "ebf50338e1e5819646f72aba293dbaa9d4533a29ed119bc07f9e2f9d8423f83b",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "95164e7bbb18e15945ae0c02878d1a349db517049efa0f2f03669f0ea2d0e092",
+      "version": 1
+    },
+    "output": "57c70b08ab231ce15628dc97ac0bae3f6f49bbdbabdbc2ce2ed602b35cd7ba19"
+  },
+  "folder_music": {
+    "colors": "ebf50338e1e5819646f72aba293dbaa9d4533a29ed119bc07f9e2f9d8423f83b",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "a7d4fbad7cac31afb6fdc9a6c59c234bc9d9f57433e748c44d65de56283eec3d",
+      "version": 1
+    },
+    "output": "4b009ede4928a07663109f889e5e114e4eda43d9729786512e904a0cf9dfe6f4"
+  },
+  "folder_open": {
+    "colors": "83fbe35725f4e773d9f87ec94cfe09e6e29b0a0490a256c31b88864dc5e9d0e8",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "1b4c351848125097bf786976f730739ee331e2f52c2ae3f9d5c57b0795c8639e",
+      "version": 1
+    },
+    "output": "19ccff9bc5f8d34708fb83178b531a5f8c33bd568ec1a96e65d932a3f3005de7"
+  },
+  "folder_pictures": {
+    "colors": "ef52c24e735a44fb0fae90bf466d4bbb0cdced8ca875e6d4d5c5e04c9c369cce",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "e502c942551b7d5b58a8c2ffa3b8bad1114e5d1b8862a14b35d4c26bdfb2fee0",
+      "version": 1
+    },
+    "output": "cb1c2dba5fb7d7ee857f7c953e2658c546d8293a28fe529080507ad2896fdb0c"
+  },
+  "folder_videos": {
+    "colors": "ebf50338e1e5819646f72aba293dbaa9d4533a29ed119bc07f9e2f9d8423f83b",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "714303ce5caa858c51b79545e007ce8e80d226fcca10fc365f15c7ea26faca9d",
+      "version": 1
+    },
+    "output": "ccd80b95e8656b50ba342ca29c9e2627302a5c7cfe3693a1db62839a5143d61f"
+  },
+  "network": {
+    "colors": "aa76fbeacf4bc1dd905d10bc93b56b8c542d0f401db9b03774c249ed4b4db05a",
+    "inputs": {
+      "code": {
+        "parts/monitor.py": "0aa6732c8a843ff2903c8d89c3ff76b6b613294512f9d12688a1f56c269ab96e",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "c7abd21d0cca4d4106ce324bb134654f4519271138ccaf77de64946c4f9cc529",
+      "version": 1
+    },
+    "output": "ff040961fae70469848f9f917ff0ce4fb1317749ed0158efa3d9877a0731d090"
+  },
   "recycle_bin_full": {
+    "colors": "6bf769c27682936437a6275f1860e714e087edfc725d8d99bc097fc4e4383b6d",
+    "inputs": {
+      "code": {
+        "parts/bin.py": "72a6dc4f525134eb1a7e1c7f155ce4586e94589bca8e3d75755ad6e5ca5eca0f",
+        "parts/paper.json": "8cfb4732bd5dec380f70f3aafcf2f5be107b082318606479a45f4a43dd19b998",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "a3e838cc7f2a744c30115609125f9baf6213067afe6d63361269651ec19e59f1",
+      "version": 1
+    },
     "output": "659271c9f2f3e404006fe46f9c5caf54c35de2dc85959b84c7d410ddf10d5ac6"
+  },
+  "text_file": {
+    "colors": "98a70d294d7fa89655f1b98c4bb6e0413499f898d061874e3e240477a18ee153",
+    "inputs": {
+      "code": {
+        "parts/document.py": "5a35f70708aecd28d3499dda5540a2cdacbee140b40270d73fdf5a77a7f5a706",
+        "parts/mark.py": "f56b8a908aed35fca635c08545eb7ac57a646a7aded0f3dcbfd52a3db867469b",
+        "tools/icon_engine.py": "98d6eb0be5b3ac32954e12a69aa6595979c4e8e0842a374e34761f04512742d3",
+        "tools/parts.py": "a064b052064bfabdc4b6e1849d7426f17a044cb0518fe068d98884011facb1d4"
+      },
+      "definition": "a66f232c9c6db32e29f033c9140ce743a12b814752f2806a774d10357e69642d",
+      "version": 1
+    },
+    "output": "bda1c4c967a30cf169797b08f2f4b0edc14c4a0beda2f35878a2252c0bd1fd44"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "scope": "icon",
+  "parts": [
+    {
+      "name": "folder",
+      "params": {
+        "opened": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "generated",
+  "scope": "icon",
+  "parts": [
+    {
+      "name": "folder"
+    }
+  ],
+  "overlays": [
+    {
+      "name": "glyph",
+      "params": {
+        "kind": "desktop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "generated",
+  "scope": "icon",
+  "parts": [
+    {
+      "name": "document",
+      "params": {
+        "archive": true
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "name": "mark",
+      "params": {
+        "kind": "archive"
+      }
+    }
+  ]
+}

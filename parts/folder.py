@@ -20,7 +20,7 @@ def draw(p, *, opened=False, layer='all'):
         'back': f'''<linearGradient id="{p}-back" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient>''',
         'front': f'''<linearGradient id="{p}-front" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="{bottom}"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient>''',
     }
-    defs = '\n'.join(gradients.values()) if layer == 'all' else gradients.get(layer, '')
+    defs = ''.join(gradients.values()) if layer == 'all' else gradients.get(layer, '')
     layers = {'back': back, 'paper': paper, 'front': front}
     art = '\n'.join(layers.values()) if layer == 'all' else layers[layer]
     if opened:

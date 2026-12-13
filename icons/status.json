@@ -169,7 +169,7 @@
   },
   "computer": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "computer_management": {
     "requested_by": [],
@@ -217,7 +217,7 @@
   },
   "dll_default": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "drive_fixed": {
     "requested_by": [],
@@ -233,11 +233,11 @@
   },
   "drive_removable": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "drive_system": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "event_viewer": {
     "requested_by": [],
@@ -245,11 +245,11 @@
   },
   "exe_default": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "file_archive": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "file_audio": {
     "requested_by": [],
@@ -265,7 +265,7 @@
   },
   "file_default": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "file_disk_image": {
     "requested_by": [],
@@ -289,7 +289,7 @@
   },
   "file_image": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "file_package": {
     "requested_by": [],
@@ -309,19 +309,19 @@
   },
   "folder_closed": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_desktop": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_documents": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_downloads": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_libraries": {
     "requested_by": [],
@@ -329,15 +329,15 @@
   },
   "folder_music": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_open": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_pictures": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "folder_screenshots": {
     "requested_by": [],
@@ -345,7 +345,7 @@
   },
   "folder_videos": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "gallery": {
     "requested_by": [],
@@ -369,7 +369,7 @@
   },
   "network": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "network_computer": {
     "requested_by": [],
@@ -489,7 +489,7 @@
   },
   "text_file": {
     "requested_by": [],
-    "status": "hand-authored"
+    "status": "generated"
   },
   "user_avatar_default": {
     "requested_by": [],

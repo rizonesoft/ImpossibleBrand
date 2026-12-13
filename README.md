@@ -44,6 +44,7 @@ The command checks the remote tag, main ancestry and archived pack, then tells i
 
 | Path | Holds |
 | --- | --- |
+| [`icons/defs/`](icons/defs/) | 19 system definitions composed from shared parts |
 | [`icons/src/`](icons/src/) | 88 system icons with main, 24 px and 16 px SVG drawings |
 | [`icons/apps/`](icons/apps/) | 40 app icons with main, 24 px and 16 px SVG drawings |
 | [`icons/color/`](icons/color/) | Both sets rendered as PNGs at nine sizes from 16 to 256 pixels |
@@ -56,9 +57,9 @@ The command checks the remote tag, main ancestry and archived pack, then tells i
 
 ## How do I render the icons?
 
-For the full Recycle Bin, edit `tools/generators/recycle_bin_full.py` and run `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py` from the Brand root. The command uses uv to provide the pinned triangulation library in an isolated environment. Run `python3 -m pytest tests/test_gen_recycle_bin.py -q` to check repeatability, publication and themed output.
+For the full Recycle Bin, edit `tools/generators/recycle_bin_full.py` and run `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py` from the Brand root. This refreshes only `parts/paper.json` using the pinned triangulation library. Build the full drawing from its definition and shared glass with `python3 tools/icon_engine.py build`. Ordinary builds need no SciPy. Run `python3 -m pytest tests/test_gen_recycle_bin.py -q` to check repeatability, publication and themed output.
 
-Install librsvg with `sudo apt install librsvg2-bin`. From the Brand root run `python3 tools/render.py` for the light pack in `icons/color/`. Supply the main drawing and the native `.16.svg` and `.24.svg` versions for every family. The other seven sizes use the main drawing. Keep the generated `SOURCES.sha256` with the PNGs. See [the art rules](docs/icons.md#adding-or-changing-an-icon) for the checks before committing.
+Install librsvg with `sudo apt install librsvg2-bin`. From the Brand root run `python3 tools/icon_engine.py build` to regenerate changed definitions and render the light pack in `icons/color/`. Supply the main drawing and the native `.16.svg` and `.24.svg` versions for every family. The other seven sizes use the main drawing. Keep the generated `SOURCES.sha256` with the PNGs. See [the art rules](docs/icons.md#adding-or-changing-an-icon) for the checks before committing.
 
 For a preview run `python3 tools/render.py --theme contrast --out build/contrast`. Choose light, dark or contrast. Dark and contrast need their own destination inside this repository. Each output has its own fingerprint list. The disposable cache in `build/render-cache/` tracks each family's source, resolved paints, converter and nine PNGs. A missing cache triggers a cold render. Use the dynamically linked converter directly for incremental builds. Launch scripts and executables whose dependencies cannot be fingerprinted render from source each time. After a conversion failure correct the named input and rerun. A successful build replaces the output directory as a unit and removes obsolete exports listed in its previous fingerprints.
 
