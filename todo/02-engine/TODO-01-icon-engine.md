@@ -403,6 +403,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s10.json`
 
 ## 11. Review sheet
+> **Started:** 2026-12-13T22:14:01Z
+
+**Corrected 2026-12-14:** Include 72 and 96 as well as the eight named views so the sheet covers the whole icon_quality.SIZES sequence. Resolve current SVG sources with the pinned palette for each ground, 16 native at 16, 24 native at 20 and 24, main above. Preserve exact pixel sizes. Use Pillow for tile layout and ImageMagick for assembling and encoding the two rows with stable metadata. Keep size labels and comparison slots separate from artwork and leave icon names off for blind recognition. Print the selected keys on the CLI. Show subject plus up to six finished peers at 24 and 48 on both grounds in sorted key order. Include hand-authored and generated peers. Exclude the subject and drafts. Permit a draft subject and zero peers. Check every category in the inventory. Classify the surface by the portrayed object, with app_* keys in app. Preserve status, requesters, pack manifest and art. Update the historical seed comparison with independently specified category expectations. Rebuild generation hashes. Validate name, source profile, palette, membership and generation before use. Recheck the input snapshot and publish through the guarded engine writer. Refuse changed, missing or unsafe inputs and failed conversions without disturbing a previous sheet. Test exact subject and peer crops, held-out drafts and categories, distinct themes and native drawings, stale PNGs, repeat publication, error recovery and the real folder sheet. Inspect that sheet at actual size.
+
 
 `icon_engine.py sheet <name>` renders one PNG showing the icon at every size, light and dark, beside the finished icons of the surface it belongs to, for the judged rubric points (OS TODO-01 §10).
 
