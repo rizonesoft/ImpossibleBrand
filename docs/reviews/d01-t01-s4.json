@@ -1,0 +1,87 @@
+{
+  "ref": "D01 T01 \u00a74",
+  "title": "Named colours in every seeded source",
+  "implementation_sha": "73ac5696c7855eee16b0c9d64c87d3a6bd46b032",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-pack/D01-T01-s4.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "BRAND_MIGRATION_CANDIDATE=$(git rev-parse HEAD) python3 -m pytest tests/test_migrate.py -q -> 30 passed. 268 affected tests passed. All 880 icon renders and 62 identity views matched. OS pack verified."
+  ],
+  "completion": {
+    "report": "docs/reviews/01-pack/D01-T01-s4.md",
+    "verdict": "complete",
+    "candidate": "73ac5696c7855eee16b0c9d64c87d3a6bd46b032",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-pack/D01-T01-s4.md",
+    "candidate": "cf6e3cd0cc9c6e072779503fd4996472eb4a1d27",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "cf6e3cd0cc9c6e072779503fd4996472eb4a1d27",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
