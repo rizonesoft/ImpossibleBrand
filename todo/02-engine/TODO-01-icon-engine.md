@@ -39,7 +39,7 @@ depends_on: ["contract-and-pack"]
 | 4 | §4 | Parts library | §1 | [x] |
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [x] |
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [x] |
-| 7 | §7 | Per-icon validation | §5 | [ ] |
+| 7 | §7 | Per-icon validation | §5 | [x] |
 | 8 | §8 | Local draft command | §7 | [ ] |
 | 9 | §9 | New part scaffold | §4, §7 | [ ] |
 | 10 | §10 | Mechanical score | §7 | [ ] |
@@ -296,9 +296,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [x] Validate a single draft drawing against a fresh composition from registered parts or the category tile and primitive glyph floor. Done when: both valid cases pass without published variants and injected geometry fails.
 - [x] Check selected generated input and output fingerprints, including a direct edit and stale definition, without validating unrelated artwork. Require all published native variants.
 - [x] Materialize staged rule modules and exercise a rule-only staged failure hidden by the working copy. Require actionable missing Pillow and converter failures through both commands, with unchanged pack and art.
-- [ ] Commit: `engine: per-icon validation`
+- [x] Commit: `engine: per-icon validation`
 
 **Test checkpoint:** `python3 -m pytest tests/test_validate.py -q` exits 0 and `python3 tools/check.py` exits 0.
+
+> **Verified:** 2026-12-13 | §7 | b9ac0b5faa6e1cb2fd60fe5b99a8e9e14f12e7a5
+> **Review:** `docs/reviews/d02-t01-s7.json`
 
 ## 8. Local draft command
 
