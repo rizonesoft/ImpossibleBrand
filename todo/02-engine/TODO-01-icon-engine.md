@@ -166,11 +166,15 @@ The operator selected finished raster masters on 2026-12-10. This generator migr
 
 ## 4. Parts library
 
+> **Started:** 2026-12-13T19:18:11Z
+
 Parametric SVG parts (`parts/<name>.py`) that icons compose: monitor, folder (back, paper, front), document, drive, bin glass, badges and overlays (OS TODO-01 §8 "Parts library").
 
 **Phase:** 3
 **Needs:** none
 **Surface:** no
+
+**Corrected 2026-12-13:** Use the approved Brand main drawings at `bff50b9`, including the sealed joins. Preserve the independent native overrides for §6. Compare each part at 48 and 256 px with its palette-resolved source, including both folder and drive variants. Expose named layers for folder and bin and test their ordered recomposition. Let `compose` own the prefix per occurrence and painter order. Verify declared IDs, local references, profile and visible placement in real compositions including repeated instances. Reject unknown parts, keys, malformed names, wrong types, non-finite values and undersized glyphs. Badge and glyph use bounded geometry and palette roles. This row changes no published artwork.
 
 **Build order:**
 
