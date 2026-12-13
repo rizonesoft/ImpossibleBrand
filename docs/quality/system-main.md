@@ -2,7 +2,7 @@
 
 Brand input `2dfb7931be1dc04b09457b44deb1a276ace7f01d`. Repairs `b548a55` and `9264a6d`, followed by `6e80686`. All 88 main drawings in `design/system-icons.json` resolve from `icons/src/NAME.svg` to `icons/color/SIZE/NAME.png` at 32, 48, 64, 72, 96, 128 and 256 px. All 616 fresh RGBA arrays match the shipped PNGs and both source and export fingerprints verify.
 
-Measurement SHA-256 `ac1da0fcab8b6cf2ef4f927a88bfc3dddb53f133041e4260207c4c611d37f2f6`
+Measurement SHA-256 `1cb6d6473f4aff5db63cdafd159974820f8fb9a6d7d7ab280d9c46163cd2bf2f`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
@@ -123,8 +123,8 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - file_package | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark central edge separates the two brown faces
 - file_pdf | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White PDF letters fit inside the red band
 - file_pdf | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | P and D keep open counters above the deep red edge
-- file_recovery | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green arrow curls in front of the tapered bin
-- file_recovery | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White rim separates badge from the lower right wall
+- file_recovery | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White arrow curves down-left to a single point inside the green badge
+- file_recovery | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green gap separates the pointed head from the rounded tail
 - file_video | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White triangle points right inside blue panel
 - file_video | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue gradient deepens evenly toward the bottom
 - folder_closed | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Upright front covers paper except for one narrow strip
