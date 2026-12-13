@@ -33,7 +33,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | OS locator and Need probes | -- | [x] |
-| 2 | §2 | Contract pull at a pinned OS commit | §1 | [ ] |
+| 2 | §2 | Contract pull at a pinned OS commit | §1 | [x] |
 | 3 | §3 | Art palette file | -- | [ ] |
 | 4 | §4 | Named colours in every seeded source | §3 | [ ] |
 | 5 | §5 | Pack manifest generator | §4, §8 | [ ] |
@@ -121,6 +121,9 @@ The Needs `os-contract`, `app-pulls-brand`, `sdk-pulls-brand` and the five `desi
 - [x] Commit: `contract: pull the OS contract at a pinned commit`
 
 **Test checkpoint:** `python3 -m pytest tests/test_contract.py -q` exits 0, its fixture pull reports the exact fixture commit through `tools/contract.py show --root <fixture checkout>`, and on this tree `python3 tools/contract.py show` exits 1 with "no contract pulled yet" until §8.
+
+> **Verified:** 2026-12-13 | §2 | e80470059396197315ae401301113928875a4304
+> **Review:** `docs/reviews/d01-t01-s2.json`
 
 ## 3. Art palette file
 

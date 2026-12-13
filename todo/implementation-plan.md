@@ -13,7 +13,7 @@ Sections: 24 | Checklist items: 120
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
 | [x]    | D01 T01 §1  | OS locator and Need probes                           | none        | 12    |
-| [ ]    | D01 T01 §2  | Contract pull at a pinned OS commit                  | none        | 9     |
+| [x]    | D01 T01 §2  | Contract pull at a pinned OS commit                  | none        | 9     |
 | [ ]    | D01 T01 §3  | Art palette file                                     | none        | 6     |
 | [ ]    | D01 T01 §4  | Named colours in every seeded source                 | none        | 6     |
 | [ ]    | D01 T01 §8  | First contract pull                                  | os-contract | 3     |
@@ -115,6 +115,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 16/67 verified sections, 2 ready to run now.
+Progress: 17/67 verified sections, 3 ready to run now.
 
 Checklist: 83/394 items completed (includes Commit items).
