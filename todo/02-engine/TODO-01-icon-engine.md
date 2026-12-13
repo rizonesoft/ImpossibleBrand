@@ -183,14 +183,14 @@ Parametric SVG parts (`parts/<name>.py`) that icons compose: monitor, folder (ba
 1. Define the part interface in `tools/parts.py` (a function from parameters to SVG fragments with name-prefixed ids). Done when: two parts in one icon never share an id.
 2. Extract the seeded shapes into parts. Done when: each part, rendered alone, matches the region it came from.
 
-- [ ] Write `tools/parts.py` with `Part`, parameter validation and id prefixing. Done when: a part called with an unknown parameter is refused. Cheaper substitute: string templates with no checks.
-- [ ] Extract `parts/monitor.py` from `computer.svg`. Done when: it reproduces the monitor of `computer.svg` exactly. Cheaper substitute: redrawing it.
-- [ ] Extract `parts/folder.py` (back, paper strip, front, open state) from `folder_closed.svg` and `folder_open.svg`. Done when: both folders are reproduced. Cheaper substitute: one closed folder only.
-- [ ] Extract `parts/document.py` from `file_default.svg`. Done when: `file_default` is reproduced. Cheaper substitute: none.
-- [ ] Extract `parts/drive.py` from `drive_system.svg` and `drive_removable.svg`. Done when: both drives are reproduced. Cheaper substitute: none.
-- [ ] Extract `parts/bin.py` (glass and rim) from `recycle_bin_empty.svg`. Done when: the empty bin is reproduced. Cheaper substitute: none.
-- [ ] Write `parts/badge.py` (corner badge) and `parts/glyph.py` (folder glyph at least 12 units wide, strokes at least 1.6). Done when: a glyph narrower than 12 units is refused. Cheaper substitute: free-form overlays.
-- [ ] Write `tests/test_parts.py`. Done when: `python3 -m pytest tests/test_parts.py -q` passes and fails when an id prefix is dropped.
+- [x] Write `tools/parts.py` with `Part`, parameter validation and id prefixing. Done when: a part called with an unknown parameter is refused. Cheaper substitute: string templates with no checks.
+- [x] Extract `parts/monitor.py` from `computer.svg`. Done when: it reproduces the monitor of `computer.svg` exactly. Cheaper substitute: redrawing it.
+- [x] Extract `parts/folder.py` (back, paper strip, front, open state) from `folder_closed.svg` and `folder_open.svg`. Done when: both folders are reproduced. Cheaper substitute: one closed folder only.
+- [x] Extract `parts/document.py` from `file_default.svg`. Done when: `file_default` is reproduced. Cheaper substitute: none.
+- [x] Extract `parts/drive.py` from `drive_system.svg` and `drive_removable.svg`. Done when: both drives are reproduced. Cheaper substitute: none.
+- [x] Extract `parts/bin.py` (glass and rim) from `recycle_bin_empty.svg`. Done when: the empty bin is reproduced. Cheaper substitute: none.
+- [x] Write `parts/badge.py` (corner badge) and `parts/glyph.py` (folder glyph at least 12 units wide, strokes at least 1.6). Done when: a glyph narrower than 12 units is refused. Cheaper substitute: free-form overlays.
+- [x] Write `tests/test_parts.py`. Done when: `python3 -m pytest tests/test_parts.py -q` passes and fails when an id prefix is dropped.
 - [ ] Commit: `parts: the shared parts library`
 
 **Test checkpoint:** `python3 -m pytest tests/test_parts.py -q` exits 0.
