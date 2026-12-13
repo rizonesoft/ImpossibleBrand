@@ -371,6 +371,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s9.json`
 
 ## 10. Mechanical score
+> **Started:** 2026-12-13T21:51:11Z
+
+**Corrected 2026-12-13:** Follow Brand's straight-above light rule and preserve §7's profile, named paint, app literal exception, IDs, native grid, visibility and generation checks. Score a published status key including draft, app and generated families from current source drawings, independent of old PNGs. Follow icon_quality.measure for the 20 px view (24 drawing), use 16 and 24 natives and main at 32 and 48. Resolve light and dark independently and composite over #F3F3F3 and #202020 respectively. Use §7's contrast floor (10 percent of pixels differ by at least 32 in a channel). For every other status key compare every 16 px pixel on both grounds. Require at least five differing pixels per pair at the same 32-channel threshold, the minimum observed across the 8,128 approved pairs (folder_documents and folder_desktop). Record per-peer distances, counts, thresholds and failure names. Test the exact boundaries including translucent pixels, a duplicate across app and system namespaces, and all failures together. Refuse incomplete comparisons, unsafe inputs and stale generated sources. Store deterministic JSON with source evidence and explicit pending visual judgements, replacing only the requested score through guarded publication. Report all known failures and write the failing mechanical result when the drawing is defective. Operational failures must never yield success. Pending judgements do not fail the mechanical exit code and cannot count as promotion. Prove an off-palette CLI refusal in a throwaway checkout, a real approved family and an unchanged second run.
+
 
 `icon_engine.py score <name>` runs the mechanical rubric points and writes `build/icons/<name>.score.json` (OS TODO-01 §10).
 
