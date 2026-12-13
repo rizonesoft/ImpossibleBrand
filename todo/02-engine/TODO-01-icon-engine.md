@@ -33,7 +33,7 @@ depends_on: ["contract-and-pack"]
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Renderer for this repository's tree | -- | [ ] |
+| 1 | §1 | Renderer for this repository's tree | -- | [x] |
 | 2 | §2 | Recycle bin generator moved here | §1 | [ ] |
 | 3 | §3 | Wallpaper raster masters | -- | [ ] |
 | 4 | §4 | Parts library | §1 | [ ] |
@@ -49,6 +49,7 @@ depends_on: ["contract-and-pack"]
 | 14 | §14 | Rejection | §13 | [ ] |
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
+| 17 | §17 | Cold renderer read coverage | §1 | [ ] |
 
 ## 1. Renderer for this repository's tree
 
@@ -91,11 +92,14 @@ depends_on: ["contract-and-pack"]
 
 **Plan correction:** Use palette.transform for literal app art and the identified seed and for strict current system triples including the generated bin. Refuse missing variants and unknown system paints. Support light, dark and contrast. Keep non-light output separate from the canonical pack, with fingerprints in the selected destination. Stage verified output before publishing, retain unrelated files, prune previously managed obsolete renders, and update the disposable cache last. Test a mid-family failure and recovery against a clean build, family rename, exact contrast pixels, token fallback and invalidation, and actual converter calls. Assert every refusal exits nonzero with a diagnostic and no output changes. Update the renderer instructions in AGENTS.md while retaining OS reconciliation.
 
-- [ ] Commit: `render: icons into this repository's tree`
+- [x] Commit: `render: icons into this repository's tree`
 
 **Decision and evidence:** Use the existing palette transforms, checking the exact historical source-list digest for the seed exception. Keep raw source digests alongside resolved input digests to honor edits even when colours coincide. Cache loss costs a cold render. Use the existing Linux directory exchange primitive to publish all verified PNGs together. Reversal restores the prior authoring instructions and removes the tool and its disposable cache. A cold checkout run rendered 1,152 PNGs across 128 families and its immediate repeat rendered zero. Neither changed tracked output or added files under icons/color.
 
 **Test checkpoint:** `python3 -m pytest tests/test_render.py -q` and `python3 tools/render.py && git diff --exit-code icons/color` exit 0 on the committed tree.
+
+> **Verified:** 2026-12-13 | §1 | 8d40bdf999d08eebde57df0344683ef5dd601157
+> **Review:** `docs/reviews/d02-t01-s1.json`
 
 ## 2. Recycle bin generator moved here
 
@@ -434,6 +438,26 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 - [ ] Commit: `gallery: the icon gallery page`
 
 **Test checkpoint:** `python3 tools/gallery.py && git diff --exit-code site` exits 0 and `python3 -m pytest tests/test_gallery.py -q` exits 0.
+
+## 17. Cold renderer read coverage
+
+> **Spawned-by:** D02 T01 §1 (completion review)
+
+The cold render skips reads of existing PNGs. Its regression observes the shared output reader but could miss a return to direct reads in the family loop.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Exercise both read paths with a disposable cache removed. Done when: an injected read through either path fails the cold test.
+2. Verify the real renderer with both guards. Done when: output is unchanged and the cold test passes.
+
+- [ ] Guard both `Path.read_bytes` and `render.regular_output` in `tests/test_render.py::test_cold_skip_existing_hashes`. Done when: reinstating the unconditional read in the family loop fails the test for either API while unrelated inputs remain readable. Cheaper substitute: observing only the current API.
+- [ ] Commit: `render: guard both cold PNG read paths`
+
+**Test checkpoint:** `python3 -m pytest tests/test_render.py -q -k cold_skip_existing_hashes` exits 0 and detects a direct PNG read as well as a read through the shared reader.
 
 ## Verification
 

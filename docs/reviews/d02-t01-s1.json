@@ -1,0 +1,89 @@
+{
+  "ref": "D02 T01 \u00a71",
+  "title": "Renderer for this repository's tree",
+  "implementation_sha": "8d40bdf999d08eebde57df0344683ef5dd601157",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s1.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_render.py -q: 90 passed in 109.54s. python3 tools/render.py: 128 families, 0 PNGs rendered. git diff --exit-code -- icons/color clean, no untracked exports. Seed and current pack byte-exact. Plan validated and current."
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s1.md",
+    "verdict": "filed",
+    "candidate": "8d40bdf999d08eebde57df0344683ef5dd601157",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D02 T01 \u00a717"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s1.md",
+    "candidate": "bf3add8501a538e6eaf379181d0b27fa689fd439",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "bf3add8501a538e6eaf379181d0b27fa689fd439",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 10,
+  "pass_cap": 33
+}

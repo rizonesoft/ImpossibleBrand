@@ -39,11 +39,11 @@ Sections: 24 | Checklist items: 131
 
 ### Phase 3: Engine
 
-Sections: 16 | Checklist items: 103
+Sections: 17 | Checklist items: 105
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
-| [ ]    | D02 T01 §1  | Renderer for this repository's tree            | none  | 8     |
+| [x]    | D02 T01 §1  | Renderer for this repository's tree            | none  | 8     |
 | [ ]    | D02 T01 §2  | Recycle bin generator moved here               | none  | 6     |
 | [ ]    | D02 T01 §3  | Wallpaper raster masters                       | none  | 2     |
 | [ ]    | D02 T01 §4  | Parts library                                  | none  | 9     |
@@ -59,6 +59,7 @@ Sections: 16 | Checklist items: 103
 | [ ]    | D02 T01 §14 | Rejection                                      | none  | 5     |
 | [ ]    | D02 T01 §15 | Pinned resolution and consumer sync            | none  | 7     |
 | [ ]    | D02 T01 §16 | Icon gallery page                              | none  | 8     |
+| [ ]    | D02 T01 §17 | Cold renderer read coverage                    | none  | 2     |
 
 ### Phase 4: OS switch-over
 
@@ -117,6 +118,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 29/69 verified sections, 2 ready to run now.
+Progress: 30/70 verified sections, 5 ready to run now.
 
-Checklist: 169/418 items completed (includes Commit items).
+Checklist: 170/420 items completed (includes Commit items).
