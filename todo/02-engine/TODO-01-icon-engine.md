@@ -469,6 +469,9 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s12.json`
 
 ## 13. Promotion and the drafts table
+> **Started:** 2026-12-13T23:24:27Z
+
+**Corrected 2026-12-14:** Promote the packed three-drawing draft in place, preserving artwork, category and requesters. A single floor tile must graduate to native drawings and receive a fresh judgement before it can ship. Separate generation ownership from draft status so a draft with a verified generated definition and ledger becomes generated, while an original drawing without one becomes hand-authored. Keep direct-edit protection. Require the latest accepted round of the current attempt, remeasure and compare the score and sheet with tracked evidence, and report unresolved points by name. Use the real pack builder to derive the new manifest under lock. Guard publication and interruption recovery against conflicting edits. Match the unique existing catalogue entry by filename in The set or by program in App icons. Record the passing score and round count adjacent to it within the table width. Check both directions of draft membership including unpublished pairs, preserving part rows and cap annotations, in the worktree and staged snapshot. Exercise real CLI fixtures for both ownership modes, fresh and stale evidence, refusal without mutation, and recovery. No changes to approved artwork.
 
 An icon that passes every rubric point becomes `generated` (or stays `hand-authored`), its drafts row goes, and its score and round count are recorded beside its row in The set (OS TODO-01 §9 "Promotion", §10 "Promotion").
 
