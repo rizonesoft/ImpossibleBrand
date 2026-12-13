@@ -64,7 +64,7 @@ depends_on: ["contract-and-pack"]
 
 **Build order:**
 
-1. Write `tools/render.py` calling `tools/palette.py resolve` then `rsvg-convert`. Done when: rendering the seed reproduces every committed PNG byte for byte.
+1. Write `tools/render.py` calling `palette.transform` with the loaded theme tokens then `rsvg-convert`. Done when: rendering the seed reproduces every committed PNG byte for byte.
 2. Write `tests/test_render.py`. Done when: a changed source re-renders only its nine PNGs.
 
 - [x] Render `icons/src/<name>.svg` at 16, 24, 32, 48, 64, 72, 96, 128 and 256 into `icons/color/<size>/<name>.png` with `rsvg-convert -w <s> -h <s>` (sizes from OS `scripts/convert-icons.sh` at `75c468c32`). Done when: the seed's 234 PNGs are reproduced unchanged. Cheaper substitute: calling the OS script, which writes the OS tree.
@@ -79,9 +79,11 @@ depends_on: ["contract-and-pack"]
 
 - [ ] Refuse an unmarked preview inventory without writing anything, even with matching exports, theme and cache. Accept an explicit `--adopt-preview` for an old preview after validating its inventory and all surviving listed PNGs. Done when: intact upgrades stay warm, partial upgrades repair affected families, cacheless upgrades rebuild even after source edits, and subsequent ordinary renders automatically handle edits and cache loss. Test copied comparisons, reused paths and hand edits. Cheaper substitute: guessing ownership from a cache at the same path.
 
+**Corrected 2026-12-13:** Require nonzero refusal, unchanged previews, marks and cache, and guidance in the diagnostic and README to use a fresh comparison directory or explicitly adopt a legacy preview. Exercise the flag on initial migration only. Pass the same loaded tokens to every transform and verify refusal on a mid-render token edit. Check actual dark pixels and preservation of light output. Compare all canonical file names and bytes around the default command, including untracked files.
+
 **Incremental contract:** Key the ignored cache under `build/` by output directory, raw and resolved inputs, renderer identity and output hashes. Rebuild all nine exports of an affected family and skip unaffected families. A cold cache regenerates canonical and managed output from source. Repair missing and stale PNGs. Verify a warm no-op, shared and unused palette changes, source overrides, process failure and timeout, duplicate names and output containment including symbolic links. Preserve the fingerprint file on failure. Never modify the OS checkout. Document the command and correct current authoring instructions in README.md and docs/icons.md.
 
-**Plan correction:** Use palette.transform for literal app art and the identified seed, palette.resolve for current system triples including the generated bin. Refuse missing variants and unknown system paints. Support light, dark and contrast. Keep non-light output separate from the canonical pack, with fingerprints in the selected destination. Stage verified output before publishing, retain unrelated files, prune previously managed obsolete renders, and update the disposable cache last. Test a mid-family failure and recovery against a clean build, family rename, exact contrast pixels, token fallback and invalidation, and actual converter calls. Assert every refusal exits nonzero with a diagnostic and no output changes. Update the renderer instructions in AGENTS.md while retaining OS reconciliation.
+**Plan correction:** Use palette.transform for literal app art and the identified seed and for strict current system triples including the generated bin. Refuse missing variants and unknown system paints. Support light, dark and contrast. Keep non-light output separate from the canonical pack, with fingerprints in the selected destination. Stage verified output before publishing, retain unrelated files, prune previously managed obsolete renders, and update the disposable cache last. Test a mid-family failure and recovery against a clean build, family rename, exact contrast pixels, token fallback and invalidation, and actual converter calls. Assert every refusal exits nonzero with a diagnostic and no output changes. Update the renderer instructions in AGENTS.md while retaining OS reconciliation.
 
 - [ ] Commit: `render: icons into this repository's tree`
 
