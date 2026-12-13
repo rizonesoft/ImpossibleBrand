@@ -17,13 +17,19 @@ The colour icons are original artwork that reads instantly as Windows 11 while e
 
 ## Palette
 
-Folders use a warm manila: the front runs `#FFD75E` to `#F5B82E`, the back and tab `#F0B429` to `#D9920F` (the `#E8A317` family), with a strip of white paper between them.
+Folders use warm manila. The front runs from `manila.front.top` to `manila.front.bottom`. The back and tab run from `manila.back.top` to `manila.back.bottom` in the `manila.tab` family. A strip of `paper.white` sits between them.
 
-System objects use the logo blues (`#2EB5F0`, `#2185E6`, `#155CDE`); glyphs on folders run `#3AA0F5` to `#1565D8`.
+System objects use `logo.blue.light`, `logo.blue.mid` and `logo.blue.dark`. Glyphs on folders run from `folder.glyph.top` to `folder.glyph.bottom`.
 
-Neutrals come from a cool grey ramp (`#E6EBF1` through `#3D4753`) for device bodies, the gear and page edges.
+Neutrals run from `neutral.100` to `neutral.900` for device bodies, the gear and page edges.
 
-The Recycle Bin is clear glass, as on Windows 11: the dark interior (`#4E6680` to `#8CA6C2`) shows through an open elliptical rim (`#E8F0F8` to `#7D93AD`), and the glass is tinted and lit from the left (`#E4F0FB` at 92 percent to `#93B0D0` at 90 percent) with one soft reflection band and no ribs; the full bin holds crumpled paper balls (lumpy outlines, many small flat facets catching the light unevenly, and crease lines) that rest on each other from the bottom up to the brim, seen through a lighter glass, the top one sitting in the opening. The terminal is dark slate (`#3A4452` to `#1E252E`) with a cyan prompt (`#40DAF2`).
+The Recycle Bin is clear glass. Its dark interior runs from `glass.interior.dark` to `glass.interior.light` under an open elliptical rim from `glass.rim.light` to `glass.rim.dark`. Light falls from the left on `glass.body.light` at 92 percent to `glass.body.dark` at 90 percent. Use one soft reflection band and no ribs. In the full bin, crumpled paper balls rest on each other behind lighter glass, with the top one in the opening. Lumpy outlines, small flat facets and creases catch the light unevenly.
+
+The terminal runs from `terminal.slate.top` to `terminal.slate.bottom` with a cyan `terminal.prompt`.
+
+[The art palette](../palette.json) records one role for each distinct paint. The current drawings are theme-neutral, so light and dark share the original values. Numbered blue, neutral and paper facet shades run from light to dark. The usage index preserves explicit opacity spellings and source paths separately from the paint names. Run `python3 tools/palette.py extract` to reproduce that index from the pinned pre-migration drawings.
+
+Run `python3 tools/palette.py lint` against the OS checkout's fetched `origin/main`. Each role names a token in `contrast_tokens`. Until OS theme section 9 publishes `color.themes.high-contrast`, Brand uses white text and cyan accents on black, with black marks on cyan. Lint requires a contrast ratio of at least 7:1 for each of those three solid colour pairs. This checks the palette before opacity and compositing. When the OS key appears, its values take precedence. Update the mappings and each role's contrast value together and rerun lint.
 
 ## Small-size rules
 
