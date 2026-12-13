@@ -145,3 +145,27 @@ LENS plan-delivery: findings
 LENS record: clean  
 HIGHEST: P2  
 RECONCILIATION: gaps
+
+- Implemented: give each role three distinct values and compare complete outputs on both CLI paths in 2e12779
+
+## Reconciliation review: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-13T00:55:59Z
+- Candidate: 2e12779e5b441a3704d62f755961083c563c4bc1
+- Effort: low
+- Lenses: adversarial, integration, plan-delivery, record
+- Lines: 11
+- Digest: 324023ce873a7c9f
+
+1. **closed**. The three-theme CLI test now catches the exact regression the earlier reconciliation identified. `paper.white` resolves to `#FFFFFF` for light, `#123456` for dark and `#FEDCBA` for contrast. Selecting light for that role in contrast mode fails the complete-byte comparison on both stdout and `--out`. The fixture and assertions are at `tests/test_migrate.py:38`, `tests/test_migrate.py:54`, `tests/test_migrate.py:64` and `tests/test_migrate.py:66`. The writer recorded the original repair at `docs/reviews/01-pack/D01-T01-s4.md:124` and the latest correction in the working findings file at `docs/reviews/01-pack/D01-T01-s4.md:149`.
+2. **closed**. The failed-replacement test exercises both in-place `migrate` and `resolve --out` through the command entry point. It forces `os.replace` to fail, checks the failure exit and input-identifying diagnostic, verifies empty stdout, and compares every remaining filename and its bytes with the pre-command snapshot. This detects destination damage and leaked temporary files. `tests/test_migrate.py:109`, `tests/test_migrate.py:124`, `tests/test_migrate.py:127`, `tests/test_migrate.py:130`, `tests/test_migrate.py:131`. The writer’s implementation record is at `docs/reviews/01-pack/D01-T01-s4.md:125`.
+
+The full repair leaves the section contract at `todo/01-pack/TODO-01-contract-and-pack.md:183` unchanged. I found no new defect or weakened assertion. The supplied candidate gate reports 19 passing tests. I verified the diff and traced the assertions without rerunning the file-writing tests.
+
+LENS adversarial: clean  
+LENS integration: clean  
+LENS plan-delivery: clean  
+LENS record: clean  
+HIGHEST: none  
+RECONCILIATION: complete
