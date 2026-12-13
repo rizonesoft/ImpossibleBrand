@@ -133,7 +133,7 @@ The only unequal seed blob is the icons licence notice. Account for both changes
 1. Compare the committed licence notices. Done when: both differences are identified from the two seed revisions.
 2. Append a dated correction at the §1 evidence sentence. Done when: the link and build wording differences are explicit.
 
-- [ ] Compare `icons/color/LICENSE.md` at Brand `0a43272` with `resources/icons/color/LICENSE.md` at OS `75c468c32`. Done when: the license, source and specification link differences are identified.
+- [ ] Compare `icons/color/LICENSE.md` at Brand `0a43272` with `resources/icons/color/LICENSE.md` at OS `75c468c32`. Done when: the licence and specification destinations are distinguished from the changed source label and unchanged `../src/` destination.
 - [ ] Check the `Rasters` lines for the renderer command and packing attribution. Done when: the two accounts of how PNGs are generated and packed are distinguished.
 - [ ] Record both differences at the §1 decision in `todo/03-switchover/TODO-01-os-reconciliation.md`. Done when: the record explains the sole unequal blob and preserves the historical contract. Cheaper substitute: mentioning links alone.
 - [ ] Commit: `docs: account for both seed notice changes`
