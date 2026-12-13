@@ -585,3 +585,41 @@ Unmarked previews and comparison files can have identical bytes, directory paths
 - Implemented: remove cache authority for overwrites at reused destinations in 0c5db35
 - Implemented: diagnose collisions despite a stale matching path cache in 0c5db35
 - Implemented: support verified explicit cold upgrades after source changes in 0c5db35
+
+## Reconciliation review: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-13T11:07:55Z
+- Candidate: c6e22d120e175a56133ba675702dae9fa992087b
+- Effort: low
+- Lenses: adversarial, integration, plan-delivery, record
+- Lines: 27
+- Digest: 713a417b2d3ab621
+
+Gaps 5, 14 and 16 remain open. The repair protects existing comparison bytes, but the ordinary preview command still accepts a same-theme collision and refuses legitimate legacy updates after an artwork change.
+
+1. **Closed.** A stale cache at a reused destination cannot authorize replacing an existing PNG or manifest. Without explicit adoption, the renderer requires an identical manifest and limits writes to missing exports. The reused-path regression checks that both copied files survive a contrast request. `tools/render.py:272`, `tools/render.py:348`, `tests/test_render.py:671`, `docs/reviews/02-engine/D02-T01-s1.md:585`.
+2. **Closed.** The renderer checks the source inventory again before publication. The regression edits a drawing during conversion and verifies that the previous output survives. `tools/render.py:319`, `tools/render.py:439`, `tests/test_render.py:385`, `docs/reviews/02-engine/D02-T01-s1.md:144`.
+3. **Closed.** All four refusal cases require their specific diagnostic and unchanged output. `tests/test_render.py:256`, `tests/test_render.py:269`, `docs/reviews/02-engine/D02-T01-s1.md:145`.
+4. **Closed.** The corrected record covers all 23 tests at the failed completion candidate. The supplied gate separately reports 46 passing tests at the repaired candidate. `docs/reviews/02-engine/D02-T01-s1.md:141`, `docs/reviews/02-engine/D02-T01-s1.md:146`.
+5. **Open, P2.** **Path:** An author copies the light manifest and one matching PNG into a comparison folder, then selects it for a default light render. **Evidence:** `traced`. The renderer prints that the unowned preview was verified, publishes the missing exports and returns success. The test exercises exactly this path and expects success. The existing bytes survive, but the comparison folder gains files despite the original collision-refusal requirement. The writer’s repair covers the contrast case. `docs/reviews/02-engine/D02-T01-s1.md:122`, `docs/reviews/02-engine/D02-T01-s1.md:586`, `todo/02-engine/TODO-01-icon-engine.md:78`, `tools/render.py:348`, `tools/render.py:355`, `tests/test_render.py:663`.
+6. **Closed.** A second source check after the atomic rename triggers rollback when an input changes across publication. The regression covers existing and initially absent destinations. `tools/render.py:453`, `tests/test_render.py:420`, `docs/reviews/02-engine/D02-T01-s1.md:190`.
+7. **Closed.** Rollback preserves a concurrent save and reports its recovery location. `tools/render.py:462`, `tests/test_render.py:449`, `docs/reviews/02-engine/D02-T01-s1.md:191`.
+8. **Closed.** A damaged managed PNG triggers regeneration of its nine-size family and restoration of the expected bytes. `tests/test_render.py:456`, `docs/reviews/02-engine/D02-T01-s1.md:227`.
+9. **Closed.** A losing first publication preserves the winner’s file and removes its own verified staging directory. `tools/render.py:448`, `tests/test_render.py:466`, `docs/reviews/02-engine/D02-T01-s1.md:228`.
+10. **Closed.** The checkout lock spans publication, verification and rollback. The overlap test verifies the second caller’s refusal and the winning render’s pixel. `tools/render.py:294`, `tests/test_render.py:486`, `docs/reviews/02-engine/D02-T01-s1.md:265`.
+11. **Closed.** The renderer checks the staged tree for links before writing exports. The regression verifies that the external target retains its bytes. `tools/render.py:427`, `tests/test_render.py:509`, `docs/reviews/02-engine/D02-T01-s1.md:266`.
+12. **Closed.** Publication pins the destination parent and verifies its identity on both sides of the rename. `tools/render.py:387`, `tools/render.py:440`, `tools/render.py:454`, `tests/test_render.py:536`, `docs/reviews/02-engine/D02-T01-s1.md:303`.
+13. **Closed.** An outer preview rebuild rebinds a verified nested preview’s ownership mark. The regression checks the child’s incremental rebuild and warm repeat. `tools/render.py:414`, `tests/test_render.py:561`, `docs/reviews/02-engine/D02-T01-s1.md:340`.
+14. **Open, P2.** **Path:** An author upgrades an intact legacy preview with its original cache, runs the usual command, edits one drawing and runs it again. **Evidence:** `traced`. The first run still makes zero conversions, but the revised test now requires the preview to remain unmarked and inserts `--adopt-preview` before checking ownership. Without that extra invocation, the next edit reaches the manifest mismatch and fails. This reopens the previously verified warm upgrade and weakens its regression. `docs/reviews/02-engine/D02-T01-s1.md:378`, `docs/reviews/02-engine/D02-T01-s1.md:442`, `tests/test_render.py:584`, `tools/render.py:272`, `tools/render.py:349`.
+15. **Closed.** With unchanged artwork and the original receipt, a partial legacy preview regenerates exactly the two affected families, restores the expected bytes and then runs warm. `tests/test_render.py:595`, `docs/reviews/02-engine/D02-T01-s1.md:417`.
+16. **Open, P2.** **Path:** An author clears the disposable cache, edits a drawing and reruns the existing preview command. **Evidence:** `traced`. The new regression explicitly requires that command to fail and verifies regeneration only on a second invocation with `--adopt-preview`. That provides a recovery command but leaves the same-command cold regeneration required by the prior review undelivered. `tests/test_render.py:690`, `tests/test_render.py:693`, `tests/test_render.py:695`, `todo/02-engine/TODO-01-icon-engine.md:76`, `docs/reviews/02-engine/D02-T01-s1.md:570`, `docs/reviews/02-engine/D02-T01-s1.md:587`.
+
+The section resolves successfully, and its TODO text is byte-identical across the full repair range. The open Commit item and Implementation Order row are expected under the stamp rule. I used the supplied gate results without rerunning the write-producing suite. `todo/02-engine/TODO-01-icon-engine.md:80`.
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS plan-delivery: findings  
+LENS record: clean  
+HIGHEST: P2  
+RECONCILIATION: gaps

@@ -52,7 +52,9 @@ depends_on: ["contract-and-pack"]
 
 ## 1. Renderer for this repository's tree
 
-> **Started:** 2026-12-13T09:55:43Z
+> **Started:** 2026-12-13T11:10Z
+
+**Corrected 2026-12-13:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-13T09:55:43Z; its review chain is kept as `docs/reviews/02-engine/D02-T01-s1-chain1.md`.
 
 `tools/render.py` resolves palette names for a theme and renders every icon at the nine fallback sizes into `icons/color/`, then rewrites `icons/color/SOURCES.sha256`. It replaces the OS's `scripts/convert-icons.sh` for this repository.
 
@@ -73,7 +75,11 @@ depends_on: ["contract-and-pack"]
 - [x] Write `tests/test_render.py` with a timeout that kills the process group. Done when: `python3 -m pytest tests/test_render.py -q` passes and fails when fingerprinting is removed.
 **Current inventory:** Retain the historical 26 single drawings and 234 PNGs at Brand `0a43272` as a real reproduction test. Also reproduce all 1,152 committed PNGs and the two-base fingerprint list for today's 40 app and 88 system families from an empty destination. Use the 16 and 24 overrides at their native sizes. Source paths sort within apps then src, output paths follow that family order then numeric size. Respect literal app paints and the seed, current system palette resolution, generated art and theme tokens. Default to light. Verify a non-default theme in a separate output directory.
 
-**Incremental contract:** Key the ignored cache under `build/` by output directory, raw and resolved inputs, renderer identity and output hashes. Rebuild all nine exports of an affected family and skip unaffected families. A cold cache regenerates from source. Repair missing and stale PNGs. Verify a warm no-op, shared and unused palette changes, source overrides, process failure and timeout, duplicate names and output containment including symbolic links. Preserve the fingerprint file on failure. Never modify the OS checkout. Document the command and correct current authoring instructions in README.md and docs/icons.md.
+**Corrected 2026-12-13:** Chain 1 at 9f9c788 and c6e22d1 requires both refusal of copied comparisons and automatic upgrades of indistinguishable unmarked directories (gaps 5, 14 and 16). Protect the files. An old preview needs one explicit adoption. Reversing this requires a trusted ownership record from the older renderer, which it never wrote. Neither the cache nor matching bytes can establish ownership.
+
+- [ ] Refuse an unmarked preview inventory without writing anything, even with matching exports, theme and cache. Accept an explicit `--adopt-preview` for an old preview after validating its inventory and all surviving listed PNGs. Done when: intact upgrades stay warm, partial upgrades repair affected families, cacheless upgrades rebuild even after source edits, and subsequent ordinary renders automatically handle edits and cache loss. Test copied comparisons, reused paths and hand edits. Cheaper substitute: guessing ownership from a cache at the same path.
+
+**Incremental contract:** Key the ignored cache under `build/` by output directory, raw and resolved inputs, renderer identity and output hashes. Rebuild all nine exports of an affected family and skip unaffected families. A cold cache regenerates canonical and managed output from source. Repair missing and stale PNGs. Verify a warm no-op, shared and unused palette changes, source overrides, process failure and timeout, duplicate names and output containment including symbolic links. Preserve the fingerprint file on failure. Never modify the OS checkout. Document the command and correct current authoring instructions in README.md and docs/icons.md.
 
 **Plan correction:** Use palette.transform for literal app art and the identified seed, palette.resolve for current system triples including the generated bin. Refuse missing variants and unknown system paints. Support light, dark and contrast. Keep non-light output separate from the canonical pack, with fingerprints in the selected destination. Stage verified output before publishing, retain unrelated files, prune previously managed obsolete renders, and update the disposable cache last. Test a mid-family failure and recovery against a clean build, family rename, exact contrast pixels, token fallback and invalidation, and actual converter calls. Assert every refusal exits nonzero with a diagnostic and no output changes. Update the renderer instructions in AGENTS.md while retaining OS reconciliation.
 

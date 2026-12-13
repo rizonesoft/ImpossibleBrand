@@ -39,11 +39,11 @@ Sections: 24 | Checklist items: 131
 
 ### Phase 3: Engine
 
-Sections: 16 | Checklist items: 102
+Sections: 16 | Checklist items: 103
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
-| [ ]    | D02 T01 §1  | Renderer for this repository's tree            | none  | 7     |
+| [ ]    | D02 T01 §1  | Renderer for this repository's tree            | none  | 8     |
 | [ ]    | D02 T01 §2  | Recycle bin generator moved here               | none  | 6     |
 | [ ]    | D02 T01 §3  | Wallpaper raster masters                       | none  | 2     |
 | [ ]    | D02 T01 §4  | Parts library                                  | none  | 9     |
@@ -119,4 +119,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 29/69 verified sections, 2 ready to run now.
 
-Checklist: 168/417 items completed (includes Commit items).
+Checklist: 168/418 items completed (includes Commit items).
