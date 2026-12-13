@@ -34,7 +34,7 @@ depends_on: ["contract-and-pack"]
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Renderer for this repository's tree | -- | [x] |
-| 2 | §2 | Recycle bin generator moved here | §1 | [ ] |
+| 2 | §2 | Recycle bin generator moved here | §1 | [x] |
 | 3 | §3 | Wallpaper raster masters | -- | [ ] |
 | 4 | §4 | Parts library | §1 | [ ] |
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [ ] |
@@ -50,6 +50,7 @@ depends_on: ["contract-and-pack"]
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
+| 18 | §18 | Engine checklist handoff to stamp | §2 | [ ] |
 
 ## 1. Renderer for this repository's tree
 
@@ -134,6 +135,9 @@ depends_on: ["contract-and-pack"]
 **Evidence:** The old literal passed all four entry points. The new checks reject it. Two clean generations match the committed bytes. Failed replacement preserves the prior file, and a changed seed requiring a missing shade reports the unmapped colour. Light and dark input SHA-256 begins `08b95682`, contrast `6b506ae7`. All nine PNGs stayed byte-identical. At 32 through 256 px on both grounds the rim stays continuous, with the top ball behind the front rim and a distinct full silhouette.
 
 **Test checkpoint:** `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py && python3 -m pytest tests/test_gen_recycle_bin.py -q && git diff --exit-code icons/src/recycle_bin_full.svg` exits 0.
+
+> **Verified:** 2026-12-13 | §2 | 12244b433708c7914c2a33ea0aaaec495d3e53d6
+> **Review:** `docs/reviews/d02-t01-s2.json`
 
 ## 3. Wallpaper raster masters
 
@@ -475,6 +479,28 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 
 > **Verified:** 2026-12-13 | §17 | a5f70699b82c37c6702a205569d4009cf49bb39c
 > **Review:** `docs/reviews/d02-t01-s17.json`
+
+## 18. Engine checklist handoff to stamp
+
+> **Spawned-by:** D02 T01 §2 (completion review)
+
+The engine sections §17 and §2 marked the Commit item during implementation. At §2 candidate `12244b4` the commit existed but this obscured which checks the stamp performed. Clarify the shared workflow for future engine rows without rewriting reviewed history.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Trace the actual stamp and review instructions. Done when: the two fields owned by stamp and the checklist work owned by the writer are identified.
+2. Document the handoff and exercise it on this section. Done when: the candidate has the work checked and both stamp fields open.
+
+- [ ] Clarify checklist ownership in `docs/todo-workflow.md` using `docs/completion-review-prompt.md`. Done when: writers know to leave the Commit item and Implementation Order row open until stamp. Cheaper substitute: relying on the reviewer to notice.
+- [ ] Document recovery in `todo/README.md`. Done when: an early tick is corrected before review without amending a reviewed commit, and a shipped receipt remains intact. Cheaper substitute: rewriting a past receipt.
+- [ ] Verify this section with `python3 scripts/todo-graph.py resolve 'D02 T01 §18'`. Done when: the built items are checked and both stamp fields remain open on the review candidate.
+- [ ] Commit: `docs: clarify engine checklist ownership before stamp`
+
+**Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and the resolved candidate shows only the Commit item unchecked and the section open.
 
 ## Verification
 

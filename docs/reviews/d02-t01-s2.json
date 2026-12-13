@@ -1,0 +1,89 @@
+{
+  "ref": "D02 T01 \u00a72",
+  "title": "Recycle bin generator moved here",
+  "implementation_sha": "12244b433708c7914c2a33ea0aaaec495d3e53d6",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s2.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py && python3 -m pytest tests/test_gen_recycle_bin.py -q && git diff --exit-code icons/src/recycle_bin_full.svg -> 14 passed in 8.01s, no SVG diff"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s2.md",
+    "verdict": "filed",
+    "candidate": "12244b433708c7914c2a33ea0aaaec495d3e53d6",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D02 T01 \u00a718"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s2.md",
+    "candidate": "c119c0dcc35c8b821a500f377fe26a4e87fbc71b",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "c119c0dcc35c8b821a500f377fe26a4e87fbc71b",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
