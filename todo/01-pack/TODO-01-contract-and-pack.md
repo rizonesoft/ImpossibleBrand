@@ -39,7 +39,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 5 | §5 | Pack manifest generator | §4, §8 | [ ] |
 | 6 | §6 | Brand check | §4, §5, §8 | [ ] |
 | 7 | §7 | Check wired into commits and runs | §6 | [ ] |
-| 8 | §8 | First contract pull | §2 | [ ] |
+| 8 | §8 | First contract pull | §2 | [x] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [x] |
 | 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [x] |
 | 11 | §11 | Checkout-relative policy through symlinks | §1 | [x] |
@@ -282,13 +282,16 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 - [x] Support the published schema in `tools/contract.py` and exercise it in `tests/test_contract.py`. Done when: the real nested profile, token values, icon providers and cursor files and shapes validate, unsupported versions and malformed data fail without replacing the previous pin, and existing unversioned tests pass. Cheaper substitute: accepting any object with a schema number.
 - [x] Run `python3 tools/contract.py pull $(git -C <os> rev-parse refs/remotes/origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
 - [x] Commit `contract/os.json` and `contract/source.json`. Done when: `git show HEAD:contract/source.json` names the OS commit. Cheaper substitute: leaving the pull uncommitted.
-- [ ] Commit: `contract: first pull of the OS contract`
+- [x] Commit: `contract: first pull of the OS contract`
 
 **Corrected after plan review:** Capture OS refs/remotes/origin/main once before the pull (67eaf06b1b26b04e6faf1709c635d92136beafea, equal to the advertised main). Check that exact SHA in both the committed receipt and show output, and compare the committed OS blob byte for byte. Require all 86 icon provider pairs including both settings records and all 11 cursor files. Test removal of just one provider, a fresh-process load and unchanged repeat pull with previous recorded. CLI refusal fixtures cover missing limits, unordered or excessive sizes and dangling cursor shapes, each naming its field and preserving the previous pair.
 
 **Schema 1 consumers:** §6 and D05 T01 use `cursors.files` for installed names. Several shapes can point to one file. The 11 OS files are a subset of the 59 Brand cursors. Glyph records omit `used_for` and colour records outside the spec may carry null. Tokens share a theme set that includes the fallback.
 
 **Test checkpoint:** `python3 -m pytest tests/test_contract.py -q` passes. Compare the pinned blob, SHA-256 and the complete first-pull name lists with the selected OS revision. `python3 tools/contract.py show` exits 0 and prints the pulled OS commit, and `git -C <os> merge-base --is-ancestor <that commit> refs/remotes/origin/main` exits 0.
+
+> **Verified:** 2026-12-13 | §8 | c4b4987677e49f127473e4621ee0318372c10d01
+> **Review:** `docs/reviews/d01-t01-s8.json`
 
 ## 9. Replacement-ref regression independent of the caller
 

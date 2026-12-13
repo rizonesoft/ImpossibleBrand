@@ -1,0 +1,87 @@
+{
+  "ref": "D01 T01 \u00a78",
+  "title": "First contract pull",
+  "implementation_sha": "c4b4987677e49f127473e4621ee0318372c10d01",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-pack/D01-T01-s8.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_contract.py -q -> 113 passed. Show and load matched OS commit 67eaf06b1b26b04e6faf1709c635d92136beafea, 25477 bytes, 86 provider pairs and 11 cursor files. OS ancestry exited 0."
+  ],
+  "completion": {
+    "report": "docs/reviews/01-pack/D01-T01-s8.md",
+    "verdict": "reconciled",
+    "candidate": "c4b4987677e49f127473e4621ee0318372c10d01",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-pack/D01-T01-s8.md",
+    "candidate": "b4e75a3fada7a5f296e24f8c5ce02f3c6b5e3fe4",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "b4e75a3fada7a5f296e24f8c5ce02f3c6b5e3fe4",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}
