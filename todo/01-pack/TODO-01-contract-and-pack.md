@@ -2,7 +2,7 @@
 schema_version: 1
 id: contract-and-pack
 domain: 01-pack
-status: active
+status: done
 title: "TODO-01 -- Contract, Palette and Pack"
 ---
 
@@ -38,7 +38,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 4 | §4 | Named colours in every seeded source | §3 | [x] |
 | 5 | §5 | Pack manifest generator | §4, §8 | [x] |
 | 6 | §6 | Brand check | §4, §5, §8 | [x] |
-| 7 | §7 | Check wired into commits and runs | §6 | [ ] |
+| 7 | §7 | Check wired into commits and runs | §6 | [x] |
 | 8 | §8 | First contract pull | §2 | [x] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [x] |
 | 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [x] |
@@ -293,7 +293,7 @@ The check runs where mistakes are made: before every commit and before every una
 - [x] Add `{"name": "tests", "command": ["bash", "scripts/test.sh", "--queued"], "timeout_seconds": 3600}` to the same list. Done when: a later batch failure stops a run start. Run all four batches through Bosun where installed, directly otherwise. Cheaper substitute: none.
 - [x] Validate an isolated snapshot of the Git index including additions, deletions, renames and partial staging. Exercise both directions of partial staging, a staged link and a rename across the watched boundary. Compare index and working bytes before and after forced snapshot failure and normal checks. Fail closed if the index cannot be read. Keep real files and index unchanged and remove scratch on success or failure.
 - [x] Exercise the installed project hook, command order, staged-only failures, docs-only bypass and full preflight command statuses in `tests/test_brand_hooks.py`. Prove remote-only OS changes through the existing local OS fixture and a failed fetch with checkout and reason on the last line and a failing tests command in an isolated checkout without recursively running the full suite. Keep all existing checks. **Corrected 2026-12-13:** The owner limits preflight diagnosis to authentication, network, missing remote or missing ref. For every other transport failure report only `git fetch failed (exit N)`. Keep the failing status and omit all private details. Group other formats in one follow-up.
-- [ ] Commit: `check: run before commits and runs`
+- [x] Commit: `check: run before commits and runs`
 
 **Scope:** The configured hooks path is `.githooks`. Its wrapper owns all project checks and calls the kit hook first. Keep the kit file unchanged. Test broken input in an isolated Git repository, never damage the live tree or start an unattended session.
 
@@ -304,6 +304,9 @@ The check runs where mistakes are made: before every commit and before every una
 **Decision:** Use Git's raw index blobs so local checkout settings and unstaged edits cannot change a staged drawing. The project wrapper and profile own the integration. Removing those calls reverses the wiring without any art or kit migration. The installed hook accepted the stale staged manifest before this change. The fixture now verifies both partial staging directions and missing, moved and linked paths. A failed OS fetch originally ended with a count alone. Preflight now reports the checkout and cause.
 
 **Timing correction:** The clean preflight on `89a258c` finished the Brand and review batches but timed out in the runner batch at 900 seconds before reaching the fourth batch. Queue admission alone took over three minutes on retry. Share four 900-second allowances across one bounded suite invocation, including queue time. Reversing this costs one profile edit and would restore the observed timeout.
+
+> **Verified:** 2026-12-13 | §7 | a907e27bca36a3f86a98e7a9d8e762ecdf8d2615
+> **Review:** `docs/reviews/d01-t01-s7.json`
 
 ## 8. First contract pull
 
