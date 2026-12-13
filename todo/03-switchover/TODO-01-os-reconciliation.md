@@ -174,6 +174,8 @@ The only unequal seed blob is the icons licence notice. Account for both changes
 
 ## 5. Preserve ignored signals during state publication
 
+> **Started:** 2026-12-13T09:47:08Z
+
 > **Spawned-by:** D03 T01 §3 (completion review)
 
 An operator using nohup expects a disconnect to leave reconciliation running. The state publisher currently overrides an inherited ignored hangup.
