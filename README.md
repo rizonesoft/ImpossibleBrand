@@ -6,7 +6,7 @@
 
 # Impossible Brand
 
-The art of Impossible OS and its programs: colour icons, cursors, the logo and wordmarks, boot shortcuts, banners and wallpapers. Everything is drawn to one standard. The plan is a pinned pack that Impossible OS, Impossible SDK and every program repository import, so no program has to depend on the OS to look like it. The OS pack currently publishes wallpaper pairs and cursor themes. The full asset inventory, engine and consumer imports follow the phases below.
+The art of Impossible OS and its programs: colour icons, cursors, the logo and wordmarks, boot shortcuts, banners and wallpapers. Everything is drawn to one standard. The plan is a pinned pack that Impossible OS, Impossible SDK and every program repository import, so no program has to depend on the OS to look like it. The pack lists icons, identity files, wallpapers and cursor themes. The OS import currently selects wallpapers and cursor themes.
 
 ## How does the OS pick its defaults?
 
@@ -14,9 +14,9 @@ The art of Impossible OS and its programs: colour icons, cursors, the logo and w
 
 The manifest records the validated OS commit in `contract`. Select an asset by `kind` and `name`, adding `theme` for cursors. Identity names include the path below `identity/` and the extension. System icon names use the file stem. App names add `app_`, so `app_notepad` selects `icons/apps/notepad.svg`. Keep the original stem for `icons/color/<size>/<stem>.png`. Each `sha256` covers the exact file at `source`. Icon `variants` records separate paths and hashes for the 16 and 24 px drawings. Use the 24 px drawing at 20 px and the main drawing at 32 px and above.
 
-Icon `sizes` lists the contract PNG widths. Cursor sizes are nominal Xcursor sizes, raster sizes are width and height, ICO sizes are the contained widths, and standalone SVG and HTML identity files have an empty list. [Icon status](icons/status.json) records lifecycle and requesters by public name. Other assets have empty requester lists. Wallpapers use catalogue status, and cursors are hand-authored. Identity SVG and HTML sources and the original desktop preview are hand-authored. Rendered PNG and ICO outputs are generated.
+Icon `sizes` lists the contract PNG widths. Cursor sizes are nominal Xcursor sizes, raster sizes are width and height, ICO sizes are the contained widths, and standalone SVG and HTML identity files have an empty list. [Icon status](icons/status.json) records lifecycle and requesters by public name. Other assets have empty requester lists. Wallpapers use catalogue status, and cursors are hand-authored. [Identity status](pack/identity.json) lists the required paths. Identity SVG and HTML sources and the original desktop preview are hand-authored. Rendered PNG and ICO outputs are generated.
 
-Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and librsvg 2.61.3). Run `python3 tools/pack.py build` to regenerate drawn Xcursors and the manifest, including after an interrupted build. Builds reuse unchanged frames in the ignored `build/cursor-frames/` cache. Run `python3 tools/pack.py check` to render from source and compare without reading the frame cache or changing outputs. Both commands load the contract under its lock and recover interrupted pulls. Stage the sources and outputs together, then run `python3 -m pytest -q tests/test_pack.py tests/test_os_pack.py` to test the staged archive.
+Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and librsvg 2.61.3). Run `python3 tools/pack.py build` to regenerate drawn Xcursors and the manifest, including after an interrupted build. Builds reuse unchanged frames in the ignored `build/cursor-frames/` cache. Run `python3 tools/pack.py check` to render from source and compare without reading the frame cache or changing outputs. Both commands load the contract under its lock and recover interrupted pulls. Update icon sources and PNGs with their render fingerprints before building. Stage the sources and outputs together, then run `python3 -m pytest -q tests/test_pack.py tests/test_os_pack.py` to test the staged archive.
 
 ## How do I release a pack?
 
