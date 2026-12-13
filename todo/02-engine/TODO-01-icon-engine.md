@@ -655,7 +655,7 @@ The §4 reconciliation verified each repair but reported three missing implement
 ## 20. Interrupted polish mirror recovery
 > **Started:** 2026-12-13T23:08:35Z
 
-**Corrected 2026-12-14:** All accepted rounds have canonical score inventories. Separate recovery from accepting another submission. Use the same recorded filename association and checked publication for every history length before requiring the live subject. Require a matching current filename again before a new round. Refuse divergent, unsafe or concurrently replaced mirror files and preserve malformed or mismatched guide and history inputs. Interrupt real publication after authoritative writes at rounds one and two, move the main drawing and exercise CLI retries for unpublished and application subjects. Verify exact bytes and repeated refusal, then restore and submit a changed subject. Document that recovery can succeed even when the requested new round cannot proceed.
+**Corrected 2026-12-14:** All accepted rounds have canonical score inventories. Separate recovery from accepting another submission. Use the same recorded filename association and checked publication for every history length before requiring the live subject. Require a matching current filename again before a new round. Refuse divergent, unsafe or concurrently changed mirror content or file types (an ordinary file with identical bytes is the same evidence) and preserve malformed or mismatched guide and history inputs. Interrupt real publication after authoritative writes at rounds one and two, move the main drawing and exercise CLI retries for unpublished and application subjects. Verify exact bytes and repeated refusal, then restore and submit a changed subject. Document that recovery can succeed even when the requested new round cannot proceed.
 
 
 > **Spawned-by:** D02 T01 §12 (completion review)
@@ -673,6 +673,8 @@ A nonfinal round can commit its canonical history before the build copy is writt
 
 - [ ] Cover absent and older mirrors, a moved single-source draft and an application in `tests/test_polish.py`. Done when: retries leave the canonical history and guide byte-identical and the recovered build copy equals the canonical file. Cheaper substitute: testing only the fifth round.
 - [ ] Recover through the guarded writer in `tools/polish.py`, preserving conflicting files and checking the recorded drawing association. Done when: a current revision still needs fresh evidence and counts once after restoration. Cheaper substitute: an unconditional overwrite or accepting stale evidence.
+- [ ] Supply the expected next round and matching artifact hashes on retries. Require a missing-source diagnostic and restored mirror, then test a switch from browser.svg to app_browser.svg with fresh evidence and a filename mismatch.
+- [ ] Prove refusal with missing or stale copies for bad history and wrong guide, plus divergent, linked and concurrently edited mirrors. Verify every independent save and prior artifact survives.
 - [ ] Commit: `engine: recover nonfinal polish mirrors`
 
 **Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` passes including interrupted nonfinal recovery and existing cap, stale evidence, row and publication checks.
