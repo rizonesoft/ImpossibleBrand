@@ -50,6 +50,31 @@ For decorated folders the face mark is the group of inset shapes below the tab (
 
 At each native size composite the light palette over each ground. At least 10 percent of pixels must differ by 32 or more in a colour channel, counting partial alpha. The approved set of 128 families had minimum counts of 44 and 70 on light and 60 and 96 on dark at 16 and 24 respectively. At least a quarter of the silhouette edge must darken the light background by 32 or more in one channel. The edge consists of pixels with alpha at least 128 touching a lower-alpha pixel or the canvas boundary along a side.
 
+## How is an icon judged?
+
+Run `python3 tools/icon_engine.py score folder_documents` with any key from `icons/status.json`, including the `app_` prefix for applications. Read `build/icons/folder_documents.score.json` for the measurements and source hashes. Run it again after an edit. A failed mechanical point or missing measurement exits 1. An invalid paint, for example, leaves the affected pixel counts null with a reason. An operational failure such as a converter timeout keeps the previous report. Check the command result before using it.
+
+### What does the engine measure?
+
+- **Grid** requires zero grid, padding or alignment errors. Use the 48 grid and live area above. Snap horizontal and vertical edges within 0.01 device pixels at both native sizes.
+- **Palette** requires zero unrecognised paints. Use named roles and pinned tokens. Only application drawings can use literal hex colours.
+- **Profile** requires zero SVG, ID or empty drawing errors across the three sources. A generated main must also match its definition and recorded inputs before scoring.
+- **Native** requires zero additional validation errors, including cap, stroke, folder mark and light-edge checks at 16 and 24 px.
+- **Contrast** requires at least 10 percent of the canvas to differ from its background by 32 or more in any RGB channel after compositing. Resolve each theme separately, light on `#F3F3F3` and dark on `#202020`. Use the current 16 drawing for 16, the 24 drawing for 20 and 24, and the main for 32 and 48. The summary is the smallest pixel surplus over the required count, rounded up to a whole pixel before subtraction. Zero passes.
+- **Distance** requires at least five pixels differing by 32 or more in any RGB channel from every other 16 px drawing on each ground. The summary is the closest match in pixels. Documents and Desktop set this floor among the original 8,128 pairs. Inspect close matches even when they pass.
+
+### What does the reviewer decide?
+
+All seven judgements start as `pending`. A mechanical pass alone cannot approve an icon.
+
+- **Optical size** passes when the silhouette looks the same size as its category neighbours at actual size, with no apparent shift from centre.
+- **Light** passes when top edges catch the light and shadows fall below their forms under one light straight above.
+- **Stroke** passes when equivalent details look equally heavy across the family and no stroke clogs or vanishes.
+- **Corners** pass when equivalent forms match the radii above and retain their character in smaller drawings.
+- **Legibility** passes when the distinguishing detail stays clear at 16, 20, 24, 32 and 48 px on both grounds, including against a bright page edge.
+- **Recognition** passes when a reviewer can name the object or action with its label hidden and distinguish it from its closest match.
+- **Cohesion** passes when the icon fits beside its neighbours in perspective, colour, finish and detail without looking like a different set.
+
 ## The set
 
 | Icon | File | Used for |
