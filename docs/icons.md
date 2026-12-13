@@ -40,6 +40,16 @@ Every icon is checked at 16 and 24 px on `#202020` and `#F3F3F3` before it lands
 - A shape that relies on a light edge for contrast also gets a faint darker edge, so it holds on both light and dark backgrounds.
 - One source file per icon by default: where detail collapses, simplify the source first. A hand-authored per-size override (one file for one size, which wins at that size) is allowed only when simplifying would spoil the large sizes, as with Impossible SDK's own 16 to 32 px drawings.
 
+### Checking one family
+
+Run `python3 tools/icon_engine.py validate folder_documents` or use another key from `icons/status.json`, including `app_browser`. Install Pillow and librsvg's `rsvg-convert` first. This reads the definition and fingerprints for generated art and checks the main, 16 and 24 drawings. The same rules run in `python3 tools/check.py` and on staged pack inputs. A single-source draft must match a fresh composition of its registered parts, including overlays. Use the document part's `strong_edge` for a draft without native variants.
+
+On the 48 grid the main drawing uses the 4 to 44 live area with half a unit of rounding tolerance. Start has its own 2 to 46 area. Native drawings allow translation only. Count inherited strokes above 60 percent effective opacity as meaningful except translucent circular rims. Thinner highlights and rims still contribute to rendered visibility.
+
+For decorated folders the face mark is the group of inset shapes below the tab (top at least 18, each narrower than 30 units). It must span four device pixels, 12 units at 16 or 8 at 24. Compare the complete drawing with the face alone. At least four columns must change by 32 or more in a channel. Plain open and closed folders have no face mark.
+
+At each native size composite the light palette over each ground. At least 10 percent of pixels must differ by 32 or more in a colour channel, counting partial alpha. The approved set of 128 families had minimum counts of 44 and 70 on light and 60 and 96 on dark at 16 and 24 respectively. At least a quarter of the silhouette edge must darken the light background by 32 or more in one channel. The edge consists of pixels with alpha at least 128 touching a lower-alpha pixel or the canvas boundary along a side.
+
 ## The set
 
 | Icon | File | Used for |

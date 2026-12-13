@@ -286,16 +286,16 @@ The icons that share shapes become definitions, so This PC and Network share one
 1. Move the per-file rules from `tools/check.py` into `tools/validate.py` and call it from both. Done when: `tools/check.py` behaves as before.
 2. Add the small-size rules. Done when: a glyph narrower than 12 units and a meaningful stroke under 1.6 units each fail.
 
-- [ ] Share profile, palette and id rules in `tools/validate.py`. Done when: `tests/test_check.py` still passes unchanged. Cheaper substitute: duplicating the rules.
-- [ ] Check the 48 grid and 2-unit padding (live art inside 4 to 44). Done when: a wrong viewBox fails naming `grid` and main art at 1 unit fails naming `space`. Cheaper substitute: none.
-- [ ] Check meaningful strokes of at least 1.6 units and visible folder glyphs of at least 4 device pixels (12 units at 16, 8 at 24) (docs/icons.md "Small-size rules"). Done when: both fixtures fail naming the rule. Cheaper substitute: none.
-- [ ] Check contrast at 16 and 24 pixels on `#202020` and `#F3F3F3`: the icon's rendered coverage differs from the background by a set minimum. Done when: a near-white icon fails on the light background. Cheaper substitute: checking one background.
-- [ ] Refuse a draft definition that inlines raw paths instead of parts (OS TODO-01 §9 refusal control). Done when: that fixture fails. Cheaper substitute: none.
-- [ ] Write `tests/test_validate.py`. Done when: `python3 -m pytest tests/test_validate.py -q` passes and fails when any rule is disabled.
-- [ ] Check native folder glyph visibility against its underlying face, including missing, covered, narrow and plain folders. Done when: the approved Documents glyph passes both boundaries and narrower ones fail. Check a pale rim independently of body coverage.
-- [ ] Validate a single draft drawing against a fresh composition from registered parts or the category tile and primitive glyph floor. Done when: both valid cases pass without published variants and injected geometry fails.
-- [ ] Check selected generated input and output fingerprints, including a direct edit and stale definition, without validating unrelated artwork. Require all published native variants.
-- [ ] Materialize staged rule modules and exercise a rule-only staged failure hidden by the working copy. Require actionable missing Pillow and converter failures through both commands, with unchanged pack and art.
+- [x] Share profile, palette and id rules in `tools/validate.py`. Done when: `tests/test_check.py` still passes unchanged. Cheaper substitute: duplicating the rules.
+- [x] Check the 48 grid and 2-unit padding (live art inside 4 to 44). Done when: a wrong viewBox fails naming `grid` and main art at 1 unit fails naming `space`. Cheaper substitute: none.
+- [x] Check meaningful strokes of at least 1.6 units and visible folder glyphs of at least 4 device pixels (12 units at 16, 8 at 24) (docs/icons.md "Small-size rules"). Done when: both fixtures fail naming the rule. Cheaper substitute: none.
+- [x] Check contrast at 16 and 24 pixels on `#202020` and `#F3F3F3`: the icon's rendered coverage differs from the background by a set minimum. Done when: a near-white icon fails on the light background. Cheaper substitute: checking one background.
+- [x] Refuse a draft definition that inlines raw paths instead of parts (OS TODO-01 §9 refusal control). Done when: that fixture fails. Cheaper substitute: none.
+- [x] Write `tests/test_validate.py`. Done when: `python3 -m pytest tests/test_validate.py -q` passes and fails when any rule is disabled.
+- [x] Check native folder glyph visibility against its underlying face, including missing, covered, narrow and plain folders. Done when: the approved Documents glyph passes both boundaries and narrower ones fail. Check a pale rim independently of body coverage.
+- [x] Validate a single draft drawing against a fresh composition from registered parts or the category tile and primitive glyph floor. Done when: both valid cases pass without published variants and injected geometry fails.
+- [x] Check selected generated input and output fingerprints, including a direct edit and stale definition, without validating unrelated artwork. Require all published native variants.
+- [x] Materialize staged rule modules and exercise a rule-only staged failure hidden by the working copy. Require actionable missing Pillow and converter failures through both commands, with unchanged pack and art.
 - [ ] Commit: `engine: per-icon validation`
 
 **Test checkpoint:** `python3 -m pytest tests/test_validate.py -q` exits 0 and `python3 tools/check.py` exits 0.
