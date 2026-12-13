@@ -265,7 +265,7 @@
     "status": "hand-authored"
   },
   "disk_management": {
-    "category": "system",
+    "category": "drive",
     "requested_by": [],
     "status": "hand-authored"
   },
@@ -480,7 +480,7 @@
     "status": "hand-authored"
   },
   "optimize_drives": {
-    "category": "system",
+    "category": "drive",
     "requested_by": [],
     "status": "hand-authored"
   },
@@ -575,7 +575,7 @@
     "status": "hand-authored"
   },
   "snapshot_manager": {
-    "category": "system",
+    "category": "drive",
     "requested_by": [],
     "status": "hand-authored"
   },

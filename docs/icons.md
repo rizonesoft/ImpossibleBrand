@@ -87,7 +87,7 @@ For an unpublished Brand draft, place the single drawing at `icons/drafts/<name>
 {"category":"system","definition":{"status":"draft","parts":[{"name":"tile","params":{"category":"system"}}]}}
 ```
 
-The drawing must match the registered composition byte for byte. The sheet uses it at every size. Reserve its key for the draft until it has a complete published family. A published subject always needs both native drawings and its main. Correct any error and rerun before reviewing, since a failed command can leave the last successful sheet in place.
+The drawing must match the registered composition byte for byte. The sheet uses it at every size. A font glyph key cannot have a draft. Keep the draft key outside the published inventory until it has a complete family. A published subject always needs both native drawings and its main. Correct any error and rerun before reviewing, since a failed command can leave the last successful sheet in place.
 
 ## The set
 
@@ -314,7 +314,7 @@ Every program repository gets an app icon, drawn here: a free-standing, full-col
 
 ### Building a generated system icon
 
-Keep the icon's row in The set and its entry in `icons/status.json`. The entry owns the lifecycle status, the list of requesters and a required `category` for review sheets. Choose `app` for application artwork, `drive` for drives, `folder` for folder silhouettes including File Explorer, `file` for file types and `system` for other system objects. For a new generated main, set its status to `generated`, draw both native variants and add `icons/defs/<name>.json`. For example, a monitor with network detail and a check badge can use this definition.
+Keep the icon's row in The set and its entry in `icons/status.json`. The entry owns the lifecycle status, the list of requesters and a required `category` for review sheets. Use `app` for every `app_` key, `drive` for drives including drive utilities, `folder` for folder silhouettes including File Explorer, `file` for file types and `system` for other system objects. For a new generated main, set its status to `generated`, draw both native variants and add `icons/defs/<name>.json`. For example, a monitor with network detail and a check badge can use this definition.
 
 ```json
 {
