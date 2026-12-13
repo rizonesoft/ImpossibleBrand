@@ -50,7 +50,7 @@ depends_on: ["contract-and-pack"]
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
-| 18 | §18 | Engine checklist handoff to stamp | §2 | [ ] |
+| 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
 
 ## 1. Renderer for this repository's tree
 
@@ -502,9 +502,12 @@ The engine sections §17 and §2 marked the Commit item during implementation. A
 - [x] Clarify checklist ownership in `AGENTS.md` and `docs/todo-workflow.md` using `docs/completion-review-prompt.md`. Done when: writers know to leave the Commit item and Implementation Order row open until stamp. Cheaper substitute: relying on the reviewer to notice.
 - [x] Document recovery in `todo/README.md`. Done when: writers can correct an early tick before review or on a new reviewed candidate after review, preserving the earlier SHA and shipped receipts. Cheaper substitute: rewriting a past receipt.
 - [x] Document a read-only commit check in `todo/README.md`. Done when: the check distinguishes an open Commit item from unfinished work and rejects the premature tick at §2 commit `12244b4`.
-- [ ] Commit: `docs: clarify engine checklist ownership before stamp`
+- [x] Commit: `docs: clarify engine checklist ownership before stamp`
 
 **Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and the read-only check in `todo/README.md` run after committing against the full candidate SHA requires exactly three completed work items, one open Commit item and an open §18 row. Reject the §18 plan candidate and the §2 early tick. Verify `git diff --exit-code c3a1faf HEAD -- docs/reviews/d02-t01-s2.json`.
+
+> **Verified:** 2026-12-13 | §18 | 47d3a47b0ecc2b7861f3ea3c86b38b1288ef32be
+> **Review:** `docs/reviews/d02-t01-s18.json`
 
 ## Verification
 

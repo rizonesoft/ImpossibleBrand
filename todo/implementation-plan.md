@@ -61,7 +61,7 @@ Sections: 18 | Checklist items: 113
 | [ ]    | D02 T01 §15 | Pinned resolution and consumer sync            | none  | 7     |
 | [ ]    | D02 T01 §16 | Icon gallery page                              | none  | 8     |
 | [x]    | D02 T01 §17 | Cold renderer read coverage                    | none  | 2     |
-| [ ]    | D02 T01 §18 | Engine checklist handoff to stamp              | none  | 4     |
+| [x]    | D02 T01 §18 | Engine checklist handoff to stamp              | none  | 4     |
 
 ### Phase 4: OS switch-over
 
@@ -120,6 +120,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 33/72 verified sections, 4 ready to run now.
+Progress: 34/72 verified sections, 3 ready to run now.
 
-Checklist: 190/433 items completed (includes Commit items).
+Checklist: 191/433 items completed (includes Commit items).
