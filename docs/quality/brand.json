@@ -28,7 +28,7 @@
     "identity/impossible-brand/png/icon-64.png": "8035932bd0c5d52280fb8f826b4dfff7c190c90388594da8f6de5a72cb0922e0",
     "identity/impossible-brand/social-preview.png": "1c137b949bca056c685c0ca8cd529904cd3bbda7d306f125ee39e2f7c75c1167",
     "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d",
-    "tools/identity.py": "a98d78adb64fac5b7f06d161ebab861ff41bb87669d1497eb9885a1cd82abe47",
+    "tools/identity.py": "d3640136c19a6c8e7b7fba9d8cb532ff81c6fd3e1af578f70f0bf2c6cf05960b",
     "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
     "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69"
   },
@@ -896,7 +896,34 @@
         255
       ],
       "decision": "pending OS reconciliation"
+    },
+    "readme/light": {
+      "size": [
+        800,
+        225
+      ],
+      "rgb": "3922a6f0f2c69be912675ece90bb7596b8d09935359d9a4931e8970e64a4cf30",
+      "source": "banner-light.png",
+      "decision": "keep"
+    },
+    "readme/dark": {
+      "size": [
+        800,
+        225
+      ],
+      "rgb": "6f58200b7304c395ed36ab2a47d3d03ea115f0f5b7fd433a3ceabe8ee3597d91",
+      "source": "banner-dark.png",
+      "decision": "keep"
+    },
+    "readme/fallback": {
+      "size": [
+        640,
+        180
+      ],
+      "rgb": "327a0da303815989855944368a51c0132ac8b9bc6c52bd5044ba2753869584e7",
+      "source": "banner-light.png",
+      "decision": "keep"
     }
   },
-  "report": "453fa2cc0c377eee3e4ac0963bfcab74fb42d45cb2de15502286d57e088ffd7a"
+  "report": "96fe786e3aedd97c48ba08c542452d3eaa21848043e356d6721280eefaf800fc"
 }
