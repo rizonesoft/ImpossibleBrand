@@ -38,6 +38,8 @@ depends_on: ["contract-and-pack"]
 
 ## 1. Path map between the OS and this repository
 
+> **Started:** 2026-12-13T08:57:13Z
+
 `reconcile/paths.json` names, for each art path in the OS, where it lives here; the same pairs are the mappings the OS importer will use, so the two can never disagree.
 
 **Phase:** 4
@@ -54,6 +56,8 @@ depends_on: ["contract-and-pack"]
 - [ ] Map the OS `docs/design/icons.md` art sections to `docs/icons.md` as a `document` pair, reconciled by section heading. Done when: the pair is listed with its headings. Cheaper substitute: skipping docs.
 - [ ] Write `tests/test_paths.py` over the committed tree. Done when: `python3 -m pytest tests/test_paths.py -q` passes and fails when one mapping is removed.
 - [ ] Commit: `reconcile: the path map`
+
+**Seed evidence and scope:** Compare OS `75c468c3263d59f4aa281f42bfdabf2098dbd529` and Brand `0a43272787bbcd741f3743672e7ad1a49146dc74` by Git tree, independent of later moves and working edits. Cover 354 files, including the desktop preview. Exclude the four Fluent CSS files, which stayed in the OS. Check destinations against OS D08 T01 §12 at `5b5db45e4601775a800721fafa99476403a56b1f`, where the importer is still planned. Check the map offline against the Brand seed and a captured OS inventory digest. Require component-safe paths, deterministic exact files and trees, both directions, removal, misrouting, overlap, local exclusions and the document headings. Leave application and state to §2 and §3.
 
 **Test checkpoint:** `python3 -m pytest tests/test_paths.py -q` exits 0.
 
