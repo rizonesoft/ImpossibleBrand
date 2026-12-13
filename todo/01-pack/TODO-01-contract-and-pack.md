@@ -232,6 +232,8 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 ## 6. Brand check
 
+> **Started:** 2026-12-13T01:47:15Z
+
 `tools/check.py` is the one command that says whether the tree is a valid pack against the pinned contract.
 
 **Phase:** 2
@@ -243,14 +245,18 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 1. Write `tools/check.py` running every rule and printing one line per failure. Done when: the committed tree passes.
 2. Write a fixture per rule in `tests/fixtures/check/`. Done when: each fixture fails with its rule named.
 
-- [ ] Enforce the system SVG profile from `contract/os.json` on every source. Done when: a fixture with a `<filter>` fails with `profile: filter in icons/src/x.svg`. Cheaper substitute: a hardcoded element list.
+- [ ] Enforce the system SVG profile from `contract/os.json` on every main and small icon source in `icons/src` and `icons/apps` after resolving Brand palette references. Adapt the published GPL OS validation semantics locally, including namespace, grammar, budgets, references and tokens, without requiring a live checkout. Done when: a fixture with a `<filter>` fails with `profile: filter in icons/src/x.svg`. Cheaper substitute: a hardcoded element list.
 - [ ] Refuse a literal colour in a migrated source and an unknown `palette:` entry. Done when: both fixtures fail naming the attribute. Cheaper substitute: checking only `fill`.
 - [ ] Refuse a gradient or clip id that does not start with the icon's name. Done when: the fixture fails naming the id. Cheaper substitute: a warning.
 - [ ] Verify `icons/color/SOURCES.sha256` against both bases (sources from `icons/`, renders from `icons/color/`). Done when: one changed render byte fails naming it. Cheaper substitute: checking sources only.
 - [ ] Run `tools/pack.py check`. Done when: a stale manifest fails the check. Cheaper substitute: rebuilding silently.
 - [ ] List every `colour` icon and every cursor in the contract that the manifest lacks, as `missing: icon printer (needed for <used_for>)`. Done when: a fixture contract naming `printer` lists it and exits 1. Cheaper substitute: ignoring the contract.
 - [ ] Write `tests/test_check.py` over the fixtures and the real tree. Done when: `python3 -m pytest tests/test_check.py -q` passes and fails when any rule is disabled.
+- [ ] Fix the three Registry Editor drawings at source. The pinned OS validator refuses all 126 gradient fallbacks. Keep each gradient and its ID, regenerate affected fingerprints and manifest, and compare all nine renders to approved PNG pixels. Preserve the historical §4 reversal test.
+- [ ] Test an isolated tree, changed contract, malformed input, a stale pack and simultaneous failures through the CLI. Keep the tree unchanged on failure. Require named diagnostics, exit 1 and no traceback. Document the command and fixture scope.
 - [ ] Commit: `check: the brand check`
+
+**Scope:** The OS system profile governs icon drawings. Standalone identity and shortcut artwork is outside that renderer. Check migrated paints in the logo and shortcuts too. §4 migrated the system set except the generated main Recycle Bin drawing. Only that file and the unmigrated app set may still contain literal icon paints. Enforce the actual size suffix in IDs. Match every colour provider independently of glyphs, and match every contract cursor file in every published theme. The §5 pack verifier already compares both fingerprint bases. Reuse it and report fingerprint errors distinctly.
 
 **Test checkpoint:** `python3 tools/check.py` exits 0 on the committed tree, and `python3 -m pytest tests/test_check.py -q` exits 0.
 
