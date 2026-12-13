@@ -64,6 +64,8 @@ Preview directories use Linux user extended attributes to identify their own exp
 
 If the canonical list goes missing, rerun the renderer in the checkout. It uses the inventory at HEAD to recognize managed paths. For a preview, restore its matching list or choose a fresh directory.
 
+When the filesystem refuses a hard link to an unrelated file, the renderer publishes a copy and reports the retained original directory. Close any editors and check the originals there for later saves before cleanup.
+
 After an interruption, make sure the renderer has exited. A hidden `.renders-*` folder beside the output may contain staged exports, the previous output or a concurrent save. Move each such folder intact to a separate unused location under `build/`, then rerun the same command. Compare the saved files with the result before removing anything. Keep any recovery path reported for a concurrent save until those changes have been recovered.
 
 ## Wallpapers
