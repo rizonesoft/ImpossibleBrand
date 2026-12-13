@@ -49,7 +49,7 @@ depends_on: ["contract-and-pack"]
 | 14 | §14 | Rejection | §13 | [ ] |
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
-| 17 | §17 | Cold renderer read coverage | §1 | [ ] |
+| 17 | §17 | Cold renderer read coverage | §1 | [x] |
 
 ## 1. Renderer for this repository's tree
 
@@ -460,6 +460,9 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 - [x] Commit: `render: guard both cold PNG read paths`
 
 **Test checkpoint:** `python3 -m pytest tests/test_render.py -q -k cold_skip_existing_hashes` exits 0 and detects a direct PNG read as well as a read through the shared reader. A skipped rebuild fails the converter count.
+
+> **Verified:** 2026-12-13 | §17 | a5f70699b82c37c6702a205569d4009cf49bb39c
+> **Review:** `docs/reviews/d02-t01-s17.json`
 
 ## Verification
 
