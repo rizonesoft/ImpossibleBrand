@@ -200,6 +200,10 @@ Parametric SVG parts (`parts/<name>.py`) that icons compose: monitor, folder (ba
 > **Review:** `docs/reviews/d02-t01-s4.json`
 
 ## 5. Icon definitions, three modes and fingerprints
+> **Started:** 2026-12-13T19:40:40Z
+
+**Corrected 2026-12-13:** The pack, renderer and docs/icons.md require independent .16.svg and .24.svg drawings. Preserve those exact paths and use the main at every other export size. Keep status.json authoritative for ownership and requested_by. Generated system mains use strict definitions (generated status, ordered parts and optional overlays with named parameters). Until §6 migrates the existing §2 full bin, protect its approved main by digest and leave generation to its dedicated tool. No art migration here. Refuse unknown ownership, ambiguous definitions, missing evidence for existing generated outputs and edited mains before writing. Keep hand-authored bytes intact. Test real renders, selective invalidation, cold and warm builds, failure recovery and transition to hand ownership. Record the schema and author workflow in docs/icons.md.
+
 
 Every icon is hand-authored, generated from `icons/defs/<name>.json`, or a per-size override, recorded in `icons/status.json`; generated output carries a fingerprint so a hand edit is caught instead of overwritten (OS TODO-01 §8 "Three modes", "Incremental", "Direct-edit protection").
 
@@ -217,7 +221,7 @@ Every icon is hand-authored, generated from `icons/defs/<name>.json`, or a per-s
 - [ ] Fingerprint each generated icon's inputs (definition, parts used, palette entries used, engine version) in `icons/fingerprints.json`. Done when: changing the monitor part regenerates exactly `computer` and `network`. Cheaper substitute: timestamps.
 - [ ] Refuse a hand edit to generated output with "move this change into the definition, or mark the icon hand-authored". Done when: the fixture fails with that message. Cheaper substitute: overwriting silently.
 - [ ] Never rewrite a hand-authored source; only validate and render it. Done when: a hand-authored icon is byte-identical after `build`. Cheaper substitute: none.
-- [ ] Support `icons/src/<name>@<size>.svg` per-size overrides that win at their size. Done when: an override for 16 renders at 16 and the main source at every other size. Cheaper substitute: none.
+- [ ] Support `icons/src/<name>.<size>.svg` per-size overrides that win at their size. Done when: 16 and 24 use their native drawings and every other size uses the main. Cheaper substitute: none.
 - [ ] Write `tests/test_engine_build.py`. Done when: `python3 -m pytest tests/test_engine_build.py -q` passes and fails when fingerprinting is removed.
 - [ ] Commit: `engine: definitions, modes and fingerprints`
 
