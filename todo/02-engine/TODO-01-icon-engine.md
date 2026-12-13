@@ -41,7 +41,7 @@ depends_on: ["contract-and-pack"]
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [x] |
 | 7 | §7 | Per-icon validation | §5 | [x] |
 | 8 | §8 | Local draft command | §7 | [x] |
-| 9 | §9 | New part scaffold | §4, §7 | [ ] |
+| 9 | §9 | New part scaffold | §4, §7 | [x] |
 | 10 | §10 | Mechanical score | §7 | [ ] |
 | 11 | §11 | Review sheet | §1 | [ ] |
 | 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [ ] |
@@ -363,9 +363,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [x] Parse a saved row for name, kind, reference (or null) and UTC date. Refuse unsafe references or rows over 120 characters. Keep same-named icon rows separate. Document retirement by the author polishing the part, deleting only the matching part row, and verify reuse after retirement.
 - [x] Render the tile with and without the glyph at both native sizes at default and minimum settings. Require four visible columns at a channel difference of 32, and reject below-limit inputs.
 - [x] Include registry membership in the input snapshot. Refuse a concurrent change before build publication and prove unrelated registration does not regenerate existing families. Refuse a sibling checkout run from a consumer and the archive run from its own root with both trees unchanged.
-- [ ] Commit: `engine: new part scaffold`
+- [x] Commit: `engine: new part scaffold`
 
 **Test checkpoint:** `python3 -m pytest tests/test_part_new.py -q` exits 0.
+
+> **Verified:** 2026-12-13 | §9 | 543009401c8ecfb1180d1800f0c9704f595acb62
+> **Review:** `docs/reviews/d02-t01-s9.json`
 
 ## 10. Mechanical score
 
