@@ -81,3 +81,7 @@ GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). Third-party art keeps its
 ## How do I run the full suite?
 
 Run `bosun run -- bash scripts/test.sh` in WSL. Without Bosun use `bash scripts/test.sh`. Preflight selects the available command through `bash scripts/test.sh --queued`. The command starts a fresh pytest process for each of four batches and stops on failure. For separate queue slots, run `bosun run -- bash scripts/test.sh NAME` for each of `brand`, `review`, `runner` and `other`. All four must pass on the same revision.
+
+Run `python3 tools/reconcile.py run` from Brand after refreshing the OS checkout's `origin/main`. The tool compares committed OS art against the mapped base and Brand's working files. It leaves the index alone. Resolve staged changes on affected paths first. A conflict stops the batch before publication. Inspect both revisions and the named local file or heading, merge by hand if necessary, then rerun to get a current `--accept` value for each resolution. Repeat that option for each chosen Brand result. Each value applies only to that content, path and pair of OS commits.
+
+A pure OS rename carries Brand edits. Keep the checkout's Git directory through retries, since it records the digest of each move. After an interrupted write, rerun the same command. If a fingerprint disagrees, regenerate the affected icon family and fingerprints before retrying. Review the resulting diff before staging.

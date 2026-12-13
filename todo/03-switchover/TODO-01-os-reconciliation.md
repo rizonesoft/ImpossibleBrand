@@ -85,13 +85,13 @@ depends_on: ["contract-and-pack"]
 1. Implement the three-way comparison per mapped path. Done when: added, modified, deleted and renamed files on the OS side are each applied here.
 2. Implement conflicts. Done when: a path both sides changed is never written and is named.
 
-- [ ] Read the base and OS trees with `git -C <os> ls-tree -r` and `git show`, never the OS working tree. Done when: an uncommitted OS edit is ignored. Cheaper substitute: copying from the working tree.
-- [ ] Apply OS-only additions and modifications here. Done when: a fixture OS change appears here byte for byte. Cheaper substitute: overwriting every mapped file.
-- [ ] Apply OS-only deletions here. Done when: a file the OS deleted and this side never touched is deleted here. Cheaper substitute: leaving it.
-- [ ] Detect renames with `git diff -M` between base and OS and apply them as renames. Done when: a renamed icon keeps any change made here. Cheaper substitute: a delete plus an add, which loses local edits.
-- [ ] Stop on a path changed on both sides, write nothing for it, and list it as `conflict: <path>`. Done when: the fixture conflict leaves both versions untouched and exits 1. Cheaper substitute: taking the OS version.
-- [ ] Reconcile the `document` pair section by section. Done when: an OS edit to the Palette section is proposed for `docs/icons.md` without touching other sections. Cheaper substitute: replacing the whole file.
-- [ ] Write `tests/test_reconcile.py` with throwaway OS and brand repositories. Done when: `python3 -m pytest tests/test_reconcile.py -q` passes and fails when conflict detection is removed.
+- [x] Read the base and OS trees with `git -C <os> ls-tree -r` and `git show`, never the OS working tree. Done when: an uncommitted OS edit is ignored. Cheaper substitute: copying from the working tree.
+- [x] Apply OS-only additions and modifications here. Done when: a fixture OS change appears here byte for byte. Cheaper substitute: overwriting every mapped file.
+- [x] Apply OS-only deletions here. Done when: a file the OS deleted and this side never touched is deleted here. Cheaper substitute: leaving it.
+- [x] Detect renames with `git diff -M` between base and OS and apply them as renames. Done when: a renamed icon keeps any change made here. Cheaper substitute: a delete plus an add, which loses local edits.
+- [x] Stop on a path changed on both sides, write nothing for it, and list it as `conflict: <path>`. Done when: the fixture conflict leaves both versions untouched and exits 1. Cheaper substitute: taking the OS version.
+- [x] Reconcile the `document` pair section by section. Done when: an OS edit to the Palette section is proposed for `docs/icons.md` without touching other sections. Cheaper substitute: replacing the whole file.
+- [x] Write `tests/test_reconcile.py` with throwaway OS and brand repositories. Done when: `python3 -m pytest tests/test_reconcile.py -q` passes and fails when conflict detection is removed.
 
 **Comparison policy:** Read one pinned OS tip and verify ancestry. Compare the actual local files with the mapped OS base. An equal result is already applied. Preserve local content through a pure OS rename. Refuse an occupied destination, deletion versus edit, unsafe paths or types, index divergence on touched files and ambiguous mappings. Collect conflicts before writing anything. Never change the index, the OS or the reconciliation base here. State publication and the real switch-over run belong to §3.
 
@@ -99,10 +99,12 @@ depends_on: ["contract-and-pack"]
 
 **Corrected after plan review:** Apply clean art sections and verify the result, otherwise exit nonzero naming the heading and change. For divergent edits and manual sections offer a resolution token bound to the OS base, pinned tip, path and chosen local bytes. A rerun with the exact token keeps those bytes. Never accept an unsafe target or stale token. Test the actual CLI against configured checkouts, missing inputs and unrelated history. Check all conflict names, before and after trees, index and base.
 
-- [ ] Make `tools/reconcile.py` publish complete files by atomic replacement. Done when: an injected failure after an earlier write leaves complete bytes, preserves the index and base and converges on retry. Cheaper substitute: truncate in place.
-- [ ] Exercise pure and changed renames in `tests/test_reconcile.py`. Done when: an edited rename applies OS bytes only over unchanged source, a pure rename carries local edits on retry and unrelated targets are refused.
-- [ ] Verify affected icon families against `icons/color/SOURCES.sha256` before reporting success. Done when: a stale source or render names the family needing regeneration in a source, render and fingerprint fixture. Cheaper substitute: trusting the imported list.
+- [x] Make `tools/reconcile.py` publish complete files by atomic replacement. Done when: an injected failure after an earlier write leaves complete bytes, preserves the index and base and converges on retry. Cheaper substitute: truncate in place.
+- [x] Exercise pure and changed renames in `tests/test_reconcile.py`. Done when: an edited rename applies OS bytes only over unchanged source, a pure rename carries local edits on retry and unrelated targets are refused.
+- [x] Verify affected icon families against `icons/color/SOURCES.sha256` before reporting success. Done when: a stale source or render names the family needing regeneration in a source, render and fingerprint fixture. Cheaper substitute: trusting the imported list.
 - [ ] Commit: `reconcile: three-way reconciliation`
+
+**Decision and evidence:** Use per-move digests in the checkout Git directory so an interrupted move can be distinguished from an occupied target on retry. Removing this mechanism would require manual verification of carried edits after interruption. Compare regular file contents regardless of Git executable mode, which occurs on seed backgrounds and Brand SVGs. Read-only planning on the real trees found only the cursor notice and icon instructions changed. The Brand fingerprint inventory matched. The CLI checkpoint passed 26 tests, including refused redirects of the document pair.
 
 **Test checkpoint:** `python3 -m pytest tests/test_reconcile.py -q` exits 0.
 
