@@ -270,7 +270,7 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 
 1. Clear the variable for the test's own git calls. Done when: the test passes with `GIT_NO_REPLACE_OBJECTS=1` exported.
 
-- [ ] Clear `GIT_NO_REPLACE_OBJECTS` with `monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)` before the test installs the replacement. Done when: `GIT_NO_REPLACE_OBJECTS=1 python3 -m pytest tests/test_contract.py -q -k replacement` passes. Cheaper substitute: a skip when the variable is set.
+- [x] Clear `GIT_NO_REPLACE_OBJECTS` with `monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)` before the test installs the replacement. Done when: `GIT_NO_REPLACE_OBJECTS=1 python3 -m pytest tests/test_contract.py -q -k replacement` passes. Cheaper substitute: a skip when the variable is set.
 - [ ] Commit: `tests: the replacement regression holds whatever the caller exports`
 
 **Corrected 2026-12-13:** Also clear `GIT_REPLACE_REF_BASE` in this test so the control and pull use the same namespace. Require one actual pass in each environment. In a scratch copy with the production replacement protection removed, the custom-namespace case must fail on the pinned bytes.
