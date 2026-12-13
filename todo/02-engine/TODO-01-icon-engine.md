@@ -671,10 +671,10 @@ A nonfinal round can commit its canonical history before the build copy is writt
 1. Reproduce interrupted mirror publication followed by a source move. Done when: a real CLI retry exposes the missing copy.
 2. Repair from accepted evidence before requiring new drawings. Done when: the mirror matches history and the absent source cannot be judged.
 
-- [ ] Cover absent and older mirrors, a moved single-source draft and an application in `tests/test_polish.py`. Done when: retries leave the canonical history and guide byte-identical and the recovered build copy equals the canonical file. Cheaper substitute: testing only the fifth round.
-- [ ] Recover through the guarded writer in `tools/polish.py`, preserving conflicting files and checking the recorded drawing association. Done when: a current revision still needs fresh evidence and counts once after restoration. Cheaper substitute: an unconditional overwrite or accepting stale evidence.
-- [ ] Supply the expected next round and matching artifact hashes on retries. Require a missing-source diagnostic and restored mirror, then test a switch from browser.svg to app_browser.svg with fresh evidence and a filename mismatch.
-- [ ] Prove refusal with missing or stale copies for bad history and wrong guide, plus divergent, linked and concurrently edited mirrors. Verify every independent save and prior artifact survives.
+- [x] Cover absent and older mirrors, a moved single-source draft and an application in `tests/test_polish.py`. Done when: retries leave the canonical history and guide byte-identical and the recovered build copy equals the canonical file. Cheaper substitute: testing only the fifth round.
+- [x] Recover through the guarded writer in `tools/polish.py`, preserving conflicting files and checking the recorded drawing association. Done when: a current revision still needs fresh evidence and counts once after restoration. Cheaper substitute: an unconditional overwrite or accepting stale evidence.
+- [x] Supply the expected next round and matching artifact hashes on retries. Require a missing-source diagnostic and restored mirror, then test a switch from browser.svg to app_browser.svg with fresh evidence and a filename mismatch.
+- [x] Prove refusal with missing or stale copies for bad history and wrong guide, plus divergent, linked and concurrently edited mirrors. Verify every independent save and prior artifact survives.
 - [ ] Commit: `engine: recover nonfinal polish mirrors`
 
 **Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` passes including interrupted nonfinal recovery and existing cap, stale evidence, row and publication checks.
