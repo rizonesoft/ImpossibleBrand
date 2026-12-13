@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Keep slow process fixtures in separate pytest invocations. A failed batch fails the run.
 set -eu
+# A full suite must execute every batch even from a discovery-only shell.
+unset PYTEST_ADDOPTS
 cd "$(dirname "$0")/.."
 if [[ ${1:-} == --queued ]]; then
     shift
