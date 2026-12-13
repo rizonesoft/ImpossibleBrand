@@ -34,8 +34,9 @@ depends_on: ["contract-and-pack"]
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Path map between the OS and this repository | -- | [x] |
 | 2 | §2 | Three-way reconciliation tool | §1 | [x] |
-| 3 | §3 | Reconciled state and the switch-over check | §2 | [ ] |
+| 3 | §3 | Reconciled state and the switch-over check | §2 | [x] |
 | 4 | §4 | Seed licence comparison evidence | §1 | [x] |
+| 5 | §5 | Preserve ignored signals during state publication | §3 | [ ] |
 
 ## 1. Path map between the OS and this repository
 
@@ -135,11 +136,14 @@ depends_on: ["contract-and-pack"]
 
 **Corrected after plan review:** Run the checker from the exact Brand import pin with its map and state, match the import record to that base and check the exact pre-removal OS commit. The base self-check is a smoke test only. Exercise all change types, unknown Brand artwork, boundary renames and unrelated descendants with exact paths and unchanged trees and indexes. Refuse missing tracked or staged state before publication. Capture the full real tip, verify notice and manual decisions from the resulting Brand commit and test single-commit reversal. Run both reconciliation suites, including token retry after failed publication and refusal after success.
 
-- [ ] Commit: `reconcile: state and the switch-over check`
+- [x] Commit: `reconcile: state and the switch-over check`
 
 **First reconciliation:** Captured OS `origin/main` at `787ce02b938080853f59ae29aeac3d12ef59d0e6`. The added OS cursor notice already matched Brand byte for byte. The authoring change describes the OS literal-colour converter and OS contract generation. Kept Brand's palette resolution and tooling instructions via a heading-specific acceptance. Reversal costs one Brand commit revert and a new reconciliation. The base smoke check and a plain rerun succeeded. All 53 reconciliation tests passed together.
 
 **Test checkpoint:** `python3 tools/reconcile.py check <the recorded base>` exits 0 and `python3 -m pytest tests/test_reconcile_state.py -q` exits 0.
+
+> **Verified:** 2026-12-13 | §3 | 51cdc7c79cb95771cad0c7921bddbda82a7b2298
+> **Review:** `docs/reviews/d03-t01-s3.json`
 
 ## 4. Seed licence comparison evidence
 
@@ -167,6 +171,27 @@ The only unequal seed blob is the icons licence notice. Account for both changes
 
 > **Verified:** 2026-12-13 | §4 | a5148a4957f7cde8ec51a95e1eef8664480b0ef4
 > **Review:** `docs/reviews/d03-t01-s4.json`
+
+## 5. Preserve ignored signals during state publication
+
+> **Spawned-by:** D03 T01 §3 (completion review)
+
+An operator using nohup expects a disconnect to leave reconciliation running. The state publisher currently overrides an inherited ignored hangup.
+
+**Phase:** 4
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce a hangup with an ignored disposition in a subprocess. Done when: the regression fails on the current publisher.
+2. Preserve ignored dispositions throughout publication. Done when: the update succeeds and normal cancellation still works.
+
+- [ ] Exercise inherited SIG_IGN in `tests/test_reconcile_state.py`. Done when: a hangup during publication preserves the ignored disposition and the verified state is published.
+- [ ] Correct `publication_signals` in `tools/reconcile.py`. Done when: ignored signals remain ignored and all other temporary handlers restore their prior dispositions on success and failure.
+- [ ] Commit: `reconcile: preserve inherited ignored signals`
+
+**Test checkpoint:** `python3 -m pytest tests/test_reconcile_state.py -q` exits 0 including supervisor cancellation and ignored hangup.
 
 ## Verification
 

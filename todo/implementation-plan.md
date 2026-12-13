@@ -62,14 +62,15 @@ Sections: 16 | Checklist items: 102
 
 ### Phase 4: OS switch-over
 
-Sections: 4 | Checklist items: 27
+Sections: 5 | Checklist items: 30
 
-| Status | Reference  | Deliverable                                 | Needs | Items |
-| ------ | ---------- | ------------------------------------------- | ----- | ----- |
-| [x]    | D03 T01 §1 | Path map between the OS and this repository | none  | 6     |
-| [x]    | D03 T01 §2 | Three-way reconciliation tool               | none  | 11    |
-| [ ]    | D03 T01 §3 | Reconciled state and the switch-over check  | none  | 6     |
-| [x]    | D03 T01 §4 | Seed licence comparison evidence            | none  | 4     |
+| Status | Reference  | Deliverable                                       | Needs | Items |
+| ------ | ---------- | ------------------------------------------------- | ----- | ----- |
+| [x]    | D03 T01 §1 | Path map between the OS and this repository       | none  | 6     |
+| [x]    | D03 T01 §2 | Three-way reconciliation tool                     | none  | 11    |
+| [x]    | D03 T01 §3 | Reconciled state and the switch-over check        | none  | 6     |
+| [x]    | D03 T01 §4 | Seed licence comparison evidence                  | none  | 4     |
+| [ ]    | D03 T01 §5 | Preserve ignored signals during state publication | none  | 3     |
 
 ### Phase 5: Programs and SDK
 
@@ -116,6 +117,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 27/68 verified sections, 3 ready to run now.
+Progress: 28/69 verified sections, 3 ready to run now.
 
-Checklist: 157/413 items completed (includes Commit items).
+Checklist: 158/416 items completed (includes Commit items).

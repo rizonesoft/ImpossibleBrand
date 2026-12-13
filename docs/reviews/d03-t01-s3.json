@@ -1,0 +1,89 @@
+{
+  "ref": "D03 T01 \u00a73",
+  "title": "Reconciled state and the switch-over check",
+  "implementation_sha": "51cdc7c79cb95771cad0c7921bddbda82a7b2298",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/03-switchover/D03-T01-s3.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/reconcile.py check 787ce02b938080853f59ae29aeac3d12ef59d0e6 and python3 -m pytest tests/test_paths.py tests/test_reconcile.py tests/test_reconcile_state.py -q (86 passed in 37.23s), todo-graph validate and plan --check"
+  ],
+  "completion": {
+    "report": "docs/reviews/03-switchover/D03-T01-s3.md",
+    "verdict": "filed",
+    "candidate": "51cdc7c79cb95771cad0c7921bddbda82a7b2298",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D03 T01 \u00a75"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/03-switchover/D03-T01-s3.md",
+    "candidate": "7d39dce057a4196053b9dc8e79064e4d34f3c20d",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "7d39dce057a4196053b9dc8e79064e4d34f3c20d",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33
+}
