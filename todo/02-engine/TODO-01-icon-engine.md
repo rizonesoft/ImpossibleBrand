@@ -451,15 +451,15 @@ The icons that share shapes become definitions, so This PC and Network share one
 1. Implement `polish` as the bookkeeping around the agent's judgement. Done when: `build/icons/<name>.polish.json` records every round.
 2. Document the loop in `docs/icons.md`. Done when: the run can follow it with no other context.
 
-- [ ] Record each round in `build/icons/<name>.polish.json` (score, judged points with reasons, what was revised). Done when: a fixture round is recorded with all three. Cheaper substitute: a log line.
-- [ ] Refuse a sixth round. Done when: `polish` after round 5 exits 1 saying the cap is reached. Cheaper substitute: an unbounded loop that holds a run indefinitely.
-- [ ] Write the failing points into the icon's drafts row in `docs/icons.md` after a failed fifth round. Done when: the row lists them. Cheaper substitute: leaving the row unchanged.
-- [ ] Add "How is an icon polished?" to `docs/icons.md` with the exact commands per round. Done when: the section names `score`, `sheet`, the revision and the re-score. Cheaper substitute: none.
-- [ ] Write `tests/test_polish.py`. Done when: `python3 -m pytest tests/test_polish.py -q` passes and fails when the cap is removed.
-- [ ] Persist canonical per-key history at `icons/polish/<key>.json` and mirror it under build. Verify failed fifth round after losing build state. A new rejection after promotion starts a distinct attempt through §14, never by ordinary polish. Keep the prior record. Test the new attempt boundary with the rejected input state.
-- [ ] Bind retries to changed subject pixels, independent of peers and notes. Exercise unchanged and unrelated edits. Keep selected artwork out of the loop. Document part impact lookup and test a draft-only revision sharing a part with a finished family, preserving finished SVG and exports through build.
-- [ ] Recompute under one lock without publishing score or sheet. Count a measurable rubric failure, refuse unjudgeable or operational failures with prior artifacts intact. Atomically guard prior history. Exercise failed nonfinal write, exactly-once retry, and interrupted fifth annotation.
-- [ ] Test lossless failure annotation on a full-width row using a continuation when needed. Document and exercise first-round setup, submission schema, revision, exit states and recovery.
+- [x] Record each round in `build/icons/<name>.polish.json` (score, judged points with reasons, what was revised). Done when: a fixture round is recorded with all three. Cheaper substitute: a log line.
+- [x] Refuse a sixth round. Done when: `polish` after round 5 exits 1 saying the cap is reached. Cheaper substitute: an unbounded loop that holds a run indefinitely.
+- [x] Write the failing points into the icon's drafts row in `docs/icons.md` after a failed fifth round. Done when: the row lists them. Cheaper substitute: leaving the row unchanged.
+- [x] Add "How is an icon polished?" to `docs/icons.md` with the exact commands per round. Done when: the section names `score`, `sheet`, the revision and the re-score. Cheaper substitute: none.
+- [x] Write `tests/test_polish.py`. Done when: `python3 -m pytest tests/test_polish.py -q` passes and fails when the cap is removed.
+- [x] Persist canonical per-key history at `icons/polish/<key>.json` and mirror it under build. Verify failed fifth round after losing build state. A new rejection after promotion starts a distinct attempt through §14, never by ordinary polish. Keep the prior record. Test the new attempt boundary with the rejected input state.
+- [x] Bind retries to changed subject pixels, independent of peers and notes. Exercise unchanged and unrelated edits. Keep selected artwork out of the loop. Document part impact lookup and test a draft-only revision sharing a part with a finished family, preserving finished SVG and exports through build.
+- [x] Recompute under one lock without publishing score or sheet. Count a measurable rubric failure, refuse unjudgeable or operational failures with prior artifacts intact. Atomically guard prior history. Exercise failed nonfinal write, exactly-once retry, and interrupted fifth annotation.
+- [x] Test lossless failure annotation on a full-width row using a continuation when needed. Document and exercise first-round setup, submission schema, revision, exit states and recovery.
 - [ ] Commit: `engine: the polish loop`
 
 **Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` exits 0 and a sixth `polish` round is refused.

@@ -246,6 +246,35 @@ From the root of a Brand checkout with its original Git history, run `python3 to
 
 The starter tile has a top light and a line glyph. Pass `width` from 12 to 24 units and `stroke` from 1.6 to 4. Replace the drawing in the registered module, then run `python3 tools/icon_engine.py build` and `python3 tools/check.py`. The engine regenerates the families that use the changed part. When the part is polished, its author removes only the row with that name and `part` in the File column. Keep the registration and any icon row with the same name.
 
+## How is an icon polished?
+
+Work in Brand on a draft. Use its public key throughout. A published draft has `status` set to `draft`, a category and three drawings. An unpublished draft has the matching SVG and definition record from the review sheet guide. Add one icon row below the drafts header, for example `| first_tile | first_tile.svg | T1 | 2026-12-14 |`. Use the real request reference and UTC date. Keep any same-name part row separate. Leave operator-selected art unchanged and record its failed points on its existing catalogue row.
+
+For each round, run these commands from Brand. Substitute the draft key for `first_tile`.
+
+```sh
+python3 tools/icon_engine.py score first_tile
+python3 tools/icon_engine.py sheet first_tile
+sha256sum build/icons/first_tile.score.json build/icons/first_tile.sheet.png
+```
+
+Read the score and inspect the sheet at 100 percent. A completed failing score exits 1 and names its failed points. A measurable failure such as insufficient distance counts even when every visual point passes. If a drawing is unavailable, the command reports an operational error or the sheet fails, correct the input or dependency and regenerate both files before judging. Earlier files can still be present. The recorder recomputes both and refuses stale evidence without using a round.
+
+Write `build/icons/first_tile.judgement.json` as one JSON object with exactly these fields.
+
+- `round` is the next integer from 1 through 5 within this attempt.
+- `score_sha256` and `sheet_sha256` are the respective lowercase hashes printed above.
+- `revision` is a one-line description of the initial design on round one, then of the change since the last failed round.
+- `judged` maps each of `optical_size`, `light`, `stroke`, `corners`, `legibility`, `recognition` and `cohesion` to its own result. For example, `"light":{"status":"fail","reason":"The right edge is brighter than the top at 48 px"}`. Use only `pass` or `fail` with a specific, nonempty one-line reason. Apply the rubric yourself.
+
+Run `python3 tools/icon_engine.py polish first_tile`. A recorded round exits 0. Read the outcome before continuing.
+
+- `pass` ends the attempt. Keep the evidence for promotion.
+- `revise` lists failures. Revise the subject definition or its own drawings. Before changing a part, search its name in `icons/defs/`, `icons/drafts/` and `icons/fingerprints.json`. If a finished family shares the part, change the draft parameters or give the draft its own part instead. For a single composition regenerate the SVG with `parts.compose` from the same definition. For instance, changing the tile parameter to `files` in the JSON goes with `PYTHONPATH=tools python3 -c 'from pathlib import Path; from parts import Part, compose; Path("icons/drafts/first_tile.svg").write_text(compose("first_tile", Part("tile", category="files")))'`. Run `python3 tools/icon_engine.py build` and check that finished drawings and exports are unchanged. Re-run the three commands above, judge again and submit the next round. Editing only a note or a peer cannot count.
+- `capped` leaves the icon a draft after five failures. The File cell lists the points in `[5: ...]`. A following `+` row continues a full entry. Compact codes A through M mean grid, palette, profile, native, contrast, distance, optical size, light, stroke, corners, legibility, recognition and cohesion in order. No sixth round is accepted.
+
+Commit `icons/polish/first_tile.json` with the draft and guide. It holds the complete round history. The ignored `build/icons/first_tile.polish.json` is a copy. If interrupted, inspect the tracked history and repeat the same submission. An already recorded round cannot be counted again. Repeating after the fifth failure repairs a missing annotation and reports the cap with exit 1. Resolve any conflicting edit before retrying. A later rejection after promotion starts a separate attempt while retaining earlier rounds.
+
 ### Drafts awaiting polish
 
 | Icon | File | Needed by | Drafted |
