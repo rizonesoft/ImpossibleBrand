@@ -54,6 +54,12 @@ The command checks the remote tag, main ancestry and archived pack, then tells i
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
 
+## How do I render the icons?
+
+Install librsvg with `sudo apt install librsvg2-bin`. From the Brand root run `python3 tools/render.py` for the light pack in `icons/color/`. Supply the main drawing and the native `.16.svg` and `.24.svg` versions for every family. The other seven sizes use the main drawing. Keep the generated `SOURCES.sha256` with the PNGs. See [the art rules](docs/icons.md#adding-or-changing-an-icon) for the checks before committing.
+
+For a preview run `python3 tools/render.py --theme contrast --out build/contrast`. Choose light, dark or contrast. Dark and contrast need their own destination inside this repository. Each output has its own fingerprint list. The disposable cache in `build/render-cache/` tracks each family's source, resolved paints, converter and nine PNGs. A missing cache triggers a cold render. After a conversion failure correct the named input and rerun. A successful build replaces the output directory as a unit and removes obsolete exports listed in its previous fingerprints.
+
 ## Wallpapers
 
 | Pair | Light | Dark |
