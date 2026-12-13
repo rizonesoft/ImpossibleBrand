@@ -304,6 +304,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s7.json`
 
 ## 8. Local draft command
+> **Started:** 2026-12-13T21:08:41Z
+
+**Corrected 2026-12-13:** Run from a consumer root using its matching pinned Brand revision. §15 owns cache resolution, transport and sync, and phase 4 owns OS build integration. Here prove the actual command from a pinned Git archive and reject a mismatch or mutable sibling parts. Read the full commit from brand.json or the kind brand entry of OS todo/imports.json sources. Preserve the pin and other fields. Use an object with a requests list, kind icon, a text metaphor, an optional --what defaulting to the readable name, and required nonempty --needed-by. Explicit --floor or no metaphor uses the registered category tile, default system. Reject unsafe names, glyph providers, known finished assets, bad arguments, corrupt or conflicting requests, paths outside the consumer, links and pack or Git destinations. Generate the palette-resolved SVG renders at all nine pack sizes under <dir>/<size>/<name>.png using §7 validation and the existing renderer. Record SHA-256 of the draft SVG. Publish only after successful validation and rendering, protect edits and unrelated files, serialize concurrent appends and keep identical reruns byte and timestamp stable. Test direct CLI failures, the document and badge case, both floor modes, OS request location, a failed conversion and conflicting saves without modifying the pack or losing consumer data.
+
 
 `icon_engine.py draft <name> --metaphor <part>[,<overlay>] --into <dir> --needed-by <ref>` makes a validated draft from existing parts only, or the tile-plus-glyph floor, and appends the request; it is the command consumers run (OS TODO-01 §9 "Draft mode").
 
