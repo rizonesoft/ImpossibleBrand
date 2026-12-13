@@ -1,0 +1,87 @@
+{
+  "ref": "D02 T01 \u00a711",
+  "title": "Review sheet",
+  "implementation_sha": "39b1755dd95644fb335ac587ff1edfb00e13b495",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s11.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/icon_engine.py sheet folder_closed -> build/icons/folder_closed.sheet.png, 1120 x 864 inspected, 14 passed in 29.75s, 384 drawings"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s11.md",
+    "verdict": "reconciled",
+    "candidate": "39b1755dd95644fb335ac587ff1edfb00e13b495",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s11.md",
+    "candidate": "ee51a3aaf0c922e035697e5c4254c5e19bd60876",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "ee51a3aaf0c922e035697e5c4254c5e19bd60876",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

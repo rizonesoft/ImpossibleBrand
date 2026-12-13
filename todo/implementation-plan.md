@@ -54,7 +54,7 @@ Sections: 19 | Checklist items: 144
 | [x]    | D02 T01 §8  | Local draft command                            | none  | 11    |
 | [x]    | D02 T01 §9  | New part scaffold                              | none  | 10    |
 | [x]    | D02 T01 §10 | Mechanical score                               | none  | 9     |
-| [ ]    | D02 T01 §11 | Review sheet                                   | none  | 9     |
+| [x]    | D02 T01 §11 | Review sheet                                   | none  | 9     |
 | [ ]    | D02 T01 §12 | Polish loop with a 5-round cap                 | none  | 6     |
 | [ ]    | D02 T01 §13 | Promotion and the drafts table                 | none  | 6     |
 | [ ]    | D02 T01 §14 | Rejection                                      | none  | 5     |
@@ -121,6 +121,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 43/73 verified sections, 2 ready to run now.
+Progress: 44/73 verified sections, 2 ready to run now.
 
-Checklist: 278/464 items completed (includes Commit items).
+Checklist: 279/464 items completed (includes Commit items).
