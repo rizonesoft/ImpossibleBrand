@@ -65,7 +65,7 @@ depends_on: ["contract-and-pack"]
 
 **Test checkpoint:** `python3 -m pytest tests/test_paths.py -q` exits 0.
 
-**Decision and evidence:** Use explicit file and directory pairs with a refusal for unlisted OS identity assets. Reversing the map costs a data edit and inventory verification before any state is written. A two-tree comparison found all 354 exact path pairs, 353 with identical blobs. Only `icons/color/LICENSE.md` has adapted links. The same nine headings and a separate 588-character engine item were present on both OS revisions. Preserve the mapped licence notice on conflict. The OS importer handoff is a finding, with no OS checkout changes here.
+**Decision and evidence:** Use explicit file and directory pairs with a refusal for unlisted OS identity assets. Reversing the map costs a data edit and inventory verification before any state is written. A two-tree comparison found all 354 exact path pairs, 353 with identical blobs. Only `icons/color/LICENSE.md` has adapted links. The same nine headings and a separate 588-character engine item were present on both OS revisions. Preserve the mapped licence notice on conflict. The OS importer handoff is a finding, with no OS checkout changes here. **Corrected 2026-12-13:** The OS seed notice (`b87488d`) and Brand seed notice (`372c8d7`) keep GPL-3.0-only. Brand changes the licence target from `../../../LICENSE` to `../../LICENSE` and the spec link from `../../../docs/design/icons.md` to `../../docs/icons.md`, with the corresponding spec label. The source label changes from `resources/icons/src/` to `icons/src/` while its destination stays `../src/`. Both notices describe committed PNGs. Brand omits the OS rendering command `bash scripts/convert-icons.sh` and attributes packing `icons.ires` to Impossible OS where the OS notice names `irespack`.
 
 > **Verified:** 2026-12-13 | §1 | 4415b6abdeef9a9bd7a6be2d599aaa0db5c05882
 > **Review:** `docs/reviews/d03-t01-s1.json`
@@ -133,9 +133,9 @@ The only unequal seed blob is the icons licence notice. Account for both changes
 1. Compare the committed licence notices. Done when: both differences are identified from the two seed revisions.
 2. Append a dated correction at the §1 evidence sentence. Done when: the link and build wording differences are explicit.
 
-- [ ] Compare `icons/color/LICENSE.md` at Brand `0a43272` with `resources/icons/color/LICENSE.md` at OS `75c468c32`. Done when: the licence and specification destinations are distinguished from the changed source label and unchanged `../src/` destination.
-- [ ] Check the `Rasters` lines for the renderer command and packing attribution. Done when: the two accounts of how PNGs are generated and packed are distinguished.
-- [ ] Record both differences at the §1 decision in `todo/03-switchover/TODO-01-os-reconciliation.md`. Done when: the record explains the sole unequal blob and preserves the historical contract. Cheaper substitute: mentioning links alone.
+- [x] Compare `icons/color/LICENSE.md` at Brand `0a43272` with `resources/icons/color/LICENSE.md` at OS `75c468c32`. Done when: the licence and specification destinations are distinguished from the changed source label and unchanged `../src/` destination.
+- [x] Check the `Rasters` lines for the renderer command and packing attribution. Done when: the two accounts of how PNGs are generated and packed are distinguished.
+- [x] Record both differences at the §1 decision in `todo/03-switchover/TODO-01-os-reconciliation.md`. Done when: the record explains the sole unequal blob and preserves the historical contract. Cheaper substitute: mentioning links alone.
 - [ ] Commit: `docs: account for both seed notice changes`
 
 **Test checkpoint:** `python3 -m pytest tests/test_paths.py -q` exits 0 and the §1 correction matches the two committed notices.
