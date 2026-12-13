@@ -441,6 +441,8 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 
 ## 17. Cold renderer read coverage
 
+> **Started:** 2026-12-13T18:40:43Z
+
 > **Spawned-by:** D02 T01 §1 (completion review)
 
 The cold render skips reads of existing PNGs. Its regression observes the shared output reader but could miss a return to direct reads in the family loop.
