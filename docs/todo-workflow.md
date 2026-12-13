@@ -39,14 +39,14 @@ Report only commands actually run, and distinguish static evidence, test output 
 
 For a reconciliation after a repair, leave the failed review and its candidate intact. Commit the repairs first. In the section findings file, record each correction as `- Implemented: <description> in <repair SHA>` and each out-of-scope filing as `- Filed: DNN TNN §N (<gap>)` under the review that raised it. Resolve the reference and verify that its section covers the gap. Commit the findings in a second commit. That second commit is the evidence commit. A reviewer reading the repair commit alone cannot see notes that cite its SHA.
 
-Set `report` to the repository-relative findings path. From the repository root, inspect the resolution lines after the last failed pass and compare the entire report with the committed blob before dispatch.
+Set `candidate` to the full evidence commit SHA and `report` to the repository-relative findings path. From the repository root, inspect the resolution lines after the last failed pass and compare the entire report with the committed blob before dispatch.
 
 ```bash
-candidate=$(git rev-parse --verify 'HEAD^{commit}') &&
-stored=$(git rev-parse --verify "$candidate:${report:?set the findings path}") &&
+test "$(git --no-replace-objects rev-parse --verify "${candidate:?set the full SHA}^{commit}")" = "$candidate" &&
+stored=$(git --no-replace-objects rev-parse --verify "$candidate:${report:?set the findings path}") &&
 local_blob=$(git hash-object --path="$report" -- "$report") &&
 test "$stored" = "$local_blob" &&
-git show "$candidate:$report"
+git --no-replace-objects show "$candidate:$report"
 ```
 
 If the comparison fails or a resolution is missing, complete the report, commit the correction and repeat the comparison. Run the gates on the evidence commit and keep the results in scratch. Push the evidence commit to main. Confirm the push and CI status. Use that same full SHA as the reconciliation candidate for both prompt preparation and the independent dispatcher. If the tip changes before review, repeat the comparison and gates and push the new candidate before submitting it. Keep the failed completion SHA and any previous reconciliation SHA in their own prompt fields.
