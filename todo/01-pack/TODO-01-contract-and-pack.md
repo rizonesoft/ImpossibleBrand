@@ -127,6 +127,8 @@ The Needs `os-contract`, `app-pulls-brand`, `sdk-pulls-brand` and the five `desi
 
 ## 3. Art palette file
 
+> **Started:** 2026-12-13T00:10:06Z
+
 `palette.json` names every art colour once, with its light, dark and high-contrast value, so icons can follow the theme and the check can refuse a stray hex value.
 
 **Phase:** 2
@@ -144,6 +146,8 @@ The Needs `os-contract`, `app-pulls-brand`, `sdk-pulls-brand` and the five `desi
 - [ ] Rewrite the Palette section of `docs/icons.md` to cite entries. Done when: no 6-digit hex remains in that section. Cheaper substitute: leaving both.
 - [ ] Write `tests/test_palette.py`. Done when: `python3 -m pytest tests/test_palette.py -q` passes and fails when one source colour is removed from `palette.json`.
 - [ ] Commit: `palette: name every art colour`
+
+**Corrected 2026-12-13:** The original seed has grown. Inventory all 264 current system drawings and four identity SVGs at 15ee410, including size overrides and generated art. Preserve the extraction as light values and colour and explicit opacity usage by file in palette.json. Use semantic role names, preserve theme-neutral dark values and check exact coverage and documentation. The contrast requirement remains open until the OS publishes its high-contrast rules. At b5ecffe6ef9993175c5f006b897c204aad7186bc docs/design/tokens.json only defines dark and light. OS D08 T03 §9 owns this input (finding 1797120594845121-7df9bd). Do not infer a mapping from either normal theme. Refuse incomplete entries and leave the row unstamped while this input is missing.
 
 **Test checkpoint:** `python3 -m pytest tests/test_palette.py -q` exits 0 and `python3 tools/palette.py lint` exits 0.
 
