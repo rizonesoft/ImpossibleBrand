@@ -44,7 +44,7 @@ depends_on: ["contract-and-pack"]
 | 9 | §9 | New part scaffold | §4, §7 | [x] |
 | 10 | §10 | Mechanical score | §7 | [x] |
 | 11 | §11 | Review sheet | §1, §5, §7, §10 | [x] |
-| 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [ ] |
+| 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [x] |
 | 13 | §13 | Promotion and the drafts table | §12 | [ ] |
 | 14 | §14 | Rejection | §13 | [ ] |
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
@@ -52,6 +52,7 @@ depends_on: ["contract-and-pack"]
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
 | 19 | §19 | Parts repair evidence at review | §4 | [x] |
+| 20 | §20 | Interrupted polish mirror recovery | §12 | [ ] |
 
 ## 1. Renderer for this repository's tree
 
@@ -460,9 +461,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [x] Bind retries to changed subject pixels, independent of peers and notes. Exercise unchanged and unrelated edits. Keep selected artwork out of the loop. Document part impact lookup and test a draft-only revision sharing a part with a finished family, preserving finished SVG and exports through build.
 - [x] Recompute under one lock without publishing score or sheet. Count a measurable rubric failure, refuse unjudgeable or operational failures with prior artifacts intact. Atomically guard prior history. Exercise failed nonfinal write, exactly-once retry, and interrupted fifth annotation.
 - [x] Test lossless failure annotation on a full-width row using a continuation when needed. Document and exercise first-round setup, submission schema, revision, exit states and recovery.
-- [ ] Commit: `engine: the polish loop`
+- [x] Commit: `engine: the polish loop`
 
 **Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` exits 0 and a sixth `polish` round is refused.
+
+> **Verified:** 2026-12-14 | §12 | 7fbc6d870a863902988f401adf881aa2f9deaa2f
+> **Review:** `docs/reviews/d02-t01-s12.json`
 
 ## 13. Promotion and the drafts table
 
@@ -647,6 +651,27 @@ The §4 reconciliation verified each repair but reported three missing implement
 
 > **Verified:** 2026-12-13 | §19 | ac5747dbabd57113745aa8b7a19974ffa39bed43
 > **Review:** `docs/reviews/d02-t01-s19.json`
+
+## 20. Interrupted polish mirror recovery
+
+> **Spawned-by:** D02 T01 §12 (completion review)
+
+A nonfinal round can commit its canonical history before the build copy is written. Restore that copy from verified history even if an artist has since moved the drawing. Keep the next judgement bound to current evidence.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce interrupted mirror publication followed by a source move. Done when: a real CLI retry exposes the missing copy.
+2. Repair from accepted evidence before requiring new drawings. Done when: the mirror matches history and the absent source cannot be judged.
+
+- [ ] Cover absent and older mirrors, a moved single-source draft and an application in `tests/test_polish.py`. Done when: retries leave the canonical history and guide byte-identical and the recovered build copy equals the canonical file. Cheaper substitute: testing only the fifth round.
+- [ ] Recover through the guarded writer in `tools/polish.py`, preserving conflicting files and checking the recorded drawing association. Done when: a current revision still needs fresh evidence and counts once after restoration. Cheaper substitute: an unconditional overwrite or accepting stale evidence.
+- [ ] Commit: `engine: recover nonfinal polish mirrors`
+
+**Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` passes including interrupted nonfinal recovery and existing cap, stale evidence, row and publication checks.
 
 ## Verification
 
