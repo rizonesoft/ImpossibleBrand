@@ -354,15 +354,15 @@ The icons that share shapes become definitions, so This PC and Network share one
 1. Implement `part new` writing `parts/<name>.py` from a template. Done when: the scaffold validates and renders a placeholder tile-plus-glyph.
 2. List draft parts in the drafts table of `docs/icons.md`. Done when: a new part has its row.
 
-- [ ] Write the part template with palette names, light from straight above and the small-size limits in its parameters. Done when: the scaffold passes `validate.draft` as-is. Cheaper substitute: an empty file.
-- [ ] Refuse `part new` outside this repository (no `pack/manifest.json` beside it). Done when: running it in a consumer is refused saying parts are drawn in Impossible Brand. Cheaper substitute: allowing it anywhere.
-- [ ] Add the part's row to "Drafts awaiting polish" in `docs/icons.md`. Done when: the row names the part and `part` in the File column. Cheaper substitute: none.
-- [ ] Regenerate every icon using a part when the part changes (through the §5 fingerprints). Done when: polishing a part regenerates its icons and nothing else. Cheaper substitute: none.
-- [ ] Write `tests/test_part_new.py`. Done when: `python3 -m pytest tests/test_part_new.py -q` passes and fails when the refusal is removed.
-- [ ] Test interruption after each of the three writes, then retry. Require one usable registration and one part row. Refuse to overwrite intervening edits, links, malformed data or a preexisting part. Never execute an unregistered module.
-- [ ] Parse a saved row for name, kind, reference (or null) and UTC date. Refuse unsafe references or rows over 120 characters. Keep same-named icon rows separate. Document retirement by the author polishing the part, deleting only the matching part row, and verify reuse after retirement.
-- [ ] Render the tile with and without the glyph at both native sizes at default and minimum settings. Require four visible columns at a channel difference of 32, and reject below-limit inputs.
-- [ ] Include registry membership in the input snapshot. Refuse a concurrent change before build publication and prove unrelated registration does not regenerate existing families. Refuse a sibling checkout run from a consumer and the archive run from its own root with both trees unchanged.
+- [x] Write the part template with palette names, light from straight above and the small-size limits in its parameters. Done when: the scaffold passes `validate.draft` as-is. Cheaper substitute: an empty file.
+- [x] Refuse `part new` outside this repository (no `pack/manifest.json` beside it). Done when: running it in a consumer is refused saying parts are drawn in Impossible Brand. Cheaper substitute: allowing it anywhere.
+- [x] Add the part's row to "Drafts awaiting polish" in `docs/icons.md`. Done when: the row names the part and `part` in the File column. Cheaper substitute: none.
+- [x] Regenerate every icon using a part when the part changes (through the §5 fingerprints). Done when: polishing a part regenerates its icons and nothing else. Cheaper substitute: none.
+- [x] Write `tests/test_part_new.py`. Done when: `python3 -m pytest tests/test_part_new.py -q` passes and fails when the refusal is removed.
+- [x] Test interruption after each of the three writes, then retry. Require one usable registration and one part row. Refuse to overwrite intervening edits, links, malformed data or a preexisting part. Never execute an unregistered module.
+- [x] Parse a saved row for name, kind, reference (or null) and UTC date. Refuse unsafe references or rows over 120 characters. Keep same-named icon rows separate. Document retirement by the author polishing the part, deleting only the matching part row, and verify reuse after retirement.
+- [x] Render the tile with and without the glyph at both native sizes at default and minimum settings. Require four visible columns at a channel difference of 32, and reject below-limit inputs.
+- [x] Include registry membership in the input snapshot. Refuse a concurrent change before build publication and prove unrelated registration does not regenerate existing families. Refuse a sibling checkout run from a consumer and the archive run from its own root with both trees unchanged.
 - [ ] Commit: `engine: new part scaffold`
 
 **Test checkpoint:** `python3 -m pytest tests/test_part_new.py -q` exits 0.
