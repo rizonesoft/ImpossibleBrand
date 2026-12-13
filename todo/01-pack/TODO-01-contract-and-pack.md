@@ -37,7 +37,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 3 | §3 | Art palette file | -- | [x] |
 | 4 | §4 | Named colours in every seeded source | §3 | [x] |
 | 5 | §5 | Pack manifest generator | §4, §8 | [x] |
-| 6 | §6 | Brand check | §4, §5, §8 | [ ] |
+| 6 | §6 | Brand check | §4, §5, §8 | [x] |
 | 7 | §7 | Check wired into commits and runs | §6 | [ ] |
 | 8 | §8 | First contract pull | §2 | [x] |
 | 9 | §9 | Replacement-ref regression independent of the caller | §2 | [x] |
@@ -257,7 +257,7 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 - [x] Exercise namespace, prolog, attributes, geometry, paint, tokens, target kinds, cycles and budget boundaries with positive and negative fixtures. Change a valid pin and prove the same drawing changes verdict. Test a published theme token through shared Brand resolution and staged checks. Name the file and attribute for unknown tokens and roles.
 - [x] Collect independently detectable failures in pack check mode, including two stale fingerprints alongside a stale manifest after pin recovery. Exercise a dual-provider name with missing colour, nullable purpose and a single missing cursor theme entry. Assert exact diagnostics.
 - [x] Exercise literal restrictions on migrated logo, shortcut and system paints outside fill, the two documented exceptions, and size-specific gradient and clip IDs with valid references. Run the Registry Editor cube junction regression with the corrected gradient selector and the same 26 faces. Verify all three system inspection families after refreshing evidence.
-- [ ] Commit: `check: the brand check`
+- [x] Commit: `check: the brand check`
 
 **Scope:** The OS system profile governs icon drawings. Standalone identity and shortcut artwork is outside that renderer. Check migrated paints in the logo and shortcuts too. §4 migrated the system set except the generated main Recycle Bin drawing. Only that file and the unmigrated app set may still contain literal icon paints. Enforce the actual size suffix in IDs. Match every colour provider independently of glyphs, and match every contract cursor file in every published theme. The §5 pack verifier already compares both fingerprint bases. Reuse it and report fingerprint errors distinctly.
 
@@ -268,6 +268,9 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 **Build record:** Adapted the OS validator at the exact contract pin for offline use. The original validator and Brand independently refused the same three Registry Editor drawings. Removed 126 invalid trailing fallbacks at source and preserved every gradient and ID. The original OS validator then accepted all 384 icons. Standalone boot shortcuts use title elements outside the icon profile and retain their own identity checks. Brand validates their named paints. The shared resolver keeps published OS tokens through palette conversion and substitutes their pinned colours for librsvg, including staged stroke-only art. Reverting this row restores the unsupported syntax and earlier measurements together and leaves all shipped PNGs intact.
 
 **Verification:** All 606 Brand tests passed in 196.33 s via Bosun. The unified check took 5.93 s, and the drawing check passed 128 families. Verified system-16, system-24 and system-main across 88, 176 and 616 views on each ground. Compared all ten Registry Editor sizes against the earlier renders, including 20 px and the nine committed PNGs. Only the resolved source hashes differed in the three measurement files. Verified previous observations first, checked the changed family on both grounds, then bound unchanged observations to the new measurements and reran all three inspection checks. **Corrected 2026-12-13:** The 606-test run covered the initial build. On `62e88b7`, `python3 tools/check.py` verified 384 drawings in 3.94 s. The 409 passing tests included both checkpoint files, and all three inspection checks passed. The further repair passed 48 checker tests, including three simultaneous geometry and paint cases. The reconciliation gate and stamp record the exact repaired commit, the paired pytest checkpoint, the unified check and all three quality commands.
+
+> **Verified:** 2026-12-13 | §6 | b2eefa4be9e224c2787146bf223f05e8518b89e3
+> **Review:** `docs/reviews/d01-t01-s6.json`
 
 ## 7. Check wired into commits and runs
 
