@@ -34,7 +34,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | OS locator and Need probes | -- | [x] |
 | 2 | §2 | Contract pull at a pinned OS commit | §1 | [x] |
-| 3 | §3 | Art palette file | -- | [ ] |
+| 3 | §3 | Art palette file | -- | [x] |
 | 4 | §4 | Named colours in every seeded source | §3 | [ ] |
 | 5 | §5 | Pack manifest generator | §4, §8 | [ ] |
 | 6 | §6 | Brand check | §4, §5, §8 | [ ] |
@@ -145,13 +145,16 @@ The Needs `os-contract`, `app-pulls-brand`, `sdk-pulls-brand` and the five `desi
 - [x] Give every entry `light`, `dark` and `contrast` values, taking `dark` from the seed where icons are theme-neutral and `contrast` from OS `color.themes.high-contrast` or the owner-approved interim Brand theme while that key is absent. Done when: `tools/palette.py lint` passes (every value a 6-digit hex, every role in each theme). Cheaper substitute: copying `light` into all three.
 - [x] Rewrite the Palette section of `docs/icons.md` to cite entries. Done when: no 6-digit hex remains in that section. Cheaper substitute: leaving both.
 - [x] Write `tests/test_palette.py`. Done when: `python3 -m pytest tests/test_palette.py -q` passes and fails when one source colour is removed from `palette.json`.
-- [ ] Commit: `palette: name every art colour`
+- [x] Commit: `palette: name every art colour`
 
 **Corrected 2026-12-13:** The original seed has grown. Inventory all 264 current system drawings and four identity SVGs at 15ee410, including size overrides and generated art. Preserve the extraction as light values and colour and explicit opacity usage by file in palette.json. Use semantic role names, preserve theme-neutral dark values and check exact coverage and documentation. The original plan required published OS rules before completion. The owner and OS answer 1797121214158615-bb870c authorize an interim Brand palette until OS D08 T03 §9 publishes `color.themes.high-contrast`. Read the OS checkout's committed origin/main after refresh. Keep the explicit role map and require matching colours and at least 7:1 for the three foreground/background pairs. A present, invalid theme fails. At publication update the contrast values and mappings against that revision, remove the interim swatches and rerun lint and tests. No source renaming or light/dark changes are needed.
 
 **Corrected after plan review:** Check the complete three-theme palette before §4. Test absent and published keys, incorrect assignments, missing and surplus entries and changed dark values. Pin baseline extraction to 15ee410e2ee86a61d4290686080bc6fca7078399 for §4 reversal. Verify every paint and explicit opacity association, including overrides, and test the documented family roles and order against their baseline values.
 
 **Test checkpoint:** `python3 -m pytest tests/test_palette.py -q` exits 0 and `python3 tools/palette.py lint` exits 0.
+
+> **Verified:** 2026-12-13 | §3 | c6c39f5aaa038531ffe9c072a386659cf5f6c84d
+> **Review:** `docs/reviews/d01-t01-s3.json`
 
 ## 4. Named colours in every seeded source
 
