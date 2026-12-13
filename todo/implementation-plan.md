@@ -62,11 +62,11 @@ Sections: 16 | Checklist items: 102
 
 ### Phase 4: OS switch-over
 
-Sections: 3 | Checklist items: 19
+Sections: 3 | Checklist items: 20
 
 | Status | Reference  | Deliverable                                 | Needs | Items |
 | ------ | ---------- | ------------------------------------------- | ----- | ----- |
-| [ ]    | D03 T01 §1 | Path map between the OS and this repository | none  | 5     |
+| [ ]    | D03 T01 §1 | Path map between the OS and this repository | none  | 6     |
 | [ ]    | D03 T01 §2 | Three-way reconciliation tool               | none  | 8     |
 | [ ]    | D03 T01 §3 | Reconciled state and the switch-over check  | none  | 6     |
 
@@ -117,4 +117,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 24/67 verified sections, 3 ready to run now.
 
-Checklist: 131/405 items completed (includes Commit items).
+Checklist: 131/406 items completed (includes Commit items).

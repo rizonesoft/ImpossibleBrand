@@ -40,7 +40,7 @@ depends_on: ["contract-and-pack"]
 
 > **Started:** 2026-12-13T08:57:13Z
 
-`reconcile/paths.json` names, for each art path in the OS, where it lives here; the same pairs are the mappings the OS importer will use, so the two can never disagree.
+`reconcile/paths.json` names, for each art path in the OS, where it lives here; OS D08 T01 §12 owns comparing its resource mappings to the pinned map. The document stays outside the importer.
 
 **Phase:** 4
 **Needs:** none
@@ -52,10 +52,13 @@ depends_on: ["contract-and-pack"]
 2. Write `tests/test_paths.py`. Done when: a seed file with no mapping fails.
 
 - [ ] Map `resources/icons/src` to `icons/src`, `resources/icons/color` to `icons/color`, `resources/cursors` to `cursors`, `resources/logo` to `identity/png`, `resources/brand` files to `identity`, `resources/brand/src` to `identity/src`, `resources/brand/shortcuts` to `identity/shortcuts` and `resources/backgrounds` to `wallpapers`, in `reconcile/paths.json`. Done when: every seeded file maps and no two pairs overlap. Cheaper substitute: mapping folders loosely so a new OS file lands nowhere.
-- [ ] List files here that have no OS counterpart (`cursors/COPYING`, `CREDITS.md`) as `local_only`. Done when: they are never proposed for deletion. Cheaper substitute: none.
+- [ ] List `CREDITS.md` as `local_only` and protect mapped `cursors/COPYING` from deletion. Done when: the identical post-seed notice is preserved, a later licence edit surfaces and neither file can be removed automatically. Cheaper substitute: none.
 - [ ] Map the OS `docs/design/icons.md` art sections to `docs/icons.md` as a `document` pair, reconciled by section heading. Done when: the pair is listed with its headings. Cheaper substitute: skipping docs.
+- [ ] Implement the path and heading rules in `tools/reconcile_paths.py`. Done when: unknown OS resources below `resources/brand` get a named refusal, additions inside known trees map, and a change in the icon-engine paragraph of the mixed rendering section surfaces for manual review while renderer-only changes stay in the OS. Cheaper substitute: assuming shared headings always belong wholly to Brand.
 - [ ] Write `tests/test_paths.py` over the committed tree. Done when: `python3 -m pytest tests/test_paths.py -q` passes and fails when one mapping is removed.
 - [ ] Commit: `reconcile: the path map`
+
+**Corrected after plan review:** Both current cursor notices have blob `c2e01685a8c0cdf01f0e7577115691e0dbfabc48`. Protect deletion but compare content. OS D08 T01 §12 omitted the desktop preview. Heliograph finding `1797152323206022-41434f` assigns comparison of all import pairs and the exact preview path to Impossible OS. Map each direct identity file explicitly. Review the mixed rendering section’s engine paragraph manually in D03 T01 §2.
 
 **Seed evidence and scope:** Compare OS `75c468c3263d59f4aa281f42bfdabf2098dbd529` and Brand `0a43272787bbcd741f3743672e7ad1a49146dc74` by Git tree, independent of later moves and working edits. Cover 354 files, including the desktop preview. Exclude the four Fluent CSS files, which stayed in the OS. Check destinations against OS D08 T01 §12 at `5b5db45e4601775a800721fafa99476403a56b1f`, where the importer is still planned. Check the map offline against the Brand seed and a captured OS inventory digest. Require component-safe paths, deterministic exact files and trees, both directions, removal, misrouting, overlap, local exclusions and the document headings. Leave application and state to §2 and §3.
 
