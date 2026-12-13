@@ -33,7 +33,7 @@ depends_on: ["contract-and-pack"]
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Path map between the OS and this repository | -- | [x] |
-| 2 | §2 | Three-way reconciliation tool | §1 | [ ] |
+| 2 | §2 | Three-way reconciliation tool | §1 | [x] |
 | 3 | §3 | Reconciled state and the switch-over check | §2 | [ ] |
 | 4 | §4 | Seed licence comparison evidence | §1 | [x] |
 
@@ -102,11 +102,14 @@ depends_on: ["contract-and-pack"]
 - [x] Make `tools/reconcile.py` publish complete files by atomic replacement. Done when: an injected failure after an earlier write leaves complete bytes, preserves the index and base and converges on retry. Cheaper substitute: truncate in place.
 - [x] Exercise pure and changed renames in `tests/test_reconcile.py`. Done when: an edited rename applies OS bytes only over unchanged source, a pure rename carries local edits on retry and unrelated targets are refused.
 - [x] Verify affected icon families against `icons/color/SOURCES.sha256` before reporting success. Done when: a stale source or render names the family needing regeneration in a source, render and fingerprint fixture. Cheaper substitute: trusting the imported list.
-- [ ] Commit: `reconcile: three-way reconciliation`
+- [x] Commit: `reconcile: three-way reconciliation`
 
 **Decision and evidence:** Use per-move digests in the checkout Git directory so an interrupted move can be distinguished from an occupied target on retry. Removing this mechanism would require manual verification of carried edits after interruption. Compare regular file contents regardless of Git executable mode, which occurs on seed backgrounds and Brand SVGs. Read-only planning on the real trees found only the cursor notice and icon instructions changed. The Brand fingerprint inventory matched. The CLI checkpoint passed 26 tests, including refused redirects of the document pair.
 
 **Test checkpoint:** `python3 -m pytest tests/test_reconcile.py -q` exits 0.
+
+> **Verified:** 2026-12-13 | §2 | b0db3a95f6314ff08c87eef81bb780fb9225adb8
+> **Review:** `docs/reviews/d03-t01-s2.json`
 
 ## 3. Reconciled state and the switch-over check
 
