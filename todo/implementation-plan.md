@@ -17,7 +17,7 @@ Sections: 24 | Checklist items: 124
 | [x]    | D01 T01 §3  | Art palette file                                     | none        | 6     |
 | [x]    | D01 T01 §4  | Named colours in every seeded source                 | none        | 6     |
 | [x]    | D01 T01 §8  | First contract pull                                  | os-contract | 4     |
-| [ ]    | D01 T01 §5  | Pack manifest generator                              | none        | 10    |
+| [x]    | D01 T01 §5  | Pack manifest generator                              | none        | 10    |
 | [ ]    | D01 T01 §6  | Brand check                                          | none        | 8     |
 | [ ]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 5     |
 | [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
@@ -115,6 +115,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 21/67 verified sections, 1 ready to run now.
+Progress: 22/67 verified sections, 1 ready to run now.
 
-Checklist: 110/398 items completed (includes Commit items).
+Checklist: 111/398 items completed (includes Commit items).

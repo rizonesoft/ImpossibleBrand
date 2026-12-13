@@ -36,7 +36,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 2 | §2 | Contract pull at a pinned OS commit | §1 | [x] |
 | 3 | §3 | Art palette file | -- | [x] |
 | 4 | §4 | Named colours in every seeded source | §3 | [x] |
-| 5 | §5 | Pack manifest generator | §4, §8 | [ ] |
+| 5 | §5 | Pack manifest generator | §4, §8 | [x] |
 | 6 | §6 | Brand check | §4, §5, §8 | [ ] |
 | 7 | §7 | Check wired into commits and runs | §6 | [ ] |
 | 8 | §8 | First contract pull | §2 | [x] |
@@ -217,7 +217,7 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 - [x] Document and test exact lookup by public app name (`app_notepad` for `icons/apps/notepad.svg`), cursor alias and theme, and identity path relative to `identity/` including format. Verify archived paths and hashes independently for every family, variant and other asset. Open every advertised PNG at its contract size. Use nominal sizes for cursors, width and height for raster images, ICO widths for containers and empty sizes for scalable and HTML sources.
 - [x] Exercise draft status and requester changes through stale check, rebuild and read-back. Refuse invalid status, bad requesters, missing or orphan entries and missing drawings by name. Document non-icon defaults. Verify both defaults can change independently in a rebuilt archive.
 - [x] Verify a real subset release through its own format and the full inventory through a new tag. Bind compatibility to Git history so deleting fields or assets cannot downgrade a full release. Assert canonical JSON bytes and order by kind, name and source.
-- [ ] Commit: `pack: generate the manifest`
+- [x] Commit: `pack: generate the manifest`
 
 **Corrected after plan review:** Validate the complete pin and archive, specify lookup and size semantics and test lifecycle edits, alternative defaults, deterministic ordering and historical release retries.
 
@@ -226,6 +226,9 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 **Build record:** The staged archive contains 128 icon families, 177 cursor files, 33 identity files and ten wallpapers. All 187 prior entries retain every earlier value. App keys add `app_` only in metadata. Identity names include the format, and cursor names retain the theme discriminator. Status describes the individual file for identity derivatives and the drawing for icon families and cursor themes. The desktop preview is the pinned original. Reverting the inventory and verifier together restores the earlier subset without renaming any source. Consumers of the added fields would have to pin this version until reintroduced.
 
 **Verification:** Two builds produced SHA-256 `6714e166e21dda67bf3290c28108bc468590d5affbd0bb11a69537cc075b2468`. Cached build took 1.11 s and source check took 6.61 s. The pack, OS and wallpaper suites passed 62 tests. Contract and Adwaita passed 135, including 59 paths and 1520 views. The earliest subset release passed archive verification. A full release missing its pin or a small drawing failed before announcement. Keep the contract loader lock and recovery for every command. Only build writes pack outputs. **Corrected 2026-12-13:** The 62-test count was the initial build. At `9af51e9` the suites passed 70 tests. After the missing-family fixes, `python3 -m pytest -q tests/test_pack.py tests/test_os_pack.py tests/test_wallpaper_quality.py` passed 72 tests at `dc3aa2e` and `python3 tools/pack.py check` exited 0. Removing Calculator from an archive and regenerating the surviving 1524 fingerprints failed with the public key `app_calculator` and the missing path.
+
+> **Verified:** 2026-12-13 | §5 | 12439c230d897f125441e672658b8debb5a3a9bd
+> **Review:** `docs/reviews/d01-t01-s5.json`
 
 ## 6. Brand check
 
