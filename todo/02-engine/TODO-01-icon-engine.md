@@ -270,6 +270,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s6.json`
 
 ## 7. Per-icon validation
+> **Started:** 2026-12-13T20:38:48Z
+
+**Corrected 2026-12-13:** Share one family validator with the working and staged pack checks, keeping check.drawing callable. Accept status keys including app_browser. Check the selected family only, refuse unsafe names and missing or linked files, support in-memory draft validation with a parts-only definition, and report path, size and rule without writing outputs. Reuse check_icons.py geometry, 48 grid and main 4..44 live area including its documented Start mark, anti-aliasing and faint edge rules. Preserve native pixel alignment on the independent 16 and 24 drawings. Apply the small-size stroke and folder glyph limits to the actual native art, accounting for inherited paint and transforms, and preserve generated part bounds. Document how geometry distinguishes meaning from decorative rims and highlights. Measure the light rendering at both sizes against both grounds: at least 10 percent of canvas pixels must differ in at least one channel by 32 or more after alpha compositing. In 128 approved families the minimum counts at 16 and 24 are 44 and 70 on light and 60 and 96 on dark. Test boundaries, isolated failures with rule names, CLI and aggregate parity, staged input independence and all current families without changing the approved artwork. Refresh definition fingerprints when engine code changes.
+
 
 `tools/icon_engine.py validate <name>` runs every rule that applies to one icon, in every mode, so draft, polish and the check share one implementation (OS TODO-01 §8 "Validation").
 
