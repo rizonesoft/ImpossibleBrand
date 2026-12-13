@@ -263,22 +263,28 @@ The check runs where mistakes are made: before every commit and before every una
 
 ## 8. First contract pull
 
+> **Started:** 2026-12-13T01:09:05Z
+
 The first real pull of the OS contract, once Impossible OS publishes `docs/design/brand-contract.json` on its `main` (OS TODO-01 §11): the one step of the contract work that waits on the OS.
 
 **Phase:** 2
 **Needs:** os-contract
 **Surface:** no
 
+**Corrected 2026-12-13:** The published OS schema 1 at 67eaf06b1b26b04e6faf1709c635d92136beafea differs from the unversioned shape assumed by §2. The real pull exits 1 with `contract: profile.elements must be a list`. Repair Brand validation against the OS generator before pulling. Keep legacy checks for unversioned inputs and the exact OS blob on disk. Reversal of the initial pin removes the two new tracked files and the schema branch in a normal revert before dependants adopt it.
+
 **Build order:**
 
-1. Pull the contract at the OS `origin/main` commit. Done when: `contract/os.json` and `contract/source.json` are committed.
-2. Read the result back. Done when: `tools/contract.py show` prints the commit and the names.
+1. Validate the published contract in Brand. Done when: the schema 1 fixtures and old tests pass.
+2. Pull the contract at the OS `origin/main` commit. Done when: `contract/os.json` and `contract/source.json` are committed.
+3. Read the result back. Done when: `tools/contract.py show` prints the commit and the names.
 
+- [ ] Support the published schema in `tools/contract.py` and exercise it in `tests/test_contract.py`. Done when: the real nested profile, token values, icon providers and cursor files and shapes validate, unsupported versions and malformed data fail without replacing the previous pin, and existing unversioned tests pass. Cheaper substitute: accepting any object with a schema number.
 - [ ] Run `python3 tools/contract.py pull $(git -C <os> rev-parse origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
 - [ ] Commit `contract/os.json` and `contract/source.json`. Done when: `git show HEAD:contract/source.json` names the OS commit. Cheaper substitute: leaving the pull uncommitted.
 - [ ] Commit: `contract: first pull of the OS contract`
 
-**Test checkpoint:** `python3 tools/contract.py show` exits 0 and prints the pulled OS commit, and `git -C <os> merge-base --is-ancestor <that commit> origin/main` exits 0.
+**Test checkpoint:** `python3 -m pytest tests/test_contract.py -q` passes. Compare the pinned blob, SHA-256 and the complete first-pull name lists with the selected OS revision. `python3 tools/contract.py show` exits 0 and prints the pulled OS commit, and `git -C <os> merge-base --is-ancestor <that commit> origin/main` exits 0.
 
 ## 9. Replacement-ref regression independent of the caller
 
