@@ -6,7 +6,7 @@ Run `python3 tools/icon_quality.py system-16 --check --sheets "$scratch"` with a
 
 D06 T02 §6 reinspection at 6e80686 covered all sixteen revised main drawings against the small variants on both grounds. Fifteen 48 px references changed. The removable drive keeps its 48 px pixels but gains a continuous silver plug at 16, 20 and 24. Start now has a continuous backing at 20 and 24. The observed identities and verdicts stand. [Main inspection](system-main.md) lists all changes. Each measurement includes the 48 px RGBA digest.
 
-Measurement SHA-256 `cdeb0662200e5f72228d950bca15e6c943ddc7b4abfa2245d9d890f07a9c39ac`
+Measurement SHA-256 `9842fc0a382fec19300baa32161169ec47a3db54f50b0f2d20a3807a1cb95cbd`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15155 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
@@ -114,3 +114,5 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - voice_access | 16 px | light pass | dark pass | White microphone has a visible cradle and foot inside the blue disc.
 - widgets | 16 px | light pass | dark pass | Tall blue panel and two shorter coloured tiles retain their gutters.
 - windows_tools | 16 px | light pass | dark pass | Diagonal wrench retains its open jaw on gold with the large companion cog omitted.
+
+Registry Editor, 2026-12-13. Removing unsupported gradient fallbacks changed only the resolved source digest. I checked the stepped cubes on both backgrounds. The pixel hashes, measurements and previous visual judgments match the original records.

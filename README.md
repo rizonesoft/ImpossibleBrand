@@ -18,6 +18,12 @@ Icon `sizes` lists the contract PNG widths. Cursor sizes are nominal Xcursor siz
 
 Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and librsvg 2.61.3). Run `python3 tools/pack.py build` to regenerate drawn Xcursors and the manifest, including after an interrupted build. Builds reuse unchanged frames in the ignored `build/cursor-frames/` cache. Run `python3 tools/pack.py check` to render from source and compare without reading the frame cache or changing outputs. Both commands load the contract under its lock and recover interrupted pulls. Update icon sources and PNGs with their render fingerprints before building. Stage the sources and outputs together, then run `python3 -m pytest -q tests/test_pack.py tests/test_os_pack.py` to test the staged archive.
 
+## How do I check the whole pack?
+
+Run `python3 tools/check.py` at the repository root. It uses the pinned OS contract without an OS checkout. It checks the SVG profile on main, 16 px and 24 px icon drawings, validates migrated paints in system icons, the logo and the shortcuts, and verifies fingerprints, outputs, colour providers and cursor coverage in each theme. The generated main Recycle Bin drawing and the app set still permit literal colours. The command reports failures by path or public name and exits 1. It leaves art and pack outputs unchanged. The contract loader can acquire its lock and recover an interrupted pull.
+
+Run `python3 -m pytest -q tests/test_check.py` for the contract and broken-input cases. The small files under `tests/fixtures/check/` supply individual mistakes. The recovery test copies the pack to an isolated directory.
+
 ## How do I release a pack?
 
 The owner of each approved pack update runs these commands after its reviewed commit has reached main. Use a new tag and describe the change. Check that Heliograph is using the Impossible store before sending.

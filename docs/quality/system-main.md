@@ -2,7 +2,7 @@
 
 Brand input `2dfb7931be1dc04b09457b44deb1a276ace7f01d`. Repairs `b548a55` and `9264a6d`, followed by `6e80686`. All 88 main drawings in `design/system-icons.json` resolve from `icons/src/NAME.svg` to `icons/color/SIZE/NAME.png` at 32, 48, 64, 72, 96, 128 and 256 px. All 616 fresh RGBA arrays match the shipped PNGs and both source and export fingerprints verify.
 
-Measurement SHA-256 `63323e87cacbb1afb3f983052d3fe042438a114bc34a2b5423d0dca0cfaec9cb`
+Measurement SHA-256 `ac1da0fcab8b6cf2ef4f927a88bfc3dddb53f133041e4260207c4c611d37f2f6`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
@@ -229,3 +229,5 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - widgets | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark gap divides purple bar and green chart
 - windows_tools | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Wrench jaw stays open beside the gear
 - windows_tools | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Yellow shows through gear hub and handle hole
+
+Registry Editor, 2026-12-13. Removing unsupported gradient fallbacks changed only the resolved source digest. I checked the stepped cubes on both backgrounds. The pixel hashes, measurements and previous visual judgments match the original records.
