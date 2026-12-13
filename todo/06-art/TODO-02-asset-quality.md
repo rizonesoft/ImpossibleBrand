@@ -2,7 +2,7 @@
 schema_version: 1
 id: asset-quality
 domain: 06-art
-status: active
+status: done
 title: "TODO-02 -- Asset Quality"
 ---
 
@@ -41,7 +41,7 @@ title: "TODO-02 -- Asset Quality"
 | 8 | §8 | Adwaita cursors | -- | [x] |
 | 9 | §9 | OS logo and wordmarks | -- | [x] |
 | 10 | §10 | Boot shortcuts | -- | [x] |
-| 11 | §11 | Brand mark and promotional artwork | -- | [ ] |
+| 11 | §11 | Brand mark and promotional artwork | -- | [x] |
 | 12 | §12 | Windows cursor correction evidence | §1 | [x] |
 | 13 | §13 | OS identity browser and reversal evidence | §9 | [x] |
 
@@ -363,13 +363,16 @@ Inspect both SVG drawings, all PNG and ICO sizes, both banners, the social and d
 - [x] Inspect `identity/impossible-brand/` against the Inputs on light and dark. Done when: sharpness, alignment, weight, spacing, clipping, contrast and family-specific checks have evidence for every drawing and state. Cheaper substitute: inspect only a magnified sample.
 - [x] Repair measured defects at the source of `identity/impossible-brand/`, including recurring generator defects with a failing regression first. Done when: each correction has before and after renders and the original names still resolve. Cheaper substitute: patch exported pixels.
 - [x] Time the family render and check in `docs/quality/brand.md` and regenerate only affected outputs and fingerprints. Done when: an unchanged rerun preserves bytes and the record names any unchanged defects requiring operator authority. Cheaper substitute: replace an entire family without comparing it.
-- [ ] Commit: `art: verify brand mark and promotional artwork`
+- [x] Commit: `art: verify brand mark and promotional artwork`
 
 **Corrected 2026-12-13:** Replace the file presence check with tools/brand_quality.py and tests/test_brand_quality.py. At Brand 74e04f1 replay tools/identity.py in scratch. Verify eight direct PNGs and ten campaign-icon.py ICO frames independently at the 64 px cutoff, including 40 and 96. Inspect both drawings and every size against light and dark. Check README mappings, six current pack icons, Silk walls, banner and social crops, loaded typography, margins, composition and observed contrasts. Compare the desktop preview at native and README width 860 to OS 35688c5f, leaving the OS mockup generator there. Bind the observations and measurements to docs/quality/brand.json, check offline, test stale exports, renderer failure and repeatability. Regenerate only affected Brand outputs. Preserve approved art and record pending decisions.
 
 **Corrected after plan review:** Build all exports from absent outputs in scratch. Refuse missing, invalid and late failed screenshots before publishing, preserve unchanged mtimes and verify both loaded faces, README selections and fallback. Test swapped sources, missing views, exchanged grounds, stale evidence and false approval of pending differences. Bind each observed state to its digest and applicable decisions. Compare desktop views to the seed and Brand 793a7a6 and name the reconciliation owner. Measure the separate protected launcher installer at 40, 48 and 64 and report any defect to the owner. The writer admission assignment does not authorize changing installation.
 
 **Test checkpoint:** `python3 scripts/todo-graph.py validate && python3 tools/brand_quality.py --check && python3 tools/brand_quality.py --check --render && python3 -m pytest -q tests/test_brand_quality.py && python3 scripts/todo-graph.py plan --check` exits 0. Reopen the recorded renders at actual size and verify the measured results, including the failure case for every repair.
+
+> **Verified:** 2026-12-13 | §11 | a30e4e16e718b02bad33ce30a627b666d96dcbc0
+> **Review:** `docs/reviews/d06-t02-s11.json`
 
 ## 12. Windows cursor correction evidence
 
