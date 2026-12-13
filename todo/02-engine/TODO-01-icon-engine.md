@@ -35,7 +35,7 @@ depends_on: ["contract-and-pack"]
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Renderer for this repository's tree | -- | [x] |
 | 2 | §2 | Recycle bin generator moved here | §1 | [x] |
-| 3 | §3 | Wallpaper raster masters | -- | [ ] |
+| 3 | §3 | Wallpaper raster masters | -- | [x] |
 | 4 | §4 | Parts library | §1 | [ ] |
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [ ] |
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [ ] |
@@ -157,9 +157,12 @@ The operator selected finished raster masters on 2026-12-10. This generator migr
 
 - [x] Verify the catalogue resolves the default to the committed Silk Dark JPEG. Done when: defaults, unique manifest pair and approved path agree and the JPEG matches the manifest and historical bytes. Cheaper substitute: checking the pair name alone.
 - [x] Exercise `tests/test_wallpaper_quality.py` against the committed selection. Done when: switching both defaults to Vesper, redirecting the dark path to light or substituting Silk Light and updating the hash all fail. Cheaper substitute: checking only the regenerated manifest.
-- [ ] Commit: `wallpapers: verify the raster masters`
+- [x] Commit: `wallpapers: verify the raster masters`
 
 **Test checkpoint:** `python3 tools/os_probe.py designs wallpapers && python3 tools/pack.py check && python3 -m pytest tests/test_wallpaper_quality.py -q -k committed_default` exits 0 and the committed default check above resolves to `wallpapers/silk-dark.jpg` at 2560 by 1440.
+
+> **Verified:** 2026-12-13 | §3 | 1105623d19e9f27d27d1dff7f148120e7e0332bf
+> **Review:** `docs/reviews/d02-t01-s3.json`
 
 ## 4. Parts library
 

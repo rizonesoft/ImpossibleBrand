@@ -1,0 +1,87 @@
+{
+  "ref": "D02 T01 \u00a73",
+  "title": "Wallpaper raster masters",
+  "implementation_sha": "1105623d19e9f27d27d1dff7f148120e7e0332bf",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s3.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/os_probe.py designs wallpapers && python3 tools/pack.py check && python3 -m pytest tests/test_wallpaper_quality.py -q -k committed_default -> met: design set wallpapers approved 2026-12-10, 10 files committed. OS pack verified. 1 passed, 18 deselected in 0.08s in the depth-one candidate clone."
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s3.md",
+    "verdict": "complete",
+    "candidate": "1105623d19e9f27d27d1dff7f148120e7e0332bf",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s3.md",
+    "candidate": "eec8bbb4c947a14646ce2810f06a321030f2f3a8",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "eec8bbb4c947a14646ce2810f06a321030f2f3a8",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
