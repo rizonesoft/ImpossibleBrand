@@ -274,6 +274,8 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 ## 7. Check wired into commits and runs
 
+> **Started:** 2026-12-13T02:21:36Z
+
 The check runs where mistakes are made: before every commit and before every unattended run.
 
 **Phase:** 2
@@ -282,14 +284,18 @@ The check runs where mistakes are made: before every commit and before every una
 
 **Build order:**
 
-1. Call `tools/check.py` from `scripts/hooks/pre-commit` after the kit's own checks. Done when: staging an off-profile icon refuses the commit.
+1. Call `tools/check.py` from the project-owned `.githooks/pre-commit` after `scripts/hooks/pre-commit` and the staged icon checks. Done when: staging an off-profile icon refuses the commit.
 2. Add a `brand-check` preflight to `.conclave/unattended.json`. Done when: `python3 scripts/unattended-preflight.py` runs it.
 
-- [ ] Add the brand check to `scripts/hooks/pre-commit` only when staged paths touch `icons/`, `cursors/`, `identity/`, `wallpapers/`, `palette.json`, `contract/` or `pack/`. Done when: a docs-only commit does not run it and an icon commit does. Cheaper substitute: running it on every commit, or editing a kit-owned hook line the next kit update overwrites.
+- [ ] Add the brand check to `.githooks/pre-commit` only when staged paths touch `icons/`, `cursors/`, `identity/`, `wallpapers/`, `palette.json`, `contract/`, `pack/`, `defaults.json`, `LICENSE` or the three pack input catalogues under `design/`. Done when: a docs-only commit does not run it and an icon commit does. Cheaper substitute: running it on every commit, or editing a kit-owned hook line the next kit update overwrites.
 - [ ] Add `{"name": "brand-check", "command": ["python3", "tools/check.py"], "timeout_seconds": 300}` to the `preflight` list in `.conclave/unattended.json`. Done when: a broken icon stops a run start with the check's message. Cheaper substitute: a reminder in the prompt.
 - [ ] Add `{"name": "fetch", "command": ["python3", "tools/os_probe.py", "fetch"], "timeout_seconds": 600}` before the others, so cross-repository Needs follow the remotes at every run start (D01 T01 §1). Done when: a remote-only OS change is seen by `detect` after a run start. Cheaper substitute: none.
 - [ ] Add `{"name": "tests", "command": ["python3", "-m", "pytest", "-q"], "timeout_seconds": 900}` to the same list. Done when: a failing test stops a run start. Cheaper substitute: none.
+- [ ] Validate an isolated snapshot of the Git index including additions, deletions, renames and partial staging. Ignore conflicting unstaged edits. Fail closed if the index cannot be read. Keep real files and index unchanged and remove scratch on success or failure.
+- [ ] Exercise the installed project hook, command order, staged-only failures, docs-only bypass and full preflight command statuses in `tests/test_brand_hooks.py`. Prove remote-only OS changes through the existing local OS fixture and a failing tests command in an isolated checkout without recursively running the full suite. Keep all existing checks.
 - [ ] Commit: `check: run before commits and runs`
+
+**Scope:** The configured hooks path is `.githooks`. Its wrapper owns all project checks and calls the kit hook first. Keep the kit file unchanged. Test broken input in an isolated Git repository, never damage the live tree or start an unattended session.
 
 **Test checkpoint:** `python3 scripts/unattended-preflight.py` exits 0 on the clean tree and exits non-zero after a deliberately broken icon is staged.
 

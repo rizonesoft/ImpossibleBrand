@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 24 | Checklist items: 129
+Sections: 24 | Checklist items: 131
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -19,7 +19,7 @@ Sections: 24 | Checklist items: 129
 | [x]    | D01 T01 §8  | First contract pull                                  | os-contract | 4     |
 | [x]    | D01 T01 §5  | Pack manifest generator                              | none        | 10    |
 | [x]    | D01 T01 §6  | Brand check                                          | none        | 13    |
-| [ ]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 5     |
+| [ ]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 7     |
 | [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
 | [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
 | [x]    | D01 T01 §11 | Checkout-relative policy through symlinks            | none        | 3     |
@@ -117,4 +117,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 23/67 verified sections, 1 ready to run now.
 
-Checklist: 124/403 items completed (includes Commit items).
+Checklist: 124/405 items completed (includes Commit items).
