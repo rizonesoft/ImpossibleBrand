@@ -216,19 +216,19 @@ Every icon is hand-authored, generated from `icons/defs/<name>.json`, or a per-s
 1. Write `tools/icon_engine.py build`. Done when: a definition produces its SVG and renders, and a second run touches nothing.
 2. Record fingerprints in `icons/fingerprints.json`. Done when: a hand edit of generated output fails with the move-it-to-the-definition message.
 
-- [ ] Define the schema of `icons/defs/<name>.json` (parts, parameters, overlays, `status`) in `tools/icon_engine.py`. Done when: an unknown key is refused naming it. Cheaper substitute: free JSON.
-- [ ] Generate `icons/src/<name>.svg` from a definition deterministically. Done when: two runs give identical bytes. Cheaper substitute: none.
-- [ ] Fingerprint each generated icon's inputs (definition, parts used, palette entries used, engine version) in `icons/fingerprints.json`. Done when: changing the monitor part regenerates exactly `computer` and `network`. Cheaper substitute: timestamps.
-- [ ] Refuse a hand edit to generated output with "move this change into the definition, or mark the icon hand-authored". Done when: the fixture fails with that message. Cheaper substitute: overwriting silently.
-- [ ] Never rewrite a hand-authored source; only validate and render it. Done when: a hand-authored icon is byte-identical after `build`. Cheaper substitute: none.
-- [ ] Support `icons/src/<name>.<size>.svg` per-size overrides that win at their size. Done when: 16 and 24 use their native drawings and every other size uses the main. Cheaper substitute: none.
-- [ ] Write `tests/test_engine_build.py`. Done when: `python3 -m pytest tests/test_engine_build.py -q` passes and fails when fingerprinting is removed.
-- [ ] Verify regenerated content and inputs read-only in tools/check.py, including raw staged blobs. Reject edited mains despite refreshed pack hashes, stale definitions and staged edits hidden by a clean checkout.
-- [ ] Publish source and generation records with conflict checks before rendering under one lock. Retry after interrupted publication or conversion and compare with a clean build. Preserve intervening hand edits and refuse unsafe names, links and special files before writing.
-- [ ] Document retiring the definition when changing status to hand-authored. Drop its record and retain requested_by, edits and native drawings across future part changes.
-- [ ] Compare independent cold builds with expected compositions and pixels, including painter order and parameters. Refuse malformed, conflicting and unknown inputs with the offending path and unchanged outputs.
-- [ ] Measure regeneration and conversion separately for two monitor definitions and an unrelated family. Change definition, part, used and unused palette entries and tokens, and engine version independently. Verify a warm no-op.
-- [ ] Verify all nine sizes for generated and app sources including an app override edit. Refuse broken or absent variants. Prove the approved full bin digest survives refreshed render hashes as an independent check.
+- [x] Define the schema of `icons/defs/<name>.json` (parts, parameters, overlays, `status`) in `tools/icon_engine.py`. Done when: an unknown key is refused naming it. Cheaper substitute: free JSON.
+- [x] Generate `icons/src/<name>.svg` from a definition deterministically. Done when: two runs give identical bytes. Cheaper substitute: none.
+- [x] Fingerprint each generated icon's inputs (definition, parts used, palette entries used, engine version) in `icons/fingerprints.json`. Done when: changing the monitor part regenerates exactly `computer` and `network`. Cheaper substitute: timestamps.
+- [x] Refuse a hand edit to generated output with "move this change into the definition, or mark the icon hand-authored". Done when: the fixture fails with that message. Cheaper substitute: overwriting silently.
+- [x] Never rewrite a hand-authored source; only validate and render it. Done when: a hand-authored icon is byte-identical after `build`. Cheaper substitute: none.
+- [x] Support `icons/src/<name>.<size>.svg` per-size overrides that win at their size. Done when: 16 and 24 use their native drawings and every other size uses the main. Cheaper substitute: none.
+- [x] Write `tests/test_engine_build.py`. Done when: `python3 -m pytest tests/test_engine_build.py -q` passes and fails when fingerprinting is removed.
+- [x] Verify regenerated content and inputs read-only in tools/check.py, including raw staged blobs. Reject edited mains despite refreshed pack hashes, stale definitions and staged edits hidden by a clean checkout.
+- [x] Publish source and generation records with conflict checks before rendering under one lock. Retry after interrupted publication or conversion and compare with a clean build. Preserve intervening hand edits and refuse unsafe names, links and special files before writing.
+- [x] Document retiring the definition when changing status to hand-authored. Drop its record and retain requested_by, edits and native drawings across future part changes.
+- [x] Compare independent cold builds with expected compositions and pixels, including painter order and parameters. Refuse malformed, conflicting and unknown inputs with the offending path and unchanged outputs.
+- [x] Measure regeneration and conversion separately for two monitor definitions and an unrelated family. Change definition, part, used and unused palette entries and tokens, and engine version independently. Verify a warm no-op.
+- [x] Verify all nine sizes for generated and app sources including an app override edit. Refuse broken or absent variants. Prove the approved full bin digest survives refreshed render hashes as an independent check.
 - [ ] Commit: `engine: definitions, modes and fingerprints`
 
 **Test checkpoint:** `python3 -m pytest tests/test_engine_build.py -q && python3 tools/icon_engine.py build && python3 tools/check.py && git diff --exit-code icons && test -z "$(git status --porcelain --untracked-files=all -- icons)"` exits 0 on the committed tree.
