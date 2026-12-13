@@ -43,7 +43,7 @@ depends_on: ["contract-and-pack"]
 | 8 | §8 | Local draft command | §7 | [x] |
 | 9 | §9 | New part scaffold | §4, §7 | [x] |
 | 10 | §10 | Mechanical score | §7 | [x] |
-| 11 | §11 | Review sheet | §1 | [ ] |
+| 11 | §11 | Review sheet | §1, §5, §7, §10 | [ ] |
 | 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [ ] |
 | 13 | §13 | Promotion and the drafts table | §12 | [ ] |
 | 14 | §14 | Rejection | §13 | [ ] |
@@ -423,6 +423,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [ ] Add a category to every entry in `icons/status.json` (folder, drive, file, system, app). Done when: every icon has one. Cheaper substitute: none.
 - [ ] Place up to six finished icons of the same category beside the subject at 24 and 48. Done when: a folder's sheet holds the other folders. Cheaper substitute: random neighbours.
 - [ ] Write `tests/test_sheet.py`. Done when: `python3 -m pytest tests/test_sheet.py -q` passes and fails when neighbours are removed.
+- [ ] Accept a Brand single-source draft outside the published inventory at `icons/drafts/<key>.svg` beside a JSON record with category and draft definition. Verify with validate.draft and use that one source at every size. Refuse ambiguity. Test both the actual draft command output and removal of a finished native.
+- [ ] Add separate closest finished comparisons on each ground at 16 px using the score distance and key tie break, even across categories. Show the subject at 16 through 48 against a bright vertical page edge. Assert exact crops including a closest match outside the first six.
+- [ ] Document and require valid categories on new records through shared engine and pack checks. Test unknown and absent categories, keeping the manifest format.
+- [ ] Discover ImageMagick, document setup, supervise with a process group timeout and test missing or hung converters with preservation and retry. Edit a drawing between CLI calls and verify changed and unaffected pixels.
 - [ ] Commit: `engine: review sheets`
 
 **Test checkpoint:** `python3 tools/icon_engine.py sheet folder_closed` writes `build/icons/folder_closed.sheet.png` and exits 0.
