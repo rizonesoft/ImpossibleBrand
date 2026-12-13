@@ -120,14 +120,18 @@ depends_on: ["contract-and-pack"]
 
 - [x] Already in `6e80686`: Copy the generator with its licence header and the OS commit it came from in its docstring. Done when: the docstring names `75c468c32`. Cheaper substitute: rewriting it from memory.
 - [x] Already in `6e80686`: Point its output at `icons/src/recycle_bin_full.svg` and its header comment at the new path. Done when: the file's second line names `tools/generators/recycle_bin_full.py`. Cheaper substitute: leaving the OS path in the comment.
-- [ ] Emit `palette:` names instead of hex. Done when: `python3 tools/palette.py resolve --theme light icons/src/recycle_bin_full.svg` of the output equals the seed byte for byte. Cheaper substitute: post-processing its output with `migrate`.
-- [ ] Keep it deterministic (its fixed seed). Done when: two runs give identical bytes. Cheaper substitute: none.
-- [ ] Write `tests/test_gen_recycle_bin.py`. Done when: `python3 -m pytest tests/test_gen_recycle_bin.py -q` passes and fails when the seed changes.
-- [ ] Retire the temporary full-bin literal exceptions in `tools/palette.py`, `tools/render.py`, `tools/check.py` and `tools/check_icons.py`. Done when: system literals fail including in the full bin, generated-file protection remains and historical renderer seed coverage passes. Cheaper substitute: leaving the exceptions.
-- [ ] Document SciPy setup in `README.md` and remove the obsolete literal rule and run `python3 tools/render.py` and `python3 tools/pack.py build`. Done when: fingerprints are current, PNG bytes stay identical and `python3 tools/check.py` passes. Cheaper substitute: updating the source alone.
-- [ ] Publish with `palette.save` and show the pinned command if SciPy is missing. Done when: failed replacement leaves the previous file intact and retry works. Cheaper substitute: truncating the live SVG.
-- [ ] Refresh `docs/quality/system-main.csv` and inspection evidence. Done when: only the seven source hashes change in measurements, both grounds match the inspected pixels and the system-main check passes. Cheaper substitute: leaving stale evidence.
-- [ ] Commit: `generators: the full recycle bin`
+- [x] Emit `palette:` names instead of hex. Done when: `python3 tools/palette.py resolve --theme light icons/src/recycle_bin_full.svg` of the output equals the seed byte for byte. Cheaper substitute: post-processing its output with `migrate`.
+- [x] Keep it deterministic (its fixed seed). Done when: two runs give identical bytes. Cheaper substitute: none.
+- [x] Write `tests/test_gen_recycle_bin.py`. Done when: `python3 -m pytest tests/test_gen_recycle_bin.py -q` passes and fails when the seed changes.
+- [x] Retire the temporary full-bin literal exceptions in `tools/palette.py`, `tools/render.py`, `tools/check.py` and `tools/check_icons.py`. Done when: system literals fail including in the full bin, generated-file protection remains and historical renderer seed coverage passes. Cheaper substitute: leaving the exceptions.
+- [x] Document SciPy setup in `README.md` and remove the obsolete literal rule and run `python3 tools/render.py` and `python3 tools/pack.py build`. Done when: fingerprints are current, PNG bytes stay identical and `python3 tools/check.py` passes. Cheaper substitute: updating the source alone.
+- [x] Publish with `palette.save` and show the pinned command if SciPy is missing. Done when: failed replacement leaves the previous file intact and retry works. Cheaper substitute: truncating the live SVG.
+- [x] Refresh `docs/quality/system-main.csv` and inspection evidence. Done when: all seven resolved source hashes stay identical, both grounds match the inspected pixels and the system-main check passes. Cheaper substitute: leaving stale evidence.
+- [x] Commit: `generators: the full recycle bin`
+
+**Corrected 2026-12-13:** `tools/icon_quality.py:83` measures the resolved SVG. The seven measured hashes stayed identical after regeneration, so the existing inspection record remains valid. Only the raw SVG hashes in SOURCES.sha256 and the manifest changed. The generator uses fixed geometry and looks up the original lighting calculation in the light palette before emitting each facet. Reversal would restore the literal generator, its transitional reader exceptions, the source and both raw hashes together.
+
+**Evidence:** The old literal passed all four entry points. The new checks reject it. Two clean generations match the committed bytes. Failed replacement preserves the prior file, and a changed seed requiring a missing shade reports the unmapped colour. Light and dark input SHA-256 begins `08b95682`, contrast `6b506ae7`. All nine PNGs stayed byte-identical. At 32 through 256 px on both grounds the rim stays continuous, with the top ball behind the front rim and a distinct full silhouette.
 
 **Test checkpoint:** `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py && python3 -m pytest tests/test_gen_recycle_bin.py -q && git diff --exit-code icons/src/recycle_bin_full.svg` exits 0.
 

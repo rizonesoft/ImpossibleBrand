@@ -20,7 +20,7 @@ Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and 
 
 ## How do I check the whole pack?
 
-Run `python3 tools/check.py` at the repository root. It uses the pinned OS contract without an OS checkout. It checks the SVG profile on main, 16 px and 24 px icon drawings, validates migrated paints in system icons, the logo and the shortcuts, and verifies fingerprints, outputs, colour providers and cursor coverage in each theme. The generated main Recycle Bin drawing and the app set still permit literal colours. The command reports failures by path or public name and exits 1. It leaves art and pack outputs unchanged. The contract loader can acquire its lock and recover an interrupted pull.
+Run `python3 tools/check.py` at the repository root. It uses the pinned OS contract without an OS checkout. It checks the SVG profile on main, 16 px and 24 px icon drawings, validates migrated paints in system icons, the logo and the shortcuts, and verifies fingerprints, outputs, colour providers and cursor coverage in each theme. Only app icons permit literal colours. The generated full Recycle Bin follows the same palette rules as other system icons. The command reports failures by path or public name and exits 1. It leaves art and pack outputs unchanged. The contract loader can acquire its lock and recover an interrupted pull.
 
 Set `git config core.hooksPath .githooks` once per clone. After the kit and icon checks, the hook runs `python3 tools/check.py --staged` when pack inputs change. It reads raw Git index blobs in a temporary directory. Stage the matching manifest and fingerprints with the assets.
 
@@ -55,6 +55,8 @@ The command checks the remote tag, main ancestry and archived pack, then tells i
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
 
 ## How do I render the icons?
+
+For the full Recycle Bin, edit `tools/generators/recycle_bin_full.py` and run `uv run --no-project --with scipy==1.18.1 tools/generators/recycle_bin_full.py` from the Brand root. The command uses uv to provide the pinned triangulation library in an isolated environment. Run `python3 -m pytest tests/test_gen_recycle_bin.py -q` to check repeatability, publication and themed output.
 
 Install librsvg with `sudo apt install librsvg2-bin`. From the Brand root run `python3 tools/render.py` for the light pack in `icons/color/`. Supply the main drawing and the native `.16.svg` and `.24.svg` versions for every family. The other seven sizes use the main drawing. Keep the generated `SOURCES.sha256` with the PNGs. See [the art rules](docs/icons.md#adding-or-changing-an-icon) for the checks before committing.
 
