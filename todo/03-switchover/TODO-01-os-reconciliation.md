@@ -113,6 +113,8 @@ depends_on: ["contract-and-pack"]
 
 ## 3. Reconciled state and the switch-over check
 
+> **Started:** 2026-12-13T09:30:08Z
+
 `reconcile/state.json` records the OS commit last reconciled; `tools/reconcile.py check <commit>` is what the OS switch-over runs before it removes its copies.
 
 **Phase:** 4
@@ -129,6 +131,8 @@ depends_on: ["contract-and-pack"]
 - [ ] Run the first real reconciliation against the OS `origin/main` and commit the result. Done when: `reconcile/state.json` names a commit on the OS `main`. Cheaper substitute: none.
 - [ ] Document the switch-over handshake in `docs/specs/2026-11-25-brand-split-design.md` phase 4 (reconcile here, then the OS runs `check` before removing its copies). Done when: the row names both commands. Cheaper substitute: none.
 - [ ] Write `tests/test_reconcile_state.py`. Done when: `python3 -m pytest tests/test_reconcile_state.py -q` passes and fails when `check` ignores deletions.
+**Switch-over contract:** Pin the local OS remote-tracking tip once for a run. Use the seed only for a first run. Validate state schema, date, full commit and ancestry. Publish state atomically and verify it only after the complete batch succeeds. Preserve the previous state through conflicts, failed writes and reruns. Keep the same date on an unchanged rerun. A check requires existing state and a real descendant commit or the base itself. It compares the two committed snapshots, reports every changed OS path including both rename endpoints, derived copies and the document pair, and ignores unrelated files. It never writes either checkout. Exercise missing and invalid state, Git failures, stale history, conflicting changes, publication failures and retries through the fixture repositories. Record the real OS revision and manual decisions here.
+
 - [ ] Commit: `reconcile: state and the switch-over check`
 
 **Test checkpoint:** `python3 tools/reconcile.py check <the recorded base>` exits 0 and `python3 -m pytest tests/test_reconcile_state.py -q` exits 0.
