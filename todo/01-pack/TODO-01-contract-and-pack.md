@@ -279,8 +279,8 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 2. Pull the contract at the OS `origin/main` commit. Done when: `contract/os.json` and `contract/source.json` are committed.
 3. Read the result back. Done when: `tools/contract.py show` prints the commit and the names.
 
-- [ ] Support the published schema in `tools/contract.py` and exercise it in `tests/test_contract.py`. Done when: the real nested profile, token values, icon providers and cursor files and shapes validate, unsupported versions and malformed data fail without replacing the previous pin, and existing unversioned tests pass. Cheaper substitute: accepting any object with a schema number.
-- [ ] Run `python3 tools/contract.py pull $(git -C <os> rev-parse origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
+- [x] Support the published schema in `tools/contract.py` and exercise it in `tests/test_contract.py`. Done when: the real nested profile, token values, icon providers and cursor files and shapes validate, unsupported versions and malformed data fail without replacing the previous pin, and existing unversioned tests pass. Cheaper substitute: accepting any object with a schema number.
+- [x] Run `python3 tools/contract.py pull $(git -C <os> rev-parse origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
 - [ ] Commit `contract/os.json` and `contract/source.json`. Done when: `git show HEAD:contract/source.json` names the OS commit. Cheaper substitute: leaving the pull uncommitted.
 - [ ] Commit: `contract: first pull of the OS contract`
 
