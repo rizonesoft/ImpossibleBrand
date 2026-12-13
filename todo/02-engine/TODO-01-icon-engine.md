@@ -546,9 +546,17 @@ The §4 reconciliation verified each repair but reported three missing implement
 1. Check the shipped §4 findings against the repair and its parent. Done when: all three implementation lines in the committed report resolve to the repair and its relevant changes.
 2. Document how to publish reviewable evidence. Done when: a writer can distinguish the repair SHA cited by the notes from the tip containing those notes.
 
-- [ ] Verify the three `- Implemented:` lines in `docs/reviews/02-engine/D02-T01-s4.md` at the §4 stamp and record the result here. Done when: the bin roles and pixels, small glyph views and checkpoint evidence are each traced to the cited commit without editing the shipped report.
-- [ ] Record the reconciliation handoff in `docs/todo-workflow.md`. Done when: the repair is committed first, the findings citing it are committed next, the writer checks that the candidate includes the notes, gates are rerun on that tip and the same pushed tip goes to reconciliation. Cheaper substitute: relying on the reviewer to see uncommitted notes.
+- [x] Verify the three `- Implemented:` lines in `docs/reviews/02-engine/D02-T01-s4.md` at the §4 stamp and record the result here. Done when: the bin roles and pixels, small glyph views and checkpoint evidence are each traced to the cited commit without editing the shipped report.
+- [x] Record the reconciliation handoff in `docs/todo-workflow.md`. Done when: the repair is committed first, the findings citing it are committed next, the writer checks that the candidate includes the notes, gates are rerun on that tip and the same pushed tip goes to reconciliation. Cheaper substitute: relying on the reviewer to see uncommitted notes.
 - [ ] Commit: `docs: keep parts repair evidence visible at review`
+
+**Evidence:** The §4 stamp `cff73817d17107aae4c9b26f9c5b37dd760ce1bc` contains three notes missing from its parent, repair `d9cd0863edae7ced906f620db709b4375353fcf7`. Compared with the earlier reviewed `a956387`, the repair made these changes.
+
+`docs/reviews/02-engine/D02-T01-s4.md:145` cites `d9cd086` for the full bin. At `tests/test_parts.py:158` the shared comparison now checks role counts and light and contrast pixels at both sizes.
+
+`docs/reviews/02-engine/D02-T01-s4.md:146` cites `d9cd086` for the glyph. At `tests/test_parts.py:196` the complete 16 and 24 px views must match on both grounds.
+
+`docs/reviews/02-engine/D02-T01-s4.md:147` cites `d9cd086` for the checkpoint. At `docs/reviews/02-engine/D02-T01-s4.md:143` the writer recorded both 38-test results. The repair commit body confirms 38 passed in 1.60s.
 
 **Test checkpoint:** `python3 -m pytest tests/test_parts.py -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and Git read-back at the §4 stamp shows the three lines missing from the repair SHA. The documented comparison must reject the repair with workspace-only notes and accept the descendant containing them. At the §19 candidate, read back all three evidence mappings from this section, the shared link and the instructions for committing notes, gates, push and reconciliation. Removing any of those items must fail that check.
 

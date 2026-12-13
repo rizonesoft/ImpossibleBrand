@@ -34,3 +34,21 @@ python3 scripts/todo-graph.py query plan      # plan title, phase names and ever
 ```
 
 Report only commands actually run, and distinguish static evidence, test output and review proof.
+
+## Reconciliation handoff
+
+For a reconciliation after a repair, leave the failed review and its candidate intact. Commit the repairs first. In the section findings file, record each correction as `- Implemented: <description> in <repair SHA>` and each filed gap with its section reference. Commit the findings in a second commit. That second commit is the evidence commit. A reviewer reading the repair commit alone cannot see notes that cite its SHA.
+
+Set `report` to the repository-relative findings path. From the repository root, inspect the resolution lines after the last failed pass and compare the entire report with the committed blob before dispatch.
+
+```bash
+candidate=$(git rev-parse --verify 'HEAD^{commit}') &&
+stored=$(git rev-parse --verify "$candidate:${report:?set the findings path}") &&
+local_blob=$(git hash-object --no-filters -- "$report") &&
+test "$stored" = "$local_blob" &&
+git show "$candidate:$report"
+```
+
+If the comparison fails or a resolution is missing, complete the report, commit the correction and repeat the comparison. Run the gates on the evidence commit and keep the results in scratch. Push the evidence commit to main. Confirm the push and CI status. Use that same full SHA as the reconciliation candidate for both prompt preparation and the independent dispatcher. If the tip changes before review, repeat the comparison and gates and push the new candidate before submitting it. Keep the failed completion SHA and any previous reconciliation SHA in their own prompt fields.
+
+After a successful reconciliation, stamp the exact reviewed tip. A cap that ships with a final repair follows the capped rule above. For a nonblocking final pass that requires filing, file the findings and stamp the reviewed candidate under the pinned schedule.
