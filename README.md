@@ -71,6 +71,20 @@ When the filesystem refuses a hard link to an unrelated file, the renderer publi
 
 After an interruption, make sure the renderer has exited. A hidden `.renders-*` folder beside the output may contain staged exports, the previous output or a concurrent save. Move each such folder intact to a separate unused location under `build/`, then rerun the same command. Compare the saved files with the result before removing anything. Keep any recovery path reported for a concurrent save until those changes have been recovered.
 
+## How do I draft a missing icon?
+
+From the consumer root, run the engine in the verified Git archive of its pinned Brand commit. Use Python 3.12 or newer, Pillow, markdown-it-py and rsvg-convert on Linux or WSL. The archive must include the exported `tools/brand-revision` and the complete engine, parts, icons, contract and palette. The revision must match the full commit in `brand.json`. A program keeps its requests in the same file under `requests`, initially an empty array.
+
+```sh
+python3 "$BRAND_ARCHIVE/tools/icon_engine.py" draft printer --metaphor document,badge --needed-by T1
+```
+
+Choose a registered part and optionally one overlay. The document uses its stronger small-size edge. Omit the metaphor or pass `--floor` for a rounded tile with a line glyph. Choose `--category system` (the default), `files`, `media` or `tools`. Supply `--what` to describe the purpose, otherwise the name becomes the description. Font-drawn glyphs and finished icons already in the pack cannot be drafted.
+
+The default output is `brand-drafts/<name>.svg` with palette roles and nine light PNGs under `brand-drafts/<size>/<name>.png`. Use `--into` for another consumer directory and `--requests` for another JSON request document. In the OS use `--into resources/brand-drafts`. With a single source of kind `brand` in `todo/imports.json` and no program pin, the default request file is `docs/design/brand-requests.json`.
+
+Look up the entry by name, then read `draft_path` relative to the consumer root. The request records the kind, purpose, metaphor, requesting reference and SHA-256 of the SVG. Only the consumer files change. Retry the same command after an interruption. It fills missing outputs, preserves matching files and refuses conflicting edits or another destination for that name. Commit the draft and request together in the consumer. The command sends nothing.
+
 ## Wallpapers
 
 | Pair | Light | Dark |
