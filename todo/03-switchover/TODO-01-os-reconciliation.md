@@ -126,16 +126,18 @@ depends_on: ["contract-and-pack"]
 1. Write `reconcile/state.json` after each successful run. Done when: it names the OS commit reconciled.
 2. Implement `check`. Done when: an OS commit that changed an art path since the state exits 1 naming the paths.
 
-- [ ] Write `{"base": "<OS commit>", "reconciled": "<date>"}` to `reconcile/state.json`, starting from `75c468c32`. Done when: a run moves `base` to the OS commit it read. Cheaper substitute: a note in the commit message.
-- [ ] Implement `check <commit>` comparing that OS commit with `base` over every mapped path. Done when: an unchanged OS exits 0 and a changed one exits 1 naming paths. Cheaper substitute: comparing only icons.
-- [ ] Run the first real reconciliation against the OS `origin/main` and commit the result. Done when: `reconcile/state.json` names a commit on the OS `main`. Cheaper substitute: none.
-- [ ] Document the switch-over handshake in `docs/specs/2026-11-25-brand-split-design.md` phase 4 (reconcile here, then the OS runs `check` before removing its copies). Done when: the row names both commands. Cheaper substitute: none.
-- [ ] Write `tests/test_reconcile_state.py`. Done when: `python3 -m pytest tests/test_reconcile_state.py -q` passes and fails when `check` ignores deletions.
+- [x] Write `{"base": "<OS commit>", "reconciled": "<date>"}` to `reconcile/state.json`, starting from `75c468c32`. Done when: a run moves `base` to the OS commit it read. Cheaper substitute: a note in the commit message.
+- [x] Implement `check <commit>` comparing that OS commit with `base` over every mapped path. Done when: an unchanged OS exits 0 and a changed one exits 1 naming paths. Cheaper substitute: comparing only icons.
+- [x] Run the first real reconciliation against the OS `origin/main` and commit the result. Done when: `reconcile/state.json` names a commit on the OS `main`. Cheaper substitute: none.
+- [x] Document the switch-over handshake in `docs/specs/2026-11-25-brand-split-design.md` phase 4 (reconcile here, then the OS runs `check` before removing its copies). Done when: the row names both commands. Cheaper substitute: none.
+- [x] Write `tests/test_reconcile_state.py`. Done when: `python3 -m pytest tests/test_reconcile_state.py -q` passes and fails when `check` ignores deletions.
 **Switch-over contract:** Pin the local OS remote-tracking tip once for a run. Use the seed only for a first run. Validate state schema, date, full commit and ancestry. Publish state atomically and verify it only after the complete batch succeeds. Preserve the previous state through conflicts, failed writes and reruns. Keep the same date on an unchanged rerun. A check requires existing state and a real descendant commit or the base itself. It compares the two committed snapshots, reports every changed OS path including both rename endpoints, derived copies and the document pair, and ignores unrelated files. It never writes either checkout. Exercise missing and invalid state, Git failures, stale history, conflicting changes, publication failures and retries through the fixture repositories. Record the real OS revision and manual decisions here.
 
 **Corrected after plan review:** Run the checker from the exact Brand import pin with its map and state, match the import record to that base and check the exact pre-removal OS commit. The base self-check is a smoke test only. Exercise all change types, unknown Brand artwork, boundary renames and unrelated descendants with exact paths and unchanged trees and indexes. Refuse missing tracked or staged state before publication. Capture the full real tip, verify notice and manual decisions from the resulting Brand commit and test single-commit reversal. Run both reconciliation suites, including token retry after failed publication and refusal after success.
 
 - [ ] Commit: `reconcile: state and the switch-over check`
+
+**First reconciliation:** Captured OS `origin/main` at `787ce02b938080853f59ae29aeac3d12ef59d0e6`. The added OS cursor notice already matched Brand byte for byte. The authoring change describes the OS literal-colour converter and OS contract generation. Kept Brand's palette resolution and tooling instructions via a heading-specific acceptance. Reversal costs one Brand commit revert and a new reconciliation. The base smoke check and a plain rerun succeeded. All 53 reconciliation tests passed together.
 
 **Test checkpoint:** `python3 tools/reconcile.py check <the recorded base>` exits 0 and `python3 -m pytest tests/test_reconcile_state.py -q` exits 0.
 

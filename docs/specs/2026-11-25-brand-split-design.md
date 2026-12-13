@@ -128,10 +128,18 @@ Cursor themes live in `cursors/<theme>/`: `windows-11` (Windows 11 style), `mac`
 | 1. Seed | The OS's art at `75c468c32` is here with its licence notices and the art rules, and pushed |
 | 2. Contract, palette and pack | The OS generates `docs/design/brand-contract.json` with providers; `tools/contract.py pull` copies it; `palette.json` exists and every source references names; `pack/manifest.json` is generated; the check refuses an off-profile icon or a literal colour |
 | 3. Engine | OS TODO-01 §8 to §10 are built here (parts, generation, draft, score, polish, gallery), with the two generators and a renderer that writes this repository's `icons/color`; the OS sections close behind their import, as the app sections did on 2026-11-23 |
-| 4. OS switch-over | A three-way reconciliation against the seed (`75c468c32`) brings every OS art change since then here, including deletions and renames, without overwriting work done here; the reconciled OS commit is recorded. The OS importer gains path mappings, the OS imports the pack, removes its art copies only if nothing changed since the reconciled commit (otherwise it reconciles again first), keeps only the interface half of `icons.md`, and its missing-icon check drafts and requests through the pinned engine |
+| 4. OS switch-over | Brand runs `tools/reconcile.py run`. OS runs `tools/reconcile.py check <OS commit>` before removal |
 | 5. Programs and SDK | Every program repository has `brand.json` and an app icon from the pack, drawn in session and wired by the run. Impossible SDK's identity images (`brand/`, MIT, notice kept) move here; `tools/brand.py` reads them from its pinned pack. Fonts stay inputs from where they live now, and the WinUI comparison stays in the SDK's reference workflow |
 | 6. Cursors | Three themes: our own Windows 11 style set, drawn in session, replaces Adwaita as the default; our own Mac style set; Adwaita kept as the Linux style. Every drawn theme covers every cursor name in the contract |
 | 7. System icons and wallpapers | The OS shell's colour system icons, designed ahead in session, and the five wallpaper pairs are wired, validated, rendered and listed in the pack |
+
+### Phase 4 switch-over
+
+In Brand, refresh the OS checkout's `origin/main` and run `python3 tools/reconcile.py run`. The first comparison starts at the seed `75c468c32`. Subsequent runs start at the last reconciled OS commit. Resolve reported conflicts, including deletions and renames, without losing local work. Commit the art, manual decisions and `reconcile/state.json` together so reverting one commit reverses that reconciliation.
+
+The OS importer uses the path mappings and imports the pinned pack. From a clean checkout of that exact Brand pin, use its checker, map and state together. Confirm the OS import record's reconciled revision equals the full `base` in that state. Run `python3 tools/reconcile.py check <OS commit>` with the full SHA of the actual OS revision immediately before removing copies. A check of the recorded base alone is only a smoke test. Keep the copies on any mismatch or failure. Reconcile changed art in Brand, update the pin and repeat the check if the removal candidate moves.
+
+After a successful check the OS can remove its art copies and keep only the interface half of `icons.md`. Its missing-icon check drafts and requests through the pinned engine.
 
 Until phase 4 lands, the OS's copies stay authoritative for anything the OS run changes. Until phase 3 lands, this repository has no renderer of its own, so an icon change is made in the OS and carried here by the phase 4 reconciliation.
 
