@@ -103,7 +103,9 @@ depends_on: ["contract-and-pack"]
 
 ## 2. Recycle bin generator moved here
 
-The editable source of `recycle_bin_full.svg` is its generator. It moves here as `tools/generators/recycle_bin_full.py` and writes this repository's file with palette names.
+> **Started:** 2026-12-13T18:46:19Z
+
+**Corrected 2026-12-13:** Brand already ported the OS generator and revised the bin joins in `6e80686`. Recopying OS `75c468c32` would undo approved art. The seed for exact light resolution is the literal Brand SVG at `6e80686`, including its Brand header. The existing generator reproduces it with SciPy 1.18.1.
 
 **Phase:** 3
 **Needs:** none
@@ -111,14 +113,16 @@ The editable source of `recycle_bin_full.svg` is its generator. It moves here as
 
 **Build order:**
 
-1. Copy `scripts/site/gen_recycle_bin_full.py` from OS `75c468c32` to `tools/generators/recycle_bin_full.py`. Done when: run unchanged it reproduces the seeded SVG.
+1. Verify the existing port at `tools/generators/recycle_bin_full.py`. Done when: run unchanged in scratch it reproduces the Brand seed.
 2. Make it write palette names. Done when: resolving its output for `light` equals the seeded SVG.
 
-- [ ] Copy the generator with its licence header and the OS commit it came from in its docstring. Done when: the docstring names `75c468c32`. Cheaper substitute: rewriting it from memory.
-- [ ] Point its output at `icons/src/recycle_bin_full.svg` and its header comment at the new path. Done when: the file's second line names `tools/generators/recycle_bin_full.py`. Cheaper substitute: leaving the OS path in the comment.
+- [x] Already in `6e80686`: Copy the generator with its licence header and the OS commit it came from in its docstring. Done when: the docstring names `75c468c32`. Cheaper substitute: rewriting it from memory.
+- [x] Already in `6e80686`: Point its output at `icons/src/recycle_bin_full.svg` and its header comment at the new path. Done when: the file's second line names `tools/generators/recycle_bin_full.py`. Cheaper substitute: leaving the OS path in the comment.
 - [ ] Emit `palette:` names instead of hex. Done when: `tools/palette.py resolve --theme light` of the output equals the seed byte for byte. Cheaper substitute: post-processing its output with `migrate`.
 - [ ] Keep it deterministic (its fixed seed). Done when: two runs give identical bytes. Cheaper substitute: none.
 - [ ] Write `tests/test_gen_recycle_bin.py`. Done when: `python3 -m pytest tests/test_gen_recycle_bin.py -q` passes and fails when the seed changes.
+- [ ] Retire the temporary full-bin literal exceptions in `tools/palette.py`, `tools/render.py`, `tools/check.py` and `tools/check_icons.py`. Done when: system literals fail including in the full bin, generated-file protection remains and historical renderer seed coverage passes. Cheaper substitute: leaving the exceptions.
+- [ ] Document SciPy setup in `README.md` and run `tools/render.py` and `tools/pack.py build`. Done when: fingerprints are current, PNG bytes stay identical and `python3 tools/check.py` passes. Cheaper substitute: updating the source alone.
 - [ ] Commit: `generators: the full recycle bin`
 
 **Test checkpoint:** `python3 tools/generators/recycle_bin_full.py && git diff --exit-code icons/src/recycle_bin_full.svg` exits 0.
