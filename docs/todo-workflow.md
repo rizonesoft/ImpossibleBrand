@@ -37,14 +37,14 @@ Report only commands actually run, and distinguish static evidence, test output 
 
 ## Reconciliation handoff
 
-For a reconciliation after a repair, leave the failed review and its candidate intact. Commit the repairs first. In the section findings file, record each correction as `- Implemented: <description> in <repair SHA>` and each filed gap with its section reference. Commit the findings in a second commit. That second commit is the evidence commit. A reviewer reading the repair commit alone cannot see notes that cite its SHA.
+For a reconciliation after a repair, leave the failed review and its candidate intact. Commit the repairs first. In the section findings file, record each correction as `- Implemented: <description> in <repair SHA>` and each out-of-scope filing as `- Filed: DNN TNN §N (<gap>)` under the review that raised it. Resolve the reference and verify that its section covers the gap. Commit the findings in a second commit. That second commit is the evidence commit. A reviewer reading the repair commit alone cannot see notes that cite its SHA.
 
 Set `report` to the repository-relative findings path. From the repository root, inspect the resolution lines after the last failed pass and compare the entire report with the committed blob before dispatch.
 
 ```bash
 candidate=$(git rev-parse --verify 'HEAD^{commit}') &&
 stored=$(git rev-parse --verify "$candidate:${report:?set the findings path}") &&
-local_blob=$(git hash-object --no-filters -- "$report") &&
+local_blob=$(git hash-object --path="$report" -- "$report") &&
 test "$stored" = "$local_blob" &&
 git show "$candidate:$report"
 ```
