@@ -40,7 +40,7 @@ depends_on: ["contract-and-pack"]
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [x] |
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [x] |
 | 7 | §7 | Per-icon validation | §5 | [x] |
-| 8 | §8 | Local draft command | §7 | [ ] |
+| 8 | §8 | Local draft command | §7 | [x] |
 | 9 | §9 | New part scaffold | §4, §7 | [ ] |
 | 10 | §10 | Mechanical score | §7 | [ ] |
 | 11 | §11 | Review sheet | §1 | [ ] |
@@ -330,9 +330,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [x] Persist the consumer-relative SVG location as draft_path and refuse a second location for the same name. Preserve other requests. Check lookup by name using the stored path. D04 T01 §12 owns the real program build and lookup test through the SDK, and phase 4 owns the OS build.
 - [x] Match a Git archive revision from export-subst to the consumer pin. Prove two real extracted revisions, an immutable archive including contract reads, and refusal cases from a valid consumer before output.
 - [x] Publish the request last and resume only byte-identical interrupted outputs. Test interruption after one installed output and at request exchange, preserving edits on retry.
-- [ ] Commit: `engine: local drafts and requests`
+- [x] Commit: `engine: local drafts and requests`
 
 **Test checkpoint:** `python3 -m pytest tests/test_draft.py -q` exits 0 and a second identical `draft` run changes nothing.
+
+> **Verified:** 2026-12-13 | §8 | f882e487ef11dba1f3fb236c4d2fe7aaf23f4821
+> **Review:** `docs/reviews/d02-t01-s8.json`
 
 ## 9. New part scaffold
 
