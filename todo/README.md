@@ -104,6 +104,31 @@ When adopting or grooming this system on a repository where code is already part
 
 ## Stamps and receipts
 
+Tick verified work items as you build. Leave the final `Commit:` item and the Implementation Order row open until `stamp` ticks both. A commit records the work. Its review and receipt establish that the section can close.
+
+If you ticked either field early, reopen just that field in the unstamped section, run `python3 scripts/todo-graph.py plan --sync` and commit the correction. Before review, submit the corrected SHA. If review has already started, preserve the original commit and review evidence. Use the pinned review schedule for the new candidate and rerun the checks. Never apply the old verdict to the changed SHA. If the schedule closes with a filed finding, record it against the original candidate and handle the correction in the follow-up. Leave shipped receipts and verified sections intact.
+
+To inspect a committed handoff, set `sha` to the full review commit. This example uses D02 T01 §18. Adjust the file, section number and expected number of ordinary items for another section. The check reads the Git object so later working edits cannot affect it.
+
+```bash
+python3 - "$sha" todo/02-engine/TODO-01-icon-engine.md 18 3 <<'PYTHON'
+import re
+import subprocess
+import sys
+
+sha, path, number, count = sys.argv[1:]
+text = subprocess.check_output(["git", "show", f"{sha}:{path}"], text=True)
+body = re.split(r"^## ", text, flags=re.M)
+section, = [part for part in body if part.startswith(f"{number}. ")]
+items = re.findall(r"^- \[([ x])\] (.+)$", section, re.M)
+rows = re.findall(rf"^\| *\d+ *\| *§{int(number)} *\|.*\| *\[([ x])\] *\|$", text, re.M)
+states = [(mark, label.startswith("Commit:")) for mark, label in items]
+if rows != [" "] or states != [("x", False)] * int(count) + [(" ", True)]:
+    sys.exit(f"Check §{number} at {sha}: row {rows}, checklist {items}")
+print(f"{sha} §{number} has {count} completed items and both stamp fields open")
+PYTHON
+```
+
 A section closes only through `stamp`, after the review passes the project's pin (`.conclave/reviewers.toml`) schedules. Under a three-pass pin (`[schedule] policy = "three-pass"`, what a new install starts on) those are a plan review, one round, a completion review and reconciliations after gaps:
 
 ```powershell

@@ -90,4 +90,6 @@ A project with a branch workflow replaces the first rule with its own; the other
 
 Plan and build through the TODO system: [docs/todo-workflow.md](./docs/todo-workflow.md).
 
+For every writer, the checklist step in `process-todo-section` covers only ordinary work items. Tick each when verified. Leave the final `Commit:` item and the Implementation Order row open through implementation, commits and review. Only `python3 scripts/todo-graph.py stamp` ticks those two fields and writes the verification record.
+
 - **One look at each plan by the other engine (owner, 2026-12-10).** Beside the plan review of `process-todo-section` step 3a, run `bash scripts/plan-advice.sh <todo file> <section number>` once, in the background. Gemini 4 Neon looks at a section Claude builds, and Claude Opus 5.5 at one Antigravity builds; both at high effort through `agy`, and Opus falls back to the Claude subscription. Check each point at file:line, then use it or drop it. It is advice: no receipt, no second round, nothing waits for it, and `plan advice: none` means carry on. Astra stays the only reviewer.
