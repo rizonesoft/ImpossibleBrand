@@ -98,12 +98,12 @@ All seven judgements start as `pending`. A mechanical pass alone cannot approve 
 | Settings | `settings.svg` | The Settings app |
 | Control Panel | `control_panel.svg` | The classic Control Panel |
 | Terminal | `terminal.svg` | The terminal and `cmd.exe` |
-| Generic file | `file_default.svg` | A file with no specific type |
-| Text file | `text_file.svg` | `.txt`, `.log`, `.ini` and similar |
+| Generic file | `file_default.svg` | A file with no specific type. Light contrast fails at 32 and 48 px |
+| Text file | `text_file.svg` | `.txt`, `.log`, `.ini` and similar. Light contrast fails at 32 px |
 | Image file | `file_image.svg` | `.png`, `.jpg`, `.bmp` and similar |
 | Archive | `file_archive.svg` | `.zip` and other archives |
 | Application | `exe_default.svg` | `.exe` files with no embedded icon |
-| Library | `dll_default.svg` | `.dll` and `.sys` files |
+| Library | `dll_default.svg` | `.dll` and `.sys` files. Light contrast fails at 32 px |
 | Start | `start.svg` | The Start button on the taskbar |
 | System | `settings_system.svg` | Settings category: System (a desktop monitor) |
 | Bluetooth and devices | `settings_devices.svg` | Settings category: devices (headphones and a mouse) |
@@ -148,16 +148,16 @@ All seven judgements start as `pending`. A mechanical pass alone cannot approve 
 | Mouse | `device_mouse.svg` | A mouse or pointing device |
 | Speakers | `device_speakers.svg` | Speakers, headphones or another audio device |
 | Other device | `device_generic.svg` | A device with no class icon: a USB plug |
-| Audio file | `file_audio.svg` | `.mp3`, `.wav`, `.ogg`, `.flac`: a page with a note |
+| Audio file | `file_audio.svg` | `.mp3`, `.wav`, `.ogg`, `.flac`: a page with a note. Light contrast fails at 32 px |
 | Video file | `file_video.svg` | `.mp4`, `.avi`, `.mpg`: a page with a play screen |
 | PDF | `file_pdf.svg` | `.pdf`: a page with a red PDF banner |
 | Document | `file_document.svg` | `.rtf`, `.doc`: a page with a heading and text |
-| Font file | `file_font.svg` | `.ttf`: a page with a large A |
+| Font file | `file_font.svg` | `.ttf`: a page with a large A. Light contrast fails at 32 px |
 | Package | `file_package.svg` | `.ipkg`: a page with a box and a download arrow |
-| Mail message | `file_email.svg` | `.eml`: a page with an envelope |
+| Mail message | `file_email.svg` | `.eml`: a page with an envelope. Light contrast fails at 32 px |
 | Calendar file | `file_calendar.svg` | `.ics`: a page with a month |
-| Source file | `file_code.svg` | `.c`, `.h`, `.asm`: a page with code brackets |
-| Disk image | `file_disk_image.svg` | `.iso`, `.vhd`: a page with a disc |
+| Source file | `file_code.svg` | `.c`, `.h`, `.asm`: a page with code brackets. Light contrast fails at 32 px |
+| Disk image | `file_disk_image.svg` | `.iso`, `.vhd`: a page with a disc. Light contrast fails at 32 px |
 | Home | `home.svg` | Explorer Home: a house |
 | Gallery | `gallery.svg` | Explorer Gallery: two photo prints |
 | Cloud Files | `cloud_files.svg` | The cloud sync location: a cloud |
