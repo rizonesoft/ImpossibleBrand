@@ -195,6 +195,8 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 ## 5. Pack manifest generator
 
+> **Started:** 2026-12-13T01:21:01Z
+
 `tools/pack.py` writes `pack/manifest.json` from the tree, as the design's "What is the brand pack?" section defines it; the manifest is what every consumer reads at its pinned commit.
 
 **Phase:** 2
@@ -203,18 +205,18 @@ Every colour attribute in a source becomes `palette:<entry>`, and `tools/palette
 
 **Build order:**
 
-1. Write `tools/pack.py build` and `check`. Done when: `build` twice gives identical bytes and `check` fails on a stale manifest.
+1. Extend the existing schema 1 `tools/pack.py build` and `check`. Done when: `build` twice gives identical bytes and `check` fails on a stale manifest.
 2. Record status per asset in `icons/status.json`. Done when: every seeded icon is `hand-authored` except `recycle_bin_full`, which is `generated`.
 
-- [ ] Create `icons/status.json` mapping each icon to `draft`, `generated` or `hand-authored` and its `requested_by` list. Done when: every file in `icons/src/` has an entry and no entry lacks a file. Cheaper substitute: deriving status from file names.
-- [ ] List every asset in `pack/manifest.json`: icons, cursors, identity files and wallpapers, each with `name`, `kind`, `status`, `source`, `sizes`, `sha256` and `requested_by`, sorted by kind and name. Done when: the manifest of the seed lists 26 icons, 59 cursors, every identity file and 3 wallpapers. Cheaper substitute: icons only.
+- [ ] Create `icons/status.json` mapping each icon to `draft`, `generated` or `hand-authored` and its `requested_by` list. Done when: each family in `icons/src/` and `icons/apps/` has one entry covering its main, 16 and 24 px sources and no entry lacks a family. Cheaper substitute: deriving status from file names.
+- [ ] List every asset in `pack/manifest.json`: icons, cursors, identity files and wallpapers, each with `name`, `kind`, `status`, `source`, `sizes`, `sha256` and `requested_by`, sorted by kind and name. Done when: the current manifest lists 128 icons with hashed variants, 59 aliases per theme across three themes, all 33 identity files and ten JPEGs across five pairs. Preserve schema 1 wallpaper and theme lists, names and paths. Verify the extended archive in `tools/release.py` and `tests/test_os_pack.py`. Cheaper substitute: icons only.
 - [ ] Write the manifest's `defaults` map from `defaults.json` at the repository root: `{"wallpaper": "silk", "cursor_theme": "windows-11"}` as shipped by §10, each value checked against an existing wallpaper pair and cursor theme. Done when: a default naming no pair or theme fails `check` naming it. Cheaper substitute: defaults hardcoded in consumers.
 - [ ] Record the pulled contract commit from `contract/source.json` in the manifest's `contract` field. Done when: changing `contract/source.json` makes `check` fail. Cheaper substitute: leaving it null.
 - [ ] Write the manifest with sorted keys and a trailing newline. Done when: two builds are byte-identical. Cheaper substitute: insertion order.
 - [ ] Write `tests/test_pack.py`. Done when: `python3 -m pytest tests/test_pack.py -q` passes and fails when one source byte changes without a rebuild.
 - [ ] Commit: `pack: generate the manifest`
 
-**Test checkpoint:** `python3 -m pytest tests/test_pack.py -q` exits 0 and `python3 tools/pack.py check` exits 0 on the committed tree.
+**Test checkpoint:** `python3 -m pytest tests/test_pack.py tests/test_os_pack.py -q` exits 0 and `python3 tools/pack.py check` exits 0 on the committed tree.
 
 ## 6. Brand check
 
