@@ -153,12 +153,13 @@ The operator selected finished raster masters on 2026-12-10. This generator migr
 
 **Build order:**
 
-1. Resolve the default wallpaper pair. Done when: its dark JPEG is listed in the catalogue.
+1. Resolve the default wallpaper pair. Done when: one pinned revision supplies the catalogue, defaults, manifest and JPEG and its dark bytes match the approved selection.
 
-- [ ] Verify the catalogue resolves the default to the committed Silk Dark JPEG. Done when: the resolved path exists in the approved file list. Cheaper substitute: checking the pair name alone.
+- [ ] Verify the catalogue resolves the default to the committed Silk Dark JPEG. Done when: defaults, unique manifest pair and approved path agree and the JPEG matches the manifest and historical bytes. Cheaper substitute: checking the pair name alone.
+- [ ] Exercise `tests/test_wallpaper_quality.py` against the committed selection. Done when: switching both defaults to Vesper, redirecting the dark path to light or substituting Silk Light and updating the hash all fail. Cheaper substitute: checking only the regenerated manifest.
 - [ ] Commit: `wallpapers: verify the raster masters`
 
-**Test checkpoint:** `python3 tools/os_probe.py designs wallpapers && python3 tools/pack.py check` exits 0 and the committed default check above resolves to `wallpapers/silk-dark.jpg` at 2560 by 1440.
+**Test checkpoint:** `python3 tools/os_probe.py designs wallpapers && python3 tools/pack.py check && python3 -m pytest tests/test_wallpaper_quality.py -q -k committed_default` exits 0 and the committed default check above resolves to `wallpapers/silk-dark.jpg` at 2560 by 1440.
 
 ## 4. Parts library
 
