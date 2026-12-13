@@ -141,7 +141,11 @@ depends_on: ["contract-and-pack"]
 
 ## 3. Wallpaper raster masters
 
-The operator selected finished raster masters on 2026-12-10. This generator migration is superseded. The pack imports the selected files directly under D06 T01 §2.
+> **Started:** 2026-12-13T19:10:53Z
+
+The operator selected finished raster masters on 2026-12-10. This generator migration is superseded. The pack lists the selected files directly. D06 T01 §2 covers the full set.
+
+**Corrected 2026-12-13:** The design probe verifies committed paths but cannot establish the default on its own. Read the approved default from `design/wallpapers.json`, verify `defaults.json` and `pack/manifest.json` agree, follow the unique pair to its dark entry and verify approval, JPEG dimensions and SHA-256 against the selected master in `bcc9eb8`. A changed default, wrong variant or substituted file must fail the comparison.
 
 **Phase:** 3
 **Needs:** none
@@ -154,7 +158,7 @@ The operator selected finished raster masters on 2026-12-10. This generator migr
 - [ ] Verify the catalogue resolves the default to the committed Silk Dark JPEG. Done when: the resolved path exists in the approved file list. Cheaper substitute: checking the pair name alone.
 - [ ] Commit: `wallpapers: verify the raster masters`
 
-**Test checkpoint:** `python3 tools/os_probe.py designs wallpapers` exits 0.
+**Test checkpoint:** `python3 tools/os_probe.py designs wallpapers && python3 tools/pack.py check` exits 0 and the committed default check above resolves to `wallpapers/silk-dark.jpg` at 2560 by 1440.
 
 ## 4. Parts library
 
