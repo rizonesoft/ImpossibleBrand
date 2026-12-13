@@ -75,9 +75,11 @@ depends_on: ["contract-and-pack"]
 
 **Incremental contract:** Key the ignored cache under `build/` by output directory, raw and resolved inputs, renderer identity and output hashes. Rebuild all nine exports of an affected family and skip unaffected families. A cold cache regenerates from source. Repair missing and stale PNGs. Verify a warm no-op, shared and unused palette changes, source overrides, process failure and timeout, duplicate names and output containment including symbolic links. Preserve the fingerprint file on failure. Never modify the OS checkout. Document the command and correct current authoring instructions in README.md and docs/icons.md.
 
+**Plan correction:** Use palette.transform for literal app art and the identified seed, palette.resolve for current system triples including the generated bin. Refuse missing variants and unknown system paints. Support light, dark and contrast. Keep non-light output separate from the canonical pack, with fingerprints in the selected destination. Stage verified output before publishing, retain unrelated files, prune previously managed obsolete renders, and update the disposable cache last. Test a mid-family failure and recovery against a clean build, family rename, exact contrast pixels, token fallback and invalidation, and actual converter calls. Assert every refusal exits nonzero with a diagnostic and no output changes. Update the renderer instructions in AGENTS.md while retaining OS reconciliation.
+
 - [ ] Commit: `render: icons into this repository's tree`
 
-**Test checkpoint:** `python3 tools/render.py && git diff --exit-code icons/color` exits 0 on the committed tree.
+**Test checkpoint:** `python3 -m pytest tests/test_render.py -q` and `python3 tools/render.py && git diff --exit-code icons/color` exit 0 on the committed tree.
 
 ## 2. Recycle bin generator moved here
 
