@@ -60,6 +60,8 @@ Install librsvg with `sudo apt install librsvg2-bin`. From the Brand root run `p
 
 For a preview run `python3 tools/render.py --theme contrast --out build/contrast`. Choose light, dark or contrast. Dark and contrast need their own destination inside this repository. Each output has its own fingerprint list. The disposable cache in `build/render-cache/` tracks each family's source, resolved paints, converter and nine PNGs. A missing cache triggers a cold render. After a conversion failure correct the named input and rerun. A successful build replaces the output directory as a unit and removes obsolete exports listed in its previous fingerprints.
 
+Preview directories use Linux user extended attributes to identify their own exports. If you move a preview, replace an export by hand or lose its metadata, choose a fresh directory. A conflict during publication restores the earlier output and reports the recovery folder for any concurrent save.
+
 ## Wallpapers
 
 | Pair | Light | Dark |
