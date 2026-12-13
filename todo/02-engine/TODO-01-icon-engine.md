@@ -52,7 +52,7 @@ depends_on: ["contract-and-pack"]
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
 | 19 | §19 | Parts repair evidence at review | §4 | [x] |
-| 20 | §20 | Interrupted polish mirror recovery | §12 | [ ] |
+| 20 | §20 | Interrupted polish mirror recovery | §12 | [x] |
 
 ## 1. Renderer for this repository's tree
 
@@ -675,9 +675,12 @@ A nonfinal round can commit its canonical history before the build copy is writt
 - [x] Recover through the guarded writer in `tools/polish.py`, preserving conflicting files and checking the recorded drawing association. Done when: a current revision still needs fresh evidence and counts once after restoration. Cheaper substitute: an unconditional overwrite or accepting stale evidence.
 - [x] Supply the expected next round and matching artifact hashes on retries. Require a missing-source diagnostic and restored mirror, then test a switch from browser.svg to app_browser.svg with fresh evidence and a filename mismatch.
 - [x] Prove refusal with missing or stale copies for bad history and wrong guide, plus divergent, linked and concurrently edited mirrors. Verify every independent save and prior artifact survives.
-- [ ] Commit: `engine: recover nonfinal polish mirrors`
+- [x] Commit: `engine: recover nonfinal polish mirrors`
 
 **Test checkpoint:** `python3 -m pytest tests/test_polish.py -q` passes including interrupted nonfinal recovery and existing cap, stale evidence, row and publication checks.
+
+> **Verified:** 2026-12-14 | §20 | 30649850c6dd715f26c7de33ad5cf3ba4060ded1
+> **Review:** `docs/reviews/d02-t01-s20.json`
 
 ## Verification
 

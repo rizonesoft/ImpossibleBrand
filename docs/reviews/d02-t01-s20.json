@@ -1,0 +1,87 @@
+{
+  "ref": "D02 T01 \u00a720",
+  "title": "Interrupted polish mirror recovery",
+  "implementation_sha": "30649850c6dd715f26c7de33ad5cf3ba4060ded1",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s20.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_polish.py -q -> 34 passed in 99.43s. Pack verified 384 drawings. Graph valid and plan current."
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s20.md",
+    "verdict": "reconciled",
+    "candidate": "30649850c6dd715f26c7de33ad5cf3ba4060ded1",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s20.md",
+    "candidate": "d66821cc4ec04931d6f51e70d2b23ee49f2673c8",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "d66821cc4ec04931d6f51e70d2b23ee49f2673c8",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}
