@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="folder_screenshots-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B429"/><stop offset="1" stop-color="#D9920F"/></linearGradient><linearGradient id="folder_screenshots-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD75E"/><stop offset="1" stop-color="#F5B82E"/></linearGradient></defs>
+<defs><linearGradient id="folder_screenshots-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="folder_screenshots-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient></defs>
 <path d="M3 18V8Q3 6 5 6H18L21 9H43Q45 9 45 11V18Z" fill="url(#folder_screenshots-16-g1)"/>
-<path d="M6 12H42V18H6Z" fill="#FFF3CE"/>
+<path d="M6 12H42V18H6Z" fill="palette:manila.reflected"/>
 <path d="M4.5 15.0H43.5a1.5 1.5 0 0 1 1.5 1.5V40.5a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V16.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#folder_screenshots-16-g2)"/>
-<path d="M12 27V21H21V24H15V27Z M27 21H36V27H33V24H27Z M12 30H15V33H21V36H12Z M33 30H36V36H27V33H33Z" fill="#1859AF"/>
+<path d="M12 27V21H21V24H15V27Z M27 21H36V27H33V24H27Z M12 30H15V33H21V36H12Z M33 30H36V36H27V33H33Z" fill="palette:folder.screenshots"/>
 </svg>

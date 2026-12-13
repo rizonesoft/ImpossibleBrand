@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="windows_tools-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B429"/><stop offset="1" stop-color="#D9920F"/></linearGradient><linearGradient id="windows_tools-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD75E"/><stop offset="1" stop-color="#F5B82E"/></linearGradient></defs>
+<defs><linearGradient id="windows_tools-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="windows_tools-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient></defs>
 <path d="M3 18V8Q3 6 5 6H18L21 9H43Q45 9 45 11V18Z" fill="url(#windows_tools-16-g1)"/>
-<path d="M6 12H42V18H6Z" fill="#FFF3CE"/>
+<path d="M6 12H42V18H6Z" fill="palette:manila.reflected"/>
 <path d="M4.5 15.0H43.5a1.5 1.5 0 0 1 1.5 1.5V40.5a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V16.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#windows_tools-16-g2)"/>
-<path d="M16 18L21 23L17 27L12 22C10 29 15 33 21 31L28 38Q30 40 33 37Q35 35 33 33L25 26C27 20 22 16 16 18Z" fill="#455970"/>
+<path d="M16 18L21 23L17 27L12 22C10 29 15 33 21 31L28 38Q30 40 33 37Q35 35 33 33L25 26C27 20 22 16 16 18Z" fill="palette:blue.850"/>
 </svg>

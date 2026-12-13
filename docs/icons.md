@@ -253,7 +253,8 @@ Every program repository gets an app icon, drawn here: a free-standing, full-col
 
 ## Adding or changing an icon
 
-1. Edit or add the SVG in `icons/src/`. Give every gradient an id prefixed with the icon name, so several icons can be inlined into one page without collisions.
-2. Render all nine sizes into `icons/color/<size>/` and check the result at 16 and 24 px on a light and a dark background. Until the engine lands here (phase 3 of the split design), the renderer is the OS's `scripts/convert-icons.sh`.
-3. Commit the SVG and the regenerated PNGs together.
-4. A new name reaches the OS shell only when the OS wires it (its interface half says how); a program reaches it by moving its `brand.json` pin.
+1. Edit the three system drawings in `icons/src/`. Use `palette:<entry>` for paints, including the fallback colour after a gradient reference. Prefix each gradient id with the icon name. To convert a new drawing from literal colours, run `python3 tools/palette.py migrate drawing.svg --out named.svg`. Omitting `--out` migrates in place. Edit the generator for the full Recycle Bin instead.
+2. Resolve the drawing before opening it in a browser or passing it to librsvg. For example, run `python3 tools/palette.py resolve icons/src/terminal.16.svg --theme light --out "$scratch/terminal.svg"` with `scratch` set to a temporary folder. Choose `light`, `dark` or `contrast`. Omit `--out` for stdout. The logo and shortcut SVGs use the same command. The wordmark HTML embeds the resolved light logo so it opens directly.
+3. Check with `python3 tools/palette.py lint`, `python3 tools/check_icons.py` and `python3 -m pytest tests/test_migrate.py -q`. Inspect 16 and 24 px against light and dark backgrounds. Render the nine shipped sizes from the matching resolved sources and regenerate `icons/color/SOURCES.sha256` with them. It fingerprints the stored XML. The system inspection CSVs identify the resolved light input and measured pixels. Until the Brand renderer lands, the OS converter writes only the OS checkout.
+4. Commit the SVG and the regenerated PNGs together.
+5. A new name reaches the OS shell only when the OS wires it (its interface half says how); a program reaches it by moving its `brand.json` pin.

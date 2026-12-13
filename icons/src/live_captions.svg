@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="live_captions-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452"/><stop offset="1" stop-color="#1E252E"/></linearGradient><linearGradient id="live_captions-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F0B429"/></linearGradient></defs>
-<path d="M8 12H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="#08245F" fill-opacity="0.2" transform="translate(0 1.2)"/>
+<defs><linearGradient id="live_captions-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="live_captions-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.yellow"/><stop offset="1" stop-color="palette:manila.back.top"/></linearGradient></defs>
+<path d="M8 12H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="palette:logo.shadow" fill-opacity="0.2" transform="translate(0 1.2)"/>
 <path d="M8 12H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="url(#live_captions-g1)"/>
-<path d="M8 12H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="none" stroke="#33465F" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M8 12.6H40" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
-<rect x="4.6" y="12.6" width="38.8" height="22.8" rx="3.5" fill="none" stroke="#8A98AA" stroke-opacity=".6" stroke-width="1"/>
-<path d="M9 21L25 21" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M9 27.5L21 27.5" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 12H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M8 12.6H40" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+<rect x="4.6" y="12.6" width="38.8" height="22.8" rx="3.5" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="1"/>
+<path d="M9 21L25 21" stroke="palette:paper.white" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M9 27.5L21 27.5" stroke="palette:paper.white" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M30.4 17H37.6a2.4 2.4 0 0 1 2.4 2.4V28.6a2.4 2.4 0 0 1-2.4 2.4H30.4a2.4 2.4 0 0 1-2.4-2.4V19.4a2.4 2.4 0 0 1 2.4-2.4Z" fill="url(#live_captions-g2)"/>
-<path d="M33 20.5H31Q29 20.5 29 22.5V25.5Q29 27.5 31 27.5H33V26H31Q30.5 26 30.5 25.5V22.5Q30.5 22 31 22H33Z M39 20.5H37Q35 20.5 35 22.5V25.5Q35 27.5 37 27.5H39V26H37Q36.5 26 36.5 25.5V22.5Q36.5 22 37 22H39Z" fill="#3A2A00"/>
+<path d="M33 20.5H31Q29 20.5 29 22.5V25.5Q29 27.5 31 27.5H33V26H31Q30.5 26 30.5 25.5V22.5Q30.5 22 31 22H33Z M39 20.5H37Q35 20.5 35 22.5V25.5Q35 27.5 37 27.5H39V26H37Q36.5 26 36.5 25.5V22.5Q36.5 22 37 22H39Z" fill="palette:manila.shadow"/>
 </svg>

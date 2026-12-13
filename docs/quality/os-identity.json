@@ -1,6 +1,6 @@
 {
   "sources": {
-    "logo.svg": "86cfcbd3cde265d28454d696c337c22900bb234dfc5a0863677cdf270797c46c",
+    "logo.svg": "87891aa4736db77f0e9edae64ac403d4107f5d06c087bb05c4496cd392c4398d",
     "png/os_logo_16.png": "c6484b3412242859b14d543347f6a9f885f8c2977a7d05df6948aa435799fc54",
     "png/os_logo_24.png": "ab691e1a302ce8fa47e9cb28430076713e7766c34da570c611036f642f38d453",
     "png/os_logo_32.png": "de9cd77aaf7ceff277e7373dc702f63e8ac77ed3cc6d187a418eadee31f90fc2",
@@ -8,9 +8,9 @@
     "png/os_logo_64.png": "f857abecde91d6302444ba16f94f0da587bc19a0b46587fcb971bf7be3e2c7e3",
     "png/os_logo_128.png": "a82abb41c8a1b275ffa51302f9224c3894a731b9ddb18d5dd453a23137338c8d",
     "png/os_logo_256.png": "160b6dff7adfac48931e08359569cd0d1165ad66a14edbd937c0aec0f0bd4bcf",
-    "src/wordmark-light-bg.html": "1db930b596946ae4a9d692e74cc2c59e091e605516c0697cd61e5b3f45cb48a3",
+    "src/wordmark-light-bg.html": "57de3757df9e8b47835b781f3c7f6ec9f275950879719f3f9f815b406c1e09d9",
     "wordmark-light-bg.png": "9933e9c8efc816692b0096af719cac8ae14e6a6052ab21a0b98f4044556ab45b",
-    "src/wordmark-dark-bg.html": "948d431481f09270a429b432480e450b792b11776ace3cc28577dbf31a06e0e5",
+    "src/wordmark-dark-bg.html": "76fc9b3cebfaa8ca69d8b5b5587a129625f69733ee466e52a6c50f31a9f07f1b",
     "wordmark-dark-bg.png": "4c0119dde080981c4fa4805fc9e48595493d28227737e1284010fea5d3495ddd"
   },
   "captures": {
