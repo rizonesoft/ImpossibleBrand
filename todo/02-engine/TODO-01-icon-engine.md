@@ -38,7 +38,7 @@ depends_on: ["contract-and-pack"]
 | 3 | §3 | Wallpaper raster masters | -- | [x] |
 | 4 | §4 | Parts library | §1 | [x] |
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [x] |
-| 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [ ] |
+| 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [x] |
 | 7 | §7 | Per-icon validation | §5 | [ ] |
 | 8 | §8 | Local draft command | §7 | [ ] |
 | 9 | §9 | New part scaffold | §4, §7 | [ ] |
@@ -262,9 +262,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [x] Write `tests/test_seed_identity.py` comparing every render to 91df5e2d PNGs. Done when: `python3 -m pytest tests/test_seed_identity.py -q` passes and fails when a part changes.
 - [x] Verify ownership and requesters against 91df5e2d for all 128 icons in both status and manifest. Exercise changes in each shared family and compare exact affected mains, native overrides and unaffected families.
 - [x] Include paper in dependency tracking, input checks and staged verification. Test warm changes, staged divergence, failed saves and recovery. Replace the temporary bin reservation test with definition and edit protection tests.
-- [ ] Commit: `icons: the seeded set from shared parts`
+- [x] Commit: `icons: the seeded set from shared parts`
 
 **Test checkpoint:** `python3 -m pytest tests/test_seed_identity.py tests/test_engine_build.py tests/test_gen_recycle_bin.py -q && python3 tools/icon_engine.py build && python3 tools/pack.py check && python3 tools/check.py` exits 0.
+
+> **Verified:** 2026-12-13 | §6 | bc154d57f128cefd7680198db71b9ce7fbad9b61
+> **Review:** `docs/reviews/d02-t01-s6.json`
 
 ## 7. Per-icon validation
 

@@ -49,7 +49,7 @@ Sections: 19 | Checklist items: 125
 | [x]    | D02 T01 §3  | Wallpaper raster masters                       | none  | 3     |
 | [x]    | D02 T01 §4  | Parts library                                  | none  | 9     |
 | [x]    | D02 T01 §5  | Icon definitions, three modes and fingerprints | none  | 14    |
-| [ ]    | D02 T01 §6  | Seeded icons rebuilt from shared parts         | none  | 9     |
+| [x]    | D02 T01 §6  | Seeded icons rebuilt from shared parts         | none  | 9     |
 | [ ]    | D02 T01 §7  | Per-icon validation                            | none  | 7     |
 | [ ]    | D02 T01 §8  | Local draft command                            | none  | 7     |
 | [ ]    | D02 T01 §9  | New part scaffold                              | none  | 6     |
@@ -121,6 +121,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 38/73 verified sections, 3 ready to run now.
+Progress: 39/73 verified sections, 2 ready to run now.
 
-Checklist: 228/445 items completed (includes Commit items).
+Checklist: 229/445 items completed (includes Commit items).
