@@ -435,6 +435,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s11.json`
 
 ## 12. Polish loop with a 5-round cap
+> **Started:** 2026-12-13T22:41:32Z
+
+**Corrected 2026-12-14:** The run judges the actual sheet. The command records one completed round at a time without inventing a visual verdict. Accept only Brand drafts with a unique icon row, either a published draft with native variants or the verified single composition from §11. Extend score to use the same single source at every size for an unpublished draft. Keep finished sources and operator choices untouched. Run score and sheet before each judgement. Require a strict per-key judgement file in build/icons with the next round number, exact score and sheet SHA256s, a nonempty revision note and explicit pass or fail with a reason for every visual point. Reject duplicate keys, pending or extra points, stale or changed evidence and invalid history. Recompute score and sheet from current sources under the engine lock and compare against saved bytes before appending. Save the complete score and judged results, reasons, revision, digests and combined failed points. A mechanical failure or unavailable point cannot be voted away. End on a pass for §13, otherwise revise and repeat. After a fifth failure preserve draft status and annotate only the matching icon row in the existing four-column table, preserving part rows, dates and requests. Share its parser with part new. Keep the table within 120 columns using documented compact point names if required. Recover an interrupted final annotation without counting a sixth round. Refuse a sixth even with fresh input. Document status, retry and cap behaviour, cover both draft forms, success, stale inputs, bad judgements, malformed tables and history, CLI cap and recovery, build and verify unchanged art.
+
 
 `icon_engine.py polish <name>` is the run's loop: score, sheet, judge, revise the definition or parts, score again, for at most 5 rounds; a draft that fails the last round stays a draft with its failing points recorded (OS TODO-01 §10 "Polish pass in the run").
 
