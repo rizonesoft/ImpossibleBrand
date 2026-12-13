@@ -60,7 +60,7 @@ Install librsvg with `sudo apt install librsvg2-bin`. From the Brand root run `p
 
 For a preview run `python3 tools/render.py --theme contrast --out build/contrast`. Choose light, dark or contrast. Dark and contrast need their own destination inside this repository. Each output has its own fingerprint list. The disposable cache in `build/render-cache/` tracks each family's source, resolved paints, converter and nine PNGs. A missing cache triggers a cold render. After a conversion failure correct the named input and rerun. A successful build replaces the output directory as a unit and removes obsolete exports listed in its previous fingerprints.
 
-Preview directories use Linux user extended attributes to identify their own exports. The renderer repairs missing or modified managed PNGs on rerun. Keep hand exports in a separate directory. A preview from an earlier renderer upgrades when its original cache, inventory and surviving PNGs agree. Missing exports are regenerated. If ownership cannot be verified, choose a fresh directory. A conflict during publication restores the earlier output and reports the recovery folder for any concurrent save.
+Preview directories use Linux user extended attributes to identify their own exports. The renderer repairs missing or modified managed PNGs on rerun. Keep hand exports in a separate directory. A preview from an earlier renderer upgrades when its surviving PNGs match the complete published inventory, even without a cache. Missing exports are regenerated. If ownership cannot be verified, choose a fresh directory. A conflict during publication restores the earlier output and reports the recovery folder for any concurrent save.
 
 ## Wallpapers
 
