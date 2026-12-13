@@ -456,8 +456,8 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 1. Exercise both read paths with a disposable cache removed. Done when: an injected read through either path fails the cold test.
 2. Verify the real renderer with both guards. Done when: with ordinary single-link outputs, converter calls match `expected_calls('abc')` and PNGs and `SOURCES.sha256` match the snapshot taken before cache removal.
 
-- [ ] Guard both `Path.read_bytes` and `render.regular_output` in `tests/test_render.py::test_cold_skip_existing_hashes`. Done when: reinstating the unconditional read in the family loop fails the test for either API while unrelated inputs remain readable. Cheaper substitute: observing only the current API.
-- [ ] Commit: `render: guard both cold PNG read paths`
+- [x] Guard both `Path.read_bytes` and `render.regular_output` in `tests/test_render.py::test_cold_skip_existing_hashes`. Done when: reinstating the unconditional read in the family loop fails the test for either API while unrelated inputs remain readable. Cheaper substitute: observing only the current API.
+- [x] Commit: `render: guard both cold PNG read paths`
 
 **Test checkpoint:** `python3 -m pytest tests/test_render.py -q -k cold_skip_existing_hashes` exits 0 and detects a direct PNG read as well as a read through the shared reader. A skipped rebuild fails the converter count.
 
