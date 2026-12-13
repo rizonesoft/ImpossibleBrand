@@ -2,7 +2,7 @@
 schema_version: 1
 id: asset-quality
 domain: 06-art
-status: active
+status: done
 title: "TODO-02 -- Asset Quality"
 ---
 
@@ -44,7 +44,7 @@ title: "TODO-02 -- Asset Quality"
 | 11 | §11 | Brand mark and promotional artwork | -- | [x] |
 | 12 | §12 | Windows cursor correction evidence | §1 | [x] |
 | 13 | §13 | OS identity browser and reversal evidence | §9 | [x] |
-| 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [ ] |
+| 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [x] |
 
 ## 1. Windows 11 cursors
 
@@ -456,9 +456,12 @@ Verify the operator's unfinished batch in `3219659..31f4683` (five commits, base
 - [x] Decode the two animated themes with `tools/cursor_quality.py`. Done when: both loops have 24 distinct frames at 30 ms, stationary targets and no clipping at all five sizes. Compare changed stills against the baseline on both grounds, reconcile alias counts and credit the two Adwaita changes. Exercise displaced targets, expanded bounds and wrong frame order including wraparound. Cheaper substitute: inspect the first frame.
 - [x] Check `tools/adwaita_quality.py` against the pinned guest. Done when: copy and no-drop target their tips and the report distinguishes the guest subset from Brand files. Cheaper substitute: compare only hashes.
 - [x] Record the evidence in `docs/quality`. Done when: the manifest path comparison, import results and rollback pin procedure are reproducible, including recovery after a failed notice. Cheaper substitute: trust an earlier release.
-- [ ] Commit: `docs: verify the icon and cursor redraw batch for release`
+- [x] Commit: `docs: verify the icon and cursor redraw batch for release`
 
 **Test checkpoint:** On a clean identified commit with matching index, `python3 tools/check.py && python3 tools/pack.py check && python3 tools/check_icons.py && python3 tools/cursor_quality.py windows-11 --check && python3 tools/cursor_quality.py mac --check && python3 tools/adwaita_quality.py --check --verify-os && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_adwaita_quality.py tests/test_icon_quality.py tests/test_os_pack.py tests/test_pack.py` exits 0. Compare native exports on both grounds and verify the manifest inventory against 3219659.
+
+> **Verified:** 2026-12-13 | §14 | 78b39b59f8df3c3238a8eae2ea304436989da6ce
+> **Review:** `docs/reviews/d06-t02-s14.json`
 
 ## Verification
 

@@ -1,0 +1,87 @@
+{
+  "ref": "D06 T02 \u00a714",
+  "title": "Icon and cursor redraw release verification",
+  "implementation_sha": "78b39b59f8df3c3238a8eae2ea304436989da6ce",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/06-art/D06-T02-s14.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/check.py && python3 tools/pack.py check && python3 tools/check_icons.py && python3 tools/cursor_quality.py windows-11 --check && python3 tools/cursor_quality.py mac --check && python3 tools/adwaita_quality.py --check --verify-os && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_adwaita_quality.py tests/test_icon_quality.py tests/test_os_pack.py tests/test_pack.py -> 185 passed in 90.48s, OS pack verified, 128 icons, 710 views per drawn theme, 1520 Adwaita views, 11 guest selections, all four icon release checks passed"
+  ],
+  "completion": {
+    "report": "docs/reviews/06-art/D06-T02-s14.md",
+    "verdict": "reconciled",
+    "candidate": "78b39b59f8df3c3238a8eae2ea304436989da6ce",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/06-art/D06-T02-s14.md",
+    "candidate": "95d0417d074e5c0b5814c22863529c3ece615755",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "95d0417d074e5c0b5814c22863529c3ece615755",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}
