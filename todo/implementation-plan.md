@@ -69,7 +69,7 @@ Sections: 4 | Checklist items: 24
 | [x]    | D03 T01 §1 | Path map between the OS and this repository | none  | 6     |
 | [ ]    | D03 T01 §2 | Three-way reconciliation tool               | none  | 8     |
 | [ ]    | D03 T01 §3 | Reconciled state and the switch-over check  | none  | 6     |
-| [ ]    | D03 T01 §4 | Seed licence comparison evidence            | none  | 4     |
+| [x]    | D03 T01 §4 | Seed licence comparison evidence            | none  | 4     |
 
 ### Phase 5: Programs and SDK
 
@@ -116,6 +116,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 25/68 verified sections, 4 ready to run now.
+Progress: 26/68 verified sections, 3 ready to run now.
 
-Checklist: 140/410 items completed (includes Commit items).
+Checklist: 141/410 items completed (includes Commit items).

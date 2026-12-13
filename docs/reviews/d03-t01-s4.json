@@ -1,0 +1,87 @@
+{
+  "ref": "D03 T01 \u00a74",
+  "title": "Seed licence comparison evidence",
+  "implementation_sha": "a5148a4957f7cde8ec51a95e1eef8664480b0ef4",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/03-switchover/D03-T01-s4.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_paths.py -q: 20 passed. Verified the licence, source, raster and specification lines directly at both Git seed commits. Graph and plan current."
+  ],
+  "completion": {
+    "report": "docs/reviews/03-switchover/D03-T01-s4.md",
+    "verdict": "complete",
+    "candidate": "a5148a4957f7cde8ec51a95e1eef8664480b0ef4",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/03-switchover/D03-T01-s4.md",
+    "candidate": "56a747a475df448b442ff166e4c2c2ba3264d077",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "56a747a475df448b442ff166e4c2c2ba3264d077",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}

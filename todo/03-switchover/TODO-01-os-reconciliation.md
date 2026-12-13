@@ -35,7 +35,7 @@ depends_on: ["contract-and-pack"]
 | 1 | §1 | Path map between the OS and this repository | -- | [x] |
 | 2 | §2 | Three-way reconciliation tool | §1 | [ ] |
 | 3 | §3 | Reconciled state and the switch-over check | §2 | [ ] |
-| 4 | §4 | Seed licence comparison evidence | §1 | [ ] |
+| 4 | §4 | Seed licence comparison evidence | §1 | [x] |
 
 ## 1. Path map between the OS and this repository
 
@@ -136,9 +136,12 @@ The only unequal seed blob is the icons licence notice. Account for both changes
 - [x] Compare `icons/color/LICENSE.md` at Brand `0a43272` with `resources/icons/color/LICENSE.md` at OS `75c468c32`. Done when: the licence and specification destinations are distinguished from the changed source label and unchanged `../src/` destination.
 - [x] Check the `Rasters` lines for the renderer command and packing attribution. Done when: the two accounts of how PNGs are generated and packed are distinguished.
 - [x] Record both differences at the §1 decision in `todo/03-switchover/TODO-01-os-reconciliation.md`. Done when: the record explains the sole unequal blob and preserves the historical contract. Cheaper substitute: mentioning links alone.
-- [ ] Commit: `docs: account for both seed notice changes`
+- [x] Commit: `docs: account for both seed notice changes`
 
 **Test checkpoint:** `python3 -m pytest tests/test_paths.py -q` exits 0 and the §1 correction matches the two committed notices.
+
+> **Verified:** 2026-12-13 | §4 | a5148a4957f7cde8ec51a95e1eef8664480b0ef4
+> **Review:** `docs/reviews/d03-t01-s4.json`
 
 ## Verification
 
