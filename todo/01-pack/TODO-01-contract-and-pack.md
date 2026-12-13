@@ -40,7 +40,7 @@ title: "TODO-01 -- Contract, Palette and Pack"
 | 6 | §6 | Brand check | §4, §5, §8 | [ ] |
 | 7 | §7 | Check wired into commits and runs | §6 | [ ] |
 | 8 | §8 | First contract pull | §2 | [ ] |
-| 9 | §9 | Replacement-ref regression independent of the caller | §2 | [ ] |
+| 9 | §9 | Replacement-ref regression independent of the caller | §2 | [x] |
 | 10 | §10 | OS pack defaults, cursor themes and release notices | -- | [x] |
 | 11 | §11 | Checkout-relative policy through symlinks | §1 | [x] |
 
@@ -271,11 +271,14 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 1. Clear the variable for the test's own git calls. Done when: the test passes with `GIT_NO_REPLACE_OBJECTS=1` exported.
 
 - [x] Clear `GIT_NO_REPLACE_OBJECTS` with `monkeypatch.delenv("GIT_NO_REPLACE_OBJECTS", raising=False)` before the test installs the replacement. Done when: `GIT_NO_REPLACE_OBJECTS=1 python3 -m pytest tests/test_contract.py -q -k replacement` passes. Cheaper substitute: a skip when the variable is set.
-- [ ] Commit: `tests: the replacement regression holds whatever the caller exports`
+- [x] Commit: `tests: the replacement regression holds whatever the caller exports`
 
 **Corrected 2026-12-13:** Also clear `GIT_REPLACE_REF_BASE` in this test so the control and pull use the same namespace. Require one actual pass in each environment. In a scratch copy with the production replacement protection removed, the custom-namespace case must fail on the pinned bytes.
 
 **Test checkpoint:** `GIT_NO_REPLACE_OBJECTS=1 python3 -m pytest -q tests/test_contract.py::test_a_replacement_ref_never_changes_what_a_pinned_hash_means && env -u GIT_NO_REPLACE_OBJECTS python3 -m pytest -q tests/test_contract.py::test_a_replacement_ref_never_changes_what_a_pinned_hash_means` reports one passed each time. Also run with GIT_REPLACE_REF_BASE=refs/custom/ and prove the scratch mutation fails.
+
+> **Verified:** 2026-12-13 | §9 | 0c0bff14ebd98266371e0a5565e21891224f164a
+> **Review:** `docs/reviews/d01-t01-s9.json`
 
 ## 10. OS pack defaults, cursor themes and release notices
 
