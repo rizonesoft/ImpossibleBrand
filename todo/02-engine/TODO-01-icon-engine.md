@@ -52,7 +52,9 @@ depends_on: ["contract-and-pack"]
 
 ## 1. Renderer for this repository's tree
 
-> **Started:** 2026-12-13T11:10Z
+> **Started:** 2026-12-13T11:27Z
+
+**Corrected 2026-12-13:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-13T11:10Z; its review chain is kept as `docs/reviews/02-engine/D02-T01-s1-chain2.md`.
 
 **Corrected 2026-12-13:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-13T09:55:43Z; its review chain is kept as `docs/reviews/02-engine/D02-T01-s1-chain1.md`.
 
@@ -77,7 +79,9 @@ depends_on: ["contract-and-pack"]
 
 **Corrected 2026-12-13:** Chain 1 at 9f9c788 and c6e22d1 requires both refusal of copied comparisons and automatic upgrades of indistinguishable unmarked directories (gaps 5, 14 and 16). Protect the files. An old preview needs one explicit adoption. Reversing this requires a trusted ownership record from the older renderer, which it never wrote. Neither the cache nor matching bytes can establish ownership.
 
-- [x] Refuse an unmarked preview inventory without writing anything, even with matching exports, theme and cache. Accept an explicit `--adopt-preview` for an old preview after validating its inventory and all surviving listed PNGs. Done when: intact upgrades stay warm, partial upgrades repair affected families, cacheless upgrades rebuild even after source edits, and subsequent ordinary renders automatically handle edits and cache loss. Test copied comparisons, reused paths and hand edits. Cheaper substitute: guessing ownership from a cache at the same path.
+**Corrected 2026-12-13:** Chain 2 at 36de1f3 and 9c1f717 required both zero conversions and verified linked-library identity for executable-only caches. The e3d28d5 producer stored no library digest. A byte-identical reinstall and an actual library update cannot be distinguished from that record, even with PNG and library timestamps. Preserve fingerprint validation. Require one cold conversion per output lacking the full current key. Removing that cost safely would require a contemporaneous library fingerprint from the historical producer. Test its real ELF converter cache, intact and partial, with both restored and old timestamps. Test a matching full ELF key separately for zero and nine calls. Verify normal warm repeats, library invalidation, and refusal with a useful diagnostic and preserved output on concurrent restoration. Document the one-time cost.
+
+- [ ] Refuse an unmarked preview inventory without writing anything, even with matching exports, theme and cache. Accept an explicit `--adopt-preview` for an old preview after validating its inventory and all surviving listed PNGs. Done when: with a complete matching renderer fingerprint intact upgrades stay warm and partial upgrades repair affected families, while missing or unverifiable fingerprints rebuild from source even after edits, and subsequent ordinary renders automatically handle edits and cache loss. Test copied comparisons, reused paths and hand edits. Cheaper substitute: guessing ownership from a cache at the same path.
 
 **Corrected 2026-12-13:** Require nonzero refusal, unchanged previews, marks and cache, and guidance in the diagnostic and README to use a fresh comparison directory or explicitly adopt a legacy preview. Exercise the flag on initial migration only. Pass the same loaded tokens to every transform and verify refusal on a mid-render token edit. Check actual dark pixels and preservation of light output. Compare all canonical file names and bytes around the default command, including untracked files.
 

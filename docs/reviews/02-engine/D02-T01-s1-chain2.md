@@ -120,3 +120,28 @@ Reproduction with the original e3d28d5 producer and the installed ELF converter 
 - Implemented: migrate intact original ELF caches in 5999644
 - Implemented: exercise the historical producer with the real converter in 5999644
 - Implemented: retain warm families and rebuild incomplete or older exports in 5999644
+
+## Reconciliation review: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-13T11:27:47Z
+- Candidate: 9c1f7176260b03a2e86eae6f7ea33890a318bf5f
+- Effort: low
+- Lenses: adversarial, integration, plan-delivery, record
+- Lines: 14
+- Digest: 8e62cd0532820423
+
+1. **Open, P2.** An intact preview can still rebuild every family with identical renderer inputs. **Path:** A package reinstall replaces a linked library with byte-identical contents after the preview was rendered. **Evidence:** Traced. `tools/render.py:124` uses the library’s change time, which advances on replacement. `tools/render.py:339` requires every PNG to be newer, and `tools/render.py:341` rebuilds the family otherwise. The writer records this fallback at `docs/reviews/02-engine/D02-T01-s1.md:118` and claims implementation at `docs/reviews/02-engine/D02-T01-s1.md:120`. The unchanged contract at `todo/02-engine/TODO-01-icon-engine.md:80` still requires intact upgrades to stay warm.
+2. **Closed.** `tests/test_render.py:815` checks that the installed converter is ELF. `tests/test_render.py:820` runs the historical producer to create the preview and cache. `tests/test_render.py:830` then exercises explicit adoption, checks the conversion count and output bytes, and verifies a warm ordinary repeat. This supports the implementation record at `docs/reviews/02-engine/D02-T01-s1.md:121`.
+3. **Open, P2.** The repair meets the zero- and nine-conversion targets for freshly generated previews, but it can accept stale PNGs as current. **Path:** An author restores a legacy preview and its cache after a rendering-library update using a copy that gives the PNGs fresh modification times. **Evidence:** Traced. The snapshot records each copy’s modification time at `tools/render.py:221`. Its bytes still match the historical cache at `tools/render.py:339`, and its fresh timestamp passes `tools/render.py:340`. `tools/render.py:350` then records those old bytes under the **current** library fingerprint, so ordinary runs continue to skip them. This leaves the linked-library invalidation obligation at `docs/reviews/02-engine/D02-T01-s1.md:103` open despite the implementation line at `docs/reviews/02-engine/D02-T01-s1.md:122`.
+
+**New finding, P2.** Adoption can exit with an unhandled `KeyError` during a concurrent restore. **Path:** A sync process restores a missing listed PNG after the initial snapshot but before the family hashes are read. **Evidence:** Traced. `tools/render.py:307` takes the snapshot while the path is absent. `tools/render.py:333` can then see a complete family matching the historical cache. `tools/render.py:340` indexes the missing snapshot entry directly, so adoption aborts before it can issue the concurrent-change diagnostic.
+
+The section text is identical at both candidates. The 58-test pass is the supplied gate result. I did not rerun the file-writing suite during this read-only review.
+
+LENS adversarial: findings  
+LENS integration: findings  
+LENS plan-delivery: findings  
+LENS record: findings  
+HIGHEST: P2  
+RECONCILIATION: gaps
