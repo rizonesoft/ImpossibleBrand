@@ -12,6 +12,5 @@
 <path d="M9.5 12H30.5a3.5 3.5 0 0 1 3.5 3.5V40.5a3.5 3.5 0 0 1-3.5 3.5H9.5a3.5 3.5 0 0 1-3.5-3.5V15.5a3.5 3.5 0 0 1 3.5-3.5Z" fill="url(#charactermap-g2)"/>
 <path d="M9.5 12H30.5a3.5 3.5 0 0 1 3.5 3.5V40.5a3.5 3.5 0 0 1-3.5 3.5H9.5a3.5 3.5 0 0 1-3.5-3.5V15.5a3.5 3.5 0 0 1 3.5-3.5Z" fill="none" stroke="#33465F" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M9.5 12.6H30.5" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
-<path d="M12 38.5L20 16.5L28 38.5" fill="none" stroke="url(#charactermap-g3)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M15.2 31L24.8 31" stroke="#1450C8" stroke-opacity="1.0" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M10.12 37.82L18.12 15.82A2 2 0 0 1 21.88 15.82L29.88 37.82A2 2 0 0 1 26.12 39.18L23.76 32.7H16.24L13.88 39.18A2 2 0 0 1 10.12 37.82Z M17.47 29.3H22.53L20 22.35Z" fill="url(#charactermap-g3)" fill-rule="evenodd"/>
 </svg>

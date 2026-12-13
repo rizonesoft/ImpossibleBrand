@@ -2,7 +2,7 @@
 
 The input is Brand `9579a1170406fbd473f6ad392e6b2175a18eec8e`. Its 40 design entries account for 120 sources and 360 exported PNGs. All 360 decoded RGBA images matched fresh renders. The other 40 views are 20 px display samples of the 24 px drawings. There is no exported 20 px file. Color Picker required a repair in all three drawings. OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625` has the system converter and no matching application source tree. Brand introduced this application in 1ab61f3. The OS has no Color Picker copy to regenerate or reconcile. The nine exports and their source and render hashes were regenerated here. All consumer paths are unchanged.
 
-Measurement SHA-256 `d2df3154dd147c2d2a42d6e2f06d6a2a281db52c95578bb3b053384072ae404e`
+Measurement SHA-256 `0f7d073ca2c13f4add2060d9074b7daaa8a4ef5f76dd6bcde26234979bcc3e9f`
 
 ## Replay
 
@@ -22,10 +22,10 @@ The initial checkpoint ran from a Git archive of df804a57a1426f9b52adadbe33fe9ac
 
 Each observation covers all ten columns on both grounds. I checked edge definition, silhouette, weight, internal spacing, clipping, contrast and alignment across the three drawings. I checked baseline, counters and overlap wherever lettering or foreground objects occur. The small columns simplify detail, particularly at 16 px. At 20 px the 24 px grid is resampled so fine edges soften.
 
-- browser | The latitude bands meet the globe and the white meridian wraps over both poles. The cap is brighter against dark. The globe remains round and centered.
+- browser | The grid stays inside the circular rim at both poles and along the sides. The crossings match the brightness of the bands.
 - calculator | Three key columns stay apart. The orange key anchors the lower right below the cyan display.
 - calendar | Both binding posts clear the rim. The grid is faint on light at 20 px but the blue header still separates the page.
-- charactermap | The front A keeps a triangular opening and level feet. The rear grid remains visible at upper right.
+- charactermap | The A has a triangular opening, level feet and a crossbar that blends into both legs. The rear grid remains visible at upper right.
 - chat | The white balloon overlaps the lower right of the blue one. Their tails point apart. The 16 px line replaces the wider three-dot detail.
 - chess | Both slots in the crown stay open. The base is wider than the shaft and lies flat.
 - clock | The hands meet at the hub and clear the rim. The simplified small dial preserves the same time.
@@ -74,10 +74,10 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - browser | 32 px | light pass | dark pass | rim round
 - browser | 48 px | light pass | dark pass | arc clear
 - browser | 64 px | light pass | dark pass | bands even
-- browser | 72 px | light pass | dark pass | poles lit
+- browser | 72 px | light pass | dark pass | poles contained
 - browser | 96 px | light pass | dark pass | grid even
 - browser | 128 px | light pass | dark pass | rim thin
-- browser | 256 px | light pass | dark pass | cap bright
+- browser | 256 px | light pass | dark pass | crossings even
 - calculator | 16 px | light pass | dark pass | keys tight
 - calculator | 20 px | light pass | dark pass | case soft
 - calculator | 24 px | light pass | dark pass | keys split
