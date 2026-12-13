@@ -445,7 +445,7 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 
 > **Spawned-by:** D02 T01 §1 (completion review)
 
-The cold render skips reads of existing PNGs. Its regression observes the shared output reader but could miss a return to direct reads in the family loop.
+**Corrected 2026-12-13:** The cold family loop skips redundant PNG hashing. The original wording included hard-linked files that the snapshot must read to detect edits. Unchanged bytes alone could hide a skipped render. Its regression observes the shared output reader but could miss a return to direct reads in the family loop.
 
 **Phase:** 3
 **Needs:** none
@@ -454,12 +454,12 @@ The cold render skips reads of existing PNGs. Its regression observes the shared
 **Build order:**
 
 1. Exercise both read paths with a disposable cache removed. Done when: an injected read through either path fails the cold test.
-2. Verify the real renderer with both guards. Done when: output is unchanged and the cold test passes.
+2. Verify the real renderer with both guards. Done when: with ordinary single-link outputs, converter calls match `expected_calls('abc')` and PNGs and `SOURCES.sha256` match the snapshot taken before cache removal.
 
 - [ ] Guard both `Path.read_bytes` and `render.regular_output` in `tests/test_render.py::test_cold_skip_existing_hashes`. Done when: reinstating the unconditional read in the family loop fails the test for either API while unrelated inputs remain readable. Cheaper substitute: observing only the current API.
 - [ ] Commit: `render: guard both cold PNG read paths`
 
-**Test checkpoint:** `python3 -m pytest tests/test_render.py -q -k cold_skip_existing_hashes` exits 0 and detects a direct PNG read as well as a read through the shared reader.
+**Test checkpoint:** `python3 -m pytest tests/test_render.py -q -k cold_skip_existing_hashes` exits 0 and detects a direct PNG read as well as a read through the shared reader. A skipped rebuild fails the converter count.
 
 ## Verification
 
