@@ -529,6 +529,8 @@ The engine sections §17 and §2 marked the Commit item during implementation. A
 
 ## 19. Parts repair evidence at review
 
+> **Started:** 2026-12-13T19:31:43Z
+
 > **Spawned-by:** D02 T01 §4 (completion review)
 
 The §4 reconciliation verified each repair but reported three missing implementation notes. The notes cite the repair SHA and were in the workspace only when the reviewer read that SHA. One handoff problem affects the bin comparison, small glyph comparison and checkpoint record.
