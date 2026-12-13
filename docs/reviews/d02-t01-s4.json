@@ -1,0 +1,89 @@
+{
+  "ref": "D02 T01 \u00a74",
+  "title": "Parts library",
+  "implementation_sha": "d9cd0863edae7ced906f620db709b4375353fcf7",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s4.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_parts.py -q -> 38 passed in 1.62s"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s4.md",
+    "verdict": "filed",
+    "candidate": "d9cd0863edae7ced906f620db709b4375353fcf7",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D02 T01 \u00a719"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s4.md",
+    "candidate": "8c4ebf50e1881222649e61fbf67478ce8508a88c",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "8c4ebf50e1881222649e61fbf67478ce8508a88c",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

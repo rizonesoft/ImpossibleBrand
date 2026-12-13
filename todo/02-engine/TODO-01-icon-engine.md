@@ -36,7 +36,7 @@ depends_on: ["contract-and-pack"]
 | 1 | §1 | Renderer for this repository's tree | -- | [x] |
 | 2 | §2 | Recycle bin generator moved here | §1 | [x] |
 | 3 | §3 | Wallpaper raster masters | -- | [x] |
-| 4 | §4 | Parts library | §1 | [ ] |
+| 4 | §4 | Parts library | §1 | [x] |
 | 5 | §5 | Icon definitions, three modes and fingerprints | §4 | [ ] |
 | 6 | §6 | Seeded icons rebuilt from shared parts | §2, §5 | [ ] |
 | 7 | §7 | Per-icon validation | §5 | [ ] |
@@ -51,6 +51,7 @@ depends_on: ["contract-and-pack"]
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
+| 19 | §19 | Parts repair evidence at review | §4 | [ ] |
 
 ## 1. Renderer for this repository's tree
 
@@ -191,9 +192,12 @@ Parametric SVG parts (`parts/<name>.py`) that icons compose: monitor, folder (ba
 - [x] Extract `parts/bin.py` (glass and rim) from `recycle_bin_empty.svg`. Done when: the empty bin is reproduced. Cheaper substitute: none.
 - [x] Write `parts/badge.py` (corner badge) and `parts/glyph.py` (folder glyph at least 12 units wide, strokes at least 1.6). Done when: a glyph narrower than 12 units is refused. Cheaper substitute: free-form overlays.
 - [x] Write `tests/test_parts.py`. Done when: `python3 -m pytest tests/test_parts.py -q` passes and fails when an id prefix is dropped.
-- [ ] Commit: `parts: the shared parts library`
+- [x] Commit: `parts: the shared parts library`
 
 **Test checkpoint:** `python3 -m pytest tests/test_parts.py -q` exits 0.
+
+> **Verified:** 2026-12-13 | §4 | d9cd0863edae7ced906f620db709b4375353fcf7
+> **Review:** `docs/reviews/d02-t01-s4.json`
 
 ## 5. Icon definitions, three modes and fingerprints
 
@@ -522,6 +526,27 @@ The engine sections §17 and §2 marked the Commit item during implementation. A
 
 > **Verified:** 2026-12-13 | §18 | 47d3a47b0ecc2b7861f3ea3c86b38b1288ef32be
 > **Review:** `docs/reviews/d02-t01-s18.json`
+
+## 19. Parts repair evidence at review
+
+> **Spawned-by:** D02 T01 §4 (completion review)
+
+The §4 reconciliation verified each repair but reported three missing implementation notes. The notes cite the repair SHA and were in the workspace only when the reviewer read that SHA. One handoff problem affects the bin comparison, small glyph comparison and checkpoint record.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Check the shipped §4 findings against the repair and its parent. Done when: all three implementation lines in the committed report resolve to the repair and its relevant changes.
+2. Document how to publish reviewable evidence. Done when: a writer can distinguish the repair SHA cited by the notes from the tip containing those notes.
+
+- [ ] Verify the three `- Implemented:` lines in `docs/reviews/02-engine/D02-T01-s4.md` at the §4 stamp and record the result here. Done when: the bin roles and pixels, small glyph views and checkpoint evidence are each traced to the cited commit without editing the shipped report.
+- [ ] Record the reconciliation handoff in `docs/todo-workflow.md`. Done when: the repair is committed first, the findings citing it are committed next, gates are rerun on that tip and the same pushed tip goes to reconciliation. Cheaper substitute: relying on the reviewer to see uncommitted notes.
+- [ ] Commit: `docs: keep parts repair evidence visible at review`
+
+**Test checkpoint:** `python3 -m pytest tests/test_parts.py -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0 and Git read-back at the §4 stamp shows all three implementation lines absent at the repair SHA.
 
 ## Verification
 
