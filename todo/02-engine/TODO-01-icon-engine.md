@@ -338,6 +338,10 @@ The icons that share shapes become definitions, so This PC and Network share one
 > **Review:** `docs/reviews/d02-t01-s8.json`
 
 ## 9. New part scaffold
+> **Started:** 2026-12-13T21:27:00Z
+
+**Corrected 2026-12-13:** Use a Brand Git checkout at the engine root with a real pack manifest. Refuse a consumer working directory even when executing an engine archived with that manifest. Extend the explicit trusted library through a registry in parts, never by running all Python files found on disk. Keep a scaffold reusable after its draft row is retired. Use the §7 in-memory draft check for the new part including rendered visibility. Keep the template self-contained so registered edits use the §5 per-part fingerprint. Bound glyph width to at least 12 and stroke to at least 1.6 units. Use a top-to-bottom gradient and prefixed IDs. Insert the named part and UTC date in the existing four-column draft table with optional --needed-by, null if absent. Refuse invalid names, duplicates, links, malformed tables and unsafe writes. Preserve unrelated files and edits across failure and retry. Test the real command in a throwaway Brand checkout, subsequent composition, build, selective regeneration for two dependants and an unrelated family, and refusals from a consumer and immutable archive. Refresh the engine fingerprints without changing existing artwork.
+
 
 `icon_engine.py part new <name>` scaffolds a draft part here, so a new object (a printer, a camera) becomes a reusable part instead of a one-off drawing (OS TODO-01 §9 "No part fits").
 
