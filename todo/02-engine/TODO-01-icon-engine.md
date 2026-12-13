@@ -42,7 +42,7 @@ depends_on: ["contract-and-pack"]
 | 7 | §7 | Per-icon validation | §5 | [x] |
 | 8 | §8 | Local draft command | §7 | [x] |
 | 9 | §9 | New part scaffold | §4, §7 | [x] |
-| 10 | §10 | Mechanical score | §7 | [ ] |
+| 10 | §10 | Mechanical score | §7 | [x] |
 | 11 | §11 | Review sheet | §1 | [ ] |
 | 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [ ] |
 | 13 | §13 | Promotion and the drafts table | §12 | [ ] |
@@ -395,9 +395,12 @@ The icons that share shapes become definitions, so This PC and Network share one
 - [x] When a drawing fails source checks, save the defect, mark its blocked measurements `not measured` with a reason and null value, and retain unaffected measurements. Test a bad 16 px paint and an independent fractional grid error.
 - [x] Bind evidence to the subject, status membership, all peer natives, generation inputs, pin and palette. Recheck before publication. Test changed inputs, converter timeout and failed replacement separately. Diagnose operational errors, preserve the old score and prove a successful retry.
 - [x] Prove exact per-size and per-theme source selection with distinct paints and stale exports.
-- [ ] Commit: `engine: the mechanical score`
+- [x] Commit: `engine: the mechanical score`
 
 **Test checkpoint:** `python3 -m pytest tests/test_score.py::test_off_palette -q` proves `python3 tools/icon_engine.py score sample` exits 1 naming `palette`, and `python3 -m pytest tests/test_score.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §10 | 57b91aa989e9280780efb81d95b629e04e1ff441
+> **Review:** `docs/reviews/d02-t01-s10.json`
 
 ## 11. Review sheet
 
