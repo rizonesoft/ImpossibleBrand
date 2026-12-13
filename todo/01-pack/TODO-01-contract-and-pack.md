@@ -280,13 +280,15 @@ The first real pull of the OS contract, once Impossible OS publishes `docs/desig
 3. Read the result back. Done when: `tools/contract.py show` prints the commit and the names.
 
 - [x] Support the published schema in `tools/contract.py` and exercise it in `tests/test_contract.py`. Done when: the real nested profile, token values, icon providers and cursor files and shapes validate, unsupported versions and malformed data fail without replacing the previous pin, and existing unversioned tests pass. Cheaper substitute: accepting any object with a schema number.
-- [x] Run `python3 tools/contract.py pull $(git -C <os> rev-parse origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
+- [x] Run `python3 tools/contract.py pull $(git -C <os> rev-parse refs/remotes/origin/main)` with the OS from `tools/os_probe.py locate`. Done when: `contract/source.json` names a commit on the OS `origin/main`. Cheaper substitute: a hand-written contract.
 - [x] Commit `contract/os.json` and `contract/source.json`. Done when: `git show HEAD:contract/source.json` names the OS commit. Cheaper substitute: leaving the pull uncommitted.
 - [ ] Commit: `contract: first pull of the OS contract`
 
 **Corrected after plan review:** Capture OS refs/remotes/origin/main once before the pull (67eaf06b1b26b04e6faf1709c635d92136beafea, equal to the advertised main). Check that exact SHA in both the committed receipt and show output, and compare the committed OS blob byte for byte. Require all 86 icon provider pairs including both settings records and all 11 cursor files. Test removal of just one provider, a fresh-process load and unchanged repeat pull with previous recorded. CLI refusal fixtures cover missing limits, unordered or excessive sizes and dangling cursor shapes, each naming its field and preserving the previous pair.
 
-**Test checkpoint:** `python3 -m pytest tests/test_contract.py -q` passes. Compare the pinned blob, SHA-256 and the complete first-pull name lists with the selected OS revision. `python3 tools/contract.py show` exits 0 and prints the pulled OS commit, and `git -C <os> merge-base --is-ancestor <that commit> origin/main` exits 0.
+**Schema 1 consumers:** §6 and D05 T01 use `cursors.files` for installed names. Several shapes can point to one file. The 11 OS files are a subset of the 59 Brand cursors. Glyph records omit `used_for` and colour records outside the spec may carry null. Tokens share a theme set that includes the fallback.
+
+**Test checkpoint:** `python3 -m pytest tests/test_contract.py -q` passes. Compare the pinned blob, SHA-256 and the complete first-pull name lists with the selected OS revision. `python3 tools/contract.py show` exits 0 and prints the pulled OS commit, and `git -C <os> merge-base --is-ancestor <that commit> refs/remotes/origin/main` exits 0.
 
 ## 9. Replacement-ref regression independent of the caller
 
