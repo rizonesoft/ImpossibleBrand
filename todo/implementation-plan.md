@@ -40,7 +40,7 @@ Sections: 25 | Checklist items: 136
 
 ### Phase 3: Engine
 
-Sections: 19 | Checklist items: 133
+Sections: 19 | Checklist items: 137
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
@@ -52,7 +52,7 @@ Sections: 19 | Checklist items: 133
 | [x]    | D02 T01 §6  | Seeded icons rebuilt from shared parts         | none  | 9     |
 | [x]    | D02 T01 §7  | Per-icon validation                            | none  | 11    |
 | [x]    | D02 T01 §8  | Local draft command                            | none  | 11    |
-| [ ]    | D02 T01 §9  | New part scaffold                              | none  | 6     |
+| [ ]    | D02 T01 §9  | New part scaffold                              | none  | 10    |
 | [ ]    | D02 T01 §10 | Mechanical score                               | none  | 6     |
 | [ ]    | D02 T01 §11 | Review sheet                                   | none  | 5     |
 | [ ]    | D02 T01 §12 | Polish loop with a 5-round cap                 | none  | 6     |
@@ -123,4 +123,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 41/73 verified sections, 4 ready to run now.
 
-Checklist: 251/453 items completed (includes Commit items).
+Checklist: 251/457 items completed (includes Commit items).
