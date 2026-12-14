@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_pdf",
+    "light": "file_pdf"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The shaded case, cool handle and simple light mark follow the finish of the blue and grey tools.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded handle follows the main case corners while the native versions use tidy square turns.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The prompt stays visible below the lid seam across both grounds from 16 to 48 px, including at the page edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The lid is lighter than the lower compartment and the main handle fades to dark at its feet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The centred raised handle balances the broad red case and puts its top near the height of neighbouring app icons.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At both native sizes a handle and white prompt identify the red toolbox beside the red band on the PDF page.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The white angle and short cursor have distinct endpoints and the seam is continuous across the lid.",
+      "status": "pass"
+    }
+  },
+  "name": "app_command",
+  "sheet_pixels": "77decd593d5311d33ce994328ddc1386474691ddba42e1e0613d554e1e01e647",
+  "sources": {
+    "icons/apps/command.16.svg": "2f4632ce59445f92b8340f225bf4d3d4dc23f9b8082061de1b6657563cd14058",
+    "icons/apps/command.24.svg": "651104639aec7b753d871a105b62a5a4689978a458de9cba01c922ae993c5255",
+    "icons/apps/command.svg": "cb4571a70e3dbc173701bdc2155d4793146f7fe16a4c340fc4bb47eb609e1038"
+  }
+}

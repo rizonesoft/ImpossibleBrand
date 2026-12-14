@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_notepad",
+    "light": "app_notepad"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue header and white paper sit naturally beside the other document icons, with one blue day as the focus.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The upper band follows the page corners. The posts have rounded ends in the main view and clean steps at 16 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The last column loses its gap to the grey rim on both grounds at 16 px. White space separates it at 24 px.",
+      "status": "fail"
+    },
+    "light": {
+      "reason": "Light falls across the blue header and the page darkens slightly towards the lower lip.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The month page and two binding posts have the same visual height as the nearby bound pad and sit centrally.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The two posts over a month grid distinguish Calendar from the spiral and writing lines of Notepad at both native sizes.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "At 16 px the rightmost grey day marks touch the page rim, making a heavier edge than the spaced marks at left.",
+      "status": "fail"
+    }
+  },
+  "name": "app_calendar",
+  "sheet_pixels": "a0f9aa11fbe384849541c93587e0310e257843b2b8f0e36600a72b85848a8a92",
+  "sources": {
+    "icons/apps/calendar.16.svg": "62635b281876a3965b089bd5c93b883039aa5c7d21fd5087b6bb7062ba58947f",
+    "icons/apps/calendar.24.svg": "ed06203c53658b392bda09126db1d7b6e4db87080c666b5e6ba4d1c4536193df",
+    "icons/apps/calendar.svg": "021b758aa921c1b28c2eeead0c82e93503dc7ef5a3eb6e4b55f17e77bb0cda56"
+  }
+}

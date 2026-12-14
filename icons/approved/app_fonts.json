@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The hand-drawn blue specimen and pale page share the treatment of Character Map.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded ends of the main specimen suit the soft page corners and the native apex stays clean.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The blue A and a separate sample rule remain clear beside the white edge on both grounds from 16 through 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The white sheet shades towards the foot with a short lower shadow in the main view.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "A tall centred specimen page balances a large blue letter with the narrow sample area underneath.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the large letter and rule identify a type specimen beside the blank folded page of the default file.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The two legs have equal weight and the crossbar leaves an open triangular counter at both native sizes.",
+      "status": "pass"
+    }
+  },
+  "name": "app_fonts",
+  "sheet_pixels": "a64d933c97395d84004beda81b6407d0d877fa54115c7243b45dddd59b284952",
+  "sources": {
+    "icons/apps/fonts.16.svg": "65be1f1c69e0108ba4b84bd6451b2cb12e8592ee9b65f4402f2cb8de7c97c26b",
+    "icons/apps/fonts.24.svg": "e41eb37139fe7d697795814f371a3d0620dd70ff8681a4f60fb8299ef5bec818",
+    "icons/apps/fonts.svg": "88ea050a8f41e099c32d606cc5bf3bc3b044766aa3cc9c844461563a6559347b"
+  }
+}

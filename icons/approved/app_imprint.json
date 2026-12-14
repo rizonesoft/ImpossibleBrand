@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_generic",
+    "light": "settings_accounts"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue casing and a silver connector match the device set, with green reserved for the write direction.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The casing corners turn smoothly while the arrow tip and shoulders stay angular.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The green arrow, pale connector and blue body stay distinct against both grounds and the white edge at 16 through 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The main casing and connector catch light at their upper edges and deepen below.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The slim vertical stick is centred. The flared arrowhead broadens the top to balance the solid blue body.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The downward arrow above a USB stick separates Image Writer from Accounts on light and the plain generic device on dark at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The arrow shaft stays centred over the plug and the two dark contacts remain separate in both small drawings.",
+      "status": "pass"
+    }
+  },
+  "name": "app_imprint",
+  "sheet_pixels": "10c518e84cbc8236a7ab39159a1377a471a311c8f3eddc303306d260126bb4e6",
+  "sources": {
+    "icons/apps/imprint.16.svg": "4604c6b382245571a8c5df8e5ad0d13179d6a75049f3c07df896b96c104cb1ec",
+    "icons/apps/imprint.24.svg": "7e1342f15bc64f6c035672aa2b19b4ea07a5a061dbd4d36c02f6fcf6e2990c47",
+    "icons/apps/imprint.svg": "c4a553b26ac63db5dee54210f0958cd14ab33de91b855db22ffa62cee678b4eb"
+  }
+}

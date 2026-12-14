@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_speakers",
+    "light": "device_speakers"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The dark case and cool upper glow match the equipment icons. The single orange key keeps the accent local.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The large case and keys have consistent soft corners, with intentional square steps in the compact keypad.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The orange key and cyan display remain legible but the outer grey keys merge with the rim on both grounds at 16 and 24 px.",
+      "status": "fail"
+    },
+    "light": {
+      "reason": "The blue display brightens above the keys and the lower edge of the main case carries a short shadow.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The narrow case sits upright and centred. The dark keypad and cyan panel give it comparable weight to the adjacent globe.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The display above a keypad identifies a calculator beside the twin cones of Speakers at both native sizes on light and dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "At 16 and 24 px the grey outer keys touch the side rails while the middle key has dark gutters on both sides.",
+      "status": "fail"
+    }
+  },
+  "name": "app_calculator",
+  "sheet_pixels": "e6132fc5dae3ca5231b9e64b7c991c74ef13b520dbc1557b1f46e7aa3f4a9966",
+  "sources": {
+    "icons/apps/calculator.16.svg": "92560d3ec6931c1b60b5a00a9fe1f0a3770403641d9aabe28a7e302c9b8299f4",
+    "icons/apps/calculator.24.svg": "614be40d183071f7fd221e0bc562acfc4ee6cf523602fbd5b6b5abd5f6990b84",
+    "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de"
+  }
+}

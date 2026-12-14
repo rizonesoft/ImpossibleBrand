@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_closed",
+    "light": "folder_closed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The familiar folder colour, tab and rim hold the added metal detail within the same family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The folder shoulders are softly rounded at 48 px. The tab retains a deliberate diagonal in the two native sizes.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The dark central fastener remains visible over gold across the white edge and both grounds from 16 through 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The main folder catches a narrow highlight above its front panel and darkens to gold at the bottom.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The folder has a similar footprint to its closed neighbour. The vertical fastener sits at the centre.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the zipper distinguishes the archive from the plain closed folder on light and dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The small alternating teeth form a narrow zigzag below a wider slider and keep a regular rhythm.",
+      "status": "pass"
+    }
+  },
+  "name": "app_zip",
+  "sheet_pixels": "fe40c9609450297a06ebde82ca1784afe57bf174e6d620cb57e13116d6f4e390",
+  "sources": {
+    "icons/apps/zip.16.svg": "a700a9d9dcd3eba5f2fae006dd78db5d162f94fe5a80511d35e24c10c7f8b916",
+    "icons/apps/zip.24.svg": "36a855321cffb3ddd229a1948d5776312a90f78f9febfdc7dbf08a35df4c9a56",
+    "icons/apps/zip.svg": "dae89e818358a66a9034935de28dbaed56e28387a825017e48366c76faafd770"
+  }
+}

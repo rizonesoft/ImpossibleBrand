@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_solitaire",
+    "light": "app_calendar"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The silver drive and green indicator follow the equipment palette while the grouped blocks carry the extra colour.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The main blocks have gently rounded ends and the compact treemap uses clean adjoining rectangles.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The coloured regions remain distinct from the grey drive across the page edge and both grounds at 16 through 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The drive has a bright top lip and a shaded bottom. Each colour block is brightest above.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The wide drive anchors a narrower centred map with a combined height comparable to Calendar.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the multicolour treemap over a drive differs from Calendar on light and Solitaire on dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The native blocks meet at sharp colour boundaries and the drive rim stays thin and even beneath them.",
+      "status": "pass"
+    }
+  },
+  "name": "app_diskmap",
+  "sheet_pixels": "ecbadb0cb6ffebe83efa70aef30fc58c1bef6bd1945c3606e11d244694d24f99",
+  "sources": {
+    "icons/apps/diskmap.16.svg": "e67a993342541b0b49ced5e60bfea36fab79db2f1a0268a78ca5fcbcb19541a8",
+    "icons/apps/diskmap.24.svg": "b1dd722725ca4d54593729e3ee60ec7da46201bd17de8323799f0c9a4b27d311",
+    "icons/apps/diskmap.svg": "34ffa78e31f3d4e47f57c8380bacfc88b878b5bf28c2e78ce8a4f1b3d707eb05"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_removable",
+    "light": "drive_removable"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue enamel and simple white marks follow the finish of the neighbouring app icons.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The main tag rounds the left shoulders while the point and the circular eye remain crisp in the small drawings.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The white caret stays separate from the eye and short line on both grounds, including the white edge at 16 through 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The main tag catches light along the top and deepens to blue along the lower edge.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The broad tag balances its pointed right end with a white rule on the left and sits across the centre.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At both native sizes the tag point and editing caret distinguish Rename from the rectangular Removable Drive on either ground.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The caret has even caps and a narrow stem. The short rule stops before the stem at both native sizes.",
+      "status": "pass"
+    }
+  },
+  "name": "app_rename",
+  "sheet_pixels": "1823674bc6c99cd87602f409f41b07161b14e4d81ad367c6cdb48a8a6397eb5c",
+  "sources": {
+    "icons/apps/rename.16.svg": "75766e2d97999a0415fba8d62591d6e697fa3bf8a986a8437658ce93bda4cd3f",
+    "icons/apps/rename.24.svg": "40a9cb56364c32d218cc11cb7de2011790fa97764c17435f3a7ca3637d57ad99",
+    "icons/apps/rename.svg": "2800f812dd54cf3b0c1373cea99dd39c3154c42a6f58fedf16a1b2be1c9d141e"
+  }
+}

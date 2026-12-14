@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_zip",
+    "light": "app_zip"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Warm paper uses the same restrained gradient and thin cool outline as the nearby white pages.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "A crisp diagonal cuts the lower right corner while the main sheet rounds its other corners.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The darker fold and horizontal writing remain visible on both backgrounds and across white from 16 to 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper edge catches a pale highlight while the folded tip and lower edge shade to deeper gold.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The compact square has similar visual weight to Calendar and the small folded corner leaves the centre stable.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The yellow note has horizontal lines and a curled tip where Zip has a vertical fastener and folder tab at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The two native rules are separate at 16 px and the main view retains clear space between its three lines.",
+      "status": "pass"
+    }
+  },
+  "name": "app_stickynotes",
+  "sheet_pixels": "749fcace101b6d1f6a61281f41502b5cbb086285d6031b476ac3cb3a9abef82b",
+  "sources": {
+    "icons/apps/stickynotes.16.svg": "ef25bd9225ff580c6f6d8ad065b9085f58bc6a828ac7bcd250346f48b92a685d",
+    "icons/apps/stickynotes.24.svg": "e167503a2ee5ec8c1f16f49a0db9ca37b7c6abeb0a7c2971bf8a2a405170c1f3",
+    "icons/apps/stickynotes.svg": "fa0cdaef74ac365cebd8f84653adf46461d27365b52a4dbce0345e816b49fcb5"
+  }
+}

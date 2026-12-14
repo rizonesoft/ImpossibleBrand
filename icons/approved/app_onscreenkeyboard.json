@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_remotedesktop",
+    "light": "app_remotedesktop"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue display, silver foot and dark bezel match the rest of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The small view squares off the bezel cleanly while the main screen and keyboard corners share a smooth radius.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Dark keys on a light panel remain distinct at 16 and 24 px. The larger white keys stay grouped in rows against both grounds.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "Light picks out the upper bezel and the main keyboard has a lower shadow against the screen.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The display is centred over its foot with a similar width to Remote Desktop and a balanced blue field above the keys.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the keyboard and space bar replace the nested display of Remote Desktop and distinguish the two on both grounds.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The compact row of dark keys leaves small gaps above the longer space bar. The stand stays connected.",
+      "status": "pass"
+    }
+  },
+  "name": "app_onscreenkeyboard",
+  "sheet_pixels": "e98fd8244a9003c0904416e1ba627c1ef034a7092de49be7c1412c3047666487",
+  "sources": {
+    "icons/apps/onscreenkeyboard.16.svg": "72b09c9c8a54aee69064a48840b17e91493992c10029275a751a97afcc6fab0e",
+    "icons/apps/onscreenkeyboard.24.svg": "e249828866b32e9439c9cdb018e43c6f7687a9994b6f1005e10ae751c2108b35",
+    "icons/apps/onscreenkeyboard.svg": "b4c4667d0767d8225581c72aa7d40766a87a6ad0752012ba0f246b1b6a0ca874"
+  }
+}
