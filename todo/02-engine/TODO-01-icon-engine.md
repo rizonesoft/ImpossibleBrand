@@ -501,6 +501,9 @@ An icon that passes every rubric point becomes `generated` (or stays `hand-autho
 > **Review:** `docs/reviews/d02-t01-s13.json`
 
 ## 14. Rejection
+> **Started:** 2026-12-14T00:00:56Z
+
+**Corrected 2026-12-14:** Reject only a finished native family in a Brand checkout. Retain the selected artwork, definition, generator ledger, category, requesters, prior accepted rounds and unrelated records. Append the exact printable nonblank reason in order under the public key, including repeated wording in later cycles. Return status and manifest to draft and insert a unique correctly named, dated row with the latest reason in the guide. Keep wide or Markdown-sensitive reasons intact in the ledger and identify them on the bounded row by ordinal and a safe excerpt or link. Reuse promotion's locked pack derivation, checked writes and interruption recovery. On the next score emit a pending rejection_N for every reason in addition to the seven ordinary judgements. Require reason text and a fresh explicit verdict for each. Preserve the five-round limit, including long failure lists. Retain pre-feature histories without treating an old pass as approval of new points. Name pending reasons in promotion and count them in the final score. Exercise two full rejection cycles, pending, missing, failing and stale submissions, rollback, generated and application ownership and post-rejection pack checks. Remove one reason in an isolated mutation to prove the regression. Document the operator workflow. No real rejection or approved art edit.
 
 `icon_engine.py reject <name> "<reason>"` returns a promoted icon to `draft` with the reason as an extra rubric point the next polish must satisfy (OS TODO-01 §10 "Rejection without editing").
 
