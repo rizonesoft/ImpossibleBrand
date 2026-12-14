@@ -97,11 +97,11 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 1. Teach `tools/render.py` the cursor kind, sizes and theme folders. Done when: a fixture cursor renders at 24 to 96.
 2. Support hotspots and animation frames. Done when: a two-frame fixture renders both frames with scaled hotspots.
 
-- [ ] Render cursors at 24, 32, 48, 64 and 96 into `build/cursors/<theme>/<size>/` with `python3 tools/render.py --kind cursor --theme <theme>`. Done when: a fixture renders at all five. Cheaper substitute: one size scaled by the system.
-- [ ] Read each drawing's hotspot in 32-grid units from `hotspots.json` and scale it per size. Done when: every size's hotspot is a whole pixel inside the image. Cheaper substitute: the top-left corner for all.
-- [ ] Support animation frames as `<drawing>/<frame>.svg` with `frames.json` (delay per frame). Done when: a two-frame fixture renders both. Cheaper substitute: a static busy cursor.
-- [ ] Validate cursor sources with the `cursor` category: profile, palette names, hotspot present. Done when: a fixture without a hotspot fails naming it. Cheaper substitute: validating only icons.
-- [ ] Write `tests/test_cursor_render.py`. Done when: `python3 -m pytest tests/test_cursor_render.py -q` passes and fails when hotspot scaling is removed.
+- [x] Render cursors at 24, 32, 48, 64 and 96 into `build/cursors/<theme>/<size>/` with `python3 tools/render.py --kind cursor --theme <theme>`. Done when: a fixture renders at all five. Cheaper substitute: one size scaled by the system.
+- [x] Read each drawing's hotspot in 32-grid units from `hotspots.json` and scale it per size. Done when: every size's hotspot is a whole pixel inside the image. Cheaper substitute: the top-left corner for all.
+- [x] Support animation frames as `<drawing>/<frame>.svg` with `frames.json` (delay per frame). Done when: a two-frame fixture renders both. Cheaper substitute: a static busy cursor.
+- [x] Validate cursor sources with the `cursor` category: profile, palette names, hotspot present. Done when: a fixture without a hotspot fails naming it. Cheaper substitute: validating only icons.
+- [x] Write `tests/test_cursor_render.py`. Done when: `python3 -m pytest tests/test_cursor_render.py -q` passes and fails when hotspot scaling is removed.
 - [ ] Commit: `cursors: sources and rendering per theme`
 
 **Test checkpoint:** `python3 -m pytest tests/test_cursor_render.py -q` exits 0.
