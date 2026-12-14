@@ -80,7 +80,7 @@ Sections: 5 | Checklist items: 31
 
 ### Phase 5: Programs and SDK
 
-Sections: 14 | Checklist items: 112
+Sections: 15 | Checklist items: 115
 
 | Status | Reference   | Deliverable                                              | Needs           | Items |
 | ------ | ----------- | -------------------------------------------------------- | --------------- | ----- |
@@ -97,7 +97,8 @@ Sections: 14 | Checklist items: 112
 | [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand | 6     |
 | [ ]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand | 5     |
 | [ ]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none            | 4     |
-| [ ]    | D04 T01 §14 | Pending collection transport diagnostics                 | none            | 6     |
+| [x]    | D04 T01 §14 | Pending collection transport diagnostics                 | none            | 6     |
+| [ ]    | D04 T01 §15 | Pages deployment retry regression                        | none            | 3     |
 
 ### Phase 6: Cursors
 
@@ -124,6 +125,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 53/76 verified sections, 7 ready to run now.
+Progress: 54/77 verified sections, 7 ready to run now.
 
-Checklist: 368/508 items completed (includes Commit items).
+Checklist: 369/511 items completed (includes Commit items).

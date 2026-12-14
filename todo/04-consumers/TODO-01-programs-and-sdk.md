@@ -49,7 +49,8 @@ depends_on: ["icon-engine"]
 | 11 | §11 | Impossible SDK identity moved here | §1 | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §10, §11 | [ ] |
 | 13 | §13 | App icon check: referenced parts and the measure command | §4 | [ ] |
-| 14 | §14 | Pending collection transport diagnostics | §2 | [ ] |
+| 14 | §14 | Pending collection transport diagnostics | §2 | [x] |
+| 15 | §15 | Pages deployment retry regression | §14 | [ ] |
 
 ## 1. Consumer list
 
@@ -401,9 +402,33 @@ When a pending collection cannot look up main, report the same safe transport fa
 - [x] Fail the pending lookup specifically and compare with ordinary fetch. Done when: both CLIs identify the consumer and the same safe authentication, network or numeric exit reason, without echoing raw output.
 - [x] Test a reachable remote without main and a stalled transport in both modes. Done when: the operator sees remote ref unavailable or a timeout respectively, selection fails and pending collection preserves the checkout.
 - [x] Exercise the unchanged, changed and interrupted pending queues. Done when: unchanged reports success, changed defers until persisted and an interrupted write defers until recovery.
-- [ ] Commit: `requests: retain safe pending transport diagnostics`
+- [x] Commit: `requests: retain safe pending transport diagnostics`
 
 **Test checkpoint:** `python3 -m pytest tests/test_requests.py tests/test_os_probe.py -q` passes and `python3 tools/requests.py collect --pending` leaves the queue unchanged. Expect exit 0 with unchanged inputs. Expect exit 1 and a defer claim message for changes or pending recovery.
+
+> **Verified:** 2026-12-14 | §14 | d5da781369b317af7be32a8e80c848559c155432
+> **Review:** `docs/reviews/d04-t01-s14.json`
+
+## 15. Pages deployment retry regression
+
+> **Spawned-by:** D04 T01 §14 (completion review)
+
+Keep the gallery deployment replay available to anyone reviewing the Pages gate repair in d5da781.
+
+**Phase:** 5
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Exercise the old and current workflows locally. Done when: the historical failure and the repaired outcome are reproducible offline.
+2. Document the command. Done when: the reviewer can rerun it without publishing a site.
+
+- [ ] Retain the replay in `tests/test_pages.py` with an isolated fake GitHub CLI. Done when: upload and deploy agree on distinct names across two attempts and a delayed artifact listing retries before deployment. Cheaper substitute: checking just the workflow text.
+- [ ] Show the old workflow at 55406e9 fails the same replay and record the invocation and dependencies in `README.md`. Done when: a reviewer can reproduce both outcomes without a network connection. Cheaper substitute: recording only a green CI link.
+- [ ] Commit: `ci: retain the gallery deployment retry replay`
+
+**Test checkpoint:** `python3 -m pytest tests/test_pages.py -q` passes against the fixed workflow and demonstrates the old failure.
 
 ## Verification
 
