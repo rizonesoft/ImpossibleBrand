@@ -41,7 +41,7 @@ depends_on: ["icon-engine"]
 | 3 | §3 | Programs offered this repository's pull requests | §1 | [x] |
 | 4 | §4 | App icon rules | -- | [x] |
 | 5 | §5 | App icons: text and documents | §4 | [x] |
-| 6 | §6 | App icons: pictures, sound and video | §4 | [ ] |
+| 6 | §6 | App icons: pictures, sound and video | §4 | [x] |
 | 7 | §7 | App icons: games | §4 | [ ] |
 | 8 | §8 | App icons: internet and messages | §4 | [ ] |
 | 9 | §9 | App icons: desktop utilities and system tools | §4 | [ ] |
@@ -249,9 +249,12 @@ Photos, Paint, IconEditor, ColorPicker, Stillframe (Screenshot), Magnifier, Medi
 - [x] Wire `app_music` (approved subject, Record with a blue and violet label): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and seven-decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_soundrecorder` (approved subject, Microphone with red light): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and seven-decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_screensavers` (approved subject, Monitor with a crescent moon): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and seven-decision read-back checks. Cheaper substitute: redrawing it here.
-- [ ] Commit: `icons: wire picture, sound and video app icons`
+- [x] Commit: `icons: wire picture, sound and video app icons`
 
 **Test checkpoint:** Run `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 5810f6c712d2f0b4f7a90dec4cf015b2dd6c40d9 photos paint iconeditor colorpicker stillframe magnifier mediaplayer music soundrecorder screensavers` and `python3 tools/check.py`. Require all 90 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports.
+
+> **Verified:** 2026-12-14 | §6 | adc4ee914c90a9fe78da2bf34b24ecc2736f48fe
+> **Review:** `docs/reviews/d04-t01-s6.json`
 
 ## 7. App icons: games
 
