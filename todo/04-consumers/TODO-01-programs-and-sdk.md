@@ -82,6 +82,8 @@ depends_on: ["icon-engine"]
 
 ## 2. Request collection
 
+> **Started:** 2026-12-14T06:56:33Z
+
 `tools/requests.py collect` reads the committed requests of every consumer at its `origin/main`, keyed by asset name and state, and keeps one section per asset in `todo/06-requests/`, adding requesters and reopening an asset that went back to `draft` (design step 4).
 
 **Phase:** 5
