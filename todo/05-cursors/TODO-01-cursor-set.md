@@ -65,12 +65,12 @@ depends_on: ["icon-engine"]
 1. Write `docs/cursors.md` and `cursors/themes.json`. Done when: each theme's rules have a pass test and the default is named.
 2. Write `cursors/names.json`. Done when: every contract cursor name maps to one drawing.
 
-- [ ] Write the shared rules in `docs/cursors.md`: sizes 24, 32, 48, 64 and 96; readable on white and black; hotspot on a whole pixel at every size; named palette roles for new paints with approved literal exceptions; original drawn themes, never traced from Microsoft or Apple files. Done when: each rule names its check. Cheaper substitute: "like Windows 11".
-- [ ] Add each theme's conventions to `docs/cursors.md`: Windows 11 style (white pointer, dark edge, shadow only where approved), Mac style (black pointer, white edge, rounded white hand and coloured busy disc) and Linux style (Adwaita as shipped). Done when: each convention names its check. Cheaper substitute: one rule set for all three.
-- [ ] Write `cursors/themes.json`: `windows-11` (hand-authored), `mac` (hand-authored) and `linux` (Adwaita, its licence file named), using each shipped folder and licence. Done when: `tools/check.py` refuses a theme without a folder. Cheaper substitute: theme names hardcoded in the build.
-- [ ] Map the 59 names to the 25 approved drawings in `cursors/names.json` (for example `default`, `left_ptr`, `arrow` and `top_left_arrow` to `arrow`; `pointer`, `hand1` and `hand2` to `hand`). Done when: every name maps and every drawing is used. Cheaper substitute: one drawing per name.
-- [ ] Refuse in `tools/check.py` a contract cursor name missing from `cursors/names.json`. Done when: a fixture contract with a new name fails naming it. Cheaper substitute: none.
-- [ ] Write `tests/test_cursor_names.py`. Done when: `python3 -m pytest tests/test_cursor_names.py -q` passes and fails when one name is removed.
+- [x] Write the shared rules in `docs/cursors.md`: sizes 24, 32, 48, 64 and 96; readable on white and black; hotspot on a whole pixel at every size; named palette roles for new paints with approved literal exceptions; original drawn themes, never traced from Microsoft or Apple files. Done when: each rule names its check. Cheaper substitute: "like Windows 11".
+- [x] Add each theme's conventions to `docs/cursors.md`: Windows 11 style (white pointer, dark edge, shadow only where approved), Mac style (black pointer, white edge, rounded white hand and coloured busy disc) and Linux style (Adwaita as shipped). Done when: each convention names its check. Cheaper substitute: one rule set for all three.
+- [x] Write `cursors/themes.json`: `windows-11` (hand-authored), `mac` (hand-authored) and `linux` (Adwaita, its licence file named), using each shipped folder and licence. Done when: `tools/check.py` refuses a theme without a folder. Cheaper substitute: theme names hardcoded in the build.
+- [x] Map the 59 names to the 25 approved drawings in `cursors/names.json` (for example `default`, `left_ptr`, `arrow` and `top_left_arrow` to `arrow`; `pointer`, `hand1` and `hand2` to `hand`). Done when: every name maps and every drawing is used. Cheaper substitute: one drawing per name.
+- [x] Refuse in `tools/check.py` a contract cursor name missing from `cursors/names.json`. Done when: a fixture contract with a new name fails naming it. Cheaper substitute: none.
+- [x] Write `tests/test_cursor_names.py`. Done when: `python3 -m pytest tests/test_cursor_names.py -q` passes and fails when one name is removed.
 - [ ] Commit: `cursors: rules, themes and name map`
 
 **Test checkpoint:** `python3 -m pytest tests/test_cursor_names.py -q` exits 0.

@@ -117,7 +117,7 @@ The operator's decisions of 2026-11-25, which change who draws what and how much
 | `cursors-windows-11`, `cursors-mac` | `cursors/<theme>/src/<drawing>.svg`, `hotspots.json`, animated drawings as `<drawing>/<frame>.svg` with `frames.json` |
 | `wallpapers` | `wallpapers/src/<name>-light.svg` and `-dark.svg` (or the generator that writes them), rendered to `wallpapers/<name>-light.jpg` and `-dark.jpg`, one name per pair |
 
-Cursor themes live in `cursors/<theme>/`: `windows-11` (Windows 11 style), `mac` (Mac style) and `linux` (Linux style, Adwaita, which moves from `cursors/` to `cursors/linux/`).
+Updated 2026-12-14. The shipped pack supersedes the proposed Linux move. Windows 11 and Mac sources live in `cursors/<theme>/src/` and their Xcursors in `cursors/<theme>/xcursor/`. Linux keeps the loose Adwaita files and COPYING directly in `cursors/`. The registry is `cursors/themes.json`. Consumers read the folder and licence for each theme from `pack/manifest.json`.
 
 **Cross-repository needs this creates in Impossible OS** (filed in the OS roadmap, never built here): a cursor theme setting that picks one of the three themes, and an import mapping that takes the default theme's cursors into `resources/cursors/` and the others beside it; the five wallpaper pairs in the OS wallpaper picker; and the names of the designed-ahead system icons wired into the shell as its surfaces arrive.
 
