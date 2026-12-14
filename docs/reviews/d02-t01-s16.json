@@ -1,0 +1,87 @@
+{
+  "ref": "D02 T01 \u00a716",
+  "title": "Icon gallery page",
+  "implementation_sha": "e0b97aafa51244da8745de5c0de68a7d54f5fe3c",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T01-s16.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/gallery.py && git diff --exit-code site -> 0, python3 -m pytest tests/test_gallery.py -q -> 8 passed, 24 score tests passed, pack verified 384 drawings, design lint clean, offline Chromium at 375/1280/1440 with no external requests or scaling. Pages {\"conclusion\":\"success\",\"headSha\":\"e0b97aafa51244da8745de5c0de68a7d54f5fe3c\",\"url\":\"https://github.com/rizonesoft/ImpossibleBrand/actions/runs/49228208437\"} root navigation, search, 2304 placements and both live blobs verified."
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T01-s16.md",
+    "verdict": "reconciled",
+    "candidate": "e0b97aafa51244da8745de5c0de68a7d54f5fe3c",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T01-s16.md",
+    "candidate": "0e94c4869ccf22f9373f484f9948fb0d99dfc0ef",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "0e94c4869ccf22f9373f484f9948fb0d99dfc0ef",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 5,
+  "pass_cap": 33
+}

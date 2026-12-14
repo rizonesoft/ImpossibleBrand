@@ -2,7 +2,7 @@
 schema_version: 1
 id: icon-engine
 domain: 02-engine
-status: active
+status: done
 title: "TODO-01 -- Icon Engine"
 depends_on: ["contract-and-pack"]
 ---
@@ -48,7 +48,7 @@ depends_on: ["contract-and-pack"]
 | 13 | §13 | Promotion and the drafts table | §12 | [x] |
 | 14 | §14 | Rejection | §13 | [x] |
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [x] |
-| 16 | §16 | Icon gallery page | §10, §13 | [ ] |
+| 16 | §16 | Icon gallery page | §10, §13 | [x] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
 | 19 | §19 | Parts repair evidence at review | §4 | [x] |
@@ -599,9 +599,12 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 - [x] Prove exact order, reasons, requesters and badges for mixed states including re-promotion. Exercise combined filters, keyboard reset from empty, narrow and wide layouts and zero external requests in a browser.
 - [x] Compare the full site inventory and bytes read-only from tracked inputs. Test missing output, stale staged site with correct working tree, and consumer sync independent of the website.
 - [x] Link the direct gallery URL, publish a root entry point and verify navigation, decoded assets and deployed bytes at the workflow commit.
-- [ ] Commit: `gallery: the icon gallery page`
+- [x] Commit: `gallery: the icon gallery page`
 
 **Test checkpoint:** `python3 tools/gallery.py && git diff --exit-code site` exits 0 and `python3 -m pytest tests/test_gallery.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §16 | e0b97aafa51244da8745de5c0de68a7d54f5fe3c
+> **Review:** `docs/reviews/d02-t01-s16.json`
 
 ## 17. Cold renderer read coverage
 
