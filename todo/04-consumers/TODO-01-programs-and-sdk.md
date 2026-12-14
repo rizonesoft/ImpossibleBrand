@@ -441,6 +441,8 @@ Keep the gallery deployment replay available to anyone reviewing the Pages gate 
 
 ## 16. Pages retry timing across split delays
 
+> **Started:** 2026-12-14T08:25:41Z
+
 > **Spawned-by:** D04 T01 §15 (completion review)
 
 Measure elapsed backoff between artifact listing calls in the offline Pages replay. One delay can consist of several sleep commands.
