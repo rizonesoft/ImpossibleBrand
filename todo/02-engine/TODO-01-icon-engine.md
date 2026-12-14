@@ -533,6 +533,11 @@ An icon that passes every rubric point becomes `generated` (or stays `hand-autho
 > **Review:** `docs/reviews/d02-t01-s14.json`
 
 ## 15. Pinned resolution and consumer sync
+> **Started:** 2026-12-14T00:49:10Z
+
+**Corrected 2026-12-14:** Implement the program and SDK brand.json workflow in disposable consumer repositories. OS sync belongs to the separately mapped importer. Its launcher can resolve the kind brand source for drafting. Keep the root launcher standalone. Resolve a full commit from sibling Brand or ImpossibleBrand Git history, otherwise shallow-fetch that exact commit from the public Brand remote. Use only committed code, no sibling Python imports. Expose the verified archive under build by commit as the installed pack. Compare every file before reuse, reject unsafe entries and altered caches and preserve conflicts. Test two revisions, a dirty sibling, no sibling via a local Git transport fixture, wrong pins, broken packs, unsafe paths and cache tampering. Run the pinned engine without writing into the archive.
+
+**Corrected 2026-12-14:** Validate the target pack from actual sources before changing consumer files. In one ordinary local Git commit with hooks, update only the pin, matching requests and tracked unmodified draft family files. Keep independent edits and unrelated work. Use the draft_path and SVG digest, retain and report edited SVGs and requests, remove only verified matching rendered companions, preserve altered PNGs and leave unresolved requests alone. Refuse dirty pin, staged conflicts and unsafe destinations. Recover or roll back interruptions without losing concurrent edits. A consumer check must reject exact stale duplicates and report independent drafts. Prove repeat sync is a no-op, exercise refused commits and a dropped digest comparison, document installation, commands and recovery. Use no actual consumer mutation or push.
 
 A consumer runs the engine and reads the pack at its pinned commit, never at whatever `../Brand` is on, and `icon_engine.py sync <commit>` moves the pin and retires the drafts the new pack replaces, in one consumer commit (design "Resolving a pin" and step 5).
 
