@@ -516,14 +516,14 @@ An icon that passes every rubric point becomes `generated` (or stays `hand-autho
 1. Implement `reject`. Done when: the icon is `draft`, its drafts row is back and the reason is a rubric point in its score file.
 2. Make polish honour it. Done when: a rejected icon cannot be promoted until the reason's point is judged passing.
 
-- [ ] Store rejection reasons in `icons/rejections.json` by icon. Done when: two rejections keep both reasons. Cheaper substitute: overwriting the last.
-- [ ] Return the icon to `draft` and restore its drafts row with the reason. Done when: `tools/check.py` passes after a rejection. Cheaper substitute: status only.
-- [ ] Add each reason as a judged point in the next score. Done when: `promote` refuses while it is pending. Cheaper substitute: a comment.
-- [ ] Write `tests/test_reject.py`. Done when: `python3 -m pytest tests/test_reject.py -q` passes and fails when reasons are dropped.
-- [ ] Publish ledger, status, guide, manifest and a freshly scored pending report in one recoverable operation. Interrupt the first write sequence, retry, and prove exactly one append even when there was no ledger. Verify later scoring reproduces the points.
-- [ ] Start from finished assets without recorded history or build evidence. Check public CLI refusals for a consumer, unknown, floor-only or already-draft key and invalid reasons without changing the targets.
-- [ ] Retire the displayed catalogue score until re-promotion and verify both locations, ordinal, UTC date, requesters and preserved accepted history. Recheck all reasons after two cycles.
-- [ ] Read dynamic points in the example and test submissions. Retain a seven-only refusal, rerun the polish and promotion suites and record a dropped-reason mutation.
+- [x] Store rejection reasons in `icons/rejections.json` by icon. Done when: two rejections keep both reasons. Cheaper substitute: overwriting the last.
+- [x] Return the icon to `draft` and restore its drafts row with the reason. Done when: `tools/check.py` passes after a rejection. Cheaper substitute: status only.
+- [x] Add each reason as a judged point in the next score. Done when: `promote` refuses while it is pending. Cheaper substitute: a comment.
+- [x] Write `tests/test_reject.py`. Done when: `python3 -m pytest tests/test_reject.py -q` passes and fails when reasons are dropped.
+- [x] Publish ledger, status, guide, manifest and a freshly scored pending report in one recoverable operation. Interrupt the first write sequence, retry, and prove exactly one append even when there was no ledger. Verify later scoring reproduces the points.
+- [x] Start from finished assets without recorded history or build evidence. Check public CLI refusals for a consumer, unknown, floor-only or already-draft key and invalid reasons without changing the targets.
+- [x] Retire the displayed catalogue score until re-promotion and verify both locations, ordinal, UTC date, requesters and preserved accepted history. Recheck all reasons after two cycles.
+- [x] Read dynamic points in the example and test submissions. Retain a seven-only refusal, rerun the polish and promotion suites and record a dropped-reason mutation.
 - [ ] Commit: `engine: rejection`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reject.py -q` exits 0.

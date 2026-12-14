@@ -65,7 +65,7 @@ Run `python3 tools/icon_engine.py score folder_documents` with any key from `ico
 
 ### What does the reviewer decide?
 
-All seven judgements start as `pending`. A mechanical pass alone cannot approve an icon.
+The seven visual judgements and each recorded rejection start as `pending`. A mechanical pass alone cannot approve an icon.
 
 - **Optical size** passes when the silhouette looks the same size as its category neighbours at actual size, with no apparent shift from centre.
 - **Light** passes when top edges catch the light and shadows fall below their forms under one light straight above.
@@ -265,7 +265,7 @@ Write `build/icons/first_tile.judgement.json` as one JSON object with exactly th
 - `round` is the next integer from 1 through 5 within this attempt.
 - `score_sha256` and `sheet_sha256` are the respective lowercase hashes printed above.
 - `revision` is a one-line description of the initial design on round one, then of the change since the last failed round.
-- `judged` maps each of `optical_size`, `light`, `stroke`, `corners`, `legibility`, `recognition` and `cohesion` to its own result. For example, `"light":{"status":"fail","reason":"The right edge is brighter than the top at 48 px"}`. Use only `pass` or `fail` with a specific, nonempty one-line reason. Apply the rubric yourself.
+- `judged` maps each of `optical_size`, `light`, `stroke`, `corners`, `legibility`, `recognition` and `cohesion` to its own result. For example, `"light":{"status":"fail","reason":"The right edge is brighter than the top at 48 px"}`. Use only `pass` or `fail` with a specific, nonempty one-line reason. Include every numbered rejection point from the current score. For example, `"rejection_1":{"status":"pass","reason":"The top edge now reads at 16 px on both grounds"}`. Apply the rubric yourself.
 
 Run `python3 tools/icon_engine.py polish first_tile`. A recorded round exits 0. Read the outcome before continuing.
 
@@ -286,6 +286,16 @@ Run `python3 tools/icon_engine.py build` and `python3 tools/pack.py build` befor
 Promotion removes the draft row. Read the score, round count and attempt directly below the icon in The set or App icons. Check the ownership in `icons/status.json` and `pack/manifest.json` with `python3 tools/check.py`. Commit those files with this guide, the artwork, renders, fingerprints and accepted history.
 
 If promotion reports stale evidence, regenerate and judge it again. If interrupted, keep `build/promotion.json` and repeat the same promotion. It restores the prior state before rechecking. If another edit conflicts, preserve it separately and reconcile the affected file before retrying.
+
+### How do I return a finished icon to draft?
+
+From the Brand checkout run `python3 tools/icon_engine.py reject folder_closed "The top edge disappears at 16 px"`. Use the public key, including the `app_` prefix, and one printable, nonblank line. This applies to any finished native family. The command leaves all three drawings, the generator definition and the requester list intact.
+
+Read the new draft status in `icons/status.json` and `pack/manifest.json`. The catalogue score disappears until the next promotion. The drafts table shows the UTC date and the latest rejection number in Needed by. Short reasons appear there too. For a long or formatted reason follow the link or look up the icon and ordinal in `icons/rejections.json`. R1 is the first entry. Repeated wording on later rejections still gets a separate entry.
+
+The command writes a fresh `build/icons/folder_closed.score.json`. Rerun score and sheet after any change and inspect each pending point. Start polish at round one with a fresh judgement for every point, including `rejection_1`, `rejection_2` and so on. The five-round limit applies to the new attempt. On a full failure row, R numbers refer to the same entries. For a list too long to fit, read `failed` in the latest round in `icons/polish/folder_closed.json`.
+
+Run `python3 tools/check.py` and commit the ledger, guide, status and manifest together. If interrupted, retain `build/promotion.json` and repeat the same command with the identical key and reason. Preserve independent saves before resolving a conflict. Promote again only after all points pass.
 
 ### Drafts awaiting polish
 
