@@ -396,11 +396,14 @@ When a pending collection cannot look up main, report the same safe transport fa
 1. Reproduce the lost diagnosis through pending collection. Done when: a transport error produces a generic read failure before repair.
 2. Reuse the Git transport classifier. Done when: the operator sees the affected consumer and failure category without raw diagnostics.
 
-- [ ] Exercise failed SSH authentication, DNS and unknown transport errors through the pending CLI in `tests/test_requests.py`. Done when: each refuses selection without checkout changes and no private diagnostic text escapes. Cheaper substitute: testing the classifier alone.
-- [ ] Preserve the safe category from `ls-remote` through `tools/os_probe.py` and `tools/requests.py`. Done when: the pending and ordinary transport errors give the same actionable reason. Cheaper substitute: exposing Git stderr.
+- [x] Exercise failed SSH authentication, DNS and unknown transport errors through the pending CLI in `tests/test_requests.py`. Done when: each refuses selection without checkout changes and no private diagnostic text escapes. Cheaper substitute: testing the classifier alone.
+- [x] Preserve the safe category from `ls-remote` through `tools/os_probe.py` and `tools/requests.py`. Done when: the pending and ordinary transport errors give the same actionable reason. Cheaper substitute: exposing Git stderr.
+- [x] Fail the pending lookup specifically and compare with ordinary fetch. Done when: both CLIs identify the consumer and the same safe authentication, network or numeric exit reason, without echoing raw output.
+- [x] Test a reachable remote without main and a stalled transport in both modes. Done when: the operator sees remote ref unavailable or a timeout respectively, selection fails and pending collection preserves the checkout.
+- [x] Exercise the unchanged, changed and interrupted pending queues. Done when: unchanged reports success, changed defers until persisted and an interrupted write defers until recovery.
 - [ ] Commit: `requests: retain safe pending transport diagnostics`
 
-**Test checkpoint:** `python3 -m pytest tests/test_requests.py tests/test_os_probe.py -q` passes and `python3 tools/requests.py collect --pending` reports the current queue without changing it.
+**Test checkpoint:** `python3 -m pytest tests/test_requests.py tests/test_os_probe.py -q` passes and `python3 tools/requests.py collect --pending` leaves the queue unchanged. Expect exit 0 with unchanged inputs. Expect exit 1 and a defer claim message for changes or pending recovery.
 
 ## Verification
 
