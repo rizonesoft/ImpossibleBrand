@@ -48,7 +48,7 @@ depends_on: ["icon-engine"]
 | 10 | §10 | brand.json in every program | §3, §5, §6, §7, §8, §9 | [ ] |
 | 11 | §11 | Impossible SDK identity moved here | §1 | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §10, §11 | [ ] |
-| 13 | §13 | App icon check: referenced parts and the measure command | §4 | [ ] |
+| 13 | §13 | App icon check: referenced parts and the measure command | §4 | [x] |
 | 14 | §14 | Pending collection transport diagnostics | §2 | [x] |
 | 15 | §15 | Pages deployment retry regression | §14 | [x] |
 | 16 | §16 | Pages retry timing across split delays | §15 | [x] |
@@ -452,9 +452,12 @@ Historically, `tools/check_icons.py` accepted a main drawing whose only visible 
 - [x] Resolve `<use>` references in `tools/check_icons.py`'s painted test: a `<use>` paints only when what it references paints. Done when: a main drawing whose only element is `<use href="#x-part"/>` of an empty `<g id="x-part"/>` fails `empty`. Cheaper substitute: refusing `<use>` in main drawings.
 - [x] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: retain the restored option and document the separate geometry check. Done when: `--measure` exits 0 printing one line per small drawing, and the docstring explains its role beside the geometry check. Cheaper substitute: leaving it silently gone.
 - [x] Add both cases to `tests/test_check_icons.py`. Done when: `python3 -m pytest tests/test_check_icons.py -q` passes and fails when the reference resolution is removed.
-- [ ] Commit: `check_icons: referenced parts must paint; --measure settled`
+- [x] Commit: `check_icons: referenced parts must paint; --measure settled`
 
 **Test checkpoint:** `python3 -m pytest tests/test_check_icons.py -q` exits 0, and `python3 tools/check_icons.py` exits 0 on the committed icons. Run `python3 tools/check_icons.py --measure` and require one line per family per native size with both numeric blur shares in range.
+
+> **Verified:** 2026-12-14 | §13 | c9d82d19d99d027fb616ba618c3795fea42db361
+> **Review:** `docs/reviews/d04-t01-s13.json`
 
 ## 14. Pending collection transport diagnostics
 

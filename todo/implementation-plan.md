@@ -96,7 +96,7 @@ Sections: 16 | Checklist items: 129
 | [ ]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand | 6     |
 | [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand | 6     |
 | [ ]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand | 5     |
-| [ ]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none            | 4     |
+| [x]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none            | 4     |
 | [x]    | D04 T01 §14 | Pending collection transport diagnostics                 | none            | 6     |
 | [x]    | D04 T01 §15 | Pages deployment retry regression                        | none            | 6     |
 | [x]    | D04 T01 §16 | Pages retry timing across split delays                   | none            | 5     |
@@ -126,6 +126,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 63/78 verified sections, 6 ready to run now.
+Progress: 64/78 verified sections, 5 ready to run now.
 
-Checklist: 452/525 items completed (includes Commit items).
+Checklist: 453/525 items completed (includes Commit items).

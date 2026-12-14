@@ -1,0 +1,87 @@
+{
+  "ref": "D04 T01 \u00a713",
+  "title": "App icon check: referenced parts and the measure command",
+  "implementation_sha": "c9d82d19d99d027fb616ba618c3795fea42db361",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T01-s13.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "53 tests, failed mutation, 128 families and 256 exact rows, 384 drawing pack. Pages green https://github.com/rizonesoft/ImpossibleBrand/actions/runs/49381573116"
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T01-s13.md",
+    "verdict": "complete",
+    "candidate": "c9d82d19d99d027fb616ba618c3795fea42db361",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T01-s13.md",
+    "candidate": "3f325bfd1467e45a5d6a8ea0e8b0ac43493742be",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "3f325bfd1467e45a5d6a8ea0e8b0ac43493742be",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
