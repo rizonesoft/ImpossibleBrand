@@ -272,7 +272,7 @@ Chess, Minesweeper, Solitaire, Sudoku and Perihelion (our own gravity puzzle: a 
 
 1. Check design approval and source bytes against the pre-build revision above. Done when: all 15 paths are uniquely listed, unchanged in Git and on disk. A missing variant must be named and the section stays open.
 2. Run validate, score and sheet for each key. Done when: validation succeeds and all mechanical measurements are available. Inspect every sheet at actual size on both grounds against the listed subject and the measured closest neighbours. Record all seven visual verdicts with reasons in `icons/approved/` and every measured or visual failure on its catalogue row without changing the artwork.
-3. Render and regenerate the gallery. Done when: each of the 5 hand-authored entries has nine PNGs matching fresh native renders at 16 and 24 px and main renders above 24. Read all 35 current visual decisions back from the published cards with the §6 browser verifier. Verify all measurement keys and nearest peers. Use keyed continuation rows for long failure lists. After the candidate Pages run succeeds compare both served files byte for byte with the committed Git blobs.
+3. Render and regenerate the gallery. Done when: each of the 5 hand-authored entries has nine PNGs matching fresh native renders at 16 and 24 px and main renders above 24. Read all 35 current visual decisions back from the published cards with the §6 browser verifier. Require one result per requested family, with exact measurement keys, numeric pixel counts, correct thresholds, consistent verdicts and current nearest peers. Use keyed continuation rows for long failure lists. Compare the local gallery images with the correct exports on both grounds.
 
 - [ ] Check that `design/apps.json` lists every icon of this section. Done when: a missing one is reported naming it and the section waits for the session. Cheaper substitute: drawing the missing one here.
 - [ ] Wire `app_chess` (approved subject, Blue rook): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
@@ -282,7 +282,9 @@ Chess, Minesweeper, Solitaire, Sudoku and Perihelion (our own gravity puzzle: a 
 - [ ] Wire `app_perihelion` (approved subject, Golden planet, orbit and probe): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [ ] Commit: `icons: wire game app icons`
 
-**Test checkpoint:** Run `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py ae9b5ad23a6f4cfe22425e097d655f0849102909 chess minesweeper solitaire sudoku perihelion` and `python3 tools/check.py`. Require all 45 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports.
+**Publication:** After round review and push, verify the Pages run for the exact candidate and compare both public files with its Git blobs before stamping. Record both IDs and the run URL.
+
+**Test checkpoint:** Run `python3 -m pytest tests/test_gallery.py::test_published_artifact -q`, `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py ae9b5ad23a6f4cfe22425e097d655f0849102909 chess minesweeper solitaire sudoku perihelion` and `python3 tools/check.py`. Require all 45 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports. Also reject a missing value with intact keys, a false verdict and an omitted or repeated family by name.
 
 ## 8. App icons: internet and messages
 
