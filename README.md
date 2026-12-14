@@ -83,7 +83,7 @@ After an interruption, make sure the renderer has exited. A hidden `.renders-*` 
 
 ## How do I refresh the consumer list?
 
-Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It reads local `origin/main` commits offline, using the OS checkout found by `tools/os_probe.py locate` and the sibling SDK and program repositories. Programs need a committed `app.json` with a name matching the checkout folder and a nonempty label. Use the rizonesoft GitHub origin over HTTPS or SSH. Linked lanes and working edits do not enroll programs.
+Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It reads local `origin/main` commits offline, using the OS checkout found by `tools/os_probe.py locate` and the sibling SDK and program repositories. Programs need a committed `app.json` of at most 1 MiB matching the pinned SDK manifest rules in `tools/sdk_manifest.py` and the checkout folder name. Use the rizonesoft GitHub origin over HTTPS or SSH. Linked lanes and working edits do not enroll programs.
 
 Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. Retiring or renaming a consumer requires a deliberate registry change.
 
