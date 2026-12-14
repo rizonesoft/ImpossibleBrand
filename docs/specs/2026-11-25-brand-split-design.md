@@ -104,7 +104,7 @@ The selected raster masters in [the wallpaper catalogue](../../design/wallpapers
 The operator's decisions of 2026-11-25, which change who draws what and how much is drawn:
 
 - **Design happens in session, with the operator, before the unattended run.** The session draws the options, the operator chooses on a comparison board, and the session commits the chosen sources. The run then wires, validates, scores and renders what the session committed; it never redraws a chosen design. A rubric point a chosen design fails is recorded on its row for the operator, not fixed by redrawing.
-- **In-session design covers:** all 41 app icons (three options each, chosen on comparison boards in family batches), the OS shell's colour system icons designed ahead of the OS asking for them, the cursors, and the wallpapers. The draft-and-request flow stays for anything still missing later.
+- **In-session design covers:** 40 Brand app families (three options each, chosen on comparison boards in family batches) plus the Handoff identity maintained by Heliograph in its own `brand/icon/` directory, the OS shell's colour system icons designed ahead of the OS asking for them, the cursors, and the wallpapers. The draft-and-request flow stays for anything still missing later.
 - **Cursors are three themes.** "Windows 11 style" replaces Adwaita as the default; "Mac style" and "Linux style" are the alternatives. The Windows and Mac themes are original drawings in those systems' visual conventions (silhouettes, proportions, shadow and hotspot habits), never copies or traces of Microsoft or Apple files: the OS and SDK specs forbid Microsoft assets, and Apple's are equally off limits. The Linux theme is GNOME Adwaita as seeded, unchanged, under its own licence (`cursors/COPYING`, CREDITS.md). Every drawn theme covers every cursor name in the contract.
 - **Wallpapers are five pairs, dark and light:** the current silk and four new ones.
 
@@ -112,7 +112,7 @@ The operator's decisions of 2026-11-25, which change who draws what and how much
 
 | Set | Sources |
 | --- | --- |
-| `apps` | `icons/src/app_<name>.svg` (and `app_<name>-small.svg` where a small drawing is needed), one per program |
+| `apps` | `icons/apps/<name>.svg`, `<name>.24.svg` and `<name>.16.svg` under the public key `app_<name>` |
 | `system-icons` | `icons/src/<name>.svg`, with a row per icon in The set of `docs/icons.md` |
 | `cursors-windows-11`, `cursors-mac` | `cursors/<theme>/src/<drawing>.svg`, `hotspots.json`, animated drawings as `<drawing>/<frame>.svg` with `frames.json` |
 | `wallpapers` | `wallpapers/src/<name>-light.svg` and `-dark.svg` (or the generator that writes them), rendered to `wallpapers/<name>-light.jpg` and `-dark.jpg`, one name per pair |

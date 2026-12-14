@@ -310,56 +310,64 @@ Older drafts can retain their original Needed by reference. The score still requ
 
 ## App icons
 
-Every program repository gets an app icon, drawn here: a free-standing, full-colour object with rounded edges, in the same light, palette and edges as the system set, with no tile behind it and no third-party glyph. Each icon was chosen by the operator from three options on a comparison board.
+Brand owns 40 approved app families in `design/apps.json`. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
+
+Review each Brand family with `python3 tools/icon_engine.py score app_browser` and `python3 tools/icon_engine.py sheet app_browser`, substituting its name. Inspect the sheet at actual size on both #F3F3F3 and #202020. Record each visual judgement and reason under the polish rubric above. For approved work, record any failed point on the catalogue row and preserve the selection.
+
+- **Subject and recognition.** Cover the label. At 16 and 24 px the free-standing full-colour object must read as its listed subject and remain distinct from the closest neighbour on both grounds. Fail legibility if a defining gap closes or a mark disappears. Compare apparent size and stroke weight with the adjacent family and check cohesion across sizes.
+- **Silhouette.** Transparent space must follow the object. Reject any backing tile, even a decorated one. Ask whether removing the panel would leave the same object. Icon Editor needs its selection handles and canvas, Minesweeper its raised game square and Sudoku its grid. The shared check rejects full-canvas paint and plain square plates including the rounded 4 to 44 draft tile. It looks for near-square painted bounds at least 40 units across with 90 percent coverage and allows inset objects with contrasting side rims. Inspect smaller, framed or irregular plates by eye too.
+- **Light and corners.** Check that the brightest modelling faces straight up, with any shadow below. Fail side lighting. Trace rounded edges at 48 px and inspect both native sizes for spikes or unintended square corners. Keep intentional sharp details like a paper fold.
+- **Paint.** Match the system palette in hue and tone. Prefer named paints such as `palette:logo.blue.mid` and `palette:paper.white`. App sources also allow profile-valid literal hex colours. Check paint resolution with `python3 tools/icon_engine.py validate app_browser` and compare the result with its neighbours.
+- **Original shapes.** Verify the source paths against the author’s construction and design record. Reject third-party glyphs, traced outlines, uncertain provenance and lettering used in place of an object. An original specimen A on the Character Map card or Fonts page and the digits on a Sudoku board are part of the subject. Draw those shapes directly. The checker rejects SVG `text`, `tspan` and `textPath` elements. Paths alone cannot establish origin.
 
 - **Sources:** three drawings per program, all on the 48 grid: `icons/apps/<program>.svg` (the main drawing, used from 32 px up), `<program>.24.svg` (drawn for 24 px, used at 20 and 24) and `<program>.16.svg` (drawn for 16 px, used at 16). A drawing aligned to one size is not aligned at another, so no small drawing is used at 32 px, where the taskbar and Start show icons at 133 percent scaling. Gradient ids start with the drawing's own name: `<program>-`, `<program>-24-`, `<program>-16-`.
 - **Small drawings are redrawn for their size, never shrunk,** as Windows 11 does. At 16 px a pixel is 3 units and at 24 px it is 2, and every horizontal and vertical edge sits on a whole pixel: outlines are one pixel wide and lie inside the shape's edge, never straddling it; strokes are one pixel or more and centred on a pixel; shadows and highlight lines are left out, because they turn to blur. Diagonals and curves stay smooth and anti-aliased, as in Windows 11; never step them into visible pixels. A letter keeps its smooth legs while its apex, crossbar and feet sit on whole pixels. The small drawings keep the main drawing's silhouette and colours so all three read as one icon, recognisable and clean at its size.
 - **The small-drawing language:** a 16 or 24 px drawing uses plain paths, rectangles, circles, ellipses and lines, gradients, groups and `translate` only: no `<use>`, `<symbol>`, clipping, nested `<svg>`, rotation or scaling (the main drawing may use the whole profile). An open stroke that ends in a curve uses a round cap. This keeps every edge readable, so the check below is exact.
 - **The check:** `python3 tools/check_icons.py` refuses a missing drawing, a wrong grid, anything outside the system SVG profile, an id without its prefix, and blur: it reads each small drawing's geometry (path segments, rectangles, lines, both sides of every stroke and the ends of open butt or square lines, after transforms) and refuses any horizontal or vertical edge that does not land on a whole pixel, naming the edge and where it lands. In a main drawing it also measures the art (curves and arcs sampled, transforms and stroke widths applied, faint shadows and glows and clipped shapes aside) and refuses art outside the live area 4 to 44; the Start mark has the 2 to 46 given above. Diagonals, curves and gradients are not edges here. Visibility also requires rendered alpha at 16, 24 or 256 px, using rsvg-convert and Pillow. Add `--measure` to compare blur shares for the small drawings and the scaled main drawing. It runs on every commit (`.githooks/pre-commit`, reading the drawings as staged, deletions and renames included) and before every unattended run.
 
-| Program | Repository | The icon shows |
-| --- | --- | --- |
-| Notepad | Notepad | A white pad on a blue spiral binding, with three lines of text |
-| WordPad | WordPad | A page with a heading, a picture and running text |
-| Markdown | Colophon | A page with a heading hash |
-| Hex Editor | Nibble | A dark panel of byte cells, three of them lit in the brand colours |
-| Compare | Compare | Two overlapping pages, one line removed in red and one added in green |
-| Character Map | CharacterMap | A large A on a card, in front of a character grid |
-| Photos | Photos | A landscape print: hills, sun and sky in a white border |
-| Paint | Paint | A paintbrush over a wooden palette with red, yellow and green paint |
-| Icon Editor | IconEditor | A blue icon tile with selection handles at its corners |
-| Color Picker | ColorPicker | A hue wheel with a picked centre |
-| Screenshot | Stillframe | A window framed by four capture corners |
-| Magnifier | Magnifier | A magnifying glass with a plus |
-| Media Player | MediaPlayer | A blue disc with a white play triangle |
-| Music | Music | A record with a blue-to-violet label and a light rim |
-| Sound Recorder | SoundRecorder | A studio microphone with a red record light |
-| Screensavers | Screensavers | A monitor showing a crescent moon and stars (no stars in the 24 and 16 px drawings) |
-| Chess | Chess | A blue rook |
-| Minesweeper | Minesweeper | A mine on a raised tile |
-| Solitaire | Solitaire | Two fanned cards, the ace of spades in front (offset, not tilted, at 24 and 16 px) |
-| Sudoku | Sudoku | A number grid; at 24 and 16 px the filled cells are solid marks |
-| Perihelion | Perihelion | A golden planet in a tilted orbit, with the probe |
-| Browser | Browser | A blue globe with white meridians |
-| Mail | Mail | A white envelope with a blue flap |
-| Chat | Chat | A blue and a white speech bubble |
-| News Reader | NewsReader | A newspaper page with a headline, a picture and columns |
-| Weather | Weather | The sun behind a cloud |
-| FTP | FTP | A server stack with an up and a down arrow |
-| SSH | SSH | A terminal with a padlock |
-| Remote Desktop | RemoteDesktop | A monitor showing another monitor |
-| Heliograph | Heliograph | Keeps its own icon, in its repository's `brand/` (not redrawn here) |
-| Calculator | Calculator | A slate calculator with a cyan display and an orange equals key |
-| Calendar | Calendar | A month page with a blue header, binder rings and a highlighted day |
-| Clock | Clock | A white clock face in a blue ring |
-| Sticky Notes | StickyNotes | A yellow note with a curled corner and lines |
-| On-Screen Keyboard | OnScreenKeyboard | A keyboard shown on a monitor |
-| Fonts | Fonts | A specimen page with a large A and sample lines |
-| Disk Map | DiskMap | A drive under a treemap of coloured blocks |
-| Rename | Rename | A blue name tag with a text caret |
-| Zip | Zip | A folder closed by a zipper: a fine column of teeth down the front, slider and tab near the top |
-| Image Writer | Imprint | A USB stick with a green arrow into it |
-| Command | Command | A red toolbox with a command prompt |
+| Program | Repository | Name | File | The icon shows |
+| --- | --- | --- | --- | --- |
+| Notepad | Notepad | app_notepad | icons/apps/notepad.svg | White pad with blue spiral binding |
+| WordPad | WordPad | app_wordpad | icons/apps/wordpad.svg | Page with a heading, picture and text |
+| Markdown | Colophon | app_colophon | icons/apps/colophon.svg | Page with a heading hash |
+| Hex Editor | Nibble | app_nibble | icons/apps/nibble.svg | Byte grid with three highlighted cells |
+| Compare | Compare | app_compare | icons/apps/compare.svg | Pages with red and green edits |
+| Character Map | CharacterMap | app_charactermap | icons/apps/charactermap.svg | A specimen card over a grid |
+| Photos | Photos | app_photos | icons/apps/photos.svg | Landscape print in a white border |
+| Paint | Paint | app_paint | icons/apps/paint.svg | Brush and wooden palette with three paints |
+| Icon Editor | IconEditor | app_iconeditor | icons/apps/iconeditor.svg | Blue canvas with selection handles |
+| Color Picker | ColorPicker | app_colorpicker | icons/apps/colorpicker.svg | Hue wheel with a picked centre |
+| Screenshot | Stillframe | app_stillframe | icons/apps/stillframe.svg | Window inside four capture corners |
+| Magnifier | Magnifier | app_magnifier | icons/apps/magnifier.svg | Magnifying glass with a plus |
+| Media Player | MediaPlayer | app_mediaplayer | icons/apps/mediaplayer.svg | Blue disc with a white play triangle |
+| Music | Music | app_music | icons/apps/music.svg | Record with a blue and violet label |
+| Sound Recorder | SoundRecorder | app_soundrecorder | icons/apps/soundrecorder.svg | Microphone with red light |
+| Screensavers | Screensavers | app_screensavers | icons/apps/screensavers.svg | Monitor with a crescent moon |
+| Chess | Chess | app_chess | icons/apps/chess.svg | Blue rook |
+| Minesweeper | Minesweeper | app_minesweeper | icons/apps/minesweeper.svg | Mine on a raised game square |
+| Solitaire | Solitaire | app_solitaire | icons/apps/solitaire.svg | Two cards with the ace of spades in front |
+| Sudoku | Sudoku | app_sudoku | icons/apps/sudoku.svg | Number grid with marked cells |
+| Perihelion | Perihelion | app_perihelion | icons/apps/perihelion.svg | Golden planet, orbit and probe |
+| Browser | Browser | app_browser | icons/apps/browser.svg | Blue globe with white meridians |
+| Mail | Mail | app_mail | icons/apps/mail.svg | White envelope with a blue flap |
+| Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles |
+| News Reader | NewsReader | app_newsreader | icons/apps/newsreader.svg | Newspaper with picture and columns |
+| Weather | Weather | app_weather | icons/apps/weather.svg | Sun behind a cloud |
+| FTP | FTP | app_ftp | icons/apps/ftp.svg | Server stack with up and down arrows |
+| SSH | SSH | app_ssh | icons/apps/ssh.svg | Terminal with a padlock |
+| Remote Desktop | RemoteDesktop | app_remotedesktop | icons/apps/remotedesktop.svg | Monitor showing another monitor |
+| Heliograph | Heliograph | heliograph | brand/icon/icon.svg | Cyan beam between the arms of an H |
+| Calculator | Calculator | app_calculator | icons/apps/calculator.svg | Calculator with orange equals key |
+| Calendar | Calendar | app_calendar | icons/apps/calendar.svg | Month page with a highlighted day |
+| Clock | Clock | app_clock | icons/apps/clock.svg | White clock face in a blue ring |
+| Sticky Notes | StickyNotes | app_stickynotes | icons/apps/stickynotes.svg | Yellow note with a curled corner |
+| On-Screen Keyboard | OnScreenKeyboard | app_onscreenkeyboard | icons/apps/onscreenkeyboard.svg | On-screen keys |
+| Fonts | Fonts | app_fonts | icons/apps/fonts.svg | Specimen page with a large A and sample lines |
+| Disk Map | DiskMap | app_diskmap | icons/apps/diskmap.svg | Drive under a coloured treemap |
+| Rename | Rename | app_rename | icons/apps/rename.svg | Blue name tag with a text caret |
+| Zip | Zip | app_zip | icons/apps/zip.svg | Folder with zipper teeth, slider and tab |
+| Image Writer | Imprint | app_imprint | icons/apps/imprint.svg | USB stick with a green arrow |
+| Command | Command | app_command | icons/apps/command.svg | Red toolbox with a command prompt |
 
 ## Adding or changing an icon
 
