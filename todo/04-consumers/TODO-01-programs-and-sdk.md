@@ -9,7 +9,7 @@ depends_on: ["icon-engine"]
 
 # TODO-01 -- Programs and SDK
 
-> **Goal:** Every program repository and Impossible SDK pin the brand pack in `brand.json`, every program has its own app icon from the pack, requests from every consumer are collected here automatically, and Impossible SDK's identity images live here.
+> **Goal:** Every program repository and Impossible SDK pin the brand pack in `brand.json`, 40 programs use their approved app icons from the pack and Heliograph keeps Handoff in its own repository, requests from every consumer are collected here automatically, and Impossible SDK's identity images live here.
 
 > **Current state:** Measured 2026-11-25. 41 program repositories sit beside this one in `~/ImpossibleOS/`, each with an `app.json`; 40 have no app icon, and Heliograph keeps the one it already has (its own `brand/`, with 16, 20, 24 and 32 px drawings), which this repository records and does not redraw: Browser, Calculator, Calendar, CharacterMap, Chat, Chess, Clock, Colophon, ColorPicker, Command, Compare, DiskMap, FTP, Fonts, Heliograph, IconEditor, Imprint, Magnifier, Mail, MediaPlayer, Minesweeper, Music, NewsReader, Nibble, Notepad, OnScreenKeyboard, Paint, Perihelion, Photos, RemoteDesktop, Rename, SSH, Screensavers, Solitaire, SoundRecorder, StickyNotes, Stillframe, Sudoku, Weather, WordPad and Zip. Their unattended runs merge only pull requests from branches named `impossible-os/...` (the `PULLS` rule Impossible SDK's `tools/new_app.py` writes into each `docs/unattended-prompt.md`), so a pull request from this repository is not taken yet. Impossible SDK keeps its own identity in `brand/` (MIT) rendered by its `tools/brand.py`, and its own run is often live: it is never edited from here.
 
@@ -26,7 +26,7 @@ depends_on: ["icon-engine"]
 ## Outcome
 
 - `python3 tools/requests.py collect` files every new request from every consumer as one section here, and a second run with the same inputs changes nothing.
-- Every program repository's `main` holds `brand.json` pinned to a pack that contains its promoted app icon.
+- Every program repository's `main` holds `brand.json`. The pack supplies 40 promoted app icons. Heliograph keeps Handoff in its own `brand/icon/` directory.
 
 **Adjacency:** list=applicable @ D04 T01 §1; document=not-applicable (no document is produced); settings=not-applicable (consumers are listed in data, not tuned); reporting=applicable @ D04 T01 §2; notifications=not-applicable (requests are committed files read on a schedule); permissions=applicable @ D04 T01 §3; audit=applicable @ D04 T01 §2; exchange=applicable @ D04 T01 §10; reverse=applicable @ D04 T01 §10
 
@@ -279,10 +279,10 @@ Browser, Mail, Chat, NewsReader, Weather, FTP, SSH and RemoteDesktop. Heliograph
 - [ ] Wire `app_ftp` (session brief: a folder with up and down arrows, on `parts/folder.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
 - [ ] Wire `app_ssh` (session brief: a terminal window with a key, on the terminal's slate): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
 - [ ] Wire `app_remotedesktop` (session brief: a monitor showing a second monitor, on `parts/monitor.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_heliograph` (session brief: a signalling mirror flashing a beam): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Verify Heliograph's Handoff source and native drawings in its own `brand/icon/` directory. Done when: its external catalogue row resolves and the Brand manifest omits `app_heliograph`. Cheaper substitute: duplicating the artwork here.
 - [ ] Commit: `icons: wire internet and message app icons`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists these 9 icons as `hand-authored`, and `git diff <design commit> -- icons/src/app_*.svg` shows no change by the run.
+**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists the eight Brand icons as `hand-authored`, Heliograph retains its own icon, and the approved files under `icons/apps/` show no change by the run.
 
 ## 9. App icons: desktop utilities and system tools
 
@@ -315,7 +315,7 @@ Calculator, Calendar, Clock, StickyNotes, OnScreenKeyboard, Fonts, DiskMap, Rena
 
 ## 10. brand.json in every program
 
-Each program gets one pull request from `impossible-brand/brand-json` adding `brand.json` pinned to the pack commit that holds its app icon, and the pinned launcher `brand_run.py`.
+Each program gets one pull request from `impossible-brand/brand-json` adding `brand.json` pinned to the pack commit that holds the 40 Brand app icons (Heliograph keeps Handoff locally), and the pinned launcher `brand_run.py`.
 
 **Phase:** 5
 **Needs:** app-pulls-brand
@@ -327,7 +327,7 @@ Each program gets one pull request from `impossible-brand/brand-json` adding `br
 2. Keep pins current. Done when: a later pack commit updates the open pull request instead of opening another.
 
 - [ ] Write `brand.json` (`{"commit": "<pack commit>", "requests": []}`) and `brand_run.py` in a temporary worktree of each program. Done when: the diff adds exactly those two files. Cheaper substitute: editing the program's checkout.
-- [ ] Open the pull request with `gh pr create` from `impossible-brand/brand-json`, its body naming the app icon and linking the gallery. Done when: every program lists it. Cheaper substitute: pushing to `main`.
+- [ ] Open the pull request with `gh pr create` from `impossible-brand/brand-json`, its body naming the app icon or Heliograph’s local Handoff and linking the gallery. Done when: every program lists it. Cheaper substitute: pushing to `main`.
 - [ ] Force-update the branch only when the pack commit moves and the pull request is still open. Done when: a second pack commit leaves one pull request with the new pin. Cheaper substitute: a second pull request.
 - [ ] Never merge it here; the program's run merges it under its own review. Done when: the tool has no merge call. Cheaper substitute: none.
 - [ ] Write `tests/test_offer_pin.py` with a fake `gh`. Done when: `python3 -m pytest tests/test_offer_pin.py -q` passes and fails when the update path opens a duplicate.
