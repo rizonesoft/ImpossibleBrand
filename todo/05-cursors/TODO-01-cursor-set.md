@@ -48,11 +48,15 @@ depends_on: ["icon-engine"]
 
 ## 1. Cursor rules, themes and name map
 
+> **Started:** 2026-12-14T20:14:46Z
+
 `docs/cursors.md` states how each theme's cursors look and where the hotspot is; `cursors/themes.json` names the three themes; `cursors/names.json` maps every contract name to the one drawing that serves it, so aliases are never drawn twice.
 
 **Phase:** 6
 **Needs:** none
 **Surface:** no
+
+**Corrected 2026-12-14:** The shipped pack supersedes the estimates and proposed move. README.md and pack/manifest.json keep Adwaita directly in cursors/ with its notice. Both approved hotspot maps and the alias digest in tools/cursor_quality.py require 25 drawings for the 59 names. Linux keeps its 59 individual files, including the two documented hotspot corrections. Preserve every path, alias, default and asset byte. Verify all 11 pinned names plus the full shipped set. Use cursors/themes.json for pack generation and check missing folders, licences, theme coverage, wrong aliases and missing contract names. Keep this metadata Brand-only in reconciliation and Adwaita inspection. Verify the staged pack, unchanged manifest, alias digest and affected suites.
 
 **Build order:**
 
@@ -61,8 +65,8 @@ depends_on: ["icon-engine"]
 
 - [ ] Write the shared rules in `docs/cursors.md`: sizes 24, 32, 48, 64 and 96; readable on white and black; hotspot on a whole pixel at every size; palette names only; original drawings, never traced from Microsoft or Apple files. Done when: each rule names its check. Cheaper substitute: "like Windows 11".
 - [ ] Add each theme's conventions to `docs/cursors.md`: Windows 11 style (white body, dark edge, soft shadow), Mac style (black body, white edge, rounder hand) and Linux style (Adwaita as shipped). Done when: each convention names its check. Cheaper substitute: one rule set for all three.
-- [ ] Write `cursors/themes.json`: `windows-11` (hand-authored), `mac` (hand-authored) and `linux` (Adwaita, its licence file named), each in `cursors/<theme>/`. Done when: `tools/check.py` refuses a theme without a folder. Cheaper substitute: theme names hardcoded in the build.
-- [ ] Map the 59 names to 27 drawings in `cursors/names.json` (for example `default`, `left_ptr`, `arrow` and `top_left_arrow` to `arrow`; `pointer`, `hand1` and `hand2` to `hand`). Done when: every name maps and every drawing is used. Cheaper substitute: one drawing per name.
+- [ ] Write `cursors/themes.json`: `windows-11` (hand-authored), `mac` (hand-authored) and `linux` (Adwaita, its licence file named), using each shipped folder and licence. Done when: `tools/check.py` refuses a theme without a folder. Cheaper substitute: theme names hardcoded in the build.
+- [ ] Map the 59 names to the 25 approved drawings in `cursors/names.json` (for example `default`, `left_ptr`, `arrow` and `top_left_arrow` to `arrow`; `pointer`, `hand1` and `hand2` to `hand`). Done when: every name maps and every drawing is used. Cheaper substitute: one drawing per name.
 - [ ] Refuse in `tools/check.py` a contract cursor name missing from `cursors/names.json`. Done when: a fixture contract with a new name fails naming it. Cheaper substitute: none.
 - [ ] Write `tests/test_cursor_names.py`. Done when: `python3 -m pytest tests/test_cursor_names.py -q` passes and fails when one name is removed.
 - [ ] Commit: `cursors: rules, themes and name map`
