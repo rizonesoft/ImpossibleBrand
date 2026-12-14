@@ -1,0 +1,89 @@
+{
+  "ref": "D05 T01 \u00a72",
+  "title": "Cursor sources and rendering per theme",
+  "implementation_sha": "7f40101d5607db8afc4eccdab4ab8380952d3c30",
+  "date": "2026-12-15",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/05-cursors/D05-T01-s2.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_cursor_render.py -q -> 27 passed, tests/test_render.py -> 90 passed. Both preview themes warm, 710 frames checked against shipped pixels and metadata, 128 icon families unchanged. Pages green https://github.com/rizonesoft/ImpossibleBrand/actions/runs/49408372064"
+  ],
+  "completion": {
+    "report": "docs/reviews/05-cursors/D05-T01-s2.md",
+    "verdict": "filed",
+    "candidate": "7f40101d5607db8afc4eccdab4ab8380952d3c30",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D05 T01 \u00a79"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/05-cursors/D05-T01-s2.md",
+    "candidate": "f1e7e4eecca18a69c58930aec6febd813737133c",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "f1e7e4eecca18a69c58930aec6febd813737133c",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 9,
+  "pass_cap": 33
+}

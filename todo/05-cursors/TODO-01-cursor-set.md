@@ -38,13 +38,14 @@ depends_on: ["icon-engine"]
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Cursor rules, themes and name map | -- | [x] |
-| 2 | §2 | Cursor sources and rendering per theme | §1 | [ ] |
+| 2 | §2 | Cursor sources and rendering per theme | §1 | [x] |
 | 3 | §3 | XCursor writer | §2 | [ ] |
 | 4 | §4 | Windows cur and ani writer | §2 | [ ] |
 | 5 | §5 | Linux style theme from Adwaita | §3 | [ ] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
+| 9 | §9 | Cursor stage ownership expiry | §2 | [ ] |
 
 ## 1. Cursor rules, themes and name map
 
@@ -102,9 +103,12 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 - [x] Support animation frames as `<drawing>/<frame>.svg` with `frames.json` (delay per frame). Done when: a two-frame fixture renders both. Cheaper substitute: a static busy cursor.
 - [x] Validate cursor sources with the `cursor` category: profile, palette names, hotspot present. Done when: a fixture without a hotspot fails naming it. Cheaper substitute: validating only icons.
 - [x] Write `tests/test_cursor_render.py`. Done when: `python3 -m pytest tests/test_cursor_render.py -q` passes and fails when hotspot scaling is removed.
-- [ ] Commit: `cursors: sources and rendering per theme`
+- [x] Commit: `cursors: sources and rendering per theme`
 
 **Test checkpoint:** `python3 -m pytest tests/test_cursor_render.py -q` exits 0.
+
+> **Verified:** 2026-12-15 | §2 | 7f40101d5607db8afc4eccdab4ab8380952d3c30
+> **Review:** `docs/reviews/d05-t01-s2.json`
 
 ## 3. XCursor writer
 
@@ -231,6 +235,28 @@ The pack lists the three themes and its `defaults` map (D01 T01 §5) names `curs
 - [ ] Commit: `cursors: Windows 11 style is the default cursor theme`
 
 **Test checkpoint:** `python3 tools/check.py` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['cursor_theme'])"` prints `windows-11`.
+
+## 9. Cursor stage ownership expiry
+
+> **Spawned-by:** D05 T01 §2 (completion review)
+
+A completed render leaves the staging name on the parent. A later render can remove an unrelated empty directory that reuses that exact name.
+
+**Phase:** 6
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce reuse of the exact retired name. Done when: a warm retry loses the replacement before the repair.
+2. Limit ownership to the unfinished operation. Done when: a retry preserves the replacement and still recovers its own interrupted stage.
+
+- [ ] Record the actual stage name during a successful render and recreate it as an empty sibling in a disposable preview. Done when: the test detects its removal on the next render. Cheaper substitute: testing only a different name.
+- [ ] Expire the parent intent in `tools/render.py` once the stage has its own marker or recovery finishes. Done when: the replacement survives warm and changed renders, and a forced exit immediately after mkdir still recovers in one retry. Cheaper substitute: skipping empty stage recovery.
+- [ ] Exercise failed publication and recovery with an unrelated sibling. Done when: retries preserve unrelated entries and the last valid preview, and leave no stale intent authorising deletion. Cheaper substitute: testing only a successful first render.
+- [ ] Commit: `cursors: expire completed staging intents`
+
+**Test checkpoint:** `python3 -m pytest tests/test_cursor_render.py -q` passes including exact name reuse and interrupted mkdir recovery.
 
 ## Verification
 
