@@ -52,6 +52,8 @@ depends_on: ["icon-engine"]
 
 ## 1. Consumer list
 
+> **Started:** 2026-12-14T06:38:12Z
+
 `consumers.json` names every repository that pins the pack, with where its requests live, so collect, the probes and the pull requests share one list.
 
 **Phase:** 5
