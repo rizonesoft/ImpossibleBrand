@@ -556,6 +556,9 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 - [ ] Keep and report a local draft edited after it was filed. Done when: the edited fixture draft survives with a message naming it. Cheaper substitute: deleting it.
 - [ ] Fail the consumer check when an unmodified local draft duplicates a finished pack asset. Done when: the fixture with a stale draft fails. Cheaper substitute: a warning.
 - [ ] Write `tests/test_sync.py` with throwaway consumer and brand repositories. Done when: `python3 -m pytest tests/test_sync.py -q` passes and fails when the digest check is removed.
+- [ ] Prove main ancestry before executing the requested revision, including shallow transport and an older main commit. Restrict the copied launcher to draft, check and sync. Use the target engine for first upgrade from the real pre-sync archive and verify a fresh process follows the new pin. Test OS drafting and importer refusal.
+- [ ] Match finished icons only. Exercise cursor collisions, custom --requests and --into, check before and after, and independent edits. Record PNG digests at filing, keep legacy companions without evidence and test palette drift.
+- [ ] Refresh generation fingerprints, validate a real immutable archive, inspect the committed parent, paths, blobs, index and working files. Test unrelated staged work, refusal and fresh retries before and after commit.
 - [ ] Commit: `engine: pinned resolution and sync`
 
 **Test checkpoint:** `python3 -m pytest tests/test_sync.py -q` exits 0.
