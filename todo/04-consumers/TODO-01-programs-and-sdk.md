@@ -42,7 +42,7 @@ depends_on: ["icon-engine"]
 | 4 | §4 | App icon rules | -- | [x] |
 | 5 | §5 | App icons: text and documents | §4 | [x] |
 | 6 | §6 | App icons: pictures, sound and video | §4 | [x] |
-| 7 | §7 | App icons: games | §4 | [ ] |
+| 7 | §7 | App icons: games | §4 | [x] |
 | 8 | §8 | App icons: internet and messages | §4 | [ ] |
 | 9 | §9 | App icons: desktop utilities and system tools | §4 | [ ] |
 | 10 | §10 | brand.json in every program | §3, §5, §6, §7, §8, §9 | [ ] |
@@ -280,11 +280,14 @@ Chess, Minesweeper, Solitaire, Sudoku and Perihelion (our own gravity puzzle: a 
 - [x] Wire `app_solitaire` (approved subject, Two cards with the ace of spades in front): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_sudoku` (approved subject, Number grid with marked cells): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_perihelion` (approved subject, Golden planet, orbit and probe): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
-- [ ] Commit: `icons: wire game app icons`
+- [x] Commit: `icons: wire game app icons`
 
 **Publication:** After round review and push, verify the Pages run for the exact candidate and compare both public files with its Git blobs before stamping. Record both IDs and the run URL.
 
 **Test checkpoint:** Run `python3 -m pytest tests/test_gallery.py::test_published_artifact -q`, `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py ae9b5ad23a6f4cfe22425e097d655f0849102909 chess minesweeper solitaire sudoku perihelion` and `python3 tools/check.py`. Require all 45 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports. Also reject a missing value with intact keys, a false verdict and an omitted or repeated family by name.
+
+> **Verified:** 2026-12-14 | §7 | c9bc12d12961ef7e1da459569a06258c5ae5a532
+> **Review:** `docs/reviews/d04-t01-s7.json`
 
 ## 8. App icons: internet and messages
 
