@@ -40,7 +40,7 @@ Sections: 25 | Checklist items: 136
 
 ### Phase 3: Engine
 
-Sections: 21 | Checklist items: 169
+Sections: 21 | Checklist items: 174
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
@@ -59,7 +59,7 @@ Sections: 21 | Checklist items: 169
 | [x]    | D02 T01 §13 | Promotion and the drafts table                 | none  | 10    |
 | [x]    | D02 T01 §14 | Rejection                                      | none  | 9     |
 | [x]    | D02 T01 §15 | Pinned resolution and consumer sync            | none  | 10    |
-| [ ]    | D02 T01 §16 | Icon gallery page                              | none  | 8     |
+| [ ]    | D02 T01 §16 | Icon gallery page                              | none  | 13    |
 | [x]    | D02 T01 §17 | Cold renderer read coverage                    | none  | 2     |
 | [x]    | D02 T01 §18 | Engine checklist handoff to stamp              | none  | 4     |
 | [x]    | D02 T01 §19 | Parts repair evidence at review                | none  | 3     |
@@ -125,4 +125,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 50/75 verified sections, 1 ready to run now.
 
-Checklist: 328/489 items completed (includes Commit items).
+Checklist: 328/494 items completed (includes Commit items).
