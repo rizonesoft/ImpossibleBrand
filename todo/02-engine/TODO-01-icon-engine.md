@@ -46,13 +46,14 @@ depends_on: ["contract-and-pack"]
 | 11 | §11 | Review sheet | §1, §5, §7, §10 | [x] |
 | 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [x] |
 | 13 | §13 | Promotion and the drafts table | §12 | [x] |
-| 14 | §14 | Rejection | §13 | [ ] |
+| 14 | §14 | Rejection | §13 | [x] |
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
 | 19 | §19 | Parts repair evidence at review | §4 | [x] |
 | 20 | §20 | Interrupted polish mirror recovery | §12 | [x] |
+| 21 | §21 | Literal rejection reasons | §14 | [ ] |
 
 ## 1. Renderer for this repository's tree
 
@@ -524,9 +525,12 @@ An icon that passes every rubric point becomes `generated` (or stays `hand-autho
 - [x] Start from finished assets without recorded history or build evidence. Check public CLI refusals for a consumer, unknown, floor-only or already-draft key and invalid reasons without changing the targets.
 - [x] Retire the displayed catalogue score until re-promotion and verify both locations, ordinal, UTC date, requesters and preserved accepted history. Recheck all reasons after two cycles.
 - [x] Read dynamic points in the example and test submissions. Retain a seven-only refusal, rerun the polish and promotion suites and record a dropped-reason mutation.
-- [ ] Commit: `engine: rejection`
+- [x] Commit: `engine: rejection`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reject.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §14 | 2ef2681a881753d545b3c6ea476e5590516a9db7
+> **Review:** `docs/reviews/d02-t01-s14.json`
 
 ## 15. Pinned resolution and consumer sync
 
@@ -698,6 +702,27 @@ A nonfinal round can commit its canonical history before the build copy is writt
 
 > **Verified:** 2026-12-14 | §20 | 30649850c6dd715f26c7de33ad5cf3ba4060ded1
 > **Review:** `docs/reviews/d02-t01-s20.json`
+
+## 21. Literal rejection reasons
+
+> **Spawned-by:** D02 T01 §14 (completion review)
+
+An operator can reject a finished icon with an option-like reason in one invocation. Preserve the literal text and the standard help and argument error paths.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce the parser refusal with a real CLI fixture. Done when: the CLI cannot preserve the supplied reason without the documented change.
+2. Support a literal argument and show the exact invocation. Done when: a single command writes the unmodified reason and a pending point.
+
+- [ ] Exercise a reason beginning with a hyphen through the real command in an isolated checkout. Done when: the ledger and pending score preserve `-blurry` exactly. Cheaper substitute: testing only the parser.
+- [ ] Document and test the literal argument form in `docs/icons.md`, retaining help and missing or extra argument refusals. Done when: the documented command works in one invocation and malformed invocations do not change files. Cheaper substitute: editing the ledger manually.
+- [ ] Commit: `engine: literal rejection reasons`
+
+**Test checkpoint:** `python3 -m pytest tests/test_reject.py -q` passes with literal reasons, normal usage, refusals and interruption recovery.
 
 ## Verification
 
