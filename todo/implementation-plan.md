@@ -107,7 +107,7 @@ Sections: 8 | Checklist items: 43
 
 | Status | Reference  | Deliverable                                  | Needs                      | Items |
 | ------ | ---------- | -------------------------------------------- | -------------------------- | ----- |
-| [ ]    | D05 T01 §1 | Cursor rules, themes and name map            | none                       | 7     |
+| [x]    | D05 T01 §1 | Cursor rules, themes and name map            | none                       | 7     |
 | [ ]    | D05 T01 §2 | Cursor sources and rendering per theme       | none                       | 6     |
 | [ ]    | D05 T01 §3 | XCursor writer                               | none                       | 6     |
 | [ ]    | D05 T01 §4 | Windows cur and ani writer                   | none                       | 6     |
@@ -126,6 +126,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 64/78 verified sections, 5 ready to run now.
+Progress: 65/78 verified sections, 5 ready to run now.
 
-Checklist: 459/525 items completed (includes Commit items).
+Checklist: 460/525 items completed (includes Commit items).

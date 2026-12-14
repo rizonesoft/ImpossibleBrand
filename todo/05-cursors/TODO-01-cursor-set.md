@@ -37,7 +37,7 @@ depends_on: ["icon-engine"]
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Cursor rules, themes and name map | -- | [ ] |
+| 1 | §1 | Cursor rules, themes and name map | -- | [x] |
 | 2 | §2 | Cursor sources and rendering per theme | §1 | [ ] |
 | 3 | §3 | XCursor writer | §2 | [ ] |
 | 4 | §4 | Windows cur and ani writer | §2 | [ ] |
@@ -71,9 +71,12 @@ depends_on: ["icon-engine"]
 - [x] Map the 59 names to the 25 approved drawings in `cursors/names.json` (for example `default`, `left_ptr`, `arrow` and `top_left_arrow` to `arrow`; `pointer`, `hand1` and `hand2` to `hand`). Done when: every name maps and every drawing is used. Cheaper substitute: one drawing per name.
 - [x] Refuse in `tools/check.py` a contract cursor name missing from `cursors/names.json`. Done when: a fixture contract with a new name fails naming it. Cheaper substitute: none.
 - [x] Write `tests/test_cursor_names.py`. Done when: `python3 -m pytest tests/test_cursor_names.py -q` passes and fails when one name is removed.
-- [ ] Commit: `cursors: rules, themes and name map`
+- [x] Commit: `cursors: rules, themes and name map`
 
 **Test checkpoint:** `python3 -m pytest tests/test_cursor_names.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §1 | 436640ccb9fb6b32da90fe97726b684ffbdff245
+> **Review:** `docs/reviews/d05-t01-s1.json`
 
 ## 2. Cursor sources and rendering per theme
 
