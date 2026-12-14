@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The green illustration and text identify a rich document beside the plain folded page.",
+      "reason": "The cyan block at 16 px and green landscape at 24 px distinguish the illustrated document from the blank folded sheet.",
       "status": "pass"
     },
     "stroke": {
