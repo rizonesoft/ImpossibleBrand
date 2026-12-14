@@ -187,6 +187,8 @@ App icons are free-standing full-colour drawings with rounded edges, no tile and
 
 ## 5. App icons: text and documents
 
+> **Started:** 2026-12-14T16:51:45Z
+
 Notepad, WordPad, Colophon (Markdown), Nibble (Hex Editor), Compare and CharacterMap. The drawings are the session's (`design/apps.json`); this section wires them.
 
 **Phase:** 5
