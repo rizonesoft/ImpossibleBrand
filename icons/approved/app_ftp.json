@@ -13,8 +13,8 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Blue up and green down arrows remain distinct beside three dark rows on light, dark and the bright edge from 16 to 48 px.",
-      "status": "pass"
+      "reason": "The lower server gap closes on both grounds at 16 px. At 24 px both gaps are clear and the arrows remain distinct.",
+      "status": "fail"
     },
     "light": {
       "reason": "The main server rims catch light above the dark faces with shadows beneath each unit.",
@@ -29,8 +29,8 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "The horizontal rims separate the three units and the shafts of the opposed arrows match in weight.",
-      "status": "pass"
+      "reason": "At 16 px the two lower rims join into a double grey band. The upper pair has a one pixel gap.",
+      "status": "fail"
     }
   },
   "name": "app_ftp",

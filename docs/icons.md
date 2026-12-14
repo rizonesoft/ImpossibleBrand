@@ -355,11 +355,10 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 | + | app_perihelion | | | [failed: legibility] |
 | Browser | Browser | app_browser | icons/apps/browser.svg | Blue globe with white meridians |
 | Mail | Mail | app_mail | icons/apps/mail.svg | White envelope with a blue flap |
-| Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles |
-| + | app_chat | | | [failed: stroke,legibility] |
+| Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles [failed: stroke,legibility] |
 | News Reader | NewsReader | app_newsreader | icons/apps/newsreader.svg | Newspaper with picture and columns |
 | Weather | Weather | app_weather | icons/apps/weather.svg | Sun behind a cloud |
-| FTP | FTP | app_ftp | icons/apps/ftp.svg | Server stack with up and down arrows |
+| FTP | FTP | app_ftp | icons/apps/ftp.svg | Server stack with up and down arrows [failed: stroke,legibility] |
 | SSH | SSH | app_ssh | icons/apps/ssh.svg | Terminal with a padlock |
 | Remote Desktop | RemoteDesktop | app_remotedesktop | icons/apps/remotedesktop.svg | Monitor showing another monitor |
 | Heliograph | Heliograph | heliograph | brand/icon/icon.svg | Cyan beam between the arms of an H |
