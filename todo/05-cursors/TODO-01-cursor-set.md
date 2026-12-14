@@ -238,6 +238,8 @@ The pack lists the three themes and its `defaults` map (D01 T01 §5) names `curs
 
 ## 9. Cursor stage ownership expiry
 
+> **Started:** 2026-12-14T23:26:11Z
+
 > **Spawned-by:** D05 T01 §2 (completion review)
 
 A completed render leaves the staging name on the parent. A later render can remove an unrelated empty directory that reuses that exact name.
@@ -246,10 +248,12 @@ A completed render leaves the staging name on the parent. A later render can rem
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-15:** The original plan omitted existing stale records. Under `render_lock`, retire ambiguous legacy attributes without deleting unmarked siblings. Use a distinct parent intent only during creation, transfer ownership to the stage marker before writing files and recover interrupted creation on retry. Preserve marked stage and exchange recovery. An ambiguous empty legacy directory can remain for manual inspection.
+
 **Build order:**
 
-1. Reproduce reuse of the exact retired name. Done when: a warm retry loses the replacement before the repair.
-2. Limit ownership to the unfinished operation. Done when: a retry preserves the replacement and still recovers its own interrupted stage.
+1. Reproduce reuse of the exact retired name in `tests/test_cursor_render.py`. Done when: a warm retry loses the replacement before the repair.
+2. Limit ownership in `tools/render.py` to the unfinished operation. Done when: a retry preserves the replacement and still recovers its own interrupted stage.
 
 - [ ] Record the actual stage name during a successful render and recreate it as an empty sibling in a disposable preview. Done when: the test detects its removal on the next render. Cheaper substitute: testing only a different name.
 - [ ] Expire the parent intent in `tools/render.py` once the stage has its own marker or recovery finishes. Done when: the replacement survives warm and changed renders, and a forced exit immediately after mkdir still recovers in one retry. Cheaper substitute: skipping empty stage recovery.
