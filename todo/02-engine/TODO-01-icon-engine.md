@@ -47,7 +47,7 @@ depends_on: ["contract-and-pack"]
 | 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [x] |
 | 13 | §13 | Promotion and the drafts table | §12 | [x] |
 | 14 | §14 | Rejection | §13 | [x] |
-| 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
+| 15 | §15 | Pinned resolution and consumer sync | §8 | [x] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
 | 17 | §17 | Cold renderer read coverage | §1 | [x] |
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
@@ -559,9 +559,12 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 - [x] Prove main ancestry before executing the requested revision, including shallow transport and an older main commit. Restrict the copied launcher to draft, check and sync. Use the target engine for first upgrade from the real pre-sync archive and verify a fresh process follows the new pin. Test OS drafting and importer refusal.
 - [x] Match finished icons only. Exercise cursor collisions, custom --requests and --into, check before and after, and independent edits. Record PNG digests at filing, keep legacy companions without evidence and test palette drift.
 - [x] Refresh generation fingerprints, validate a real immutable archive, inspect the committed parent, paths, blobs, index and working files. Test unrelated staged work, refusal and fresh retries before and after commit.
-- [ ] Commit: `engine: pinned resolution and sync`
+- [x] Commit: `engine: pinned resolution and sync`
 
 **Test checkpoint:** `python3 -m pytest tests/test_sync.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §15 | 2f814c53da4ef4ef49a098ec503a14812600a26c
+> **Review:** `docs/reviews/d02-t01-s15.json`
 
 ## 16. Icon gallery page
 

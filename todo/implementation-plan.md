@@ -58,7 +58,7 @@ Sections: 21 | Checklist items: 169
 | [x]    | D02 T01 §12 | Polish loop with a 5-round cap                 | none  | 10    |
 | [x]    | D02 T01 §13 | Promotion and the drafts table                 | none  | 10    |
 | [x]    | D02 T01 §14 | Rejection                                      | none  | 9     |
-| [ ]    | D02 T01 §15 | Pinned resolution and consumer sync            | none  | 10    |
+| [x]    | D02 T01 §15 | Pinned resolution and consumer sync            | none  | 10    |
 | [ ]    | D02 T01 §16 | Icon gallery page                              | none  | 8     |
 | [x]    | D02 T01 §17 | Cold renderer read coverage                    | none  | 2     |
 | [x]    | D02 T01 §18 | Engine checklist handoff to stamp              | none  | 4     |
@@ -123,6 +123,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 49/75 verified sections, 2 ready to run now.
+Progress: 50/75 verified sections, 1 ready to run now.
 
-Checklist: 327/489 items completed (includes Commit items).
+Checklist: 328/489 items completed (includes Commit items).
