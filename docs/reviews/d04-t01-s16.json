@@ -1,0 +1,87 @@
+{
+  "ref": "D04 T01 \u00a716",
+  "title": "Pages retry timing across split delays",
+  "implementation_sha": "436dbb7497bdc8b5f318de5b6652b67edd068c9e",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T01-s16.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "5 offline tests and all 11 timing variants passed, including split three-second delay, equality and API refusal. Graph and lint clean."
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T01-s16.md",
+    "verdict": "reconciled",
+    "candidate": "436dbb7497bdc8b5f318de5b6652b67edd068c9e",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T01-s16.md",
+    "candidate": "da4e5d2d765e7d3dadc2e1aa8c5cd277478c4231",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "da4e5d2d765e7d3dadc2e1aa8c5cd277478c4231",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

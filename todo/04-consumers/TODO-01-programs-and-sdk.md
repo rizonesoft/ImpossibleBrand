@@ -51,7 +51,7 @@ depends_on: ["icon-engine"]
 | 13 | §13 | App icon check: referenced parts and the measure command | §4 | [ ] |
 | 14 | §14 | Pending collection transport diagnostics | §2 | [x] |
 | 15 | §15 | Pages deployment retry regression | §14 | [x] |
-| 16 | §16 | Pages retry timing across split delays | §15 | [ ] |
+| 16 | §16 | Pages retry timing across split delays | §15 | [x] |
 
 ## 1. Consumer list
 
@@ -460,9 +460,12 @@ Measure elapsed backoff between artifact listing calls in the offline Pages repl
 - [x] Check positive elapsed time between successive calls, total requested time below the step deadline, exact upload identity and refusal handling. Done when: extra sleeps cannot hide immediate retries or overlong waits. Cheaper substitute: counting sleep processes.
 - [x] Move the wait after poll two to the next interval without changing count or total, and check a final sleep reaching the deadline exactly. Require both failures for missing and duplicate uploads.
 - [x] Verify a split before poll two on delayed success, with two correct listings and exit zero. Verify refusal returns failure on one call with zero requested delay.
-- [ ] Commit: `ci: measure Pages backoff between polls`
+- [x] Commit: `ci: measure Pages backoff between polls`
 
 **Test checkpoint:** `python3 -m pytest tests/test_pages.py -q` passes. Replay the split, missing and overlong delay variants offline and record their results.
+
+> **Verified:** 2026-12-14 | §16 | 436dbb7497bdc8b5f318de5b6652b67edd068c9e
+> **Review:** `docs/reviews/d04-t01-s16.json`
 
 ## Verification
 
