@@ -411,6 +411,8 @@ When a pending collection cannot look up main, report the same safe transport fa
 
 ## 15. Pages deployment retry regression
 
+> **Started:** 2026-12-14T08:08:34Z
+
 > **Spawned-by:** D04 T01 §14 (completion review)
 
 Keep the gallery deployment replay available to anyone reviewing the Pages gate repair in d5da781.
