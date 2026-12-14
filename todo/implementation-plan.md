@@ -91,7 +91,7 @@ Sections: 16 | Checklist items: 129
 | [x]    | D04 T01 §5  | App icons: text and documents                            | designs-apps    | 8     |
 | [x]    | D04 T01 §6  | App icons: pictures, sound and video                     | designs-apps    | 12    |
 | [x]    | D04 T01 §7  | App icons: games                                         | designs-apps    | 7     |
-| [ ]    | D04 T01 §8  | App icons: internet and messages                         | designs-apps    | 11    |
+| [x]    | D04 T01 §8  | App icons: internet and messages                         | designs-apps    | 11    |
 | [ ]    | D04 T01 §9  | App icons: desktop utilities and system tools            | designs-apps    | 13    |
 | [ ]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand | 6     |
 | [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand | 6     |
@@ -126,6 +126,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 61/78 verified sections, 7 ready to run now.
+Progress: 62/78 verified sections, 6 ready to run now.
 
-Checklist: 435/525 items completed (includes Commit items).
+Checklist: 436/525 items completed (includes Commit items).

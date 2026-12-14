@@ -43,7 +43,7 @@ depends_on: ["icon-engine"]
 | 5 | §5 | App icons: text and documents | §4 | [x] |
 | 6 | §6 | App icons: pictures, sound and video | §4 | [x] |
 | 7 | §7 | App icons: games | §4 | [x] |
-| 8 | §8 | App icons: internet and messages | §4 | [ ] |
+| 8 | §8 | App icons: internet and messages | §4 | [x] |
 | 9 | §9 | App icons: desktop utilities and system tools | §4 | [ ] |
 | 10 | §10 | brand.json in every program | §3, §5, §6, §7, §8, §9 | [ ] |
 | 11 | §11 | Impossible SDK identity moved here | §1 | [ ] |
@@ -317,13 +317,16 @@ Browser, Mail, Chat, NewsReader, Weather, FTP, SSH and RemoteDesktop. Heliograph
 - [x] Wire `app_ssh` (approved subject, Terminal with a padlock): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_remotedesktop` (approved subject, Monitor showing another monitor): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Verify Heliograph's Handoff source and native drawings in its own `brand/icon/` directory. Done when: its external catalogue row resolves and the Brand manifest omits `app_heliograph`. Cheaper substitute: duplicating the artwork here.
-- [ ] Commit: `icons: wire internet and message app icons`
+- [x] Commit: `icons: wire internet and message app icons`
 
 **Handoff check:** Resolve the Heliograph catalogue path in rizonesoft/Heliograph at the live main revision. Compare that revision with the local read-only snapshot. Verify the Handoff README and render icon.svg at 48 px and icon-16.svg, icon-20.svg, icon-24.svg and icon-32.svg at native sizes from that commit. Compare each SVG and PNG digest and source name with brand/png/rendered.json, require identical committed PNG bytes and inspect all five against Handoff. A swapped native source must fail by name. Record the commit and five blob IDs. Require no Heliograph icon in the Brand manifest, ownership ledger, approval list or app source directory. Leave the external repository unchanged.
 
 **Publication:** After round review and push, verify the Pages run for the exact candidate and compare both public files with its Git blobs before stamping. Record both IDs and the run URL.
 
 **Test checkpoint:** Run `python3 -m pytest tests/test_gallery.py::test_published_artifact tests/test_app_rules.py::test_catalogue -q`, `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 961b1db3256247b9274261bc2a0678cb88d995c7 browser mail chat newsreader weather ftp ssh remotedesktop` and `python3 tools/check.py`. Require all 72 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports. Also reject a missing value with intact keys, a false verdict and an omitted or repeated family by name.
+
+> **Verified:** 2026-12-14 | §8 | d01f38e26d842c8aee95ace2e9fb91fcb1fd9a8a
+> **Review:** `docs/reviews/d04-t01-s8.json`
 
 ## 9. App icons: desktop utilities and system tools
 

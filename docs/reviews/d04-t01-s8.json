@@ -1,0 +1,87 @@
+{
+  "ref": "D04 T01 \u00a78",
+  "title": "App icons: internet and messages",
+  "implementation_sha": "d01f38e26d842c8aee95ace2e9fb91fcb1fd9a8a",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T01-s8.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "47 tests passed, 24 unchanged drawings, 72 fresh PNG comparisons, 56 decisions, Chat and FTP flagged. Five external Handoff source and PNG matches. 384 pack drawings. Both live files match. Pages green https://github.com/rizonesoft/ImpossibleBrand/actions/runs/49371610669"
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T01-s8.md",
+    "verdict": "complete",
+    "candidate": "d01f38e26d842c8aee95ace2e9fb91fcb1fd9a8a",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T01-s8.md",
+    "candidate": "7808aa17f66415e266ede7bc3a8299f94bff85c0",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "7808aa17f66415e266ede7bc3a8299f94bff85c0",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
