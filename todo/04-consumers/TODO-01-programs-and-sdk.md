@@ -39,7 +39,7 @@ depends_on: ["icon-engine"]
 | 1 | §1 | Consumer list | -- | [x] |
 | 2 | §2 | Request collection | §1 | [x] |
 | 3 | §3 | Programs offered this repository's pull requests | §1 | [x] |
-| 4 | §4 | App icon rules | -- | [ ] |
+| 4 | §4 | App icon rules | -- | [x] |
 | 5 | §5 | App icons: text and documents | §4 | [ ] |
 | 6 | §6 | App icons: pictures, sound and video | §4 | [ ] |
 | 7 | §7 | App icons: games | §4 | [ ] |
@@ -178,9 +178,12 @@ App icons are free-standing full-colour drawings with rounded edges, no tile and
 - [x] Refuse a full-bleed square, a plain inset backing tile including `parts/tile.py`, and SVG text elements in an `app` icon in `tools/validate.py`. Done when: separate fixtures fail naming the rule and file through `tools/check_icons.py` and family validation at all three sizes. A system tile and approved object icons still pass. Cheaper substitute: none.
 - [x] Inspect a real family at 16 and 24 on both grounds per `docs/icons.md` and exercise a failed judgement. Done when: reasons are recorded and approved art stays unchanged. Cheaper substitute: only run the parser.
 - [x] Write `tests/test_app_rules.py`. Done when: `python3 -m pytest tests/test_app_rules.py -q` passes and fails when the tile rule is removed.
-- [ ] Commit: `icons: app icon rules`
+- [x] Commit: `icons: app icon rules`
 
 **Test checkpoint:** `python3 -m pytest tests/test_app_rules.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §4 | c81efffb6641f7a9266a2dbe3feedeee7391e1bd
+> **Review:** `docs/reviews/d04-t01-s4.json`
 
 ## 5. App icons: text and documents
 

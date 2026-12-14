@@ -1,0 +1,87 @@
+{
+  "ref": "D04 T01 \u00a74",
+  "title": "App icon rules",
+  "implementation_sha": "c81efffb6641f7a9266a2dbe3feedeee7391e1bd",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T01-s4.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "527 checkpoint and 114 related tests passed. 128 icons and 384 drawings verified with approved art unchanged. Capped at pass 33 with gaps 1 and 11 repaired after last review. Pages green https://github.com/rizonesoft/ImpossibleBrand/actions/runs/49339753721"
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T01-s4.md",
+    "verdict": "capped",
+    "candidate": "92c7a1c81751af2c6a125a15539dadfc43353923",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T01-s4.md",
+    "candidate": "ca5add1d1c2c5493f6e271bf515015d545844d11",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "ca5add1d1c2c5493f6e271bf515015d545844d11",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 33,
+  "pass_cap": 33
+}
