@@ -30,18 +30,26 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
-      - name: Wait for the uploaded gallery to appear in this run
+      - name: Confirm a stable gallery listing for this attempt
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           listing="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"
+          # WORKAROUND: deploy-pages can miss an artifact already visible in REST.
+          # Require two matching observations across a propagation interval.
+          seen=0
           for attempt in {1..12}; do
             count=$(gh api "$listing?name=github-pages-$GITHUB_RUN_ATTEMPT" --jq '.total_count')
-            if [[ "$count" == 1 ]]; then exit 0; fi
+            if [[ "$count" == 1 ]]; then
+              if [[ "$seen" == 1 ]]; then exit 0; fi
+              seen=1
+            else
+              seen=0
+            fi
             sleep 2
           done
-          echo "Expected one gallery artifact for attempt $GITHUB_RUN_ATTEMPT" >&2
+          echo "Expected one stable gallery artifact for attempt $GITHUB_RUN_ATTEMPT" >&2
           exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
