@@ -157,6 +157,8 @@ A program's run must take pull requests from branches named `impossible-brand/..
 
 ## 4. App icon rules
 
+> **Started:** 2026-12-14T12:16:32Z
+
 App icons are free-standing full-colour drawings with rounded edges, no tile and no third-party glyphs, in the same light and palette as the system set. This section writes those rules and the App icons table before any is drawn.
 
 **Phase:** 5
