@@ -64,7 +64,7 @@ Sections: 21 | Checklist items: 166
 | [x]    | D02 T01 §18 | Engine checklist handoff to stamp              | none  | 4     |
 | [x]    | D02 T01 §19 | Parts repair evidence at review                | none  | 3     |
 | [x]    | D02 T01 §20 | Interrupted polish mirror recovery             | none  | 5     |
-| [ ]    | D02 T01 §21 | Literal rejection reasons                      | none  | 5     |
+| [x]    | D02 T01 §21 | Literal rejection reasons                      | none  | 5     |
 
 ### Phase 4: OS switch-over
 
@@ -123,6 +123,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 48/75 verified sections, 3 ready to run now.
+Progress: 49/75 verified sections, 2 ready to run now.
 
-Checklist: 317/486 items completed (includes Commit items).
+Checklist: 318/486 items completed (includes Commit items).

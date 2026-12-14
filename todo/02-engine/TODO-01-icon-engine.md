@@ -53,7 +53,7 @@ depends_on: ["contract-and-pack"]
 | 18 | §18 | Engine checklist handoff to stamp | §2 | [x] |
 | 19 | §19 | Parts repair evidence at review | §4 | [x] |
 | 20 | §20 | Interrupted polish mirror recovery | §12 | [x] |
-| 21 | §21 | Literal rejection reasons | §14 | [ ] |
+| 21 | §21 | Literal rejection reasons | §14 | [x] |
 
 ## 1. Renderer for this repository's tree
 
@@ -725,9 +725,12 @@ An operator can reject a finished icon with an option-like reason in one invocat
 - [x] Document and test the literal argument form in `docs/icons.md`, retaining help and missing or extra argument refusals. Done when: the documented command works in one invocation and malformed invocations do not change files. Cheaper substitute: editing the ledger manually.
 - [x] Parse before running checkout and rendering prerequisites in the engine. Test usage and exit 0 for help and parser diagnostics with exit 2 for bad arity when the renderer is unavailable. Retain execution checks for valid commands.
 - [x] Read the literal command from the candidate guide and execute it in the seeded checkout. Verify all five targets and recovery journal absence or exact bytes on refusals, including a malformed retry of the existing interrupted case.
-- [ ] Commit: `engine: literal rejection reasons`
+- [x] Commit: `engine: literal rejection reasons`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reject.py -q` passes with literal reasons, normal usage, refusals and interruption recovery.
+
+> **Verified:** 2026-12-14 | §21 | 5822eaa2be36944587c70507d5367c432c2c2e86
+> **Review:** `docs/reviews/d02-t01-s21.json`
 
 ## Verification
 
