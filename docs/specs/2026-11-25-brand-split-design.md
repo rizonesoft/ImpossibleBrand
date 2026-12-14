@@ -129,9 +129,11 @@ Cursor themes live in `cursors/<theme>/`: `windows-11` (Windows 11 style), `mac`
 | 2. Contract, palette and pack | The OS generates `docs/design/brand-contract.json` with providers; `tools/contract.py pull` copies it; `palette.json` exists and every source references names; `pack/manifest.json` is generated; the check refuses an off-profile icon or a literal colour |
 | 3. Engine | OS TODO-01 §8 to §10 are built here (parts, generation, draft, score, polish, gallery), with the two generators and a renderer that writes this repository's `icons/color`; the OS sections close behind their import, as the app sections did on 2026-11-23 |
 | 4. OS switch-over | Brand runs `tools/reconcile.py run`. OS runs `tools/reconcile.py check <OS commit>` before removal |
-| 5. Programs and SDK | Every program repository has `brand.json` and an app icon from the pack, drawn in session and wired by the run. Impossible SDK's identity images (`brand/`, MIT, notice kept) move here; `tools/brand.py` reads them from its pinned pack. Fonts stay inputs from where they live now, and the WinUI comparison stays in the SDK's reference workflow |
+| 5. Programs and SDK | Every program pins Brand in `brand.json`. See the Phase 5 ownership rules below |
 | 6. Cursors | Three themes: our own Windows 11 style set, drawn in session, replaces Adwaita as the default; our own Mac style set; Adwaita kept as the Linux style. Every drawn theme covers every cursor name in the contract |
 | 7. System icons and wallpapers | The OS shell's colour system icons, designed ahead in session, and the five wallpaper pairs are wired, validated, rendered and listed in the pack |
+
+**Phase 5 ownership.** The run wires the 40 approved Brand app icons from the pack. Heliograph keeps its own Handoff icon and native drawings in `brand/icon/`. Impossible SDK's identity images (`brand/`, MIT, notice kept) move here and `tools/brand.py` reads them from its pinned pack. Fonts stay inputs from where they live now, and the WinUI comparison stays in the SDK's reference workflow.
 
 ### Phase 4 switch-over
 
