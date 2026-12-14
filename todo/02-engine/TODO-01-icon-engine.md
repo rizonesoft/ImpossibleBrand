@@ -587,17 +587,17 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 1. Write `tools/gallery.py` generating `site/icons.html` and its assets. Done when: one card per manifest icon and unpublished Brand draft, including the 26 seeds.
 2. Publish it with GitHub Pages from `site/`. Done when: the page opens from the repository's Pages URL.
 
-- [ ] Render each icon at 16, 24, 32, 48, 64, 72, 96, 128 and 256 on light and dark tiles in `site/icons.html`. Done when: the page shows every icon in `pack/manifest.json`. Cheaper substitute: one size.
-- [ ] Show state, score per point and `requested_by` from `build/icons/*.score.json` and `icons/status.json`. Done when: a draft shows its failing points. Cheaper substitute: state only.
-- [ ] Sort drafts and rejected icons first. Done when: a fixture draft is the first card. Cheaper substitute: alphabetical only.
-- [ ] Add the state and category filters with plain JavaScript and no network. Done when: the filter hides cards by state with the network off. Cheaper substitute: none.
-- [ ] Generate deterministically and check freshness in `tools/check.py`. Done when: a stale gallery fails the check. Cheaper substitute: generating only on demand.
+- [x] Render each icon at 16, 24, 32, 48, 64, 72, 96, 128 and 256 on light and dark tiles in `site/icons.html`. Done when: the page shows every icon in `pack/manifest.json`. Cheaper substitute: one size.
+- [x] Show state, score per point and `requested_by` from `build/icons/*.score.json` and `icons/status.json`. Done when: a draft shows its failing points. Cheaper substitute: state only.
+- [x] Sort drafts and rejected icons first. Done when: a fixture draft is the first card. Cheaper substitute: alphabetical only.
+- [x] Add the state and category filters with plain JavaScript and no network. Done when: the filter hides cards by state with the network off. Cheaper substitute: none.
+- [x] Generate deterministically and check freshness in `tools/check.py`. Done when: a stale gallery fails the check. Cheaper substitute: generating only on demand.
 - [ ] Add a Pages workflow in `.github/workflows/pages.yml` publishing `site/` on push to `main`. Done when: the workflow run succeeds. Cheaper substitute: a local file only.
-- [ ] Write `tests/test_gallery.py`. Done when: `python3 -m pytest tests/test_gallery.py -q` passes and fails when an icon is missing from the page.
-- [ ] Verify every embedded PNG against its source stem, size and ground from the isolated artifact. Include unpublished single-source drafts as labelled previews and test graduation without duplicates.
-- [ ] Keep mechanical failures visible. Combine current scores with applicable visual judgements, label earlier decisions and show pending points. Test a failed visual judgement before and after a revision.
-- [ ] Prove exact order, reasons, requesters and badges for mixed states including re-promotion. Exercise combined filters, keyboard reset from empty, narrow and wide layouts and zero external requests in a browser.
-- [ ] Compare the full site inventory and bytes read-only from tracked inputs. Test missing output, stale staged site with correct working tree, and consumer sync independent of the website.
+- [x] Write `tests/test_gallery.py`. Done when: `python3 -m pytest tests/test_gallery.py -q` passes and fails when an icon is missing from the page.
+- [x] Verify every embedded PNG against its source stem, size and ground from the isolated artifact. Include unpublished single-source drafts as labelled previews and test graduation without duplicates.
+- [x] Keep mechanical failures visible. Combine current scores with applicable visual judgements, label earlier decisions and show pending points. Test a failed visual judgement before and after a revision.
+- [x] Prove exact order, reasons, requesters and badges for mixed states including re-promotion. Exercise combined filters, keyboard reset from empty, narrow and wide layouts and zero external requests in a browser.
+- [x] Compare the full site inventory and bytes read-only from tracked inputs. Test missing output, stale staged site with correct working tree, and consumer sync independent of the website.
 - [ ] Link the direct gallery URL, publish a root entry point and verify navigation, decoded assets and deployed bytes at the workflow commit.
 - [ ] Commit: `gallery: the icon gallery page`
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon gallery · Impossible OS</title>
+<link rel="icon" href="$logo">
+<style>$css</style>
+</head>
+<body>
+<header><div class="bar"><img src="$logo" alt="" width="32" height="32"><strong>Impossible OS</strong><span>Brand</span></div></header>
+<main>
+<h1>Icon gallery</h1>
+<p>Compare the same artwork on light and dark backgrounds at native sizes in pixels. Scores also check theme variants.</p>
+<noscript>Enable JavaScript for dark comparisons and filters.</noscript>
+<form id="filters">
+<label>State<select id="state"><option value="">All states</option>$states</select></label>
+<label>Category<select id="category"><option value="">All categories</option>$categories</select></label>
+<label class="search">Find an icon<input id="search" type="search" placeholder="Name or key"></label>
+<button type="reset">Reset</button>
+<output aria-live="polite">$total icons</output>
+</form>
+<div id="empty" hidden><strong>No icons match</strong><p></p><button type="reset" form="filters">Clear filters</button></div>
+$sections
+</main>
+<script>$js</script>
+</body>
+</html>

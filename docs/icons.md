@@ -283,7 +283,7 @@ For an unpublished draft, prepare the native family before the final judgement. 
 
 Run `python3 tools/icon_engine.py build` and `python3 tools/pack.py build` before scoring the family. Regenerate the score and sheet, inspect the actual sizes and submit a fresh judgement through polish. A changed score or sheet after a pass starts another attempt at round one and retains the prior pass. A failed round still requires a revised drawing and counts towards the five-round limit.
 
-Promotion removes the draft row. Read the score, round count and attempt directly below the icon in The set or App icons. Check the ownership in `icons/status.json` and `pack/manifest.json` with `python3 tools/check.py`. Commit those files with this guide, the artwork, renders, fingerprints and accepted history.
+Promotion removes the draft row. Read the score, round count and attempt directly below the icon in The set or App icons. Run `python3 tools/gallery.py` and stage `site/` with the promotion. Check the ownership in `icons/status.json` and `pack/manifest.json` with `python3 tools/check.py`. Commit those files with this guide, the artwork, renders, fingerprints and accepted history.
 
 If promotion reports stale evidence, regenerate and judge it again. If interrupted, keep `build/promotion.json` and repeat the same promotion. It restores the prior state before rechecking. If another edit conflicts, preserve it separately and reconcile the affected file before retrying.
 
@@ -297,7 +297,7 @@ Read the new draft status in `icons/status.json` and `pack/manifest.json`. The c
 
 The command writes a fresh `build/icons/folder_closed.score.json`. Rerun score and sheet after any change and inspect each pending point. Start polish at round one with a fresh judgement for every point, including `rejection_1`, `rejection_2` and so on. The five-round limit applies to the new attempt. On a full failure row, R numbers refer to the same entries. For a list too long to fit, read `failed` in the latest round in `icons/polish/folder_closed.json`.
 
-Run `python3 tools/check.py` and commit the ledger, guide, status and manifest together. If interrupted, retain `build/promotion.json` and repeat the same command with the identical key and reason. Preserve independent saves before resolving a conflict. Promote again only after all points pass.
+Run `python3 tools/gallery.py` and `python3 tools/check.py` and commit `site/`, the ledger, guide, status and manifest together. If interrupted, retain `build/promotion.json` and repeat the same command with the identical key and reason. Preserve independent saves before resolving a conflict. Promote again only after all points pass.
 
 Older drafts can retain their original Needed by reference. The score still requires every rejection in the ledger. Finish an interrupted operation before running score, polish or a build.
 

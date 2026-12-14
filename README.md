@@ -55,6 +55,12 @@ The command checks the remote tag, main ancestry and archived pack, then tells i
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
 
+## Where can I browse every icon?
+
+[Open the icon gallery](https://rizonesoft.github.io/ImpossibleBrand/icons.html) or open `site/icons.html` locally. Filter by state and category, or search by name. The paired backgrounds use the same committed PNG at its native pixel size. On narrow screens, scroll the 256 px pair sideways to compare both tiles. Unpublished drafts use previews. Scores measure both theme variants. Open Score for individual thresholds, pending judgements and visual review notes.
+
+After changing artwork, status, requests or review evidence, refresh the pack and run `python3 tools/gallery.py`, then `python3 tools/check.py`. Commit the generated `site/` with its inputs. The generator refreshes ignored score reports, while verification recomputes them without requiring a populated build directory. Gallery tests use Playwright for Python with Chromium installed. GitHub Pages publishes the two static files on pushes to main.
+
 ## How do I compare an icon at actual size?
 
 For review sheets, install ImageMagick with `sudo apt install imagemagick` and use Pillow 10.1 or later. The engine looks for `magick`, then `convert`. Run `python3 tools/icon_engine.py sheet folder_closed` and open `build/icons/folder_closed.sheet.png` at 100 percent. The [review guide](docs/icons.md#how-do-i-read-a-review-sheet) explains the comparison and draft inputs.
