@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_network",
+    "light": "settings_network"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The bright cyan sweep echoes the Browser globe and the warm centre uses the same polished finish.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The smooth orbit and circular planet contrast with the deliberately angular probe in the main drawing.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "At 16 px the tiny white probe merges into the orbit against a bright page edge. Its diamond shape is clear at 48 px.",
+      "status": "fail"
+    },
+    "light": {
+      "reason": "The gold disc brightens at the top and casts a short lower shadow in the main drawing.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The tilted orbit spans a width similar to Browser and keeps the round planet at its centre.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The gold planet inside a complete tilted orbit is distinct from the open blue arcs of Network on both grounds.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The cyan ellipse stays continuous with a fine even weight around the planet at both native sizes.",
+      "status": "pass"
+    }
+  },
+  "name": "app_perihelion",
+  "sheet_pixels": "6ed372b90198d56be029ea98d5e48e0ce45d18e9826c6c67b361da3e6817c821",
+  "sources": {
+    "icons/apps/perihelion.16.svg": "90651dbe8ca282307635dbf269d2934b4840dcb3e9ee552d735e0f18a5187c9d",
+    "icons/apps/perihelion.24.svg": "3eef281b5002981825efa1f9424fcdf10a19bf7d79dfa0d6aa6cbc7fdf17fd0e",
+    "icons/apps/perihelion.svg": "7528d71ebcc02aa6d4eed710b21dbf85b1b70b17dc783cb13f8a6fd697aa0acc"
+  }
+}

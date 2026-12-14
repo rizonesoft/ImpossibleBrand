@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_accounts",
+    "light": "settings_accounts"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The cyan to blue finish matches Browser while the straight front view suits the nearby calculator.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "Square battlements stay crisp above a base with softly turned outer corners in the main drawing.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The notches and flared foot remain distinct on both grounds and across the white edge at 16 to 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "Pale tips catch the light above the crown. The blue deepens down to the heavy base.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The narrow tower stands centrally. Its wide crown and foot balance the fuller blue globe at 24 and 48 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The crenellated top identifies a rook at both native sizes. Accounts has a separate round head.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Two clear cuts divide three teeth at 16 px and the wider drawings keep the cuts evenly spaced.",
+      "status": "pass"
+    }
+  },
+  "name": "app_chess",
+  "sheet_pixels": "05f05c8475f66c4c5a2d1dadb20b734c77ad8ba9799210c4e84360c64fa0d146",
+  "sources": {
+    "icons/apps/chess.16.svg": "f158d69c90deb49741b26988c548719b9f69fff9012b1cca03f9aae3f52596b6",
+    "icons/apps/chess.24.svg": "65432656b68d837c94f3745c8c1072a2f7376c9abd301261d66bf4a2d3d45cc9",
+    "icons/apps/chess.svg": "a3d418871da88572d21e08ce706d86142d7c97d7c6d3f74399ea76f15c4f33f3"
+  }
+}

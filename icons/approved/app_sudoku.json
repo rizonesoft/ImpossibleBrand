@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_calendar",
+    "light": "app_calendar"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The pale face, blue entries and grey dividers match the nearby calendar while retaining a distinct grid.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded outer frame encloses precise square intersections without protruding line ends.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Five blue marks survive on both grounds and at the white edge. At 32 and 48 px they resolve into numbers.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper cells are brighter than the lower edge, with the main grid casting a short shadow below.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The square grid is centred and comparable in footprint to the neighbouring Calendar page.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The three by three puzzle with a marked centre and four corners differs from Calendar with its bound blue header.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The two rules in each direction have even weight and leave clear spaces around the marks.",
+      "status": "pass"
+    }
+  },
+  "name": "app_sudoku",
+  "sheet_pixels": "8045301724555e54efb5f2457bf1400a31541856e8498700d0c1a9eaa89a0580",
+  "sources": {
+    "icons/apps/sudoku.16.svg": "70bf7b539b9ce55603ddbac3d968643d5c2aaeb04eb7f9c5f42971bd65042e25",
+    "icons/apps/sudoku.24.svg": "275adaa785d316f3d317852a722d0900efb34465e0ccdb5d8359a3b433954ef2",
+    "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de"
+  }
+}

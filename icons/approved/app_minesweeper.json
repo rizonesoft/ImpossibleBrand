@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_iconeditor",
+    "light": "app_iconeditor"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The cool grey bevel and restrained blue shadows fit the neighbouring utility icons.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "Soft outer corners follow the inset face. The small square keeps a clean continuous rim.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The dark radial shape remains clear at all five small sizes on charcoal, white and the page edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top bevel catches a pale strip of light and the darker bottom rim gives the square depth.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The raised square sits centrally with a footprint close to Calculator and Calendar at menu sizes.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The dark mine centred on a raised square reads as a game tile at 16 and 24 px. Icon Editor has a blue selection frame.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The eight dark projections are balanced around the centre and stay separate at their tips.",
+      "status": "pass"
+    }
+  },
+  "name": "app_minesweeper",
+  "sheet_pixels": "67c348f7f2b088c62e7a4f6285336c211781f7a5f94fcee7d7db3e22eb4b9b07",
+  "sources": {
+    "icons/apps/minesweeper.16.svg": "2d1fd690737addfb5dc83a24618d81a09349a25d7d187b563172d3af0fa97c02",
+    "icons/apps/minesweeper.24.svg": "a1e97421855efbb9a8a7150574f11c68363b4c593fb6e1120c671b2948f5b720",
+    "icons/apps/minesweeper.svg": "5a6c43f0f7a998caa37d3edb0717be60d00360f2658db735f82f29d9ba0f0d2a"
+  }
+}

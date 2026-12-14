@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_compare",
+    "light": "app_compare"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The cool paper shading matches Calendar and the simplified upright pair keeps the small view uncluttered.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The main cards have matching rounded tips and the upright native pair keeps neat corner steps.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The dark spade stays visible on the white face at all five small sizes, even where the rear rim crosses a page edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "Both cards are brighter above. The lower card is shaded where the faces overlap.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset rear card balances the front spade and fills a similar area to Calendar.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The spade distinguishes the playing cards from Compare on both grounds. The main fan adds the ace rank.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The light rims separate the overlapping rectangles without closing the small spade silhouette.",
+      "status": "pass"
+    }
+  },
+  "name": "app_solitaire",
+  "sheet_pixels": "13e028dd2a8b68b236c9b7f71f2e1296b6c4136cb0b6a723247470cbada27cda",
+  "sources": {
+    "icons/apps/solitaire.16.svg": "124caac7894dbd708c1f5bbb13e161fd93ac3feb908911640e716c683c4dcb1e",
+    "icons/apps/solitaire.24.svg": "f5ee9ba2329063e3db55d6ce277772875751b2f8cc4a4584ef71d0ae5ccca84b",
+    "icons/apps/solitaire.svg": "9f0e5557cc225e374266ac8a5324892ad765e8c598462875bd12e19cd563679b"
+  }
+}

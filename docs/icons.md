@@ -352,6 +352,7 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 | Solitaire | Solitaire | app_solitaire | icons/apps/solitaire.svg | Two cards with the ace of spades in front |
 | Sudoku | Sudoku | app_sudoku | icons/apps/sudoku.svg | Number grid with marked cells |
 | Perihelion | Perihelion | app_perihelion | icons/apps/perihelion.svg | Golden planet, orbit and probe |
+| + | app_perihelion | | | [failed: legibility] |
 | Browser | Browser | app_browser | icons/apps/browser.svg | Blue globe with white meridians |
 | Mail | Mail | app_mail | icons/apps/mail.svg | White envelope with a blue flap |
 | Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles |
