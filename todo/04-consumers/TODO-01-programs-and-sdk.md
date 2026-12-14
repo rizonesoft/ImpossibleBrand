@@ -434,11 +434,15 @@ A program's executable carries its app icon from its pinned pack. The SDK build 
 
 ## 13. App icon check: referenced parts and the measure command
 
+> **Started:** 2026-12-14T19:54:37Z
+
 The session's app icon check, `tools/check_icons.py`, accepts a main drawing whose only visible element is a `<use>` of a group that paints nothing, and its `--measure` comparison command was dropped in commit 8ad2e94. Both were found by the pinned reviewer in D01 T01 §1's reconciliations 2 and 3 (`docs/reviews/01-pack/D01-T01-s1.md`, findings 8 and 9), outside that section.
 
 **Phase:** 5
 **Needs:** none
 **Surface:** no
+
+**Corrected 2026-12-14:** D01 T01 §1 already restored traversal and measurement in 6e94867 and checked composited paint in 0e3334a. Keep both behaviours. Add the exact empty group case and a painting group control. Prove traversal matters by disabling it only in a scratch copy and requiring the control to fail. Keep the existing numeric measurement test and compare the live command output with every committed family and both native sizes. No artwork change.
 
 **Build order:**
 
@@ -446,11 +450,11 @@ The session's app icon check, `tools/check_icons.py`, accepts a main drawing who
 2. Settle `--measure`. Done when: it works again, or the tool's docstring records what replaced it.
 
 - [ ] Resolve `<use>` references in `tools/check_icons.py`'s painted test: a `<use>` paints only when what it references paints. Done when: a main drawing whose only element is `<use href="#x-part"/>` of an empty `<g id="x-part"/>` fails `empty`. Cheaper substitute: refusing `<use>` in main drawings.
-- [ ] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: restore it, or state in the tool's docstring that the geometry check replaced it. Done when: `--measure` exits 0 printing one line per small drawing, or the docstring names its replacement. Cheaper substitute: leaving it silently gone.
+- [ ] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: restore it, or state in the tool's docstring that the geometry check replaced it. Done when: `--measure` exits 0 printing one line per small drawing, and the docstring explains its role beside the geometry check. Cheaper substitute: leaving it silently gone.
 - [ ] Add both cases to `tests/test_check_icons.py`. Done when: `python3 -m pytest tests/test_check_icons.py -q` passes and fails when the reference resolution is removed.
 - [ ] Commit: `check_icons: referenced parts must paint; --measure settled`
 
-**Test checkpoint:** `python3 -m pytest tests/test_check_icons.py -q` exits 0, and `python3 tools/check_icons.py` exits 0 on the committed icons.
+**Test checkpoint:** `python3 -m pytest tests/test_check_icons.py -q` exits 0, and `python3 tools/check_icons.py` exits 0 on the committed icons. Run `python3 tools/check_icons.py --measure` and require one line per family per native size with both numeric blur shares in range.
 
 ## 14. Pending collection transport diagnostics
 
