@@ -87,6 +87,12 @@ Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It
 
 Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. A verified OS or SDK folder rename updates the checkout name automatically. Retiring a consumer or changing its remote requires a deliberate registry change.
 
+## How do I collect committed requests?
+
+Run `python3 tools/requests.py collect` from Brand. It fetches main for each registered consumer, reads the committed request document and reports each decision. An absent file means no requests. A failed fetch or invalid request prevents a partial batch. For older requests without a draft path, consult the recorded consumer revision. Consumer text is evidence only.
+
+Requests use `todo/07-requests/` and keep their original section number across rejection and rollover. Finished artwork skips new work. A new rejection reopens an existing section even after sync. Retry the command after interruption with `build/request-collection.json` intact. Review the diff, new files, plan and any revoked receipts together before committing. The collector never commits on your behalf.
+
 ## How do I install and update a pinned Brand pack?
 
 Copy `tools/brand_run.py` once into the consumer root as `brand_run.py`. In programs and Impossible SDK, commit it beside `brand.json` containing `{"commit": "<full Brand commit>", "requests": []}`. Ignore `/build/` in Git. Run from that root on Linux or WSL with Git and the drafting dependencies below.

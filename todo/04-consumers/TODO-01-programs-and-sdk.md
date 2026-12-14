@@ -97,23 +97,23 @@ depends_on: ["icon-engine"]
 1. Implement `collect`. Done when: a request for a new name produces one validated section.
 2. Make it idempotent. Done when: a second run changes nothing and a second requester of the same name only adds to the existing section.
 
-- [ ] Read each consumer's request file with `git show origin/main:<path>` after a bounded `git fetch`, never a working tree. Done when: an uncommitted request is ignored. Cheaper substitute: reading working trees, where another run may be editing.
-- [ ] Write one section per asset into `todo/07-requests/TODO-01-requests.md` in the kit format, with the metaphor, the requester and the consumer's draft path as Inputs. Done when: `python3 scripts/todo-graph.py validate` passes after a collect. Cheaper substitute: a list in a Markdown file the run never reads.
-- [ ] Add a second requester to the existing section instead of a new one. Done when: two consumers asking for `printer` give one section naming both. Cheaper substitute: one section per request.
-- [ ] Reopen an existing asset's section when the pack holds it as `draft` again after a rejection. Done when: a rejected icon's section is unstamped and open. Cheaper substitute: filing a duplicate.
-- [ ] Skip a request whose asset the pack already holds as `generated` or `hand-authored`. Done when: such a request files nothing and is reported as `already in the pack`. Cheaper substitute: none.
-- [ ] Open a new requests file when the current one reaches the 55-section cap. Done when: the fixture with 55 sections writes `TODO-02-requests.md`. Cheaper substitute: none.
-- [ ] Add `collect` to the run prompt in `docs/unattended-prompt.md` between sections. Done when: the prompt names the command. Cheaper substitute: a manual step.
-- [ ] Verify remote identity and commit, bounded reads, missing files and empty lists, dirty copies, malformed records and failed fetches. Report older requests with no draft path explicitly.
-- [ ] Preserve each consumer, revision, need, description, metaphor, path and hash together as data through retirement and later additions. Match pack kind and name. Keep a finished asset's existing audit without filing new work.
-- [ ] Require generated icon work to design, add parts as needed, polish for at most five rounds and promote or document the retained draft. Verify the real section and pack checkpoint.
-- [ ] Unstamp once per rejection event, preserving evidence and reason. Test repeated collection, synced consumers, a later rejection and a completed draft without a new rejection.
-- [ ] Validate first insertion and rollover against the graph and synchronized plan. Test interrupted writes, retry, unrelated work and updates in older files.
-- [ ] Exercise between-section reporting and persistence before the next claim. Test a remote-only request, commit the result in the fixture and verify identical bytes and clean Git status including index and untracked files after retry.
-- [ ] Write `tests/test_requests.py`. Done when: `python3 -m pytest tests/test_requests.py -q` passes and fails when idempotence is broken.
+- [x] Read each consumer's request file with `git show origin/main:<path>` after a bounded `git fetch`, never a working tree. Done when: an uncommitted request is ignored. Cheaper substitute: reading working trees, where another run may be editing.
+- [x] Write one section per asset into `todo/07-requests/TODO-01-requests.md` in the kit format, with the metaphor, the requester and the consumer's draft path as Inputs. Done when: `python3 scripts/todo-graph.py validate` passes after a collect. Cheaper substitute: a list in a Markdown file the run never reads.
+- [x] Add a second requester to the existing section instead of a new one. Done when: two consumers asking for `printer` give one section naming both. Cheaper substitute: one section per request.
+- [x] Reopen an existing asset's section when the pack holds it as `draft` again after a rejection. Done when: a rejected icon's section is unstamped and open. Cheaper substitute: filing a duplicate.
+- [x] Skip a request whose asset the pack already holds as `generated` or `hand-authored`. Done when: such a request files nothing and is reported as `already in the pack`. Cheaper substitute: none.
+- [x] Open a new requests file when the current one reaches the 55-section cap. Done when: the fixture with 55 sections writes `TODO-02-requests.md`. Cheaper substitute: none.
+- [x] Add `collect` to the run prompt in `docs/unattended-prompt.md` between sections. Done when: the prompt names the command. Cheaper substitute: a manual step.
+- [x] Verify remote identity and commit, bounded reads, missing files and empty lists, dirty copies, malformed records and failed fetches. Report older requests with no draft path explicitly.
+- [x] Preserve each consumer, revision, need, description, metaphor, path and hash together as data through retirement and later additions. Match pack kind and name. Keep a finished asset's existing audit without filing new work.
+- [x] Require generated icon work to design, add parts as needed, polish for at most five rounds and promote or document the retained draft. Verify the real section and pack checkpoint.
+- [x] Unstamp once per rejection event, preserving evidence and reason. Test repeated collection, synced consumers, a later rejection and a completed draft without a new rejection.
+- [x] Validate first insertion and rollover against the graph and synchronized plan. Test interrupted writes, retry, unrelated work and updates in older files.
+- [x] Exercise between-section reporting and persistence before the next claim. Test a remote-only request, commit the result in the fixture and verify identical bytes and clean Git status including index and untracked files after retry.
+- [x] Write `tests/test_requests.py`. Done when: `python3 -m pytest tests/test_requests.py -q` passes and fails when idempotence is broken.
 - [ ] Commit: `requests: collect every consumer's requests`
 
-**Test checkpoint:** `python3 -m pytest tests/test_requests.py -q` and graph validation pass.  `python3 tools/requests.py collect && python3 tools/requests.py collect && git diff --exit-code todo` exits 0 after the first run is committed.
+**Test checkpoint:** `python3 -m pytest tests/test_requests.py -q` and graph validation pass. `python3 tools/requests.py collect && python3 tools/requests.py collect && git diff --exit-code todo` exits 0 after the first run is committed.
 
 ## 3. Programs offered this repository's pull requests
 
