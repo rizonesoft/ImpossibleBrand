@@ -220,31 +220,36 @@ Notepad, WordPad, Colophon (Markdown), Nibble (Hex Editor), Compare and Characte
 
 ## 6. App icons: pictures, sound and video
 
+> **Started:** 2026-12-14T17:24:13Z
+
 Photos, Paint, IconEditor, ColorPicker, Stillframe (Screenshot), Magnifier, MediaPlayer, Music, SoundRecorder and Screensavers. The drawings are the session's (`design/apps.json`); this section wires them.
 
 **Phase:** 5
 **Needs:** designs-apps
 **Surface:** no
 
+**Corrected 2026-12-14:** Use the approved App icons rows and existing hand-authored drawings under `icons/apps/`. The former briefs predate selection and the old system-icon glob matches no app files. Keep all artwork unchanged from `5810f6c712d2f0b4f7a90dec4cf015b2dd6c40d9`.
+
 **Build order:**
 
-1. Validate and score each chosen source. Done when: each passes, or its failing rubric points are recorded on its App icons row for the operator.
-2. Render and list each. Done when: every size is in `icons/color/` and the manifest lists it as `hand-authored`.
+1. Check design approval and source bytes against the pre-build revision above. Done when: all 30 paths are uniquely listed, unchanged in Git and on disk. A missing variant must be named and the section stays open.
+2. Run validate, score and sheet for each key. Done when: validation succeeds and all mechanical measurements are available. Inspect every sheet at actual size on both grounds against the listed subject and the measured closest neighbours. Record all seven visual verdicts with reasons in `icons/approved/` and every measured or visual failure on its catalogue row without changing the artwork.
+3. Render and regenerate the gallery. Done when: each of the 10 hand-authored entries has nine PNGs matching fresh native renders at 16 and 24 px and main renders above 24. Read all 70 current visual decisions back from the published cards with the §5 verifier. Check the deployed gallery after the Pages run.
 
 - [ ] Check that `design/apps.json` lists every icon of this section. Done when: a missing one is reported naming it and the section waits for the session. Cheaper substitute: drawing the missing one here.
-- [ ] Wire `app_photos` (session brief: a photo print with a landscape): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_paint` (session brief: a palette and brush): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_iconeditor` (session brief: a pixel grid with a pencil): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_colorpicker` (session brief: an eyedropper over a colour swatch): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_stillframe` (session brief: a capture frame with corner marks over a window): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_magnifier` (session brief: a magnifying glass over a lens view): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_mediaplayer` (session brief: a film frame with a play mark): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_music` (session brief: a note over a disc): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_soundrecorder` (session brief: a microphone with a level meter): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_screensavers` (session brief: a monitor with a starfield, on `parts/monitor.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_photos` (approved subject, Landscape print in a white border): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_paint` (approved subject, Brush and wooden palette with three paints): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_iconeditor` (approved subject, Blue canvas with selection handles): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_colorpicker` (approved subject, Hue wheel with a picked centre): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_stillframe` (approved subject, Window inside four capture corners): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_magnifier` (approved subject, Magnifying glass with a plus): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_mediaplayer` (approved subject, Blue disc with a white play triangle): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_music` (approved subject, Record with a blue and violet label): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_soundrecorder` (approved subject, Microphone with red light): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_screensavers` (approved subject, Monitor with a crescent moon): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
 - [ ] Commit: `icons: wire picture, sound and video app icons`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists these 10 icons as `hand-authored`, and `git diff <design commit> -- icons/src/app_*.svg` shows no change by the run.
+**Test checkpoint:** Run `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 5810f6c712d2f0b4f7a90dec4cf015b2dd6c40d9 photos paint iconeditor colorpicker stillframe magnifier mediaplayer music soundrecorder screensavers` and `python3 tools/check.py`. Require all 90 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports.
 
 ## 7. App icons: games
 
