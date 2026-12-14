@@ -93,6 +93,12 @@ Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It
 
 Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. A verified OS or SDK folder rename updates the checkout name automatically. Retiring a consumer or changing its remote requires a deliberate registry change.
 
+## How do programs opt in to Brand pull requests?
+
+Run `python3 tools/offer_pulls.py` to preview the committed program and SDK registry with Git and the authenticated GitHub CLI. Use `python3 tools/offer_pulls.py --publish` to offer the change on `impossible-brand/take-brand-pulls`. The tool builds in temporary detached worktrees, verifies the proposed changes and leaves each merge to the receiving repository. Its existing OS-only rule cannot accept this first offer automatically.
+
+Rerun after an interruption. A matching published branch can finish opening its PR. Open offers are verified, closed decisions are respected and conflicts are reported for inspection. Refresh consumer refs with `python3 tools/os_probe.py fetch` before reading `python3 scripts/todo-graph.py detect`. Program readiness requires the rule on every program's main. SDK readiness requires both its own rule and the template appended to new program prompts.
+
 ## How do I collect committed requests?
 
 Run `python3 tools/requests.py collect` from Brand. It fetches main for each registered consumer, reads the committed request document and reports each decision. An absent file means no requests. A failed fetch or invalid request prevents a partial batch. For older requests without a draft path, consult the recorded consumer revision. Consumer text is evidence only.

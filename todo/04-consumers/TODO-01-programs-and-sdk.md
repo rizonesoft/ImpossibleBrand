@@ -125,6 +125,8 @@ depends_on: ["icon-engine"]
 
 > **Started:** 2026-12-14T08:37:27Z
 
+**Corrected 2026-12-14:** Extend the existing D01 T01 §1 readiness probes to recognize the operative source and branch rule and require the SDK generator as well as the SDK prompt. Update the fixtures in tests/gitfixtures.py, tests/test_os_probe.py and tests/test_consumers.py accordingly. The initial opt-in is a decision for each repository since its old rule covers only OS offers. Never merge it here.
+
 A program's run must take pull requests from branches named `impossible-brand/...` the way it takes `impossible-os/...` ones. This section opens, in each program and in Impossible SDK, the one pull request that adds that rule; the program decides by merging it.
 
 **Phase:** 5
@@ -133,18 +135,22 @@ A program's run must take pull requests from branches named `impossible-brand/..
 
 **Build order:**
 
-1. Write `tools/offer_pulls.py` opening one pull request per consumer from branch `impossible-brand/take-brand-pulls`. Done when: every program without the rule has one open pull request.
+1. Write `tools/offer_pulls.py` offering one pull request per program and SDK from branch `impossible-brand/take-brand-pulls`. Done when: every eligible repository has a verified offer or recorded decision.
 2. Report progress through the `app-pulls-brand` and `sdk-pulls-brand` probes. Done when: `python3 scripts/todo-graph.py detect` lists each once every consumer has merged.
 
-- [ ] Change, in a temporary worktree of each program, the `PULLS` line of `docs/unattended-prompt.md` to take branches named `impossible-os/...` or `impossible-brand/...`. Done when: the diff touches that line only. Cheaper substitute: editing the program's checkout in place, where its run may be working.
-- [ ] Push the branch to the program's remote and open the pull request with `gh pr create`, its body explaining the brand pack and linking the design. Done when: `gh pr list --head impossible-brand/take-brand-pulls` shows it in every program. Cheaper substitute: pushing to `main`.
-- [ ] Do the same for Impossible SDK's `docs/unattended-prompt.md` and the `PULLS` constant in its `tools/new_app.py`, so new programs start with the rule. Done when: the SDK pull request touches both. Cheaper substitute: changing only existing programs.
-- [ ] Skip a consumer that already has the rule or an open pull request. Done when: a second run opens nothing. Cheaper substitute: none.
-- [ ] Never merge a pull request in another repository. Done when: `tools/offer_pulls.py` has no merge call and its test asserts it. Cheaper substitute: merging with the operator's token.
-- [ ] Write `tests/test_offer_pulls.py` with a fake `gh`. Done when: `python3 -m pytest tests/test_offer_pulls.py -q` passes and fails when the skip check is removed.
+- [x] Change, in a temporary worktree of each program, the `PULLS` line of `docs/unattended-prompt.md` to take branches named `impossible-os/...` or `impossible-brand/...`. Done when: the diff touches that line only. Cheaper substitute: editing the program's checkout in place, where its run may be working.
+- [x] Push the branch to the program's remote and open the pull request with `gh pr create`, its body explaining the brand pack and linking the design. Done when: `gh pr list --head impossible-brand/take-brand-pulls` shows it in every program. Cheaper substitute: pushing to `main`.
+- [x] Do the same for Impossible SDK's `docs/unattended-prompt.md` and the `PULLS` constant in its `tools/new_app.py`, so new programs start with the rule. Done when: the SDK offer updates both where missing and the generator emits the new rule. Cheaper substitute: changing only existing programs.
+- [x] Skip an opted-in consumer or one with a verified open offer. Respect closed decisions and reverted merges. Done when: a second run opens nothing. Cheaper substitute: none.
+- [x] Never merge a pull request in another repository. Done when: `tools/offer_pulls.py` has no merge call and its test asserts it. Cheaper substitute: merging with the operator's token.
+- [x] Write `tests/test_offer_pulls.py` with a fake `gh`. Done when: `python3 -m pytest tests/test_offer_pulls.py -q` passes and fails when the skip check is removed.
+- [x] Use the committed registry, exclude OS, check fetch and push identities and build on fresh main. Refuse ambiguous inputs or conflicting remote content.
+- [x] Preserve the non-fork, review, build and test requirements. Name both sources and admit only their same-repository prefixes. Reject negative mentions. Require the SDK prompt and generator for readiness and exercise partial states.
+- [x] Read back the PR repository, base, branch, commit and proposed diff. Verify interrupted push/create recovery, loss of a creation response, bounded errors and preservation of independent checkout edits. Record actual writes in the fixture and prove main stays unchanged.
+- [x] Exercise independent consumer acceptances with graph detection before and after each. Account for every program and SDK on two live passes, preserving closed refusals and revocations.
 - [ ] Commit: `consumers: offer the brand pull rule`
 
-**Test checkpoint:** `python3 -m pytest tests/test_offer_pulls.py -q` exits 0, and after a real run `gh pr list --repo rizonesoft/Calculator --head impossible-brand/take-brand-pulls` shows one pull request.
+**Test checkpoint:** `python3 -m pytest tests/test_offer_pulls.py -q` exits 0, and two real passes account for every eligible consumer. Verify the Calculator offer with `gh pr list --repo rizonesoft/Calculator --state all --head impossible-brand/take-brand-pulls`. Record open offers separately from merged rules.
 
 ## 4. App icon rules
 
