@@ -550,15 +550,15 @@ A consumer runs the engine and reads the pack at its pinned commit, never at wha
 1. Write `tools/pinned.py` resolving a commit to a cached `git archive` of it, like Impossible SDK's `app_build.py` resolves `sdk.json`. Done when: two consumers pinned to different commits get different engines.
 2. Implement `sync`. Done when: an unmodified draft the pack now holds is removed with its request and an edited one is kept and reported.
 
-- [ ] Resolve a pin from a sibling checkout's history, else a shallow fetch of `rizonesoft/ImpossibleBrand` at that commit, into a cache under the consumer's `build/`. Done when: a consumer with no sibling checkout resolves it. Cheaper substitute: using the sibling working tree.
-- [ ] Ship a tiny launcher, `tools/brand_run.py`, that consumers copy once and that execs the engine from the pinned cache. Done when: `python3 brand_run.py draft ...` in a consumer runs the pinned engine. Cheaper substitute: a relative path to the sibling.
-- [ ] Implement `sync <commit>`: install the pack assets, move `brand.json` `commit`, and remove each local draft whose bytes match its `draft_sha256` and whose name the pack holds as `generated` or `hand-authored`, with its request. Done when: the fixture consumer is left with one coherent change. Cheaper substitute: deleting by name.
-- [ ] Keep and report a local draft edited after it was filed. Done when: the edited fixture draft survives with a message naming it. Cheaper substitute: deleting it.
-- [ ] Fail the consumer check when an unmodified local draft duplicates a finished pack asset. Done when: the fixture with a stale draft fails. Cheaper substitute: a warning.
-- [ ] Write `tests/test_sync.py` with throwaway consumer and brand repositories. Done when: `python3 -m pytest tests/test_sync.py -q` passes and fails when the digest check is removed.
-- [ ] Prove main ancestry before executing the requested revision, including shallow transport and an older main commit. Restrict the copied launcher to draft, check and sync. Use the target engine for first upgrade from the real pre-sync archive and verify a fresh process follows the new pin. Test OS drafting and importer refusal.
-- [ ] Match finished icons only. Exercise cursor collisions, custom --requests and --into, check before and after, and independent edits. Record PNG digests at filing, keep legacy companions without evidence and test palette drift.
-- [ ] Refresh generation fingerprints, validate a real immutable archive, inspect the committed parent, paths, blobs, index and working files. Test unrelated staged work, refusal and fresh retries before and after commit.
+- [x] Resolve a pin from a sibling checkout's history, else a shallow fetch of `rizonesoft/ImpossibleBrand` at that commit, into a cache under the consumer's `build/`. Done when: a consumer with no sibling checkout resolves it. Cheaper substitute: using the sibling working tree.
+- [x] Ship a tiny launcher, `tools/brand_run.py`, that consumers copy once and that execs the engine from the pinned cache. Done when: `python3 brand_run.py draft ...` in a consumer runs the pinned engine. Cheaper substitute: a relative path to the sibling.
+- [x] Implement `sync <commit>`: install the pack assets, move `brand.json` `commit`, and remove each local draft whose bytes match its `draft_sha256` and whose name the pack holds as `generated` or `hand-authored`, with its request. Done when: the fixture consumer is left with one coherent change. Cheaper substitute: deleting by name.
+- [x] Keep and report a local draft edited after it was filed. Done when: the edited fixture draft survives with a message naming it. Cheaper substitute: deleting it.
+- [x] Fail the consumer check when an unmodified local draft duplicates a finished pack asset. Done when: the fixture with a stale draft fails. Cheaper substitute: a warning.
+- [x] Write `tests/test_sync.py` with throwaway consumer and brand repositories. Done when: `python3 -m pytest tests/test_sync.py -q` passes and fails when the digest check is removed.
+- [x] Prove main ancestry before executing the requested revision, including shallow transport and an older main commit. Restrict the copied launcher to draft, check and sync. Use the target engine for first upgrade from the real pre-sync archive and verify a fresh process follows the new pin. Test OS drafting and importer refusal.
+- [x] Match finished icons only. Exercise cursor collisions, custom --requests and --into, check before and after, and independent edits. Record PNG digests at filing, keep legacy companions without evidence and test palette drift.
+- [x] Refresh generation fingerprints, validate a real immutable archive, inspect the committed parent, paths, blobs, index and working files. Test unrelated staged work, refusal and fresh retries before and after commit.
 - [ ] Commit: `engine: pinned resolution and sync`
 
 **Test checkpoint:** `python3 -m pytest tests/test_sync.py -q` exits 0.

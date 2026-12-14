@@ -75,19 +75,37 @@ When the filesystem refuses a hard link to an unrelated file, the renderer publi
 
 After an interruption, make sure the renderer has exited. A hidden `.renders-*` folder beside the output may contain staged exports, the previous output or a concurrent save. Move each such folder intact to a separate unused location under `build/`, then rerun the same command. Compare the saved files with the result before removing anything. Keep any recovery path reported for a concurrent save until those changes have been recovered.
 
+## How do I install and update a pinned Brand pack?
+
+Copy `tools/brand_run.py` once into the consumer root as `brand_run.py`. In programs and Impossible SDK, commit it beside `brand.json` containing `{"commit": "<full Brand commit>", "requests": []}`. Ignore `/build/` in Git. Run from that root on Linux or WSL with Git and the drafting dependencies below.
+
+```sh
+python3 brand_run.py check
+python3 brand_run.py sync "$BRAND_COMMIT"
+python3 brand_run.py check
+```
+
+Set `BRAND_COMMIT` to the full 40-character commit on Brand main. Sync uses the target engine, so it can upgrade a pin from before the launcher existed. Draft and check use the current pin. All three require the selected engine to include the launcher support. The OS drafts with its own pin and updates through its importer.
+
+The launcher reads committed objects from a sibling `Brand` or `ImpossibleBrand`, using origin/main when present and local main otherwise. Without that history it shallow-fetches main from `rizonesoft/ImpossibleBrand`, deepening to prove ancestry. It verifies the Git archive and compares every installed path and byte on reuse. Use `build/brand/<commit>/pack/manifest.json` and resolve its asset paths from `build/brand/<commit>/`. If the cache differs, move that directory aside intact, rerun and compare your saved copy. Author artwork in Brand.
+
+Check validates the pack and fails on a finished icon with an identical local SVG. Sync validates the pack, changes the pin and retires matching tracked SVGs and their requests in one local Git commit. An edited or missing SVG keeps its request. Only matching tracked PNGs with original per-size digests are retired. Inspect reported edits and legacy PNGs separately. For older requests without a path, confirm and commit the actual `draft_path` first. For a separate request file pass the same `--requests path.json` to draft, check and sync.
+
+Commit the pin, requests and draft family before syncing. Unrelated staged changes stay staged. Hooks run normally. On refusal fix the reported problem and retry the same command. After an interruption retry sync before making other changes. It uses `brand-sync.json` inside the Git directory to restore uncommitted changes or verify an already published commit. If it reports unexpected history, preserve the journal and working files, then compare the journal parent, current commit, index and working tree before resolving the conflict. Sync never pushes.
+
 ## How do I draft a missing icon?
 
 From the consumer root, run the engine in the verified Git archive of its pinned Brand commit. Use Python 3.12 or newer, Pillow, markdown-it-py and rsvg-convert on Linux or WSL. The archive must include the exported `tools/brand-revision` and the complete engine, parts, icons, contract and palette. The revision must match the full commit in `brand.json`. A program keeps its requests in the same file under `requests`, initially an empty array.
 
 ```sh
-python3 "$BRAND_ARCHIVE/tools/icon_engine.py" draft printer --metaphor document,badge --needed-by T1
+python3 brand_run.py draft printer --metaphor document,badge --needed-by T1
 ```
 
 Choose a registered part and optionally one overlay. The document uses its stronger small-size edge. Omit the metaphor or pass `--floor` for a rounded tile with a line glyph. Choose `--category system` (the default), `files`, `media` or `tools`. Supply `--what` to describe the purpose, otherwise the name becomes the description. Font-drawn glyphs and finished icons already in the pack cannot be drafted.
 
 The default output is `brand-drafts/<name>.svg` with palette roles and nine light PNGs under `brand-drafts/<size>/<name>.png`. Use `--into` for another consumer directory and `--requests` for another JSON request document. In the OS use `--into resources/brand-drafts`. With a single source of kind `brand` in `todo/imports.json` and no program pin, the default request file is `docs/design/brand-requests.json`.
 
-Look up the entry by name, then read `draft_path` relative to the consumer root. The request records the kind, purpose, metaphor, requesting reference and SHA-256 of the SVG. Only the consumer files change. Retry the same command after an interruption. It fills missing outputs, preserves matching files and refuses conflicting edits or another destination for that name. Commit the draft and request together in the consumer. The command sends nothing.
+Look up the entry by name, then read `draft_path` relative to the consumer root. The request records the kind, purpose, metaphor, requesting reference and SHA-256 of the SVG and each PNG at filing. Only the consumer files change. Retry the same command after an interruption. It fills missing outputs, preserves matching files and refuses conflicting edits or another destination for that name. Commit the draft and request together in the consumer. The command sends nothing.
 
 ## Wallpapers
 
