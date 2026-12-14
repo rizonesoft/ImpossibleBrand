@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "terminal",
+    "light": "terminal"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The dark screen fits the nearby equipment faces and the cyan prompt carries the blue accent.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded console frame and lock body echo the smooth turn at the top of the shackle.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The gold lock remains visible against the page edge and both backgrounds at all five small sizes.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "A bright strip tops the main console and the shackle is lighter at its crown above the gold lock.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The gold badge balances the prompt on the opposite side without pulling the rectangular screen off centre.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the lock at lower right identifies a secure console beside the unbadged Terminal on light and dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The cyan angle and cursor stay apart and the arched shackle keeps a clear opening at native scale.",
+      "status": "pass"
+    }
+  },
+  "name": "app_ssh",
+  "sheet_pixels": "3a71c76073ae3a68f750515279bc7429c51b57801fc2c85edbace10fe4f2299e",
+  "sources": {
+    "icons/apps/ssh.16.svg": "059de7cef5d91e968cf74774890471f53431fb36d060a7660df86ca9f520f0b3",
+    "icons/apps/ssh.24.svg": "6f46afbb0a64bbef222eb5d33644901988db4f2f0df27f145e23282d4e84f834",
+    "icons/apps/ssh.svg": "ab83a4a65dd6613bdbd9f4837d414c9de5838229a3b4cc01a7eb2a04068fb4d8"
+  }
+}

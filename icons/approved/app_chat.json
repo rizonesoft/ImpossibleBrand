@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_manager",
+    "light": "computer_management"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The raised pale face and the blue rear bubble carry the same lighting and palette as Mail.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "Both balloons have matching rounded shoulders and narrow triangular tails.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The gaps between the three typing dots close on both grounds at 16 px, including at the white edge.",
+      "status": "fail"
+    },
+    "light": {
+      "reason": "The upper edges are lighter and short shadows fall below the overlapping bubbles in the main view.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset upper and lower bubbles balance each other across a width similar to Mail.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the blue and white speech bubbles with tails are distinct from Computer Management on light and Device Manager on dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "At 16 px the three dots run together into a grey bar across the front bubble. They separate at 24 px.",
+      "status": "fail"
+    }
+  },
+  "name": "app_chat",
+  "sheet_pixels": "fbcfc2042df00d75dd4ce20423c70aca7c7f517be587fc0780269366fffbb83b",
+  "sources": {
+    "icons/apps/chat.16.svg": "b9aec0f5a130344e8f77533d8a310f564d94d7a136fb710b246fd152624d4b91",
+    "icons/apps/chat.24.svg": "75804455d0846b6e0fbdf4487ef248e6667ad062dba2e0b2e202b4650177a2a0",
+    "icons/apps/chat.svg": "01ca67981c4b8947c1f385f7ebea096606a4336a56c7abf7814bed607a1f40b9"
+  }
+}

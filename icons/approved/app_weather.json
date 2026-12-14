@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_mouse",
+    "light": "device_mouse"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The pale cloud uses the same cool shading as Mail and the small gold accent stays clear among the blues.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The lobes turn smoothly into the base and the tips of the main rays are rounded.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The gold sun stays clear of the pale cloud on white and charcoal from 16 through 48 px, including at the page edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The gold disc and pale cloud brighten at the top and the cloud has a darker underside.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The rays above the cloud balance the wide lower mass and give it a similar span to the neighbouring globe.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The sun peeking above a cloud reads as weather at 16 and 24 px beside the single upright Mouse on either ground.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The short gold rays have consistent weight and the grey contour remains continuous around the cloud.",
+      "status": "pass"
+    }
+  },
+  "name": "app_weather",
+  "sheet_pixels": "f3915ad3e74991f807ee92584c672963c07fc971cd992ce0a22a068fb93ae37f",
+  "sources": {
+    "icons/apps/weather.16.svg": "06b1cf106b2d766c68eaed294882b1143c6203098d199dafe935297f8e185dfe",
+    "icons/apps/weather.24.svg": "a3ce383e9a88ec4f83da9e30b87beb366bc822b760f777042de5fc5b1525f332",
+    "icons/apps/weather.svg": "347893863c2939ebfdad591dd4a668e5d4ee63012a50ec92fb5725e7df885674"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_calendar",
+    "light": "app_calendar"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The cool paper, blue ink and cyan inset fit the other document faces without extra decoration.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The small picture and page share soft corners in the main drawing, with neat square steps at native scale.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The picture block and stacked lines stay separate at 16 through 48 px even across the white edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "A white top fades to cool grey with a small lower shadow beneath the page.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The single page sits upright and centred with an area close to Calendar beside it.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At both native sizes the headline over an image and columns reads as news beside the bound grid of Calendar on either ground.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The heavier headline stands apart from the evenly spaced short and long column strokes.",
+      "status": "pass"
+    }
+  },
+  "name": "app_newsreader",
+  "sheet_pixels": "1a182ee3d1ac74c31a171a7dd4549f9a4b45af87e2d154cc056a2b2840dc5a84",
+  "sources": {
+    "icons/apps/newsreader.16.svg": "700a4118ca81176f1768361a7266b57d35e3e59709b2916bf64f96b2a4ce1c22",
+    "icons/apps/newsreader.24.svg": "ac047ef4b139a32e203d55929d2da1c19b2a699a1039b8dd2c719f1e93dd4770",
+    "icons/apps/newsreader.svg": "4763c808d427f01feaba3b38c4abfb5016e8676cb3ee8c8103b7a07bcd4177eb"
+  }
+}

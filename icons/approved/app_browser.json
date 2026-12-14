@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_mediaplayer",
+    "light": "app_mediaplayer"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue gradient and cool rim match the adjacent blue speech bubble and calendar binding.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The circular edge and curved grid meet cleanly with no square ends outside the globe.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The white arcs and equator remain legible across the bright edge and both grounds from 16 to 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper hemisphere is pale blue and the lower rim casts a short shadow in the main drawing.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The centred disc fills a similar span to Calendar, with enough blue at the poles to balance the open grid.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The blue globe has a white grid where Media Player has one triangle, clear at both 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The curved meridians and horizontal bars keep comparable weights and stay inside the rim.",
+      "status": "pass"
+    }
+  },
+  "name": "app_browser",
+  "sheet_pixels": "c17448c3ace82879dde0cb1767b9b940b7642b3bb6b07b8611461a37d6be1699",
+  "sources": {
+    "icons/apps/browser.16.svg": "15c8a7c20f6b93a80ace017835b291dca849ef3e0251c28a7b65eeeb81d61bd0",
+    "icons/apps/browser.24.svg": "a069076b259959bb233f4196e308365fc28e7f478b9c2bf1345a468054d7a6a2",
+    "icons/apps/browser.svg": "ed901185337072b65f7d57bb555e12b85911dd79bd2f19ed9f4a3eafb135296f"
+  }
+}

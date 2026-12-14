@@ -356,6 +356,7 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 | Browser | Browser | app_browser | icons/apps/browser.svg | Blue globe with white meridians |
 | Mail | Mail | app_mail | icons/apps/mail.svg | White envelope with a blue flap |
 | Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles |
+| + | app_chat | | | [failed: stroke,legibility] |
 | News Reader | NewsReader | app_newsreader | icons/apps/newsreader.svg | Newspaper with picture and columns |
 | Weather | Weather | app_weather | icons/apps/weather.svg | Sun behind a cloud |
 | FTP | FTP | app_ftp | icons/apps/ftp.svg | Server stack with up and down arrows |

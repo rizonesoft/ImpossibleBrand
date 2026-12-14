@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "control_panel",
+    "light": "app_solitaire"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue over pale paper echoes Calendar and the open face keeps the contrast of the nearby globe.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The main flap tip and envelope corners turn smoothly while the small cuts keep a precise point.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The blue V holds on light and dark and across a white edge at all five small sizes.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The main flap is brighter along its upper edge and casts a fine shadow on the paper below.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The broad envelope spans the same width as the globe and the centred flap keeps the shallow body balanced.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At 16 and 24 px the flap identifies mail beside the overlapping Solitaire cards on light and the Control Panel sliders on dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The two blue diagonals meet cleanly and the cool outline follows the paper at both native sizes.",
+      "status": "pass"
+    }
+  },
+  "name": "app_mail",
+  "sheet_pixels": "70b23e457a60568420b791ae51a6c64f4539fcb359b63d884033aeec75486ea1",
+  "sources": {
+    "icons/apps/mail.16.svg": "f7b5f90270c548562bc4908b167788bb350d6bcb096fd2b5bc1c82fa4381f96b",
+    "icons/apps/mail.24.svg": "af969cca55ca040df495e57a48bbc9aa41c9340296a8d603d0276728e57fcad5",
+    "icons/apps/mail.svg": "35b1432ff8e5d67d20184bacee4e2106ee818dc6f501740787cd7242560af50d"
+  }
+}

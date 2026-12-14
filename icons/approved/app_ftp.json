@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "recycle_bin_empty",
+    "light": "recycle_bin_full"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The dark equipment faces share the finish of Calculator, with the two arrow colours carrying the direction cues.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The main units share rounded corners while the up and down tips keep sharp points in the native drawings.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue up and green down arrows remain distinct beside three dark rows on light, dark and the bright edge from 16 to 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The main server rims catch light above the dark faces with shadows beneath each unit.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "Three stacked units balance the full height of the two arrows with a combined width similar to the neighbouring apps.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "At both native sizes the server stack and arrows suggest transfer beside the full Recycle Bin on light and the empty bin on dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The horizontal rims separate the three units and the shafts of the opposed arrows match in weight.",
+      "status": "pass"
+    }
+  },
+  "name": "app_ftp",
+  "sheet_pixels": "2da327180f604be06e10351654e3bbbf7168ca691c757ecadcf640f58ad325f8",
+  "sources": {
+    "icons/apps/ftp.16.svg": "af1dfcabf08a5ccd7ff88ef830c643b44b01e45e2bcf2acbdf205682c637c3e7",
+    "icons/apps/ftp.24.svg": "acb8e5f70fdaa050c3c4118e94c76623dd3d918de91c1318ba56299d4aa2ad4a",
+    "icons/apps/ftp.svg": "e45fafacafc10c56f1b5180c0d0a7ad6f8078eb9490b5f0f1d7dd6221d3b7f2b"
+  }
+}

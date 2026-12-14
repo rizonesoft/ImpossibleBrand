@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_onscreenkeyboard",
+    "light": "app_onscreenkeyboard"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue display, charcoal frame and silver stand match the cool equipment colours of Calculator.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The main frames have matching rounded corners with clean rectangular simplifications in the small views.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The cyan inset screen and its stand remain distinct across both grounds and the bright edge from 16 through 48 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of each screen is brighter, with the main bezels casting small shadows underneath.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The broad outer display balances on a centred stand and occupies a similar area to the neighbouring Calendar.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The screen inside another screen identifies Remote Desktop beside the keys of On-Screen Keyboard at 16 and 24 px on both grounds.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The inner and outer bezels remain separate and the light horizontal feet do not touch.",
+      "status": "pass"
+    }
+  },
+  "name": "app_remotedesktop",
+  "sheet_pixels": "5c73332d77aff03e0cc0f557f586ff8fe5ddd654eea17d64308f5b4476529996",
+  "sources": {
+    "icons/apps/remotedesktop.16.svg": "4b3234aca7718b5a999a06c9151766500c54bcc30421d8a87009b60cc5049e98",
+    "icons/apps/remotedesktop.24.svg": "a5fa943efe1fa0b8e5c3e7042e940d27eb77f20d8a1a65e5433beb7f1a464524",
+    "icons/apps/remotedesktop.svg": "983d471d92879beb445db14cfc48b3be8930477da4a821ecd578af0d5f00ce8b"
+  }
+}
