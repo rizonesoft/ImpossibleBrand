@@ -159,20 +159,24 @@ A program's run must take pull requests from branches named `impossible-brand/..
 
 > **Started:** 2026-12-14T12:16:32Z
 
-App icons are free-standing full-colour drawings with rounded edges, no tile and no third-party glyphs, in the same light and palette as the system set. This section writes those rules and the App icons table before any is drawn.
+App icons are free-standing full-colour drawings with rounded edges, no tile and no third-party glyphs, in the same light and palette as the system set. This section completes the rules and catalogue for the approved drawings.
 
 **Phase:** 5
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-14:** The old plan proposed new art under `icons/src/app_<name>.svg` and a new category. The later `design/apps.json` records 40 approved families under `icons/apps/`. Heliograph owns its icon. The existing `app` category and public keys stay in place. The ban on letters concerns lettering as a substitute for an object. Approved specimen shapes are part of their subject.
+
 **Build order:**
 
-1. Add "App icons" to `docs/icons.md`. Done when: it states the rules and lists all 41 programs with what each icon shows.
-2. Add the `app` category and its checks. Done when: an app icon drawn on a tile fails validation.
+1. Complete "App icons" in `docs/icons.md`. Done when: it states the rules and lists all 41 programs with what each icon shows.
+2. Verify the `app` category and add its checks. Done when: an app icon drawn on a tile fails validation.
 
-- [ ] Write the App icons rules in `docs/icons.md`: free-standing object, rounded edges, light from straight above, palette names, legible at 16, no tile, no letters. Done when: each rule has a pass test named. Cheaper substitute: "like Windows 11".
-- [ ] Add the App icons table with name, file (`icons/src/app_<name>.svg`), program and metaphor for all 41 programs, from each `app.json` label and `AGENTS.md` Goal. Done when: the table has 41 rows. Cheaper substitute: rows added as icons are drawn.
-- [ ] Refuse a full-bleed square tile and text elements in an `app` icon in `tools/validate.py`. Done when: both fixtures fail naming the rule. Cheaper substitute: none.
+- [ ] Write the App icons rules in `docs/icons.md`: free-standing object, rounded edges, light from straight above, palette names, legible at 16, no backing tile, no lettering as a substitute or third-party glyph. Done when: each rule names a pass test, including provenance, approved specimen forms and app literals. Cheaper substitute: "like Windows 11".
+- [ ] Extend the existing App icons table with name, file (`icons/apps/<name>.svg` or Heliograph source), program and metaphor for all 41 programs, from each `app.json` label and `AGENTS.md` Goal. Done when: each registry program occurs once, all 120 approved paths resolve and the external source is verified. Cheaper substitute: rows added as icons are drawn.
+- [ ] Update `tools/promote.py` and the source layout in `docs/specs/2026-11-25-brand-split-design.md`. Done when: the design matches the manifest and promotion annotates the intended app row. Cheaper substitute: change the header alone.
+- [ ] Refuse a full-bleed square, a plain inset backing tile including `parts/tile.py`, and SVG text elements in an `app` icon in `tools/validate.py`. Done when: separate fixtures fail naming the rule and file through `tools/check_icons.py` and family validation at all three sizes. A system tile and approved object icons still pass. Cheaper substitute: none.
+- [ ] Inspect a real family at 16 and 24 on both grounds per `docs/icons.md` and exercise a failed judgement. Done when: reasons are recorded and approved art stays unchanged. Cheaper substitute: only run the parser.
 - [ ] Write `tests/test_app_rules.py`. Done when: `python3 -m pytest tests/test_app_rules.py -q` passes and fails when the tile rule is removed.
 - [ ] Commit: `icons: app icon rules`
 
