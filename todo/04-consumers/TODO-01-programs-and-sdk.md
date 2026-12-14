@@ -195,21 +195,25 @@ Notepad, WordPad, Colophon (Markdown), Nibble (Hex Editor), Compare and Characte
 **Needs:** designs-apps
 **Surface:** no
 
+**Corrected 2026-12-14:** The old path matched zero files and the original briefs preceded the final selections. Use the approved App icons rows and the pre-build revision `2eba27688dd70797e40090dc714d06ff02b5bff0`, which includes native review through `ef05f6f`. The 18 drawings already exist. Preserve them.
+
 **Build order:**
 
-1. Validate and score each chosen source. Done when: each passes, or its failing rubric points are recorded on its App icons row for the operator.
-2. Render and list each. Done when: every size is in `icons/color/` and the manifest lists it as `hand-authored`.
+1. Verify unique approval and exact committed bytes for the main, 16 and 24 px drawings under `icons/apps/`. Done when: name any missing approval or changed path and withhold completion.
+2. Validate each family, refresh the score and sheet, inspect actual sizes on both grounds and give a reason and verdict for all seven visual points. Done when: a validation error or unavailable measurement must be resolved. Keep measured failures on the approved artwork and list the points on its catalogue row.
+3. Store current approved judgements separately from draft polish and verify the generated gallery reports each verdict and reason without demoting the asset. Done when: check the pack and compare all 54 PNGs to fresh native renders at 16 and 24 and main renders above 24.
+4. Exercise omitted approval with a file present, changed native bytes, stale judgement, incomplete measurement, measured failure and a wrong-source PNG with a matching fingerprint. Done when: regressions distinguish each case by name.
 
 - [ ] Check that `design/apps.json` lists every icon of this section. Done when: a missing one is reported naming it and the section waits for the session. Cheaper substitute: drawing the missing one here.
-- [ ] Wire `app_notepad` (session brief: a lined note page and pencil): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_wordpad` (session brief: a page with formatted text blocks and a pen nib): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_colophon` (session brief: a page with a Markdown heading mark and a preview pane): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_nibble` (session brief: a grid of byte cells with one highlighted): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_compare` (session brief: two pages side by side with a change band): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_charactermap` (session brief: a glyph grid with one enlarged character): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_notepad` (approved subject, a pad with blue spiral binding): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_wordpad` (approved subject, a page with heading, picture and text): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_colophon` (approved subject, a page with a heading hash): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_nibble` (approved subject, a byte grid with three highlighted cells): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_compare` (approved subject, pages with red and green edits): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_charactermap` (approved subject, a specimen card over a grid): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
 - [ ] Commit: `icons: wire text and document app icons`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists these 6 icons as `hand-authored`, and `git diff <design commit> -- icons/src/app_*.svg` shows no change by the run.
+**Test checkpoint:** Run `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 2eba27688dd70797e40090dc714d06ff02b5bff0 notepad wordpad colophon nibble compare charactermap` and `python3 tools/check.py`. Require six hand-authored entries, 18 unchanged approved sources, 54 matching exports and all 42 visual decisions read back from the gallery.
 
 ## 6. App icons: pictures, sound and video
 
