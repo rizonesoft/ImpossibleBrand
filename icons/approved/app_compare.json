@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The offset red and green edits distinguish a comparison from the nearby card and arrow.",
+      "reason": "At 16 px the red and green edits distinguish the two pages from the dark spade on Solitaire's overlapping cards on both grounds.",
       "status": "pass"
     },
     "stroke": {
