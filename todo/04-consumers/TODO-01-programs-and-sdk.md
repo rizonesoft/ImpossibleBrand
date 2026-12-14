@@ -40,7 +40,7 @@ depends_on: ["icon-engine"]
 | 2 | §2 | Request collection | §1 | [x] |
 | 3 | §3 | Programs offered this repository's pull requests | §1 | [x] |
 | 4 | §4 | App icon rules | -- | [x] |
-| 5 | §5 | App icons: text and documents | §4 | [ ] |
+| 5 | §5 | App icons: text and documents | §4 | [x] |
 | 6 | §6 | App icons: pictures, sound and video | §4 | [ ] |
 | 7 | §7 | App icons: games | §4 | [ ] |
 | 8 | §8 | App icons: internet and messages | §4 | [ ] |
@@ -211,9 +211,12 @@ Notepad, WordPad, Colophon (Markdown), Nibble (Hex Editor), Compare and Characte
 - [x] Wire `app_nibble` (approved subject, a byte grid with three highlighted cells): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
 - [x] Wire `app_compare` (approved subject, pages with red and green edits): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
 - [x] Wire `app_charactermap` (approved subject, a specimen card over a grid): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Commit: `icons: wire text and document app icons`
+- [x] Commit: `icons: wire text and document app icons`
 
 **Test checkpoint:** Run `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 2eba27688dd70797e40090dc714d06ff02b5bff0 notepad wordpad colophon nibble compare charactermap` and `python3 tools/check.py`. Require six hand-authored entries, 18 unchanged approved sources, 54 matching exports and all 42 visual decisions read back from the gallery.
+
+> **Verified:** 2026-12-14 | §5 | 9a1c5a809aed260faacebf9d1cd4fedb6e81b188
+> **Review:** `docs/reviews/d04-t01-s5.json`
 
 ## 6. App icons: pictures, sound and video
 
