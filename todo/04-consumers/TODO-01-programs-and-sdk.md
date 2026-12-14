@@ -291,30 +291,39 @@ Chess, Minesweeper, Solitaire, Sudoku and Perihelion (our own gravity puzzle: a 
 
 ## 8. App icons: internet and messages
 
+> **Started:** 2026-12-14T18:33:57Z
+
 Browser, Mail, Chat, NewsReader, Weather, FTP, SSH and RemoteDesktop. Heliograph keeps its own icon (operator, 2026-11-25). The drawings are the session's (`design/apps.json`); this section wires them.
 
 **Phase:** 5
 **Needs:** designs-apps
 **Surface:** no
 
+**Corrected 2026-12-14:** Use the approved App icons rows and existing hand-authored drawings under `icons/apps/`. The former briefs predate selection and the selected drawings are already in the pack. Keep all artwork unchanged from `961b1db3256247b9274261bc2a0678cb88d995c7`.
+
 **Build order:**
 
-1. Validate and score each chosen source. Done when: each passes, or its failing rubric points are recorded on its App icons row for the operator.
-2. Render and list each. Done when: every size is in `icons/color/` and the manifest lists it as `hand-authored`.
+1. Check design approval and source bytes against the pre-build revision above. Done when: all 24 paths are uniquely listed, unchanged in Git and on disk. A missing variant must be named and the section stays open.
+2. Run validate, score and sheet for each key. Done when: validation succeeds and all mechanical measurements are available. Inspect every sheet at actual size on both grounds against the listed subject and the measured closest neighbours. Record all seven visual verdicts with reasons in `icons/approved/` and every measured or visual failure on its catalogue row without changing the artwork.
+3. Render and regenerate the gallery. Done when: each of the 8 hand-authored entries has nine PNGs matching fresh native renders at 16 and 24 px and main renders above 24. Read all 56 current visual decisions back from the published cards with the §7 browser verifier. Require one result per requested family, with exact measurement keys, numeric pixel counts, correct thresholds, consistent verdicts and current nearest peers. Use keyed continuation rows for long failure lists. Compare the local gallery images with the correct exports on both grounds. Before round review compare both tested pages, catalogue and all current approval records to the implementation commit.
 
 - [ ] Check that `design/apps.json` lists every icon of this section. Done when: a missing one is reported naming it and the section waits for the session. Cheaper substitute: drawing the missing one here.
-- [ ] Wire `app_browser` (session brief: a globe with an orbit, in the logo blues): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_mail` (session brief: an envelope): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_chat` (session brief: two overlapping speech bubbles): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_newsreader` (session brief: a folded newspaper with a feed mark): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_weather` (session brief: a sun behind a cloud): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_ftp` (session brief: a folder with up and down arrows, on `parts/folder.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_ssh` (session brief: a terminal window with a key, on the terminal's slate): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_remotedesktop` (session brief: a monitor showing a second monitor, on `parts/monitor.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_browser` (approved subject, Blue globe with white meridians): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_mail` (approved subject, White envelope with a blue flap): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_chat` (approved subject, Blue and white speech bubbles): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_newsreader` (approved subject, Newspaper with picture and columns): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_weather` (approved subject, Sun behind a cloud): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_ftp` (approved subject, Server stack with up and down arrows): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_ssh` (approved subject, Terminal with a padlock): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_remotedesktop` (approved subject, Monitor showing another monitor): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [ ] Verify Heliograph's Handoff source and native drawings in its own `brand/icon/` directory. Done when: its external catalogue row resolves and the Brand manifest omits `app_heliograph`. Cheaper substitute: duplicating the artwork here.
 - [ ] Commit: `icons: wire internet and message app icons`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists the eight Brand icons as `hand-authored`, Heliograph retains its own icon, and the approved files under `icons/apps/` show no change by the run.
+**Handoff check:** Resolve the Heliograph catalogue path in rizonesoft/Heliograph at the live main revision. Compare that revision with the local read-only snapshot. Verify the Handoff README and render icon.svg at 48 px and icon-16.svg, icon-20.svg, icon-24.svg and icon-32.svg at native sizes from that commit. Record the commit and five blob IDs. Require no Heliograph icon in the Brand manifest, ownership ledger, approval list or app source directory. Leave the external repository unchanged.
+
+**Publication:** After round review and push, verify the Pages run for the exact candidate and compare both public files with its Git blobs before stamping. Record both IDs and the run URL.
+
+**Test checkpoint:** Run `python3 -m pytest tests/test_gallery.py::test_published_artifact tests/test_app_rules.py::test_catalogue -q`, `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 961b1db3256247b9274261bc2a0678cb88d995c7 browser mail chat newsreader weather ftp ssh remotedesktop` and `python3 tools/check.py`. Require all 72 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports. Also reject a missing value with intact keys, a false verdict and an omitted or repeated family by name.
 
 ## 9. App icons: desktop utilities and system tools
 
