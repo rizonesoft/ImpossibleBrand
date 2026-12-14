@@ -704,6 +704,9 @@ A nonfinal round can commit its canonical history before the build copy is writt
 > **Review:** `docs/reviews/d02-t01-s20.json`
 
 ## 21. Literal rejection reasons
+> **Started:** 2026-12-14T00:30:11Z
+
+**Corrected 2026-12-14:** The parser already supports the conventional end of options delimiter. Verify this with the public command and fix the invocation in the guide. Use the same documented command in the seeded Brand checkout and inspect the pending point and ledger. Reproduce the old quoted argument refusal separately. Check both normal help and a literal help option, plus missing and surplus arguments, preserving every target on refusal. Keep the ordinary command compatible. Change parser code only if this proof exposes a parser defect.
 
 > **Spawned-by:** D02 T01 §14 (completion review)
 
