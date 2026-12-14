@@ -36,7 +36,7 @@ depends_on: ["icon-engine"]
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Consumer list | -- | [ ] |
+| 1 | §1 | Consumer list | -- | [x] |
 | 2 | §2 | Request collection | §1 | [ ] |
 | 3 | §3 | Programs offered this repository's pull requests | §1 | [ ] |
 | 4 | §4 | App icon rules | -- | [ ] |
@@ -73,9 +73,12 @@ depends_on: ["icon-engine"]
 - [x] Verify SDK maps to rizonesoft/ImpossibleSDK and OS to rizonesoft/impossible-os with their exact request paths. Test a 44th consumer and ignore working copies and linked lanes.
 - [x] Publish validated JSON atomically. Exercise a failed replacement, missing or unreadable inputs and duplicate remotes. Preserve prior bytes.
 - [x] Write `tests/test_consumers.py`. Done when: `python3 -m pytest tests/test_consumers.py -q` passes and fails when the OS is left out.
-- [ ] Commit: `consumers: the consumer list`
+- [x] Commit: `consumers: the consumer list`
 
 **Test checkpoint:** `git ls-files --error-unmatch consumers.json` and `python3 -m pytest tests/test_consumers.py -q` pass including changed membership, exact readback and repeatability. `python3 tools/consumers.py refresh && git diff --exit-code consumers.json` exits 0.
+
+> **Verified:** 2026-12-14 | §1 | 7273e49b15889a95171b2b64f14057ca2491373f
+> **Review:** `docs/reviews/d04-t01-s1.json`
 
 ## 2. Request collection
 

@@ -84,7 +84,7 @@ Sections: 13 | Checklist items: 100
 
 | Status | Reference   | Deliverable                                              | Needs           | Items |
 | ------ | ----------- | -------------------------------------------------------- | --------------- | ----- |
-| [ ]    | D04 T01 §1  | Consumer list                                            | none            | 7     |
+| [x]    | D04 T01 §1  | Consumer list                                            | none            | 7     |
 | [ ]    | D04 T01 §2  | Request collection                                       | none            | 9     |
 | [ ]    | D04 T01 §3  | Programs offered this repository's pull requests         | none            | 7     |
 | [ ]    | D04 T01 §4  | App icon rules                                           | none            | 5     |
@@ -123,6 +123,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 51/75 verified sections, 5 ready to run now.
+Progress: 52/75 verified sections, 7 ready to run now.
 
-Checklist: 347/496 items completed (includes Commit items).
+Checklist: 348/496 items completed (includes Commit items).

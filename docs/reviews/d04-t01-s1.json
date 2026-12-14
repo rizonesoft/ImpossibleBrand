@@ -1,0 +1,87 @@
+{
+  "ref": "D04 T01 \u00a71",
+  "title": "Consumer list",
+  "implementation_sha": "7273e49b15889a95171b2b64f14057ca2491373f",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T01-s1.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "Tracked registry regenerated with 43 consumers and zero diff, 19 consumers and 87 probe tests passed, Ruff clean, pack verified, Pages green on 7273e49."
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T01-s1.md",
+    "verdict": "reconciled",
+    "candidate": "7273e49b15889a95171b2b64f14057ca2491373f",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T01-s1.md",
+    "candidate": "1275000f030c0b69b54d95e8fd4d1c03764845dc",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "1275000f030c0b69b54d95e8fd4d1c03764845dc",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}
