@@ -258,26 +258,31 @@ Photos, Paint, IconEditor, ColorPicker, Stillframe (Screenshot), Magnifier, Medi
 
 ## 7. App icons: games
 
+> **Started:** 2026-12-14T18:01:13Z
+
 Chess, Minesweeper, Solitaire, Sudoku and Perihelion (our own gravity puzzle: a probe steered around planets). The drawings are the session's (`design/apps.json`); this section wires them.
 
 **Phase:** 5
 **Needs:** designs-apps
 **Surface:** no
 
+**Corrected 2026-12-14:** Use the approved App icons rows and existing hand-authored drawings under `icons/apps/`. The former briefs predate selection and the old system-icon glob matches no app files. Keep all artwork unchanged from `ae9b5ad23a6f4cfe22425e097d655f0849102909`.
+
 **Build order:**
 
-1. Validate and score each chosen source. Done when: each passes, or its failing rubric points are recorded on its App icons row for the operator.
-2. Render and list each. Done when: every size is in `icons/color/` and the manifest lists it as `hand-authored`.
+1. Check design approval and source bytes against the pre-build revision above. Done when: all 15 paths are uniquely listed, unchanged in Git and on disk. A missing variant must be named and the section stays open.
+2. Run validate, score and sheet for each key. Done when: validation succeeds and all mechanical measurements are available. Inspect every sheet at actual size on both grounds against the listed subject and the measured closest neighbours. Record all seven visual verdicts with reasons in `icons/approved/` and every measured or visual failure on its catalogue row without changing the artwork.
+3. Render and regenerate the gallery. Done when: each of the 5 hand-authored entries has nine PNGs matching fresh native renders at 16 and 24 px and main renders above 24. Read all 35 current visual decisions back from the published cards with the §6 browser verifier. Verify all measurement keys and nearest peers. Use keyed continuation rows for long failure lists. After the candidate Pages run succeeds compare both served files byte for byte with the committed Git blobs.
 
 - [ ] Check that `design/apps.json` lists every icon of this section. Done when: a missing one is reported naming it and the section waits for the session. Cheaper substitute: drawing the missing one here.
-- [ ] Wire `app_chess` (session brief: a knight and a pawn): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_minesweeper` (session brief: a raised tile with a flag and one mine): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_solitaire` (session brief: two fanned cards): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_sudoku` (session brief: a 3 by 3 block with filled cells): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_perihelion` (session brief: a probe on a curved path around a planet): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_chess` (approved subject, Blue rook): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_minesweeper` (approved subject, Mine on a raised game square): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_solitaire` (approved subject, Two cards with the ace of spades in front): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_sudoku` (approved subject, Number grid with marked cells): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_perihelion` (approved subject, Golden planet, orbit and probe): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [ ] Commit: `icons: wire game app icons`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists these 5 icons as `hand-authored`, and `git diff <design commit> -- icons/src/app_*.svg` shows no change by the run.
+**Test checkpoint:** Run `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py ae9b5ad23a6f4cfe22425e097d655f0849102909 chess minesweeper solitaire sudoku perihelion` and `python3 tools/check.py`. Require all 45 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports.
 
 ## 8. App icons: internet and messages
 
