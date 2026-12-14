@@ -80,11 +80,15 @@ depends_on: ["icon-engine"]
 
 ## 2. Cursor sources and rendering per theme
 
+> **Started:** 2026-12-14T20:51:36Z
+
 A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid with hotspots in `cursors/<theme>/src/hotspots.json`; the D02 T01 renderer draws them at every cursor size into `build/cursors/<theme>/<size>/`.
 
 **Phase:** 6
 **Needs:** none
 **Surface:** no
+
+**Corrected 2026-12-14:** The pack already renders the approved original themes through tools/xcursor.py. Share the inputs, frame order, delay and scaling rules between pack and previews. Preserve literal paint in the approved standalone SVGs including white gradient stops, resolve named palette roles, and reject unknown paint or a profile violation. Keep Linux on its decoded Xcursor path. Publish only derived PNGs and per-size metadata under build/cursors for registered drawn themes. Refuse unrelated or linked output and preserve the previous preview on failure. Check real native pixels, click positions, frame order and delays against both shipped themes at all five sizes. Verify the icon CLI, unchanged pack and historical archive support. No artwork edit.
 
 **Build order:**
 
