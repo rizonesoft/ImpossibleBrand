@@ -1,4 +1,8 @@
 {
+  "closest": {
+    "dark": "app_solitaire",
+    "light": "app_solitaire"
+  },
   "judged": {
     "cohesion": {
       "reason": "The overlapping paper and blue rules echo WordPad, with the edit colors consistent across sizes.",

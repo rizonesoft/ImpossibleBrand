@@ -1,4 +1,8 @@
 {
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
   "judged": {
     "cohesion": {
       "reason": "The paper and fold match WordPad while the larger central hash carries the smaller drawings.",

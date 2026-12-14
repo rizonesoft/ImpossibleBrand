@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "voice_access",
+    "light": "voice_access"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue gradient follows the system palette and the play mark keeps its orientation throughout.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The disc has a smooth outline at 48 px and the play point stays sharp.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The triangular opening in the blue field is distinct at both native sizes on white and charcoal.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The blue face brightens toward its upper arc and falls away toward the base.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The disc balances the Browser globe in size and the triangle sits visually centered.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The horizontal play triangle separates Media Player from the Voice Access microphone.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The white triangle has a clean vertical side and two balanced diagonals.",
+      "status": "pass"
+    }
+  },
+  "name": "app_mediaplayer",
+  "sheet_pixels": "c01d5b85a7853cd580a8b4afd99947f8407f51407365f857796d7bc2b8896511",
+  "sources": {
+    "icons/apps/mediaplayer.16.svg": "ef93370e7239afc5aafa6dc26935bf405b2f9352667dd5c9b931fc6df56e06ac",
+    "icons/apps/mediaplayer.24.svg": "d0486c282e247c82856695652db7f93fc472234b956b78025ecee61b199ec90d",
+    "icons/apps/mediaplayer.svg": "66454f45c3b2cdff1ed4bb92e435ed1c9dc881948afd42ff8c6b1c15f0b564c4"
+  }
+}

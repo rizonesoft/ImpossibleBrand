@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_network",
+    "light": "settings_network"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The green landscape echoes Photos and the blue window bar matches the utility set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The 48 px brackets curve at the elbows and the small versions keep deliberate right angles.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "All four brackets stay separate from the window at native sizes, including on charcoal.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The window bar is brighter above its blue lower strip and the body shades downward.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The outer brackets span the family width while leaving room around the window.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "Capture brackets enclose a miniature picture, unlike the open arcs of Network settings on both grounds.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The four framing strokes have equal weight and leave the scene unobstructed.",
+      "status": "pass"
+    }
+  },
+  "name": "app_stillframe",
+  "sheet_pixels": "212bc4f900674d19c5fcb90626b4f52fcd78b1b7845ccb65009541264b5d9c7e",
+  "sources": {
+    "icons/apps/stillframe.16.svg": "5c7b5c0b9d30ade4286fe8280df8fd01167f064062b4d4d120c8324df501a448",
+    "icons/apps/stillframe.24.svg": "cc2433d8e583cf82eddb3506a6bcfe7c892c467059aa92fe02367b7ccddaab6a",
+    "icons/apps/stillframe.svg": "f80c26fafbebd66da713de03124bb4927b1545ce9ca083c881dfc0108bf9dc49"
+  }
+}

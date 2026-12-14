@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "installer",
+    "light": "installer"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Warm wood balances the system blue brush tip and the colors stay in the same order.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The curved notch remains open and smooth below the brush at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Three colored spots and a diagonal brush are visible at 16 and 24 px on both grounds.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The wooden face and paint spots are lighter at the top, with shadows underneath.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The handle reaches above the palette without crowding its upper margin.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The scalloped palette and brush differ from the installer package in both closest comparisons.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The brush narrows to a clear point against the wood and the thumb hole has a fine rim.",
+      "status": "pass"
+    }
+  },
+  "name": "app_paint",
+  "sheet_pixels": "7a463051c3693d7353017ebf28383ace06967c5422ead8a07607c21c843766b3",
+  "sources": {
+    "icons/apps/paint.16.svg": "f73e9189d0d0ba49f008be0e8fed3d00bdaad445be45c10f40c60a761d63660f",
+    "icons/apps/paint.24.svg": "41babbeaa34264317aa411fc79108c2fdd17d51cbdfa69cfc503f4130a498b4c",
+    "icons/apps/paint.svg": "76d8b4074116ffb20cce1ca6cb05ce5f2c9dad131c600339b55b356fc1d15031"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_camera",
+    "light": "device_generic"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The steel finish relates to the utility set and the red recording signal remains in the same position.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The capsule ends and the supporting arc curve cleanly at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The red dot stays separate from the microphone at 16 and 24 px against both backgrounds.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The grille and red lamp brighten at the top. The cradle darkens toward the stem.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The tall stand gives the microphone a similar height to the calculator beside it.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The cradle and recording lamp distinguish the microphone from the generic device on light and the camera on dark.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Thin grille lines sit within a stronger supporting arc and base.",
+      "status": "pass"
+    }
+  },
+  "name": "app_soundrecorder",
+  "sheet_pixels": "04bc7d82ff35b166e60ea0855b9d8e79ff4d71c08fd4ce1e28314bf71456308d",
+  "sources": {
+    "icons/apps/soundrecorder.16.svg": "1d0278e0c2a9895cba1ae314dd148d43d1506317d21c4abd17cd880c9d8cfb43",
+    "icons/apps/soundrecorder.24.svg": "9b5cd554e50ef7a627109bc305e6d59b9fbbe605142153a680d09712d52fea94",
+    "icons/apps/soundrecorder.svg": "c7e583f55fe91e98bf366a80fb8656a69dfe0bc4d79e89fe130a137568a08472"
+  }
+}

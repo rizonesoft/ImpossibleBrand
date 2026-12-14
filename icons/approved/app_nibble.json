@@ -1,4 +1,8 @@
 {
+  "closest": {
+    "dark": "terminal",
+    "light": "terminal"
+  },
   "judged": {
     "cohesion": {
       "reason": "The compact drawing drops one row and column and retains the cyan, yellow and blue pattern.",

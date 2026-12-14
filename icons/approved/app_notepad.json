@@ -1,4 +1,8 @@
 {
+  "closest": {
+    "dark": "app_calendar",
+    "light": "app_calendar"
+  },
   "judged": {
     "cohesion": {
       "reason": "The blue header and white paper tie the pad to Calendar while the repeated rings identify this family.",

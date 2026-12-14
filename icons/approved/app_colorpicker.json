@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_mediaplayer",
+    "light": "app_mediaplayer"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue sample and white bezel sit comfortably beside the other blue circular tools.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The circle stays smooth at 48 px and the segments meet neatly under the hub.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The colored sectors are identifiable around the center at 16 and 24 px on both grounds.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The central button brightens upward and casts a small shadow below its white rim.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The outer circle fills the same area as the nearby Browser globe.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The spectrum and central sample distinguish this wheel from Media Player's play triangle.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Clean sector boundaries leave the white rim and blue center distinct.",
+      "status": "pass"
+    }
+  },
+  "name": "app_colorpicker",
+  "sheet_pixels": "695abc8d51e3067334ca3db217e884f3d89598e06143805953d750512e2a6932",
+  "sources": {
+    "icons/apps/colorpicker.16.svg": "acdd4f6574abe0b02f3969ca9cbd3c87aa72363c61ceddb296ace4544199ee74",
+    "icons/apps/colorpicker.24.svg": "0abf18aa386da829c68b463e126a23cad670908f51b2033ab4889dfcd7a75d47",
+    "icons/apps/colorpicker.svg": "0c72323dc132dfa94c8db715535c28888c28bb4aa4886b9a425177eff2491e02"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_minesweeper",
+    "light": "app_minesweeper"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The image echoes Photos but the selection handles stay in every size.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The canvas rounds smoothly while the corner controls keep their square silhouette.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The four handle positions are visible against both backgrounds even at 16 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top rim and blue image have narrow upper highlights above darker lower edges.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The selection fits inside a canvas comparable to Calendar in width and height.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The corner controls and mountain distinguish editing a picture from the central mine in Minesweeper.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Four handle outlines remain balanced around the blue image at 24 and 48 px.",
+      "status": "pass"
+    }
+  },
+  "name": "app_iconeditor",
+  "sheet_pixels": "8dcce1c805efe8a25c400615144ed84edb79724d28e435958026c04ffb95aa77",
+  "sources": {
+    "icons/apps/iconeditor.16.svg": "de9b995fc97a93aeba3325bd85f5916ad09715cd989b51c16bbf6bf31ea98ef2",
+    "icons/apps/iconeditor.24.svg": "6c116952c049d8e367c1b9811b49102afbc6ea9520714e62140dd83f64d82095",
+    "icons/apps/iconeditor.svg": "094602121da20a1962e136168c7eec9e173c31ab5b834798d811204d1f56364e"
+  }
+}

@@ -1,4 +1,8 @@
 {
+  "closest": {
+    "dark": "app_solitaire",
+    "light": "app_solitaire"
+  },
   "judged": {
     "cohesion": {
       "reason": "The two cards share the paper and blue accents of the document set. The letter remains in front throughout.",

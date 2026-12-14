@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_network",
+    "light": "settings_network"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The native drawings simplify the bezel but keep the cyan circle and diagonal handle.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The 48 px ring closes smoothly and the handle has a rounded tip.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The plus stays readable against cyan on both grounds and the handle clears the page edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper lens glint and lower rim shadow give the glass depth.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The diagonal handle balances the lens while leaving clear space around both.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "A plus inside a lens with a handle separates this tool from the arcs of Network settings.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The plus has even arms that remain distinct from the rim at 16 and 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "app_magnifier",
+  "sheet_pixels": "77474112560132c547407050e7a9e8f6ada34e2532007182f0480c88bded09f8",
+  "sources": {
+    "icons/apps/magnifier.16.svg": "7931624d573b4b0de82ceaec92ab03eb860fb2225b83ca115cd3a83207c9a222",
+    "icons/apps/magnifier.24.svg": "76bba232211711946146f787a55654d4972e86033b78a15e5b90c75359839b20",
+    "icons/apps/magnifier.svg": "c09f54975c89b8055a6cf4ec9f8585be38eccbc4834fc6f0d724be153087077d"
+  }
+}

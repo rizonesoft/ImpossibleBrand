@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_remotedesktop",
+    "light": "app_remotedesktop"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The system monitor silhouette stays consistent as the stars give way to the moon at small sizes.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The 48 px bezel rounds smoothly and the moon retains its two sharp tips.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The yellow crescent and stand stay distinct at 16 and 24 px on both grounds.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "A highlight runs along the top bezel and the display grows darker below.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The wide screen and short stand fit the same apparent height as the nearby Browser globe.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The moon distinguishes this night screen from the Remote Desktop monitor on light and charcoal.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The rim leaves enough room for the yellow crescent at the two native sizes.",
+      "status": "pass"
+    }
+  },
+  "name": "app_screensavers",
+  "sheet_pixels": "978791db41f6c03d9e1935c75c5af7daeb20e2ed0bd2a706bf756d565aba5966",
+  "sources": {
+    "icons/apps/screensavers.16.svg": "6fea92b96d60d648e3cea4bca7f56a7039fde08cb213aaa24744be4668dee878",
+    "icons/apps/screensavers.24.svg": "1a39a45e4680632d705b2c18d912e9a8ff0237b64be077b82857778e794eec43",
+    "icons/apps/screensavers.svg": "a4f11e368449ddb34fb0bf8136bc5cd1b63c3472aa03364363bcc4a28c347a7e"
+  }
+}

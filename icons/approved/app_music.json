@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_nibble",
+    "light": "terminal"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The label carries the blue accent across sizes even when the native grooves simplify.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The label and outer disc stay concentric with continuous circular edges.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The light rim and colored label remain distinct from the dark vinyl at 16 and 24 px on both grounds.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The blue label brightens at the top and fades to violet below the spindle.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The record occupies a similar diameter to Media Player with a smaller central focus.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The circular record differs from Terminal on light and Nibble's rectangular grid on charcoal.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Thin groove rings follow the rim without crowding the label at 48 px.",
+      "status": "pass"
+    }
+  },
+  "name": "app_music",
+  "sheet_pixels": "0e4cb6ef483048ee798e52eb8a6fffbe14967924987be833c875040a93c76275",
+  "sources": {
+    "icons/apps/music.16.svg": "e4f745ed37259e5f2c0596c2410798901f109d0dbfa5e771139154f2dc9a4c2b",
+    "icons/apps/music.24.svg": "0c175c62ba88dbd526fbf134b79801155d96bde24ca20322239fe09575f73011",
+    "icons/apps/music.svg": "c2857a14088a3def921863ff1d202a334e1b735c2f06b8433e991e527bd482ec"
+  }
+}

@@ -1,4 +1,8 @@
 {
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
   "judged": {
     "cohesion": {
       "reason": "The page shares Colophon's fold and blue lettering while keeping the picture in the same position across sizes.",
