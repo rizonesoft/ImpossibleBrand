@@ -330,32 +330,39 @@ Browser, Mail, Chat, NewsReader, Weather, FTP, SSH and RemoteDesktop. Heliograph
 
 ## 9. App icons: desktop utilities and system tools
 
+> **Started:** 2026-12-14T19:26:30Z
+
 Calculator, Calendar, Clock, StickyNotes, OnScreenKeyboard, Fonts, DiskMap, Rename, Zip, Imprint (Image Writer) and Command. The drawings are the session's (`design/apps.json`); this section wires them.
 
 **Phase:** 5
 **Needs:** designs-apps
 **Surface:** no
 
+**Corrected 2026-12-14:** Use the approved App icons rows and existing hand-authored drawings under `icons/apps/`. The former briefs predate selection and the selected drawings are already in the pack. Keep all artwork unchanged from `16fe1edf0f174da42d74ae30a5d1c782f376e658`.
+
 **Build order:**
 
-1. Validate and score each chosen source. Done when: each passes, or its failing rubric points are recorded on its App icons row for the operator.
-2. Render and list each. Done when: every size is in `icons/color/` and the manifest lists it as `hand-authored`.
+1. Check design approval and source bytes against the pre-build revision above. Done when: all 33 paths are uniquely listed, unchanged in Git and on disk. Check each original construction and its revision history against the catalogue, approval and CREDITS.md. Name missing variants and leave the section open for missing drawings or uncertain origin.
+2. Run validate, score and sheet for each key. Done when: validation succeeds and all mechanical measurements are available. Check the native PNGs for lost gaps, merged strokes and disappearing marks, using pixel values to settle marginal cases. Inspect every sheet at actual size on both grounds against the listed subject and the measured closest neighbours. Compare the subject to both measured peers at 16 and 24 px on their respective grounds. Record all seven visual verdicts with reasons in `icons/approved/` and every measured or visual failure on its catalogue row without changing the artwork.
+3. Render and regenerate the gallery. Done when: each of the 11 hand-authored entries has nine PNGs matching fresh native renders at 16 and 24 px and main renders above 24. Read all 77 current visual decisions back from the published cards with the §7 browser verifier. Require one result per requested family, with exact measurement keys, numeric pixel counts, correct thresholds, consistent verdicts and current nearest peers. Use inline markers first and keyed continuation rows only if the row would exceed 120 characters. Compare the local gallery images and display labels with the correct exports and App icons rows on both grounds. Before round review compare both tested pages, catalogue and all current approval records to the implementation commit.
 
 - [ ] Check that `design/apps.json` lists every icon of this section. Done when: a missing one is reported naming it and the section waits for the session. Cheaper substitute: drawing the missing one here.
-- [ ] Wire `app_calculator` (session brief: a calculator body with keys and a display): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_calendar` (session brief: a page calendar with a date block): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_clock` (session brief: a clock face with hands): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_stickynotes` (session brief: two stacked notes, one curled): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_onscreenkeyboard` (session brief: a keyboard with a pointer): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_fonts` (session brief: a type specimen with a large letterform built from paths): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_diskmap` (session brief: a drive with a coloured treemap face, on `parts/drive.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_rename` (session brief: a file tag with an edit caret, on `parts/document.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_zip` (session brief: a folder with a zipper, on `parts/folder.py`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_imprint` (session brief: a USB stick receiving a disc image): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
-- [ ] Wire `app_command` (session brief: a console window with a prompt, distinct from `terminal`): validate, score, render, status `hand-authored`, App icons row. Done when: it is in the manifest and unchanged by the run. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_calculator` (approved subject, Calculator with orange equals key): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_calendar` (approved subject, Month page with a highlighted day): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_clock` (approved subject, White clock face in a blue ring): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_stickynotes` (approved subject, Yellow note with a curled corner): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_onscreenkeyboard` (approved subject, On-screen keys): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_fonts` (approved subject, Specimen page with a large A and sample lines): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_diskmap` (approved subject, Drive under a coloured treemap): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_rename` (approved subject, Blue name tag with a text caret): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_zip` (approved subject, Folder with zipper teeth, slider and tab): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_imprint` (approved subject, USB stick with a green arrow): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
+- [ ] Wire `app_command` (approved subject, Red toolbox with a command prompt): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [ ] Commit: `icons: wire utility and system app icons`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0, the manifest lists these 11 icons as `hand-authored`, and `git diff <design commit> -- icons/src/app_*.svg` shows no change by the run.
+**Publication:** After round review and push, verify the Pages run for the exact candidate and compare both public files with its Git blobs before stamping. Record both IDs and the run URL.
+
+**Test checkpoint:** Run `python3 -m pytest tests/test_gallery.py::test_published_artifact tests/test_app_rules.py::test_catalogue -q`, `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 16fe1edf0f174da42d74ae30a5d1c782f376e658 calculator calendar clock stickynotes onscreenkeyboard fonts diskmap rename zip imprint command` and `python3 tools/check.py`. Require all 99 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports. Also reject a missing value with intact keys, a false verdict and an omitted or repeated family by name.
 
 ## 10. brand.json in every program
 
