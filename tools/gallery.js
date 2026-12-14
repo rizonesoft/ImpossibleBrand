@@ -13,7 +13,7 @@ function filter() {
         for (const card of section.querySelectorAll("article")) {
             const data = card.dataset;
             const label = data.key + " " + card.querySelector("h3").textContent.toLowerCase();
-            card.hidden = !!((state && state !== data.state) || (category && category !== data.category) || !label.includes(query));
+            card.hidden = !!((state && state !== data.state && state !== card.querySelector(".verdict")?.dataset.verdict) || (category && category !== data.category) || !label.includes(query));
             if (!card.hidden) count++;
         }
         section.hidden = count === 0;
