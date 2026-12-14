@@ -81,6 +81,12 @@ When the filesystem refuses a hard link to an unrelated file, the renderer publi
 
 After an interruption, make sure the renderer has exited. A hidden `.renders-*` folder beside the output may contain staged exports, the previous output or a concurrent save. Move each such folder intact to a separate unused location under `build/`, then rerun the same command. Compare the saved files with the result before removing anything. Keep any recovery path reported for a concurrent save until those changes have been recovered.
 
+## How do I refresh the consumer list?
+
+Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It reads local `origin/main` commits offline, using the OS checkout found by `tools/os_probe.py locate` and the sibling SDK and program repositories. Programs need a committed `app.json` with a name matching the checkout folder and a nonempty label. Use the rizonesoft GitHub origin over HTTPS or SSH. Linked lanes and working edits do not enroll programs.
+
+Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. Retiring or renaming a consumer requires a deliberate registry change.
+
 ## How do I install and update a pinned Brand pack?
 
 Copy `tools/brand_run.py` once into the consumer root as `brand_run.py`. In programs and Impossible SDK, commit it beside `brand.json` containing `{"commit": "<full Brand commit>", "requests": []}`. Ignore `/build/` in Git. Run from that root on Linux or WSL with Git and the drafting dependencies below.

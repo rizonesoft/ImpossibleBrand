@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "consumers": [
+    {
+      "name": "Browser",
+      "remote": "rizonesoft/Browser",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Calculator",
+      "remote": "rizonesoft/Calculator",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Calendar",
+      "remote": "rizonesoft/Calendar",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "CharacterMap",
+      "remote": "rizonesoft/CharacterMap",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Chat",
+      "remote": "rizonesoft/Chat",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Chess",
+      "remote": "rizonesoft/Chess",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Clock",
+      "remote": "rizonesoft/Clock",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Colophon",
+      "remote": "rizonesoft/Colophon",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "ColorPicker",
+      "remote": "rizonesoft/ColorPicker",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Command",
+      "remote": "rizonesoft/Command",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Compare",
+      "remote": "rizonesoft/Compare",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "DiskMap",
+      "remote": "rizonesoft/DiskMap",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "FTP",
+      "remote": "rizonesoft/FTP",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Fonts",
+      "remote": "rizonesoft/Fonts",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Heliograph",
+      "remote": "rizonesoft/Heliograph",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "IconEditor",
+      "remote": "rizonesoft/IconEditor",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Imprint",
+      "remote": "rizonesoft/Imprint",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Magnifier",
+      "remote": "rizonesoft/Magnifier",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Mail",
+      "remote": "rizonesoft/Mail",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "MediaPlayer",
+      "remote": "rizonesoft/MediaPlayer",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Minesweeper",
+      "remote": "rizonesoft/Minesweeper",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Music",
+      "remote": "rizonesoft/Music",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "NewsReader",
+      "remote": "rizonesoft/NewsReader",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Nibble",
+      "remote": "rizonesoft/Nibble",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Notepad",
+      "remote": "rizonesoft/Notepad",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "OS",
+      "remote": "rizonesoft/impossible-os",
+      "kind": "os",
+      "requests": "docs/design/brand-requests.json"
+    },
+    {
+      "name": "OnScreenKeyboard",
+      "remote": "rizonesoft/OnScreenKeyboard",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Paint",
+      "remote": "rizonesoft/Paint",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Perihelion",
+      "remote": "rizonesoft/Perihelion",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Photos",
+      "remote": "rizonesoft/Photos",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "RemoteDesktop",
+      "remote": "rizonesoft/RemoteDesktop",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Rename",
+      "remote": "rizonesoft/Rename",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "SDK",
+      "remote": "rizonesoft/ImpossibleSDK",
+      "kind": "sdk",
+      "requests": "brand.json"
+    },
+    {
+      "name": "SSH",
+      "remote": "rizonesoft/SSH",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Screensavers",
+      "remote": "rizonesoft/Screensavers",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Solitaire",
+      "remote": "rizonesoft/Solitaire",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "SoundRecorder",
+      "remote": "rizonesoft/SoundRecorder",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "StickyNotes",
+      "remote": "rizonesoft/StickyNotes",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Stillframe",
+      "remote": "rizonesoft/Stillframe",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Sudoku",
+      "remote": "rizonesoft/Sudoku",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Weather",
+      "remote": "rizonesoft/Weather",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "WordPad",
+      "remote": "rizonesoft/WordPad",
+      "kind": "program",
+      "requests": "brand.json"
+    },
+    {
+      "name": "Zip",
+      "remote": "rizonesoft/Zip",
+      "kind": "program",
+      "requests": "brand.json"
+    }
+  ]
+}

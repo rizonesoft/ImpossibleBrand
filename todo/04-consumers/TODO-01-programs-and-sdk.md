@@ -67,12 +67,12 @@ depends_on: ["icon-engine"]
 1. Write `tools/consumers.py refresh` generating `consumers.json` from the siblings' `app.json`, plus Impossible OS and Impossible SDK. Done when: it lists 43 consumers.
 2. Exercise `tools/os_probe.py app-pulls` with the generated file. Done when: the probe names consumers from the file.
 
-- [ ] List each consumer's `name`, `remote` (`rizonesoft/<repo>`), `kind` (`os`, `sdk` or `program`) and `requests` path (`brand.json`, or `docs/design/brand-requests.json` for the OS) in `consumers.json`. Done when: all 43 are present and sorted by checkout name. Cheaper substitute: a hand list that drifts.
-- [ ] Add a program automatically when a new sibling with `app.json` appears. Done when: a fixture sibling is added by `refresh`. Cheaper substitute: none.
-- [ ] Commit generated output in a fixture and exercise `app-pulls` and `sdk-pulls`. Done when: both accept opt-in and the probe names a listed program that lacks the rule. Cheaper substitute: keeping the glob.
-- [ ] Verify SDK maps to rizonesoft/ImpossibleSDK and OS to rizonesoft/impossible-os with their exact request paths. Test a 44th consumer and ignore working copies and linked lanes.
-- [ ] Publish validated JSON atomically. Exercise a failed replacement, missing or unreadable inputs and duplicate remotes. Preserve prior bytes.
-- [ ] Write `tests/test_consumers.py`. Done when: `python3 -m pytest tests/test_consumers.py -q` passes and fails when the OS is left out.
+- [x] List each consumer's `name`, `remote` (`rizonesoft/<repo>`), `kind` (`os`, `sdk` or `program`) and `requests` path (`brand.json`, or `docs/design/brand-requests.json` for the OS) in `consumers.json`. Done when: all 43 are present and sorted by checkout name. Cheaper substitute: a hand list that drifts.
+- [x] Add a program automatically when a new sibling with `app.json` appears. Done when: a fixture sibling is added by `refresh`. Cheaper substitute: none.
+- [x] Commit generated output in a fixture and exercise `app-pulls` and `sdk-pulls`. Done when: both accept opt-in and the probe names a listed program that lacks the rule. Cheaper substitute: keeping the glob.
+- [x] Verify SDK maps to rizonesoft/ImpossibleSDK and OS to rizonesoft/impossible-os with their exact request paths. Test a 44th consumer and ignore working copies and linked lanes.
+- [x] Publish validated JSON atomically. Exercise a failed replacement, missing or unreadable inputs and duplicate remotes. Preserve prior bytes.
+- [x] Write `tests/test_consumers.py`. Done when: `python3 -m pytest tests/test_consumers.py -q` passes and fails when the OS is left out.
 - [ ] Commit: `consumers: the consumer list`
 
 **Test checkpoint:** `git ls-files --error-unmatch consumers.json` and `python3 -m pytest tests/test_consumers.py -q` pass including changed membership, exact readback and repeatability. `python3 tools/consumers.py refresh && git diff --exit-code consumers.json` exits 0.
