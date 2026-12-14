@@ -44,7 +44,7 @@ depends_on: ["icon-engine"]
 | 6 | §6 | App icons: pictures, sound and video | §4 | [x] |
 | 7 | §7 | App icons: games | §4 | [x] |
 | 8 | §8 | App icons: internet and messages | §4 | [x] |
-| 9 | §9 | App icons: desktop utilities and system tools | §4 | [ ] |
+| 9 | §9 | App icons: desktop utilities and system tools | §4 | [x] |
 | 10 | §10 | brand.json in every program | §3, §5, §6, §7, §8, §9 | [ ] |
 | 11 | §11 | Impossible SDK identity moved here | §1 | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §10, §11 | [ ] |
@@ -358,11 +358,14 @@ Calculator, Calendar, Clock, StickyNotes, OnScreenKeyboard, Fonts, DiskMap, Rena
 - [x] Wire `app_zip` (approved subject, Folder with zipper teeth, slider and tab): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_imprint` (approved subject, USB stick with a green arrow): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
 - [x] Wire `app_command` (approved subject, Red toolbox with a command prompt): validate, score, render, status `hand-authored`, App icons row. Done when: this family passes source, manifest, export and visible decision read-back checks. Cheaper substitute: redrawing it here.
-- [ ] Commit: `icons: wire utility and system app icons`
+- [x] Commit: `icons: wire utility and system app icons`
 
 **Publication:** After round review and push, verify the Pages run for the exact candidate and compare both public files with its Git blobs before stamping. Record both IDs and the run URL.
 
 **Test checkpoint:** Run `python3 -m pytest tests/test_gallery.py::test_published_artifact tests/test_app_rules.py::test_catalogue -q`, `python3 -m pytest tests/test_approved.py -q`, `python3 tools/approved.py 16fe1edf0f174da42d74ae30a5d1c782f376e658 calculator calendar clock stickynotes onscreenkeyboard fonts diskmap rename zip imprint command` and `python3 tools/check.py`. Require all 99 exports and the exact approved paths. Retain the §5 negative controls for omitted approval, changed native bytes, stale evidence, missing measurement, failure notes and wrong-source exports. Require Pending after changing only a measured peer at 24 px, a failing comparison if Image Writer shows Imprint, and failure when the correct export exists only on disk. Also reject a missing value with intact keys, a false verdict and an omitted or repeated family by name.
+
+> **Verified:** 2026-12-14 | §9 | e4cf85fb91957ff3cf2d7adfea4481e6b0450d64
+> **Review:** `docs/reviews/d04-t01-s9.json`
 
 ## 10. brand.json in every program
 
