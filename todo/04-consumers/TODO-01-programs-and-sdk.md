@@ -456,8 +456,10 @@ Measure elapsed backoff between artifact listing calls in the offline Pages repl
 1. Reproduce the false failure from splitting a bounded delay. Done when: an extra second after poll two triggers the old count assertion despite the 25 second total.
 2. Verify timing per polling interval. Done when: split delays work and missing waits or an exhausted deadline still fail.
 
-- [ ] Exercise the existing replay with multiple sleeps between polls, including a changed first delay. Done when: a bounded wait passes with the right listing and attempt diagnostic. Cheaper substitute: deleting the sleep checks.
-- [ ] Check positive elapsed time between successive calls, total requested time below the step deadline, exact upload identity and refusal handling. Done when: extra sleeps cannot hide immediate retries or overlong waits. Cheaper substitute: counting sleep processes.
+- [x] Exercise the existing replay with multiple sleeps between polls, including a changed first delay. Done when: a bounded wait passes with the right listing and attempt diagnostic. Cheaper substitute: deleting the sleep checks.
+- [x] Check positive elapsed time between successive calls, total requested time below the step deadline, exact upload identity and refusal handling. Done when: extra sleeps cannot hide immediate retries or overlong waits. Cheaper substitute: counting sleep processes.
+- [x] Move the wait after poll two to the next interval without changing count or total, and check a final sleep reaching the deadline exactly. Require both failures for missing and duplicate uploads.
+- [x] Verify a split before poll two on delayed success, with two correct listings and exit zero. Verify refusal returns failure on one call with zero requested delay.
 - [ ] Commit: `ci: measure Pages backoff between polls`
 
 **Test checkpoint:** `python3 -m pytest tests/test_pages.py -q` passes. Replay the split, missing and overlong delay variants offline and record their results.
