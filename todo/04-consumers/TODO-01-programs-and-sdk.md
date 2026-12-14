@@ -381,6 +381,8 @@ The session's app icon check, `tools/check_icons.py`, accepts a main drawing who
 
 ## 14. Pending collection transport diagnostics
 
+> **Started:** 2026-12-14T07:42:04Z
+
 > **Spawned-by:** D04 T01 §2 (completion review)
 
 When a pending collection cannot look up main, report the same safe transport failure category as an ordinary fetch and defer the claim.
