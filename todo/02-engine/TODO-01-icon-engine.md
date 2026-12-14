@@ -718,11 +718,13 @@ An operator can reject a finished icon with an option-like reason in one invocat
 
 **Build order:**
 
-1. Reproduce the parser refusal with a real CLI fixture. Done when: the CLI cannot preserve the supplied reason without the documented change.
+1. Reproduce the parser refusal with a real CLI fixture. Done when: the original quoted invocation exits 2 with the missing-reason diagnostic and no state change.
 2. Support a literal argument and show the exact invocation. Done when: a single command writes the unmodified reason and a pending point.
 
 - [ ] Exercise a reason beginning with a hyphen through the real command in an isolated checkout. Done when: the ledger and pending score preserve `-blurry` exactly. Cheaper substitute: testing only the parser.
 - [ ] Document and test the literal argument form in `docs/icons.md`, retaining help and missing or extra argument refusals. Done when: the documented command works in one invocation and malformed invocations do not change files. Cheaper substitute: editing the ledger manually.
+- [ ] Parse before running checkout and rendering prerequisites in the engine. Test usage and exit 0 for help and parser diagnostics with exit 2 for bad arity when the renderer is unavailable. Retain execution checks for valid commands.
+- [ ] Read the literal command from the candidate guide and execute it in the seeded checkout. Verify all five targets and recovery journal absence or exact bytes on refusals, including a malformed retry of the existing interrupted case.
 - [ ] Commit: `engine: literal rejection reasons`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reject.py -q` passes with literal reasons, normal usage, refusals and interruption recovery.

@@ -40,7 +40,7 @@ Sections: 25 | Checklist items: 136
 
 ### Phase 3: Engine
 
-Sections: 21 | Checklist items: 164
+Sections: 21 | Checklist items: 166
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
@@ -64,7 +64,7 @@ Sections: 21 | Checklist items: 164
 | [x]    | D02 T01 §18 | Engine checklist handoff to stamp              | none  | 4     |
 | [x]    | D02 T01 §19 | Parts repair evidence at review                | none  | 3     |
 | [x]    | D02 T01 §20 | Interrupted polish mirror recovery             | none  | 5     |
-| [ ]    | D02 T01 §21 | Literal rejection reasons                      | none  | 3     |
+| [ ]    | D02 T01 §21 | Literal rejection reasons                      | none  | 5     |
 
 ### Phase 4: OS switch-over
 
@@ -125,4 +125,4 @@ Sections: 3 | Checklist items: 12
 
 Progress: 48/75 verified sections, 3 ready to run now.
 
-Checklist: 313/484 items completed (includes Commit items).
+Checklist: 313/486 items completed (includes Commit items).
