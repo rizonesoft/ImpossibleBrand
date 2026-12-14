@@ -426,8 +426,11 @@ Keep the gallery deployment replay available to anyone reviewing the Pages gate 
 1. Exercise the old and current workflows locally. Done when: the historical failure and the repaired outcome are reproducible offline.
 2. Document the command. Done when: the reviewer can rerun it without publishing a site.
 
-- [ ] Retain the replay in `tests/test_pages.py` with an isolated fake GitHub CLI. Done when: upload and deploy agree on distinct names across two attempts and a delayed artifact listing retries before deployment. Cheaper substitute: checking just the workflow text.
-- [ ] Show the old workflow at 55406e9 fails the same replay and record the invocation and dependencies in `README.md`. Done when: a reviewer can reproduce both outcomes without a network connection. Cheaper substitute: recording only a green CI link.
+- [x] Retain the replay in `tests/test_pages.py` with an isolated fake GitHub CLI. Done when: upload and deploy agree on distinct names across two attempts and a delayed artifact listing retries before deployment. Cheaper substitute: checking just the workflow text.
+- [x] Show the old workflow at 55406e9 fails the same replay and record the invocation and dependencies in `README.md`. Done when: a reviewer can reproduce both outcomes without a network connection. Cheaper substitute: recording only a green CI link.
+- [x] Reject persistent zero and duplicate counts with a bounded wait, the affected attempt and no deployment. Check an API refusal stops publication too.
+- [x] Assert the workflow grants Actions read access and supplies the job token. Check the exact repository, run ID and name with the first artifact already visible during the second upload.
+- [x] Keep the old workflow as a byte-exact Git blob fixture. Require the specific duplicate attempt name failure in a shallow checkout without Git history.
 - [ ] Commit: `ci: retain the gallery deployment retry replay`
 
 **Test checkpoint:** `python3 -m pytest tests/test_pages.py -q` passes against the fixed workflow and demonstrates the old failure.

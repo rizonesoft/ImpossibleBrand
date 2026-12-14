@@ -61,6 +61,12 @@ The command checks the remote tag, main ancestry and archived pack, then tells i
 
 After changing artwork, status, requests or review evidence, refresh the pack and run `python3 tools/gallery.py`, then `python3 tools/check.py`. Commit the generated `site/` with its inputs. The generator refreshes ignored score reports, while verification recomputes them without requiring a populated build directory. Gallery tests use Playwright for Python with Chromium installed. GitHub Pages publishes the two static files on pushes to main.
 
+### How do I replay a Pages retry offline?
+
+From the repository root on Linux or WSL with Bash, Python 3.12 or newer, pytest and PyYAML installed, run `python3 -m pytest tests/test_pages.py -q`. All five cases should pass. The first verifies the Git blob of `tests/fixtures/pages/55406e9.yml` and expects the old workflow to fail because both attempts use `github-pages`. No Git history is needed.
+
+The other cases read the current workflow and run its wait script with local stand-ins for `gh` and `sleep`. Attempt one stays visible during the retry. Only a single matching upload may proceed. A missing or duplicate upload exhausts the wait and an API refusal fails immediately. The replay checks the workflow wiring without contacting GitHub, using credentials or publishing a site.
+
 ## How do I compare an icon at actual size?
 
 For review sheets, install ImageMagick with `sudo apt install imagemagick` and use Pillow 10.1 or later. The engine looks for `magick`, then `convert`. Run `python3 tools/icon_engine.py sheet folder_closed` and open `build/icons/folder_closed.sheet.png` at 100 percent. The [review guide](docs/icons.md#how-do-i-read-a-review-sheet) explains the comparison and draft inputs.
