@@ -37,7 +37,7 @@ depends_on: ["icon-engine"]
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Consumer list | -- | [x] |
-| 2 | §2 | Request collection | §1 | [ ] |
+| 2 | §2 | Request collection | §1 | [x] |
 | 3 | §3 | Programs offered this repository's pull requests | §1 | [ ] |
 | 4 | §4 | App icon rules | -- | [ ] |
 | 5 | §5 | App icons: text and documents | §4 | [ ] |
@@ -49,6 +49,7 @@ depends_on: ["icon-engine"]
 | 11 | §11 | Impossible SDK identity moved here | §1 | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §10, §11 | [ ] |
 | 13 | §13 | App icon check: referenced parts and the measure command | §4 | [ ] |
+| 14 | §14 | Pending collection transport diagnostics | §2 | [ ] |
 
 ## 1. Consumer list
 
@@ -111,9 +112,12 @@ depends_on: ["icon-engine"]
 - [x] Validate first insertion and rollover against the graph and synchronized plan. Test interrupted writes, retry, unrelated work and updates in older files.
 - [x] Exercise between-section reporting and persistence before the next claim. Test a remote-only request, commit the result in the fixture and verify identical bytes and clean Git status including index and untracked files after retry.
 - [x] Write `tests/test_requests.py`. Done when: `python3 -m pytest tests/test_requests.py -q` passes and fails when idempotence is broken.
-- [ ] Commit: `requests: collect every consumer's requests`
+- [x] Commit: `requests: collect every consumer's requests`
 
 **Test checkpoint:** `python3 -m pytest tests/test_requests.py -q` and graph validation pass. `python3 tools/requests.py collect && python3 tools/requests.py collect && git diff --exit-code todo` exits 0 after the first run is committed.
+
+> **Verified:** 2026-12-14 | §2 | 7df5acbce02e734ea4c2bdda9867f5ec1d9e4ae7
+> **Review:** `docs/reviews/d04-t01-s2.json`
 
 ## 3. Programs offered this repository's pull requests
 
@@ -374,6 +378,27 @@ The session's app icon check, `tools/check_icons.py`, accepts a main drawing who
 - [ ] Commit: `check_icons: referenced parts must paint; --measure settled`
 
 **Test checkpoint:** `python3 -m pytest tests/test_check_icons.py -q` exits 0, and `python3 tools/check_icons.py` exits 0 on the committed icons.
+
+## 14. Pending collection transport diagnostics
+
+> **Spawned-by:** D04 T01 §2 (completion review)
+
+When a pending collection cannot look up main, report the same safe transport failure category as an ordinary fetch and defer the claim.
+
+**Phase:** 5
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce the lost diagnosis through pending collection. Done when: a transport error produces a generic read failure before repair.
+2. Reuse the Git transport classifier. Done when: the operator sees the affected consumer and failure category without raw diagnostics.
+
+- [ ] Exercise failed SSH authentication, DNS and unknown transport errors through the pending CLI in `tests/test_requests.py`. Done when: each refuses selection without checkout changes and no private diagnostic text escapes. Cheaper substitute: testing the classifier alone.
+- [ ] Preserve the safe category from `ls-remote` through `tools/os_probe.py` and `tools/requests.py`. Done when: the pending and ordinary transport errors give the same actionable reason. Cheaper substitute: exposing Git stderr.
+- [ ] Commit: `requests: retain safe pending transport diagnostics`
+
+**Test checkpoint:** `python3 -m pytest tests/test_requests.py tests/test_os_probe.py -q` passes and `python3 tools/requests.py collect --pending` reports the current queue without changing it.
 
 ## Verification
 
