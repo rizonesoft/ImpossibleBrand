@@ -45,7 +45,7 @@ depends_on: ["contract-and-pack"]
 | 10 | §10 | Mechanical score | §7 | [x] |
 | 11 | §11 | Review sheet | §1, §5, §7, §10 | [x] |
 | 12 | §12 | Polish loop with a 5-round cap | §10, §11 | [x] |
-| 13 | §13 | Promotion and the drafts table | §12 | [ ] |
+| 13 | §13 | Promotion and the drafts table | §12 | [x] |
 | 14 | §14 | Rejection | §13 | [ ] |
 | 15 | §15 | Pinned resolution and consumer sync | §8 | [ ] |
 | 16 | §16 | Icon gallery page | §10, §13 | [ ] |
@@ -493,9 +493,12 @@ An icon that passes every rubric point becomes `generated` (or stays `hand-autho
 - [x] Exercise the artist handoff from a real floor pair to a native family. Transfer category and requester from the draft and request, retire the pair, update the guide filename and rebuild renders before judging. Match an app by source stem against Repository, including a different display name. Refuse missing or ambiguous catalogue entries without writes.
 - [x] Name the missing judgement or failed visual or mechanical point through the CLI. Verify the three publication targets are unchanged. Check both table errors in staged guide-only edits with a valid worktree and passing index before and after repair.
 - [x] Read back both ownership modes, including a second-round pass, score, requesters and category. Rebuild and check the pack, verifying original artwork and renders. Document invocation, outcomes and recovery.
-- [ ] Commit: `engine: promotion`
+- [x] Commit: `engine: promotion`
 
 **Test checkpoint:** `python3 -m pytest tests/test_promote.py -q` exits 0.
+
+> **Verified:** 2026-12-14 | §13 | 503637a5461a3b689134c91e0e3df62c1bb1d802
+> **Review:** `docs/reviews/d02-t01-s13.json`
 
 ## 14. Rejection
 
