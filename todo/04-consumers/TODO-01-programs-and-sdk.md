@@ -449,9 +449,9 @@ Historically, `tools/check_icons.py` accepted a main drawing whose only visible 
 1. Follow each `<use>` to what it references before deciding a drawing paints something. Done when: an empty referenced group fails `empty`.
 2. Settle `--measure`. Done when: the command reports both measured shares for each small drawing and fails on validation or measurement errors.
 
-- [ ] Resolve `<use>` references in `tools/check_icons.py`'s painted test: a `<use>` paints only when what it references paints. Done when: a main drawing whose only element is `<use href="#x-part"/>` of an empty `<g id="x-part"/>` fails `empty`. Cheaper substitute: refusing `<use>` in main drawings.
-- [ ] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: retain the restored option and document the separate geometry check. Done when: `--measure` exits 0 printing one line per small drawing, and the docstring explains its role beside the geometry check. Cheaper substitute: leaving it silently gone.
-- [ ] Add both cases to `tests/test_check_icons.py`. Done when: `python3 -m pytest tests/test_check_icons.py -q` passes and fails when the reference resolution is removed.
+- [x] Resolve `<use>` references in `tools/check_icons.py`'s painted test: a `<use>` paints only when what it references paints. Done when: a main drawing whose only element is `<use href="#x-part"/>` of an empty `<g id="x-part"/>` fails `empty`. Cheaper substitute: refusing `<use>` in main drawings.
+- [x] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: retain the restored option and document the separate geometry check. Done when: `--measure` exits 0 printing one line per small drawing, and the docstring explains its role beside the geometry check. Cheaper substitute: leaving it silently gone.
+- [x] Add both cases to `tests/test_check_icons.py`. Done when: `python3 -m pytest tests/test_check_icons.py -q` passes and fails when the reference resolution is removed.
 - [ ] Commit: `check_icons: referenced parts must paint; --measure settled`
 
 **Test checkpoint:** `python3 -m pytest tests/test_check_icons.py -q` exits 0, and `python3 tools/check_icons.py` exits 0 on the committed icons. Run `python3 tools/check_icons.py --measure` and require one line per family per native size with both numeric blur shares in range.
