@@ -123,6 +123,8 @@ depends_on: ["icon-engine"]
 
 ## 3. Programs offered this repository's pull requests
 
+> **Started:** 2026-12-14T08:37:27Z
+
 A program's run must take pull requests from branches named `impossible-brand/...` the way it takes `impossible-os/...` ones. This section opens, in each program and in Impossible SDK, the one pull request that adds that rule; the program decides by merging it.
 
 **Phase:** 5
