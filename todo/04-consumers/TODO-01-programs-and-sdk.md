@@ -38,7 +38,7 @@ depends_on: ["icon-engine"]
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Consumer list | -- | [x] |
 | 2 | §2 | Request collection | §1 | [x] |
-| 3 | §3 | Programs offered this repository's pull requests | §1 | [ ] |
+| 3 | §3 | Programs offered this repository's pull requests | §1 | [x] |
 | 4 | §4 | App icon rules | -- | [ ] |
 | 5 | §5 | App icons: text and documents | §4 | [ ] |
 | 6 | §6 | App icons: pictures, sound and video | §4 | [ ] |
@@ -148,9 +148,12 @@ A program's run must take pull requests from branches named `impossible-brand/..
 - [x] Preserve the non-fork, review, build and test requirements. Name both sources and admit only their same-repository prefixes. Reject negative mentions. Require the SDK prompt and generator for readiness and exercise partial states.
 - [x] Read back the PR repository, base, branch, commit and proposed diff. Verify interrupted push/create recovery, loss of a creation response, bounded errors and preservation of independent checkout edits. Record actual writes in the fixture and prove main stays unchanged.
 - [x] Exercise independent consumer acceptances with graph detection before and after each. Account for every program and SDK on two live passes, preserving closed refusals and revocations.
-- [ ] Commit: `consumers: offer the brand pull rule`
+- [x] Commit: `consumers: offer the brand pull rule`
 
 **Test checkpoint:** `python3 -m pytest tests/test_offer_pulls.py -q` exits 0, and two real passes account for every eligible consumer. Verify the Calculator offer with `gh pr list --repo rizonesoft/Calculator --state all --head impossible-brand/take-brand-pulls`. Record open offers separately from merged rules.
+
+> **Verified:** 2026-12-14 | §3 | 9c89152d6ec35f0970cd748a86f4e1f0c654153b
+> **Review:** `docs/reviews/d04-t01-s3.json`
 
 ## 4. App icon rules
 
