@@ -297,6 +297,10 @@ The command writes a fresh `build/icons/folder_closed.score.json`. Rerun score a
 
 Run `python3 tools/check.py` and commit the ledger, guide, status and manifest together. If interrupted, retain `build/promotion.json` and repeat the same command with the identical key and reason. Preserve independent saves before resolving a conflict. Promote again only after all points pass.
 
+Older drafts can retain their original Needed by reference. The score still requires every rejection in the ledger. Finish an interrupted operation before running score, polish or a build.
+
+[rejections]: ../icons/rejections.json
+
 ### Drafts awaiting polish
 
 | Icon | File | Needed by | Drafted |
