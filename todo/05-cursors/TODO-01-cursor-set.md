@@ -90,12 +90,14 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 
 **Corrected 2026-12-14:** The pack already renders the approved original themes through tools/xcursor.py. Share the inputs, frame order, delay and scaling rules between pack and previews. Preserve literal paint in the approved standalone SVGs including white gradient stops, resolve named palette roles, and reject unknown paint or a profile violation. Keep Linux on its decoded Xcursor path. Publish only derived PNGs and per-size metadata under build/cursors for registered drawn themes. Refuse unrelated or linked output and preserve the previous preview on failure. Check real native pixels, click positions, frame order and delays against both shipped themes at all five sizes. Verify the icon CLI, unchanged pack and historical archive support. No artwork edit.
 
+**Corrected after review 2026-12-14:** Require an explicit registered drawn theme with the cursor kind. Reject Linux, omitted and unknown themes, --out and --adopt-preview. Keep default icon behaviour. Put frames.json under each size, keyed by drawing with [x, y] and an ordered list of relative PNG names and delay_ms. Check every PNG as premultiplied pixels against the committed Xcursor, plus each header and the unequal delays and distinct colours of a fixture. Exercise both scaling modes, a fourth theme, malformed metadata, late off-profile and unknown paints with valid hotspots, approved gradient stops, and palette-only changes through warm pack and preview caches against a cold conversion. Refuse unrelated or linked destinations and verify an interrupted rebuild preserves the old tree, sibling themes and link targets. Run the icon CLI, compare a clean pack build with the committed files, verify a pre-catalogue archive and document the invocation and metadata in README.md.
+
 **Build order:**
 
 1. Teach `tools/render.py` the cursor kind, sizes and theme folders. Done when: a fixture cursor renders at 24 to 96.
 2. Support hotspots and animation frames. Done when: a two-frame fixture renders both frames with scaled hotspots.
 
-- [ ] Render cursors at 24, 32, 48, 64 and 96 into `build/cursors/<theme>/<size>/` with `tools/render.py --kind cursor --theme <theme>`. Done when: a fixture renders at all five. Cheaper substitute: one size scaled by the system.
+- [ ] Render cursors at 24, 32, 48, 64 and 96 into `build/cursors/<theme>/<size>/` with `python3 tools/render.py --kind cursor --theme <theme>`. Done when: a fixture renders at all five. Cheaper substitute: one size scaled by the system.
 - [ ] Read each drawing's hotspot in 32-grid units from `hotspots.json` and scale it per size. Done when: every size's hotspot is a whole pixel inside the image. Cheaper substitute: the top-left corner for all.
 - [ ] Support animation frames as `<drawing>/<frame>.svg` with `frames.json` (delay per frame). Done when: a two-frame fixture renders both. Cheaper substitute: a static busy cursor.
 - [ ] Validate cursor sources with the `cursor` category: profile, palette names, hotspot present. Done when: a fixture without a hotspot fails naming it. Cheaper substitute: validating only icons.
