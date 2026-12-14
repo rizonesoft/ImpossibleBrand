@@ -436,21 +436,21 @@ A program's executable carries its app icon from its pinned pack. The SDK build 
 
 > **Started:** 2026-12-14T19:54:37Z
 
-The session's app icon check, `tools/check_icons.py`, accepts a main drawing whose only visible element is a `<use>` of a group that paints nothing, and its `--measure` comparison command was dropped in commit 8ad2e94. Both were found by the pinned reviewer in D01 T01 §1's reconciliations 2 and 3 (`docs/reviews/01-pack/D01-T01-s1.md`, findings 8 and 9), outside that section.
+Historically, `tools/check_icons.py` accepted a main drawing whose only visible element is a `<use>` of a group that paints nothing, and its `--measure` comparison command was dropped in commit 8ad2e94. Both were found by the pinned reviewer in D01 T01 §1's reconciliations 2 and 3 (`docs/reviews/01-pack/D01-T01-s1.md`, findings 8 and 9), outside that section.
 
 **Phase:** 5
 **Needs:** none
 **Surface:** no
 
-**Corrected 2026-12-14:** D01 T01 §1 already restored traversal and measurement in 6e94867 and checked composited paint in 0e3334a. Keep both behaviours. Add the exact empty group case and a painting group control. Prove traversal matters by disabling it only in a scratch copy and requiring the control to fail. Keep the existing numeric measurement test and compare the live command output with every committed family and both native sizes. No artwork change.
+**Corrected 2026-12-14:** D01 T01 §1 already restored traversal and measurement in 6e94867 and checked composited paint in 0e3334a. Keep both behaviours. Add the exact empty group case and a painting group control. Prove traversal matters by disabling it only in a scratch copy and requiring the control to fail. Keep the existing numeric measurement test and compare the live command output with every committed family and both native sizes. No artwork change. Use independently countable rectangular edges with different blur fractions at the two native sizes and vary one drawing at a time. Compare the staged result against a different working copy, excluding untouched families. Require nonzero status and a diagnostic for invalid geometry or a measurement-only render failure. Omit a failed measurement from the numeric rows.
 
 **Build order:**
 
 1. Follow each `<use>` to what it references before deciding a drawing paints something. Done when: an empty referenced group fails `empty`.
-2. Settle `--measure`. Done when: it works again, or the tool's docstring records what replaced it.
+2. Settle `--measure`. Done when: the command reports both measured shares for each small drawing and fails on validation or measurement errors.
 
 - [ ] Resolve `<use>` references in `tools/check_icons.py`'s painted test: a `<use>` paints only when what it references paints. Done when: a main drawing whose only element is `<use href="#x-part"/>` of an empty `<g id="x-part"/>` fails `empty`. Cheaper substitute: refusing `<use>` in main drawings.
-- [ ] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: restore it, or state in the tool's docstring that the geometry check replaced it. Done when: `--measure` exits 0 printing one line per small drawing, and the docstring explains its role beside the geometry check. Cheaper substitute: leaving it silently gone.
+- [ ] Settle the `--measure` option of `tools/check_icons.py`, dropped in 8ad2e94 when the check moved from renders to geometry: retain the restored option and document the separate geometry check. Done when: `--measure` exits 0 printing one line per small drawing, and the docstring explains its role beside the geometry check. Cheaper substitute: leaving it silently gone.
 - [ ] Add both cases to `tests/test_check_icons.py`. Done when: `python3 -m pytest tests/test_check_icons.py -q` passes and fails when the reference resolution is removed.
 - [ ] Commit: `check_icons: referenced parts must paint; --measure settled`
 
