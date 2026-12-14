@@ -706,7 +706,7 @@ A nonfinal round can commit its canonical history before the build copy is writt
 ## 21. Literal rejection reasons
 > **Started:** 2026-12-14T00:30:11Z
 
-**Corrected 2026-12-14:** The parser already supports the conventional end of options delimiter. Verify this with the public command and fix the invocation in the guide. Use the same documented command in the seeded Brand checkout and inspect the pending point and ledger. Reproduce the old quoted argument refusal separately. Check both normal help and a literal help option, plus missing and surplus arguments, preserving every target on refusal. Keep the ordinary command compatible. Change parser code only if this proof exposes a parser defect.
+**Corrected 2026-12-14:** The parser already supports the conventional end of options delimiter. Verify this with the public command and fix the invocation in the guide. Use the same documented command in the seeded Brand checkout and inspect the pending point and ledger. Reproduce the old quoted argument refusal separately. Check both normal help and a literal help option, plus missing and surplus arguments, preserving every target on refusal. Keep the ordinary command compatible. The missing-renderer reproduction exposed a dispatch ordering defect. Parse before importing execution dependencies.
 
 > **Spawned-by:** D02 T01 §14 (completion review)
 
@@ -719,12 +719,12 @@ An operator can reject a finished icon with an option-like reason in one invocat
 **Build order:**
 
 1. Reproduce the parser refusal with a real CLI fixture. Done when: the original quoted invocation exits 2 with the missing-reason diagnostic and no state change.
-2. Support a literal argument and show the exact invocation. Done when: a single command writes the unmodified reason and a pending point.
+2. Parse before prerequisite checks and document the literal argument delimiter. Done when: a single command writes the unmodified reason and a pending point.
 
-- [ ] Exercise a reason beginning with a hyphen through the real command in an isolated checkout. Done when: the ledger and pending score preserve `-blurry` exactly. Cheaper substitute: testing only the parser.
-- [ ] Document and test the literal argument form in `docs/icons.md`, retaining help and missing or extra argument refusals. Done when: the documented command works in one invocation and malformed invocations do not change files. Cheaper substitute: editing the ledger manually.
-- [ ] Parse before running checkout and rendering prerequisites in the engine. Test usage and exit 0 for help and parser diagnostics with exit 2 for bad arity when the renderer is unavailable. Retain execution checks for valid commands.
-- [ ] Read the literal command from the candidate guide and execute it in the seeded checkout. Verify all five targets and recovery journal absence or exact bytes on refusals, including a malformed retry of the existing interrupted case.
+- [x] Exercise a reason beginning with a hyphen through the real command in an isolated checkout. Done when: the ledger and pending score preserve `-blurry` exactly. Cheaper substitute: testing only the parser.
+- [x] Document and test the literal argument form in `docs/icons.md`, retaining help and missing or extra argument refusals. Done when: the documented command works in one invocation and malformed invocations do not change files. Cheaper substitute: editing the ledger manually.
+- [x] Parse before running checkout and rendering prerequisites in the engine. Test usage and exit 0 for help and parser diagnostics with exit 2 for bad arity when the renderer is unavailable. Retain execution checks for valid commands.
+- [x] Read the literal command from the candidate guide and execute it in the seeded checkout. Verify all five targets and recovery journal absence or exact bytes on refusals, including a malformed retry of the existing interrupted case.
 - [ ] Commit: `engine: literal rejection reasons`
 
 **Test checkpoint:** `python3 -m pytest tests/test_reject.py -q` passes with literal reasons, normal usage, refusals and interruption recovery.

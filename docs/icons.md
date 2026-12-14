@@ -291,6 +291,8 @@ If promotion reports stale evidence, regenerate and judge it again. If interrupt
 
 From the Brand checkout run `python3 tools/icon_engine.py reject folder_closed "The top edge disappears at 16 px"`. Use the public key, including the `app_` prefix, and one printable, nonblank line. This applies to any finished native family. The command leaves all three drawings, the generator definition and the requester list intact.
 
+If the reason starts with a hyphen, put `--` before it. Quoting alone still lets the parser interpret options. Run `python3 tools/icon_engine.py reject folder_closed -- "-blurry"` to record `-blurry` exactly. To record the literal text `--help`, run `python3 tools/icon_engine.py reject folder_closed -- "--help"`. For command help, use `python3 tools/icon_engine.py reject --help`.
+
 Read the new draft status in `icons/status.json` and `pack/manifest.json`. The catalogue score disappears until the next promotion. The drafts table shows the UTC date and the latest rejection number in Needed by. Short reasons appear there too. For a long or formatted reason follow the link or look up the icon and ordinal in `icons/rejections.json`. R1 is the first entry. Repeated wording on later rejections still gets a separate entry.
 
 The command writes a fresh `build/icons/folder_closed.score.json`. Rerun score and sheet after any change and inspect each pending point. Start polish at round one with a fresh judgement for every point, including `rejection_1`, `rejection_2` and so on. The five-round limit applies to the new attempt. On a full failure row, R numbers refer to the same entries. For a list too long to fit, read `failed` in the latest round in `icons/polish/folder_closed.json`.
