@@ -50,7 +50,8 @@ depends_on: ["icon-engine"]
 | 12 | §12 | App icons embedded by the SDK build | §10, §11 | [ ] |
 | 13 | §13 | App icon check: referenced parts and the measure command | §4 | [ ] |
 | 14 | §14 | Pending collection transport diagnostics | §2 | [x] |
-| 15 | §15 | Pages deployment retry regression | §14 | [ ] |
+| 15 | §15 | Pages deployment retry regression | §14 | [x] |
+| 16 | §16 | Pages retry timing across split delays | §15 | [ ] |
 
 ## 1. Consumer list
 
@@ -431,9 +432,33 @@ Keep the gallery deployment replay available to anyone reviewing the Pages gate 
 - [x] Reject persistent zero and duplicate counts with a bounded wait, the affected attempt and no deployment. Check an API refusal stops publication too.
 - [x] Assert the workflow grants Actions read access and supplies the job token. Check the exact repository, run ID and name with the first artifact already visible during the second upload.
 - [x] Keep the old workflow as a byte-exact Git blob fixture. Require the specific duplicate attempt name failure in a shallow checkout without Git history.
-- [ ] Commit: `ci: retain the gallery deployment retry replay`
+- [x] Commit: `ci: retain the gallery deployment retry replay`
 
 **Test checkpoint:** `python3 -m pytest tests/test_pages.py -q` passes against the fixed workflow and demonstrates the old failure.
+
+> **Verified:** 2026-12-14 | §15 | 59ecfc96f654f69b9cf7af904f460a0d158bf059
+> **Review:** `docs/reviews/d04-t01-s15.json`
+
+## 16. Pages retry timing across split delays
+
+> **Spawned-by:** D04 T01 §15 (completion review)
+
+Measure elapsed backoff between artifact listing calls in the offline Pages replay. One delay can consist of several sleep commands.
+
+**Phase:** 5
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce the false failure from splitting a bounded delay. Done when: an extra second after poll two triggers the old count assertion despite the 25 second total.
+2. Verify timing per polling interval. Done when: split delays work and missing waits or an exhausted deadline still fail.
+
+- [ ] Exercise the existing replay with multiple sleeps between polls, including a changed first delay. Done when: a bounded wait passes with the right listing and attempt diagnostic. Cheaper substitute: deleting the sleep checks.
+- [ ] Check positive elapsed time between successive calls, total requested time below the step deadline, exact upload identity and refusal handling. Done when: extra sleeps cannot hide immediate retries or overlong waits. Cheaper substitute: counting sleep processes.
+- [ ] Commit: `ci: measure Pages backoff between polls`
+
+**Test checkpoint:** `python3 -m pytest tests/test_pages.py -q` passes. Replay the split, missing and overlong delay variants offline and record their results.
 
 ## Verification
 

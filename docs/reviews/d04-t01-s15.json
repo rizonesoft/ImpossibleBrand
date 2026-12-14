@@ -1,0 +1,89 @@
+{
+  "ref": "D04 T01 \u00a715",
+  "title": "Pages deployment retry regression",
+  "implementation_sha": "59ecfc96f654f69b9cf7af904f460a0d158bf059",
+  "date": "2026-12-14",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T01-s15.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "5 tests passed in checkout, isolated copy and spaced virtual environment. Historical blob matched, excessive and invalid argument variants rejected, Pages green."
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T01-s15.md",
+    "verdict": "filed",
+    "candidate": "59ecfc96f654f69b9cf7af904f460a0d158bf059",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D04 T01 \u00a716"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T01-s15.md",
+    "candidate": "4aaa36825a023a7e14bc206cd2affbbb8cac9c0d",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "4aaa36825a023a7e14bc206cd2affbbb8cac9c0d",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 7,
+  "pass_cap": 33
+}
