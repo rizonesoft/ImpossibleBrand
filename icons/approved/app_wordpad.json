@@ -1,0 +1,39 @@
+{
+  "judged": {
+    "cohesion": {
+      "reason": "The page shares Colophon's fold and blue lettering while keeping the picture in the same position across sizes.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The top right fold ends cleanly on the border. The other corners round without a spur at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The colored block stays distinct from the blue lines on both grounds at 16 and 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the page is bright and the lower edge darkens. The picture carries a small upper highlight.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The folded sheet matches the apparent height of Colophon and leaves room around the right edge.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The green illustration and text identify a rich document beside the plain folded page.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The heading stays heavier than the body lines, which line up below the picture.",
+      "status": "pass"
+    }
+  },
+  "name": "app_wordpad",
+  "sheet_pixels": "5f97c636578281651d8fbfa0e33d8e30aa8703ca8868783832dfad85a4c48457",
+  "sources": {
+    "icons/apps/wordpad.16.svg": "f3c827e784fb82579792862eda80db320b7fc6d4fde97d57503773f1ad666ed7",
+    "icons/apps/wordpad.24.svg": "f2c61a0f3e191a1a904d8566a6ba7afd4306e69569baf15cef5727f66f4cabe1",
+    "icons/apps/wordpad.svg": "cb67d712896a77ac256f7499910d685f2212d6236cdc4fb1c1bb8108a1a655be"
+  }
+}

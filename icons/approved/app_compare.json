@@ -1,0 +1,39 @@
+{
+  "judged": {
+    "cohesion": {
+      "reason": "The overlapping paper and blue rules echo WordPad, with the edit colors consistent across sizes.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "Both lower corners round cleanly at 48 px. The join stays straight and distinct at 24 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The two sets of lines and both change marks remain separate on white and charcoal at 16 and 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper right page sits above a restrained lower shadow. Neither page has a side glare.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The staggered sheets span a wider area than a single page while keeping similar visual weight.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The offset red and green edits distinguish a comparison from the nearby card and arrow.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Red and green lines match the blue rule weight and keep a gap at the overlap.",
+      "status": "pass"
+    }
+  },
+  "name": "app_compare",
+  "sheet_pixels": "5c8868f09f920a5bb65a6be334befbc3f93399220206d01ea0870f2154475854",
+  "sources": {
+    "icons/apps/compare.16.svg": "09d1536a240d129c9dc419007b58f460c6ee9367c52f183347dea244fa93b695",
+    "icons/apps/compare.24.svg": "501cbd6eed2b56d12505ba5286aba00109506bac78e5d4eb824168a760cc8fbe",
+    "icons/apps/compare.svg": "6d71a6a4715ed6b44cdcee652ff4cd416099d5077516efc624c8e9ea6adb1911"
+  }
+}

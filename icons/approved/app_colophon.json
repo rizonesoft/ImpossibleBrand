@@ -1,0 +1,39 @@
+{
+  "judged": {
+    "cohesion": {
+      "reason": "The paper and fold match WordPad while the larger central hash carries the smaller drawings.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The crisp fold contrasts with the soft lower corners. The hash ends are rounded at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "At 16 and 24 px the open counter survives on light and dark even with the supporting lines removed.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The fold catches light above a grey base and the shadow stays under the page.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The tall page fills the same area as WordPad without the hash spreading past its margins.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The blue heading hash distinguishes Markdown from the blank folded sheet in the closest comparison.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The two thick slanted stems remain separate from the thin lines below at 32 px and up.",
+      "status": "pass"
+    }
+  },
+  "name": "app_colophon",
+  "sheet_pixels": "f96fe0bdfe64074a4b2675a83b2b13329a86ba6e290e2b7306faedd741f769af",
+  "sources": {
+    "icons/apps/colophon.16.svg": "fc95b18bb58bcf8796d39aed1117e6ed0e0f9da56e8e225506abae2f7a4463d8",
+    "icons/apps/colophon.24.svg": "9de6eb779d5909d9e43f7464ef67c76f2ecf6c86e8af16ec677d4019e6df43d8",
+    "icons/apps/colophon.svg": "94d3edc5654aabb1d0e1180e98636d4595fff609cc4dee5f9f79df0c49d91375"
+  }
+}

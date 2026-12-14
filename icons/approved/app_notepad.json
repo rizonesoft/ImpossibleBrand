@@ -1,0 +1,39 @@
+{
+  "judged": {
+    "cohesion": {
+      "reason": "The blue header and white paper tie the pad to Calendar while the repeated rings identify this family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded foot and binding stay smooth at 48 px. The small page has clean square pixel steps.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue rules stay separate on white and charcoal at 16 and 24 px, including against the white page edge.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The bright strip sits above the blue binding and the page casts a short lower shadow.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The five rings bring the narrow pad up to Calendar's height without crowding its margin.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "Horizontal lines distinguish this spiral pad from Calendar's date cells even at 16 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Three blue rules step down in length and keep even weight beside the dark rings.",
+      "status": "pass"
+    }
+  },
+  "name": "app_notepad",
+  "sheet_pixels": "a88f8ea16bdab1c4847789af5f564f42d09166a05fad2987e75c136e40230de5",
+  "sources": {
+    "icons/apps/notepad.16.svg": "847dab0b2f37c862ff418c17e4d4473a4f392f433ab31283563d61a3c0121e1a",
+    "icons/apps/notepad.24.svg": "f35b2666cea206aa07205b09e417946461c13edfda9dfe0c6604078d74577b4b",
+    "icons/apps/notepad.svg": "f0ab01e5c45cbb3a2585886d03560a26d5bb5bf2f91394b2d75aa701e8c1a88a"
+  }
+}

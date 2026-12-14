@@ -1,0 +1,39 @@
+{
+  "judged": {
+    "cohesion": {
+      "reason": "The compact drawing drops one row and column and retains the cyan, yellow and blue pattern.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "Rounded cells follow the outer radius at 48 px. At 16 px they simplify to separate squares.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The case recedes on charcoal but three colored cells and their gaps remain visible at 16 and 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "A narrow glint runs across the top. Each colored cell catches light at its upper edge.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The broad dark case balances Calendar's grid and leaves top and bottom clearance.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The byte grid reads separately from the nearby terminal prompt through its three colored positions.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Even gutters separate the raised cells. The rim stays lighter than the gaps on the dark ground.",
+      "status": "pass"
+    }
+  },
+  "name": "app_nibble",
+  "sheet_pixels": "adedd4c2ec8572f993175f90c56ce4c65927949a487336074ab6843128cee7e3",
+  "sources": {
+    "icons/apps/nibble.16.svg": "dd743ac4adeb8f86cfdbac4e344b93af6912e63e7f71248648d1fb65e8bd941c",
+    "icons/apps/nibble.24.svg": "447fa8593292a6c8f8af8c7f97d64624b46c8b3fc32a9cc077140f6cc439f313",
+    "icons/apps/nibble.svg": "3bcb3a12f26205adb54ed269552e266632a665fc3f3b643d35f593eebd1e6bf9"
+  }
+}

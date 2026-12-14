@@ -1,0 +1,39 @@
+{
+  "judged": {
+    "cohesion": {
+      "reason": "The two cards share the paper and blue accents of the document set. The letter remains in front throughout.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "Rounded card edges stay continuous at 48 px and the native letter keeps a pointed opening.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "The A counter and exposed grid squares remain distinct on both grounds at 16 and 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The front card fades from white to pale blue with a shadow directly below.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The two overlapping cards give the large letter similar weight to the adjacent chat bubbles.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The specimen over a grid distinguishes the character picker from the clock in the closest comparison.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "The letter has balanced legs and a clear crossbar. Grid lines remain finer than the specimen.",
+      "status": "pass"
+    }
+  },
+  "name": "app_charactermap",
+  "sheet_pixels": "f5beb360b2787607ae13a58bcb1417d7538b7c7cd95c057b98446ddabd4619df",
+  "sources": {
+    "icons/apps/charactermap.16.svg": "a316ad77885b0fd10ab03816905345b94a36899cee5bd3edbc1d403112b49426",
+    "icons/apps/charactermap.24.svg": "d0a60d7a58c570904010cd4b9bbf3a364495348638654192842fa9871f40735a",
+    "icons/apps/charactermap.svg": "e254af6de7aacb26c0de89782ace90ae7905dac2745024288f7b09956347d9e5"
+  }
+}
