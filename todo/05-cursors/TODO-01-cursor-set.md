@@ -248,24 +248,22 @@ A completed render leaves the staging name on the parent. A later render can rem
 **Needs:** none
 **Surface:** no
 
-**Corrected 2026-12-15:** The original plan omitted existing stale records. Under `render_lock`, retire ambiguous legacy attributes without deleting unmarked siblings. Use a distinct parent intent only during creation, transfer ownership to the stage marker before writing files and recover interrupted creation on retry. Preserve marked stage and exchange recovery. An ambiguous empty legacy directory can remain for manual inspection.
-
-**Corrected after review 2026-12-15:** Apply expiry to both staging and capture directories. Combine a pending random name with a private sticky mode set atomically by mkdir, then install the inode marker and remove the intent before normalising permissions. Failed mkdir cancels the intent. Preserve ordinary replacements and refuse cleanup around unknown entries.
+**Corrected 2026-12-15 (watcher decision):** Under `render_lock`, clear legacy staging and capture attributes without using them for deletion. A name, parent intent or sticky mode cannot distinguish a replacement after mkdir. Create no new parent intent. Only a valid inode marker on the directory itself authorises stage or capture cleanup. Keep recovery of marked stages, captures and verified exchanges. After a stop between mkdir and marking, the next render must succeed and leave the empty unmarked directory in place for manual inspection, including any necessary ancestors. Reversing this decision would require atomic ownership evidence at creation or risk deleting unrelated directories.
 
 **Build order:**
 
 1. Reproduce reuse of the exact retired name in `tests/test_cursor_render.py`. Done when: a warm retry loses the replacement before the repair.
-2. Limit ownership in `tools/render.py` to the unfinished operation. Done when: a retry preserves the replacement and still recovers its own interrupted stage.
+2. Limit ownership in `tools/render.py` to the unfinished operation. Done when: a retry preserves the replacement and still recovers its own marked stage.
 
-- [ ] Record the actual stage name during a successful render and recreate it as an empty sibling in a disposable preview. Done when: the test detects its removal on the next render. Cheaper substitute: testing only a different name.
-- [ ] Expire the parent intent in `tools/render.py` once the stage has its own marker or recovery finishes. Done when: the replacement survives warm and changed renders, and a forced exit immediately after mkdir still recovers in one retry. Cheaper substitute: skipping empty stage recovery.
-- [ ] Exercise failed publication and recovery with an unrelated sibling. Done when: retries preserve unrelated entries and the last valid preview, and leave no stale intent authorising deletion. Cheaper substitute: testing only a successful first render.
-- [ ] Exercise legacy attributes in `tests/test_cursor_render.py` with missing and reused names. Done when: warm retries clear the attributes without deleting replacements. Cheaper substitute: only using current renderer output.
-- [ ] Test failed mkdir, interrupted mkdir with a replacement and interruption at the inventory write. Done when: a failed creation leaves no intent, a replacement survives and the inode marker alone owns the stage before inventory. Cheaper substitute: checking after success.
-- [ ] Apply the same handoff to `capture_cursor_file` and `resume_captures`. Done when: genuine captures recover and neither retired nor legacy capture names permit removal of unrelated directories. Cheaper substitute: testing only outer stages.
+- [x] Record the actual stage name during a successful render and recreate it as an empty sibling in a disposable preview. Done when: the test detects its removal on the next render. Cheaper substitute: testing only a different name.
+- [x] Require a valid stage marker in `tools/render.py`. Done when: replacements survive warm and changed renders and a forced exit immediately after mkdir leaves the empty unmarked stage for inspection while the next render succeeds. Cheaper substitute: trusting a matching mode or parent record.
+- [x] Exercise failed publication and recovery with an unrelated sibling. Done when: retries preserve unrelated entries and the last valid preview, and leave no stale intent authorising deletion. Cheaper substitute: testing only a successful first render.
+- [x] Exercise legacy attributes in `tests/test_cursor_render.py` with missing and reused names. Done when: warm retries clear the attributes without deleting replacements. Cheaper substitute: only using current renderer output.
+- [x] Test failed mkdir, interrupted mkdir with a replacement and interruption at the inventory write. Done when: a failed creation leaves no intent, a replacement survives and the inode marker alone owns the stage before inventory. Cheaper substitute: checking after success.
+- [x] Apply the same marker rule to `capture_cursor_file` and `resume_captures`. Done when: marked captures recover, an unmarked capture survives a successful retry and neither retired nor legacy names permit deletion. Cheaper substitute: testing only outer stages.
 - [ ] Commit: `cursors: expire completed staging intents`
 
-**Test checkpoint:** `python3 -m pytest tests/test_cursor_render.py -q` passes including exact name reuse and interrupted mkdir recovery.
+**Test checkpoint:** `python3 -m pytest tests/test_cursor_render.py -q` passes including same-mode name reuse and successful retries preserving unmarked stages and captures.
 
 ## Verification
 
