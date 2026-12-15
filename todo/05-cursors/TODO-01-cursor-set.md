@@ -289,12 +289,12 @@ The pack lists the three themes and its `defaults` map (D01 T01 §5) names `curs
 
 **Build order:**
 
-1. Add themes to the manifest. Done when: `pack/manifest.json` has one entry per theme and `defaults.cursor_theme` is `windows-11`.
+1. Verify themes in the generated manifest. Done when: `pack/manifest.json` has one entry per theme and `defaults.cursor_theme` is `windows-11`.
 2. Update the docs. Done when: `docs/icons.md` "What about cursors?" points at `docs/cursors.md`.
 
-- [ ] Verify the generated `themes` list (name, folder, licence, status) and `defaults.cursor_theme: windows-11` in `pack/manifest.json` from `tools/pack.py`. Done when: `python3 tools/pack.py check` fails when `defaults.cursor_theme` names no theme. Cheaper substitute: shipping only the default.
-- [ ] Refuse in `tools/check.py` any theme that lacks a contract cursor name. Done when: a fixture theme missing `wait` fails naming theme and name. Cheaper substitute: checking the default only.
-- [ ] Rewrite "What about cursors?" in `docs/icons.md` to describe the three themes and point at `docs/cursors.md`. Done when: it names all three, defaults.json, the build and check commands in order and OS pin adoption and reversal. Cheaper substitute: none.
+- [x] Verify the generated `themes` list (name, folder, licence, status) and `defaults.cursor_theme: windows-11` in `pack/manifest.json` from `tools/pack.py`. Done when: `python3 tools/pack.py check` fails when `defaults.cursor_theme` names no theme. Cheaper substitute: shipping only the default.
+- [x] Refuse in `tools/check.py` any theme that lacks a contract cursor name. Done when: a fixture theme missing `wait` fails naming theme and name. Cheaper substitute: checking the default only.
+- [x] Rewrite "What about cursors?" in `docs/icons.md` to describe the three themes and point at `docs/cursors.md`. Done when: it names all three, defaults.json, the build and check commands in order and OS pin adoption and reversal. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style is the default cursor theme`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_pack.py::test_metadata tests/test_os_pack.py::test_defaults tests/test_check.py::test_cursor_coverage` passes. `python3 tools/check.py` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['cursor_theme'])"` prints `windows-11`.

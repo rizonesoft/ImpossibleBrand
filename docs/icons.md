@@ -230,7 +230,9 @@ Iodine, the icon font in [Impossible Fonts](https://fonts.impossibleos.co/), car
 
 ## What about cursors?
 
-Three cursor themes cover every cursor name: our own Windows 11 style set (the pack default) and Mac style set, both approved 2026-11-25 with sources in `cursors/windows-11/src/` and `cursors/mac/src/` (records in `design/cursors-windows-11.json` and `design/cursors-mac.json`), and GNOME Adwaita kept as the Linux style (the XCursor files at the top of `cursors/`, credited in [CREDITS.md](../CREDITS.md)). Each drawn theme ships its XCursor files in its own `xcursor/` folder. The [cursor TODO](../todo/05-cursors/TODO-01-cursor-set.md) also covers Windows `.cur` and `.ani` exports.
+The pack defaults to our Windows 11 style theme (`windows-11`). The other choices are our Mac style theme (`mac`) and GNOME Adwaita (`linux`, [credits](../CREDITS.md)). The two original themes use [Windows 11 drawings](../cursors/windows-11/src/) and [Mac drawings](../cursors/mac/src/) approved on 2026-11-25. Each supplies 59 Xcursor names in its own `xcursor/` folder. Linux uses the files directly under `cursors/`. The [cursor guide](cursors.md) covers drawing, export and installation of the separate Windows schemes.
+
+To change the default, set `cursor_theme` in [defaults.json](../defaults.json) to a name from [the theme registry](../cursors/themes.json). Run `python3 tools/pack.py build`, `python3 tools/pack.py check` and `python3 tools/check.py` in order. Commit the setting and generated `pack/manifest.json` together. Impossible OS adopts the change by moving its pack pin to the new release. To reverse it there, move the pin back to the previous release. To restore the Brand default, restore the previous setting and repeat the build and checks.
 
 ## What happens when an icon is missing?
 
