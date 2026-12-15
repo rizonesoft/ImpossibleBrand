@@ -131,3 +131,45 @@ OVERALL: needs-attention
 ## Writer note: migration and navigation
 
 The original migration tests also fix the status, generated definitions, fingerprints, pixel inventory, render counts and part dependencies. The folder plan covers those checks separately from the original 88 system drawings and includes both suites and the pack tests. Reproduced the second navigation conflict in Chromium. The test now selects the named project navigation and allows repeated links.
+
+## Round 4: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T20:47:13Z
+- Candidate: 09c748d6b5ff0300deeb9a189c85cf685c6db18c
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization, design
+- Lines: 27
+- Digest: 342c1759aca4bc2a
+
+### adversarial: approve
+
+### integration: needs-attention
+
+1. **P2** [todo/06-art/TODO-01-system-icons-and-wallpapers.md:117](/home/derickpayne/impossible/Brand/todo/06-art/TODO-01-system-icons-and-wallpapers.md:117) requires preserving the migration status of all 128 original families, while §1 of the same plan directs the writer to mark every approved system icon `hand-authored`. **Path:** A Brand writer completes both ready sections. Running §1 first breaks §4’s migration check. Running §4 first leaves a check that §1 will break later. **Evidence:** Ran a read-only comparison of `design/system-icons.json` with `icons/status.json`. Nineteen approved system families currently have `generated` status, including `folder_documents`. The conflicting instruction is at [line 58](/home/derickpayne/impossible/Brand/todo/06-art/TODO-01-system-icons-and-wallpapers.md:58), and the migration test explicitly expects `generated` for those families at [tests/test_seed_identity.py:54](/home/derickpayne/impossible/Brand/tests/test_seed_identity.py:54). Reconcile §1 with the existing ownership before both sections are executed.
+
+### source-defect: approve
+
+### consistency: needs-attention
+
+2. **P3** [todo/06-art/TODO-01-system-icons-and-wallpapers.md:122](/home/derickpayne/impossible/Brand/todo/06-art/TODO-01-system-icons-and-wallpapers.md:122) leaves the README’s live inventory stale when the planned family ships. To reproduce, follow §4 and count the JSON definitions under `icons/defs/` and main SVGs under `icons/src/`. The counts become 20 and 89, while [README.md:49](/home/derickpayne/impossible/Brand/README.md:49) still reports 19 and 88. Include the inventory update in the future artwork commit.
+
+### quality: approve
+
+### optimization: approve
+
+### design: approve
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: findings  
+LENS quality: clean  
+LENS optimization: clean  
+LENS design: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: original and later inventory
+
+At a3d4b88 the approved list contains 19 generated icons matching the exact set of definition stems and 69 hand-authored families. All have empty requester lists. The old unstarted §1 would have overwritten both facts. Corrected its outcome, build order, checklist and checkpoint to preserve the migration and compare only the approved paths. Future additions have their own evidence and update the live README totals when shipped. No existing status or artwork changed.
