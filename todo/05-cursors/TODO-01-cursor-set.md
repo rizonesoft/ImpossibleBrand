@@ -387,9 +387,9 @@ A first check of a settled contract creates build/contract.lock even when a curs
 1. Reproduce the new lock entry. Done when: the cursor refusal fixture detects a change under build.
 2. Correct the shared contract lock. Done when: readers and pulls exclude each other and a first refusal creates no entries.
 
-- [ ] Compare the entire fixture in `tests/test_check.py`. Done when: refusal identifies the missing cursor or theme and leaves all files and directories unchanged. Cheaper substitute: ignoring build.
-- [ ] Use a stable existing lock target in `tools/contract.py`. Done when: a settled fresh checkout needs no new lock files and existing locks are respected. Cheaper substitute: unlocking during verification.
-- [ ] Verify contention, timeout, retry and recovery in `tests/test_contract.py`. Done when: a concurrent pull cannot replace the pin under a reader and succeeds after release. Cheaper substitute: sequential checks only.
+- [x] Compare the entire fixture in `tests/test_check.py`. Done when: refusal identifies the missing cursor or theme and leaves all files and directories unchanged. Cheaper substitute: ignoring build.
+- [x] Use a stable existing lock target in `tools/contract.py`. Done when: a settled fresh checkout needs no new lock files and existing locks are respected. Cheaper substitute: unlocking during verification.
+- [x] Verify contention, timeout, retry and recovery in `tests/test_contract.py`. Done when: a concurrent pull cannot replace the pin under a reader and succeeds after release. Cheaper substitute: sequential checks only.
 - [ ] Commit: `contract: keep cursor refusals read-only`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_contract.py tests/test_check.py::test_cursor_coverage tests/test_check.py::test_single_pin && python3 tools/check.py` exits 0.
