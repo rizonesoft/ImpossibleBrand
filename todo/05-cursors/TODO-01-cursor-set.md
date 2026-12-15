@@ -112,21 +112,25 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 
 ## 3. XCursor writer
 
+> **Started:** 2026-12-15T17:44:02Z
+
 `tools/xcursor.py` writes an XCursor file holding every size (and every frame) of a drawing, per the libXcursor format, and writes each alias name as its own file.
 
 **Phase:** 6
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-15:** The encoder and alias publication already ship in `tools/xcursor.py:163` and `tools/pack.py:290`. Keep that path, the 512 KiB OS selection check and the published bytes. Add ordered image readback for the pack format, including premultiplied pixel bytes, dimensions, nominal size, hotspot and delay. Reject malformed tables, chunk bounds and invalid hotspots. Linux keeps the 59 loose files. Exercise publication in a disposable pack fixture under the existing render lock.
+
 **Build order:**
 
-1. Write the encoder. Done when: a file it writes is read back by a decoder in the same module to the same images, sizes, hotspots and delays.
+1. Verify the encoder against independent expectations. Done when: a file it writes is read back by a decoder in the same module to the same images, sizes, hotspots and delays.
 2. Read the seeded Adwaita files with the decoder. Done when: all 59 decode, proving the decoder against real files.
 
-- [ ] Encode the header, table of contents and image chunks (type `0xfffd0002`, nominal size, hotspot, delay, ARGB premultiplied) in `tools/xcursor.py`. Done when: the round trip matches. Cheaper substitute: shelling out to `xcursorgen`, which is not installed.
-- [ ] Decode the same format. Done when: every seeded Adwaita file decodes with its sizes listed. Cheaper substitute: decoding only our own files.
-- [ ] Write one file per contract name from `cursors/names.json` into `cursors/<theme>/xcursor/`, as full copies. Done when: the folder holds every name. Cheaper substitute: symlinks, which Windows clones mishandle.
-- [ ] Write deterministically. Done when: two builds are byte-identical. Cheaper substitute: none.
+- [ ] Encode the header, table of contents and image chunks (type `0xfffd0002`, nominal size, hotspot, delay, ARGB premultiplied) in `tools/xcursor.py`. Done when: every frame at all five sizes matches independently expected pixels, order, hotspots and delays. Cheaper substitute: shelling out to `xcursorgen`, which is not installed.
+- [ ] Decode the same format. Done when: every seeded Adwaita file decodes with its sizes listed and malformed input raises a useful error. Cheaper substitute: decoding only our own files.
+- [ ] Write one file per contract name from `cursors/names.json` into `cursors/<theme>/xcursor/`, as full copies. Done when: a fresh build writes every alias with matching bytes and distinct file identities. Cheaper substitute: symlinks, which Windows clones mishandle.
+- [ ] Write deterministically. Done when: two fresh builds are byte-identical, including animated output. Cheaper substitute: none.
 - [ ] Write `tests/test_xcursor.py`. Done when: `python3 -m pytest tests/test_xcursor.py -q` passes and fails when premultiplication is removed.
 - [ ] Commit: `cursors: XCursor writer`
 
