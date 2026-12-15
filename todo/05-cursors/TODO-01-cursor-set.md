@@ -39,7 +39,7 @@ depends_on: ["icon-engine"]
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Cursor rules, themes and name map | -- | [x] |
 | 2 | §2 | Cursor sources and rendering per theme | §1 | [x] |
-| 3 | §3 | XCursor writer | §2 | [ ] |
+| 3 | §3 | XCursor writer | §2 | [x] |
 | 4 | §4 | Windows cur and ani writer | §2 | [ ] |
 | 5 | §5 | Linux style theme from Adwaita | §3 | [ ] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
@@ -134,9 +134,12 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 - [x] Write one file per contract name from `cursors/names.json` into `cursors/<theme>/xcursor/`, as full copies. Done when: a fresh build writes every alias with matching bytes and distinct file identities. Cheaper substitute: symlinks, which Windows clones mishandle.
 - [x] Write deterministically. Done when: two fresh builds are byte-identical, including animated output. Cheaper substitute: none.
 - [x] Write `tests/test_xcursor.py`. Done when: `python3 -m pytest tests/test_xcursor.py -q` passes and fails when premultiplication is removed.
-- [ ] Commit: `cursors: XCursor writer`
+- [x] Commit: `cursors: XCursor writer`
 
 **Test checkpoint:** `python3 -m pytest tests/test_xcursor.py tests/test_os_pack.py::test_recovery -q` exits 0.
+
+> **Verified:** 2026-12-15 | §3 | e53e8c819b549c7271b32d58e41ffd63e9eb2697
+> **Review:** `docs/reviews/d05-t01-s3.json`
 
 ## 4. Windows cur and ani writer
 
