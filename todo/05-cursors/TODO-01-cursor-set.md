@@ -275,18 +275,22 @@ Compare all Windows files and the completed inventory to a clean conversion. Tes
 
 ## 8. Windows 11 style as the default cursor theme
 
+> **Started:** 2026-12-15T21:32:26Z
+
 The pack lists the three themes and its `defaults` map (D01 T01 §5) names `cursor_theme: windows-11`; the check holds every theme to the contract's cursor names. Changing the default is a commit here like any other, and Impossible OS adopts it when it moves its pin (the OS roadmap's section for adopting pack defaults, a cross-repo input).
 
 **Phase:** 6
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-15:** The generated manifest already selects windows-11 from defaults.json. Verify registry metadata, current default, alternate registered defaults, refusal of unknown settings and stale manifest defaults without changing assets. The 11 pinned names omit wait. Require the checker to identify missing aliases from the full approved map as well as every pinned name for every theme, including non-default themes. Test a missing wait through the checker, recovery after restoring the fixture and no writes on refusal. Document all three themes, the cursor guide, the manifest build order and adoption at the OS pin.
+
 **Build order:**
 
 1. Add themes to the manifest. Done when: `pack/manifest.json` has one entry per theme and `defaults.cursor_theme` is `windows-11`.
 2. Update the docs. Done when: `docs/icons.md` "What about cursors?" points at `docs/cursors.md`.
 
-- [ ] Write a `themes` list (name, folder, licence, status) and `defaults.cursor_theme: windows-11` into `pack/manifest.json` in `tools/pack.py`. Done when: `tools/pack.py check` fails when `defaults.cursor_theme` names no theme. Cheaper substitute: shipping only the default.
+- [ ] Verify the generated `themes` list (name, folder, licence, status) and `defaults.cursor_theme: windows-11` in `pack/manifest.json` from `tools/pack.py`. Done when: `python3 tools/pack.py check` fails when `defaults.cursor_theme` names no theme. Cheaper substitute: shipping only the default.
 - [ ] Refuse in `tools/check.py` any theme that lacks a contract cursor name. Done when: a fixture theme missing `wait` fails naming theme and name. Cheaper substitute: checking the default only.
 - [ ] Rewrite "What about cursors?" in `docs/icons.md` to describe the three themes and point at `docs/cursors.md`. Done when: the section names all three. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style is the default cursor theme`
