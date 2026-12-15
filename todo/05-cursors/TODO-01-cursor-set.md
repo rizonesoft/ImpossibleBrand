@@ -46,7 +46,7 @@ depends_on: ["icon-engine"]
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [x] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
 | 9 | §9 | Cursor stage ownership expiry | §2 | [x] |
-| 10 | §10 | Mac cursor replay from the release tag | §7 | [ ] |
+| 10 | §10 | Mac cursor replay from the release tag | §7 | [x] |
 
 ## 1. Cursor rules, themes and name map
 
@@ -349,9 +349,12 @@ Both findings concern the same replay. Commit 51f2c75 separates the two output f
 - [x] Run the Bash example from `docs/quality/mac.md` using the released tree in scratch. Done when: both modes verify 710 views and the source tree stays unchanged. Cheaper substitute: running only the grey comparison.
 - [x] Inspect `greys` and `extremes`. Done when: each has one sheet per size at 24, 32, 48, 64 and 96 px and the backgrounds differ. Cheaper substitute: counting files alone.
 - [x] Record the tag and comparison in `docs/reviews/05-cursors/D05-T01-s10.md`. Done when: a second fresh replay matches all ten files byte for byte. Cheaper substitute: reusing the first directory.
-- [ ] Commit: `docs: verify Mac cursor replay from the release tag`
+- [x] Commit: `docs: verify Mac cursor replay from the release tag`
 
 **Test checkpoint:** Run the example twice from the tagged release in separate scratch directories. With the distinct resolved output paths from `$sheets` in `first` and `second`, `test "$(find "$first" -type f -name 'mac-*.png' | wc -l)" -eq 10 && diff -qr "$first" "$second"` exits 0.
+
+> **Verified:** 2026-12-15 | §10 | 8ef4c255b6ea9358e30891d9682975c63551eef9
+> **Review:** `docs/reviews/d05-t01-s10.json`
 
 ## Verification
 

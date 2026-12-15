@@ -1,0 +1,87 @@
+{
+  "ref": "D05 T01 \u00a710",
+  "title": "Mac cursor replay from the release tag",
+  "implementation_sha": "8ef4c255b6ea9358e30891d9682975c63551eef9",
+  "date": "2026-12-15",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/05-cursors/D05-T01-s10.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "Two fresh read-only archives of brand-2026.12.15.3 -> \"mac: 710 views verified\" twice each, \"10 sheets, 710 native tiles per pair\". Count and diff -qr exited 0. All 1,420 crops matched. CI green on run 49652007318"
+  ],
+  "completion": {
+    "report": "docs/reviews/05-cursors/D05-T01-s10.md",
+    "verdict": "complete",
+    "candidate": "8ef4c255b6ea9358e30891d9682975c63551eef9",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/05-cursors/D05-T01-s10.md",
+    "candidate": "609106b3212a3f38ce4959c6d5d3730bac4c7606",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "609106b3212a3f38ce4959c6d5d3730bac4c7606",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}
