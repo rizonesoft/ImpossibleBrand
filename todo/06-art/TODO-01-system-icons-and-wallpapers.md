@@ -114,6 +114,7 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 
 - [ ] Add `folder_fonts.svg` to The set in `docs/icons.md` before drawing. Done when: the row distinguishes the Fonts folder from a font file and the viewer. Cheaper substitute: an unlisted drawing.
 - [ ] Extend `tools/icon_quality.py` for later system families, starting with failing cases in `tests/test_icon_quality.py`. Done when: the original 88 triples and reports still verify against the unchanged approval, the new family has its own measured evidence, and missing, stale or unregistered drawings and exports fail. Cheaper substitute: ignoring extra files.
+- [ ] Separate the migration baseline from the live inventory in `tests/test_seed_identity.py`. Done when: all 128 original families retain their approved bytes, status, manifest entries and migration checks, and later generated families have independent checks for definitions, fingerprints, cold and warm renders and shared-part edits. Cheaper substitute: increasing the expected count or ignoring extra families.
 - [ ] Register `folder_fonts` as a folder with draft status in `icons/status.json` and add its dated draft row in `docs/icons.md` for this owner request. Done when: the requester and public key agree across the records. Cheaper substitute: declaring finished art before review.
 - [ ] Compose the main folder and specimen in `icons/defs/folder_fonts.json` using the folder part and a registered overlay. Add a specimen part first if needed. Draw `icons/src/folder_fonts.24.svg` and `icons/src/folder_fonts.16.svg` on their native grids. Done when: the engine and pack builds produce a complete draft with a legible specimen. Cheaper substitute: scaling a page icon.
 - [ ] Run the score and sheet commands in `docs/icons.md` and inspect both grounds at native sizes. Submit the seven judgements and fresh evidence hashes through `python3 tools/icon_engine.py polish folder_fonts`. Done when: `icons/polish/folder_fonts.json` records a passing round. Revise failures within the five-round limit and leave capped attempts in draft. Cheaper substitute: a mechanical score alone.
@@ -122,7 +123,7 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 - [ ] Check the committed archive with `python3 tools/release.py --verify-asset icon folder_fonts HEAD`. Done when: the family resolves from the archive before the verified tag is announced to the OS. Cheaper substitute: inspecting the checkout alone.
 - [ ] Commit: `icons: add the Fonts folder family`
 
-**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
+**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py tests/test_seed_identity.py tests/test_pack.py && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
 
 ## Verification
 

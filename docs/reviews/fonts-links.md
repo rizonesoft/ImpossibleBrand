@@ -89,3 +89,45 @@ OVERALL: needs-attention
 ## Writer note: mapping and link checks
 
 Verified the three mapping states and the revision rule against Impossible Fonts' system font plan, lines 211 and 237. Refusal preserves the current code point, including an earlier approved glyph or an empty slot. Reproduced a strict-mode failure with a second visible SDK link. The README check now accepts any visible match with the exact accessible name and destination.
+
+## Round 3: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T20:45:17Z
+- Candidate: 28bcc0541d76d983267daac3ce074026a2d11acc
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization, design
+- Lines: 27
+- Digest: feb1ecfe4d91e5ca
+
+### adversarial: approve
+
+### integration: needs-attention
+
+1. **P2** `todo/06-art/TODO-01-system-icons-and-wallpapers.md:116` covers the quality checker but misses a second test that treats the historical icon inventory as the complete current inventory. **Path:** A Brand writer adds `folder_fonts` as planned. The section checkpoint can pass, but the full suite rejects the new family. **Evidence:** traced `tests/test_seed_identity.py:66`, which compares the entire live status map to the migration baseline, and lines 74 to 76 and 96, which require exact equality for manifest icons, generated definitions and artwork. Reproduce after adding the family with `python3 -m pytest -q tests/test_seed_identity.py`. The plan should preserve the byte-for-byte migration check for the original families and include this test in its checkpoint.
+
+### source-defect: approve
+
+### consistency: approve
+
+### quality: needs-attention
+
+2. **P3** `tests/test_gallery.py:78` searches every navigation landmark even though the template names the project navigation `Impossible projects`. Reproduce by adding a footer navigation with a second valid `Impossible OS` link. The project navigation still works, but `is_visible()` raises a Playwright strict-mode error because it matches both links. Scope the locator to the named landmark. That also makes the test catch removal of its accessible name.
+
+### optimization: approve
+
+### design: approve
+
+LENS adversarial: clean
+LENS integration: findings
+LENS source-defect: clean
+LENS consistency: clean
+LENS quality: findings
+LENS optimization: clean
+LENS design: clean
+HIGHEST: P2
+OVERALL: needs-attention
+
+## Writer note: migration and navigation
+
+The original migration tests also fix the status, generated definitions, fingerprints, pixel inventory, render counts and part dependencies. The folder plan covers those checks separately from the original 88 system drawings and includes both suites and the pack tests. Reproduced the second navigation conflict in Chromium. The test now selects the named project navigation and allows repeated links.
