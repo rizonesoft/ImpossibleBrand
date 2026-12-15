@@ -81,7 +81,7 @@
     },
     {
       "name": "Fonts",
-      "remote": "rizonesoft/Fonts",
+      "remote": "rizonesoft/ImpossibleFonts",
       "kind": "program",
       "requests": "brand.json"
     },
