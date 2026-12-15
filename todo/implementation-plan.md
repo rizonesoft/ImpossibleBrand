@@ -115,7 +115,7 @@ Sections: 9 | Checklist items: 50
 | [ ]    | D05 T01 §6 | Windows 11 style theme wired                 | designs-cursors-windows-11 | 5     |
 | [ ]    | D05 T01 §7 | Mac style theme wired                        | designs-cursors-mac        | 5     |
 | [ ]    | D05 T01 §8 | Windows 11 style as the default cursor theme | none                       | 4     |
-| [ ]    | D05 T01 §9 | Cursor stage ownership expiry                | none                       | 7     |
+| [x]    | D05 T01 §9 | Cursor stage ownership expiry                | none                       | 7     |
 
 ### Phase 7: System icons and wallpapers
 
@@ -127,6 +127,6 @@ Sections: 3 | Checklist items: 12
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 
-Progress: 66/79 verified sections, 7 ready to run now.
+Progress: 67/79 verified sections, 6 ready to run now.
 
-Checklist: 472/532 items completed (includes Commit items).
+Checklist: 473/532 items completed (includes Commit items).

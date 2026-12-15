@@ -45,7 +45,7 @@ depends_on: ["icon-engine"]
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
-| 9 | §9 | Cursor stage ownership expiry | §2 | [ ] |
+| 9 | §9 | Cursor stage ownership expiry | §2 | [x] |
 
 ## 1. Cursor rules, themes and name map
 
@@ -261,9 +261,12 @@ A completed render leaves the staging name on the parent. A later render can rem
 - [x] Exercise legacy attributes in `tests/test_cursor_render.py` with missing and reused names. Done when: warm retries clear the attributes without deleting replacements. Cheaper substitute: only using current renderer output.
 - [x] Test failed mkdir, interrupted mkdir with a replacement and interruption at the inventory write. Done when: a failed creation leaves no intent, a replacement survives and the inode marker alone owns the stage before inventory. Cheaper substitute: checking after success.
 - [x] Apply the same marker rule to `capture_cursor_file` and `resume_captures`. Done when: marked captures recover, an unmarked capture survives a successful retry and neither retired nor legacy names permit deletion. Cheaper substitute: testing only outer stages.
-- [ ] Commit: `cursors: expire completed staging intents`
+- [x] Commit: `cursors: expire completed staging intents`
 
 **Test checkpoint:** `python3 -m pytest tests/test_cursor_render.py -q` passes including same-mode name reuse and successful retries preserving unmarked stages and captures.
+
+> **Verified:** 2026-12-15 | §9 | a3da9d36dbf19c45e403765dec3c52005dae1222
+> **Review:** `docs/reviews/d05-t01-s9.json`
 
 ## Verification
 
