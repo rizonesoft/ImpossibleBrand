@@ -44,9 +44,10 @@ depends_on: ["icon-engine"]
 | 5 | §5 | Linux style theme from Adwaita | §3, §4 | [x] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [x] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [x] |
-| 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
+| 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [x] |
 | 9 | §9 | Cursor stage ownership expiry | §2 | [x] |
 | 10 | §10 | Mac cursor replay from the release tag | §7 | [x] |
+| 11 | §11 | Read-only cursor refusal in a fresh checkout | §8 | [ ] |
 
 ## 1. Cursor rules, themes and name map
 
@@ -295,9 +296,12 @@ The pack lists the three themes and its `defaults` map (D01 T01 §5) names `curs
 - [x] Verify the generated `themes` list (name, folder, licence, status) and `defaults.cursor_theme: windows-11` in `pack/manifest.json` from `tools/pack.py`. Done when: `python3 tools/pack.py check` fails when `defaults.cursor_theme` names no theme. Cheaper substitute: shipping only the default.
 - [x] Refuse in `tools/check.py` any theme that lacks a contract cursor name. Done when: a fixture theme missing `wait` fails naming theme and name. Cheaper substitute: checking the default only.
 - [x] Rewrite "What about cursors?" in `docs/icons.md` to describe the three themes and point at `docs/cursors.md`. Done when: it names all three, defaults.json, the build and check commands in order and OS pin adoption and reversal. Cheaper substitute: none.
-- [ ] Commit: `cursors: Windows 11 style is the default cursor theme`
+- [x] Commit: `cursors: Windows 11 style is the default cursor theme`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_pack.py::test_metadata tests/test_os_pack.py::test_defaults tests/test_check.py::test_cursor_coverage` passes. `python3 tools/check.py` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['cursor_theme'])"` prints `windows-11`.
+
+> **Verified:** 2026-12-15 | §8 | 4879a0f0a51ff078f5ce3f88c6dd89bc5aa277cb
+> **Review:** `docs/reviews/d05-t01-s8.json`
 
 ## 9. Cursor stage ownership expiry
 
@@ -361,6 +365,28 @@ Both findings concern the same replay. Commit 51f2c75 separates the two output f
 
 > **Verified:** 2026-12-15 | §10 | 8ef4c255b6ea9358e30891d9682975c63551eef9
 > **Review:** `docs/reviews/d05-t01-s10.json`
+
+## 11. Read-only cursor refusal in a fresh checkout
+
+> **Spawned-by:** D05 T01 §8 (completion review)
+
+A first check of a settled contract creates build/contract.lock even when a cursor is missing. Preserve exclusive access across readers and pulls while leaving a fresh checkout untouched. Interrupted pull recovery still repairs the contract under lock.
+
+**Phase:** 6
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Reproduce the new lock entry. Done when: the cursor refusal fixture detects a change under build.
+2. Correct the shared contract lock. Done when: readers and pulls exclude each other and a first refusal creates no entries.
+
+- [ ] Compare the entire fixture in `tests/test_check.py`. Done when: refusal identifies the missing cursor or theme and leaves all files and directories unchanged. Cheaper substitute: ignoring build.
+- [ ] Use a stable existing lock target in `tools/contract.py`. Done when: a settled fresh checkout needs no new lock files and existing locks are respected. Cheaper substitute: unlocking during verification.
+- [ ] Verify contention, timeout, retry and recovery in `tests/test_contract.py`. Done when: a concurrent pull cannot replace the pin under a reader and succeeds after release. Cheaper substitute: sequential checks only.
+- [ ] Commit: `contract: keep cursor refusals read-only`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_contract.py tests/test_check.py::test_cursor_coverage tests/test_check.py::test_single_pin && python3 tools/check.py` exits 0.
 
 ## Verification
 
