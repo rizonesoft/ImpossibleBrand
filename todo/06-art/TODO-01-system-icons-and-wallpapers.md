@@ -41,6 +41,10 @@ depends_on: ["icon-engine", "contract-and-pack"]
 
 ## 1. Designed-ahead system icons wired
 
+> **Started:** 2026-12-15T22:34:16Z
+
+**Implementation 2026-12-16:** Check the guide against the complete system family inventory in both directions using the existing catalogue parser. Exercise omitted, duplicate, unused and empty rows in a disposable guide. Compare approval, requester lists and every SVG to the pinned baseline, recompute the scores, inspect the size sheets and check every failed point against its guide row. Rebuild through the existing renderer and pack generator. Preserve unchanged output bytes.
+
 The session's system icons (`design/system-icons.json`) for the shell surfaces the OS roadmap plans (Settings, file types, devices, tray) are validated, scored, rendered and listed; the run never redraws them.
 
 **Phase:** 7
