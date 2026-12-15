@@ -40,7 +40,7 @@ depends_on: ["icon-engine"]
 | 1 | §1 | Cursor rules, themes and name map | -- | [x] |
 | 2 | §2 | Cursor sources and rendering per theme | §1 | [x] |
 | 3 | §3 | XCursor writer | §2 | [x] |
-| 4 | §4 | Windows cur and ani writer | §2 | [ ] |
+| 4 | §4 | Windows cur and ani writer | §2, §3 | [ ] |
 | 5 | §5 | Linux style theme from Adwaita | §3 | [ ] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
@@ -154,6 +154,10 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 **Corrected 2026-12-15:** Section 3 supplies the Xcursor decoder and this section owns the combined build. Keep the pack manifest and OS paths unchanged. Sections 5 to 7 own committing the generated theme assets. Test real sources in disposable roots. Preserve all five sizes, scaled click points, straight-alpha pixels and frame order. Encode positive rates in 60 Hz ticks by rounding cumulative elapsed time with a one-tick minimum per frame. Use bottom-up BGRA DIBs with a padded transparent AND mask below 48 px and RGBA PNGs at 48 px and above. Test malformed directory, bitmap and RIFF structures.
 
 Use the shared render lock and registered sources, verify destinations and contents before publication, and publish changed files atomically with readback. Preserve unknown files and refuse links. Verify selected and all-theme builds including a warm retry, a failed write and a previous complete file. Map the 17 Windows roles including Pin and Person in scheme order, documenting fallbacks where there is no dedicated drawing. Do not install the scheme. Exercise the native loader through Windows PowerShell from WSL or directly on Windows. Microsoft Learn, [About Cursors](https://learn.microsoft.com/windows/win32/menurc/about-cursors), describes the loader and multi-image selection.
+
+**Corrected after review 2026-12-15:** Export the 59 mapped names as well as the 17 ordered role files. Resolve INF registration, copy list, distinct theme destinations and fallback artwork in tests. Independently check alpha, clicks, row order, mask padding and PNG pixels across all sizes, every Linux animation step and 43 ticks for the 24-frame Mac busy loop. Include unequal delays. Record a non-skipped native load with hotspot and noninitial frame evidence before acceptance.
+
+Reject path-like and unknown themes before writing. Keep sibling themes unchanged on selection. Protect existing files with a theme inventory of hashes, using the existing pack manifest for prior Xcursors. Record pending replacements before writing and publish the completed inventory last. Preserve unrelated data. After a partial write, rerun the same command to finish the whole scheme before use. Test same-name collisions and interruption after a successful replacement, then verify the full set, untouched unrelated files and stable warm identities and times.
 
 **Build order:**
 
