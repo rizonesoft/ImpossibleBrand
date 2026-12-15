@@ -41,7 +41,7 @@ depends_on: ["icon-engine"]
 | 2 | §2 | Cursor sources and rendering per theme | §1 | [x] |
 | 3 | §3 | XCursor writer | §2 | [x] |
 | 4 | §4 | Windows cur and ani writer | §2, §3 | [x] |
-| 5 | §5 | Linux style theme from Adwaita | §3 | [ ] |
+| 5 | §5 | Linux style theme from Adwaita | §3, §4 | [ ] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
@@ -179,11 +179,15 @@ Reject path-like and unknown themes before writing. Keep sibling themes unchange
 
 ## 5. Linux style theme from Adwaita
 
+> **Started:** 2026-12-15T18:27:32Z
+
 Keep the shipped Adwaita Xcursors and COPYING directly in `cursors/`. Decode the files, including the two approved click corrections, to produce the Windows exports.
 
 **Phase:** 6
 **Needs:** none
 **Surface:** no
+
+**Corrected 2026-12-15:** Section 4 supplies the combined build and the Windows codecs. Under its render lock and pending inventory protocol, run `python3 tools/cursors.py build --theme linux` and commit the complete Windows export with the exact upstream COPYING and GNOME attribution. Ensure installation copies the notice too. Keep the 59 loose originals, their notice, the drawn themes and the OS manifest unchanged. Verify all aliases and 17 Windows roles, both corrected hotspots and animated frame order against the Linux sources, clean recovery, and unchanged warm output. Refuse missing or altered notices and stale managed output in the pack checker while retaining support for archives before the export shipped.
 
 **Build order:**
 
@@ -195,7 +199,7 @@ Keep the shipped Adwaita Xcursors and COPYING directly in `cursors/`. Decode the
 - [ ] Keep `cursors/COPYING` with every copy of the theme in the pack. Done when: `tools/pack.py check` fails if it is missing. Cheaper substitute: the root credits only.
 - [ ] Commit: `cursors: Adwaita becomes the Linux style theme`
 
-**Test checkpoint:** `python3 -m pytest tests/test_xcursor.py -q` exits 0 and `python3 tools/adwaita_quality.py --check` verifies the shipped Linux theme.
+**Test checkpoint:** `python3 -m pytest tests/test_xcursor.py -q` and `python3 -m pytest tests/test_wincursor.py -q` pass, `python3 tools/adwaita_quality.py --check` verifies the shipped Linux theme and `python3 tools/pack.py check` verifies the pack.
 
 ## 6. Windows 11 style theme wired
 
