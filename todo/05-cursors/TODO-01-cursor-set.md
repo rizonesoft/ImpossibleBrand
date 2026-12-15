@@ -229,10 +229,10 @@ Inspect white and black at native scale as well as the recorded grey views. Veri
 1. Validate and score every source in `design/cursors-windows-11.json`. Done when: each passes or its failing points are recorded for the operator.
 2. Build the theme. Done when: `cursors/windows-11/xcursor/` and `cursors/windows-11/windows/` hold every name and role.
 
-- [ ] Check that `design/cursors-windows-11.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it and the section waits on the session for it. Cheaper substitute: falling back to Adwaita for missing drawings.
-- [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` for the operator instead of redrawing. Done when: every drawing is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
-- [ ] Run `python3 tools/cursors.py build --theme windows-11`. Done when: every contract name has an XCursor file and every Windows role a `.cur` or `.ani`. Cheaper substitute: XCursor only.
-- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
+- [x] Check that `design/cursors-windows-11.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it and the section waits on the session for it. Cheaper substitute: falling back to Adwaita for missing drawings.
+- [x] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` for the operator instead of redrawing. Done when: every drawing is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
+- [x] Run `python3 tools/cursors.py build --theme windows-11`. Done when: every contract name has an XCursor file and every Windows role a `.cur` or `.ani`. Cheaper substitute: XCursor only.
+- [x] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style theme wired`
 
 **Test checkpoint:** `python3 tools/cursors.py build --theme windows-11 && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
