@@ -166,7 +166,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Video file | `file_video.svg` | `.mp4`, `.avi`, `.mpg`: a page with a play screen |
 | PDF | `file_pdf.svg` | `.pdf`: a page with a red PDF banner |
 | Document | `file_document.svg` | `.rtf`, `.doc`: a page with a heading and text |
-| Font file | `file_font.svg` | `.ttf`: a page with a large A. Light contrast fails at 32 px |
+| Font file | `file_font.svg` | `.ttf`, `.otf`, `.ttc`, `.fon`. Large A on a page. Light contrast fails at 32 px |
 | Package | `file_package.svg` | `.ipkg`: a page with a box and a download arrow |
 | Mail message | `file_email.svg` | `.eml`: a page with an envelope. Light contrast fails at 32 px |
 | Calendar file | `file_calendar.svg` | `.ics`: a page with a month |
@@ -198,11 +198,13 @@ The Start button (`start.svg`) is the same mark inside the standard 2 px padding
 - **Impossible Symbols** (UI symbol glyphs) are drawn and owned by Impossible SDK, in its `icons/`, so SDK programs carry them on plain Windows where neither this repository nor the OS exists; the OS takes its glyphs from the SDK (operator decision 2026-12-09, OS `todo/answers.md` Q124). They cover commands, toolbar and command-bar buttons, menu items, tray and status glyphs, and object types in developer tools (for example kernel object types in ObBrowse). Controls supply their colours as described below. This page stays their style authority: they follow [Symbol glyphs](#symbol-glyphs) below.
 - **Elevation shield** (UAC) is the SDK's shield glyph at `size.shield_glyph` (16), tinted `accent`, placed before the label of any button that elevates.
 - **Status** glyphs follow the [status colours](https://github.com/rizonesoft/impossible-os/blob/main/docs/design/controls.md#status-colours) rule.
-- No other third-party icon set is used, and no colour icon is copied from Windows.
+- The only temporary third-party exception is the [Iodine fallback](#symbol-glyphs). No colour icon is copied from Windows.
 
 ## Symbol glyphs
 
-Impossible Symbols are the glyphs controls draw for buttons, menus and status, in place of Segoe Fluent Icons. Impossible SDK draws and owns them (its `01-interface/TODO-02` section 6); this section is the standard that icon set follows, so glyphs and colour icons read as one hand. Every glyph is our own drawing: it may share a metaphor and the bounding rectangle of the Segoe glyph it replaces, but its outline is never traced or copied from Segoe or Fluent System Icons.
+**Owner decision, 2026-12-15.** Impossible SDK owns and draws every Impossible Symbol for controls, menus and status. Claude Opus draws the remaining symbols in the SDK. This drawing standard applies to both Impossible SDK and Impossible Fonts. An original symbol may share a metaphor and bounding rectangle with the Segoe glyph it replaces. Never trace or copy a Segoe or Fluent outline for an SDK drawing.
+
+Iodine, the icon font in [Impossible Fonts](https://fonts.impossibleos.co/), carries the SDK drawings to Windows programs that request Segoe Fluent Icons or Segoe MDL2 Assets. Until the SDK has drawn them all, Iodine fills only the missing glyphs with Microsoft's open [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons). Replace each fallback when the SDK supplies its drawing. This temporary exception applies only to Iodine. No other third-party icon set is used.
 
 | Rule | Value |
 | --- | --- |
@@ -310,7 +312,7 @@ Older drafts can retain their original Needed by reference. The score still requ
 
 ## App icons
 
-Brand owns 40 approved app families in `design/apps.json`. Impossible OS owns font management. Keep the public key `app_fonts` and the three Fonts drawings for that interface. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
+Brand owns 40 approved app families in `design/apps.json`. The OS font viewer, Fonts folder and Fonts page in Settings are the intended uses of `app_fonts`. Keep all three drawings. The folder can use this key until its dedicated folder family ships. The four font file extensions in The set share `file_font`. The OS owns the extension mappings. Impossible Fonts is the system font pack and has its own repository identity. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
 
 Review each Brand family with `python3 tools/icon_engine.py score app_browser` and `python3 tools/icon_engine.py sheet app_browser`, substituting its name. Inspect the sheet at actual size on both #F3F3F3 and #202020. Record each visual judgement and reason under the polish rubric above. For approved work, record any failed point on the catalogue row and preserve the selection.
 

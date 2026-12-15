@@ -119,14 +119,15 @@ Sections: 9 | Checklist items: 51
 
 ### Phase 7: System icons and wallpapers
 
-Sections: 3 | Checklist items: 12
+Sections: 4 | Checklist items: 19
 
 | Status | Reference  | Deliverable                       | Needs                | Items |
 | ------ | ---------- | --------------------------------- | -------------------- | ----- |
 | [ ]    | D06 T01 §1 | Designed-ahead system icons wired | designs-system-icons | 5     |
 | [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
+| [ ]    | D06 T01 §4 | Fonts folder icon                 | none                 | 7     |
 
-Progress: 71/79 verified sections, 5 ready to run now.
+Progress: 71/80 verified sections, 6 ready to run now.
 
-Checklist: 495/533 items completed (includes Commit items).
+Checklist: 495/540 items completed (includes Commit items).

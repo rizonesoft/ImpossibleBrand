@@ -6,6 +6,8 @@
 
 # Impossible Brand
 
+[Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Fonts](https://fonts.impossibleos.co/)
+
 The art of Impossible OS and its programs: colour icons, cursors, the logo and wordmarks, boot shortcuts, banners and wallpapers. Everything is drawn to one standard. The plan is a pinned pack that Impossible OS, Impossible SDK and every program repository import, so no program has to depend on the OS to look like it. The pack lists icons, identity files, wallpapers and cursor themes. The Brand archive test selects wallpapers and cursor themes. OS main at `7d1f1aa` still tracks the importer in D08 T01 §12.
 
 ## How does the OS pick its defaults?
