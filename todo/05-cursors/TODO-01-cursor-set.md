@@ -210,11 +210,15 @@ Compare the shipped directory and completed inventory with a clean conversion. R
 
 ## 6. Windows 11 style theme wired
 
+> **Started:** 2026-12-15T19:30:15Z
+
 The session's Windows 11 style drawings (`design/cursors-windows-11.json`) are validated, rendered and written as both file formats; the run never redraws them.
 
 **Phase:** 6
 **Needs:** designs-cursors-windows-11
 **Surface:** no
+
+**Corrected 2026-12-15:** Use the approved drawing inventory, the cursor SVG and frame validators, and the cursor rubric in docs/cursors.md. Check 25 drawings against 59 aliases, inspect the 710 native views and record a verdict for every drawing, including loop stability. Preserve the approved sources, Xcursors, manifest, sibling themes and OS default. Compare the committed Windows directory and completed inventory with a fresh conversion, test the 17 ordered roles, click positions, alpha, animation order and timing, and extend the disposable Windows installation check to this scheme. Run the checkpoint twice, proving no second writes or tracked changes.
 
 **Build order:**
 
@@ -224,7 +228,7 @@ The session's Windows 11 style drawings (`design/cursors-windows-11.json`) are v
 - [ ] Check that `design/cursors-windows-11.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it and the section waits on the session for it. Cheaper substitute: falling back to Adwaita for missing drawings.
 - [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` for the operator instead of redrawing. Done when: every drawing is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
 - [ ] Run `python3 tools/cursors.py build --theme windows-11`. Done when: every contract name has an XCursor file and every Windows role a `.cur` or `.ani`. Cheaper substitute: XCursor only.
-- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
+- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style theme wired`
 
 **Test checkpoint:** `python3 tools/cursors.py build --theme windows-11 && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
