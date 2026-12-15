@@ -254,18 +254,20 @@ The session's Mac style drawings (`design/cursors-mac.json`) are validated, rend
 
 Compare all Windows files and the completed inventory to a clean conversion. Test missing approvals by path, wrong theme or alias status across all 59 names, missing, pending and stale exports even with matching hashes. Require pack and archive checks with historical exemptions by ancestry. Verify the 17 ordered roles, alpha, click positions, frame order and timing with a non-skipped Windows loader test using Mac assets and hosted installation at the reviewed commit. Repeat the checkpoint and check for writes and tracked changes.
 
+**After plan review:** Reject missing frame 23 to 00 observations for either loop in tests. Run the native loader on committed files. Trigger hosted installation for Mac exports and the section review, read back all 17 registry slots and copied bytes, then test removal with other schemes intact. Document distribution, selection, switching away and removal in docs/cursors.md.
+
 **Build order:**
 
-1. Validate and score every source in `design/cursors-mac.json`. Done when: each passes or its failing points are recorded for the operator.
+1. Validate and score every source in `design/cursors-mac.json`. Done when: all 25 pass or have an explicit owner exception verified against unchanged inputs at the proposed pin.
 2. Build the theme. Done when: `cursors/mac/xcursor/` and `cursors/mac/windows/` hold every name and role.
 
 - [ ] Check that `design/cursors-mac.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it. Cheaper substitute: falling back to Adwaita.
-- [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` instead of redrawing. Done when: none was changed by the run. Cheaper substitute: redrawing to pass.
+- [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` instead of redrawing. Done when: release verification remeasures the archived Mac cursors and accepts all 25 verdicts with unchanged art. Cheaper substitute: redrawing to pass.
 - [ ] Run `python3 tools/cursors.py build --theme mac`. Done when: every contract name and Windows role has a file. Cheaper substitute: XCursor only.
-- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
+- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Mac style theme wired`
 
-**Test checkpoint:** `python3 tools/cursors.py build --theme mac && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
+**Test checkpoint:** Before rebuilding, run `python3 tools/pack.py check` on the untouched commit, compare all tracked exports and inventory with a separate clean conversion and verify the Git archive with `python3 tools/release.py --verify-asset cursor arrow HEAD`. Then `python3 tools/cursors.py build --theme mac && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
 
 ## 8. Windows 11 style as the default cursor theme
 
