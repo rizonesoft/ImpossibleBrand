@@ -242,11 +242,17 @@ Inspect white and black at native scale as well as the recorded grey views. Veri
 
 ## 7. Mac style theme wired
 
+> **Started:** 2026-12-15T20:54:28Z
+
 The session's Mac style drawings (`design/cursors-mac.json`) are validated, rendered and written as both file formats; the run never redraws them.
 
 **Phase:** 6
 **Needs:** designs-cursors-mac
 **Surface:** no
+
+**Corrected 2026-12-15:** Require the exact 75 approved paths including frames, delays, hotspots and aliases. Check every SVG and frame against the cursor rubric and inspect all 710 native views on both the recorded greys and pure white and black. Record a passing or owner-approved verdict per drawing including both loop seams. Report unresolved failures to the design session before publishing. Keep sources, Xcursors, sibling themes, OS default and manifest unchanged.
+
+Compare all Windows files and the completed inventory to a clean conversion. Test missing approvals by path, wrong theme or alias status across all 59 names, missing, pending and stale exports even with matching hashes. Require pack and archive checks with historical exemptions by ancestry. Verify the 17 ordered roles, alpha, click positions, frame order and timing with a non-skipped Windows loader test using Mac assets and hosted installation at the reviewed commit. Repeat the checkpoint and check for writes and tracked changes.
 
 **Build order:**
 
