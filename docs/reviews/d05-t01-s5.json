@@ -1,0 +1,87 @@
+{
+  "ref": "D05 T01 \u00a75",
+  "title": "Linux style theme from Adwaita",
+  "implementation_sha": "83c02b21027ea15aef2f52f84a10e3c4c4026212",
+  "date": "2026-12-15",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/05-cursors/D05-T01-s5.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest tests/test_xcursor.py -q -> 83 passed. python3 -m pytest tests/test_wincursor.py -q -> 32 passed. python3 tools/adwaita_quality.py --check -> 59 paths, 34 drawings, 1520 views. python3 tools/pack.py check -> OS pack verified. Windows CI 49621723416 verified 17 ordered slots and 19 installed files."
+  ],
+  "completion": {
+    "report": "docs/reviews/05-cursors/D05-T01-s5.md",
+    "verdict": "reconciled",
+    "candidate": "83c02b21027ea15aef2f52f84a10e3c4c4026212",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/05-cursors/D05-T01-s5.md",
+    "candidate": "a7848f6fb4060c54885bfc1db991cf5de669c468",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "a7848f6fb4060c54885bfc1db991cf5de669c468",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

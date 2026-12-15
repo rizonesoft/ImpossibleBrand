@@ -41,7 +41,7 @@ depends_on: ["icon-engine"]
 | 2 | §2 | Cursor sources and rendering per theme | §1 | [x] |
 | 3 | §3 | XCursor writer | §2 | [x] |
 | 4 | §4 | Windows cur and ani writer | §2, §3 | [x] |
-| 5 | §5 | Linux style theme from Adwaita | §3, §4 | [ ] |
+| 5 | §5 | Linux style theme from Adwaita | §3, §4 | [x] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
@@ -201,9 +201,12 @@ Compare the shipped directory and completed inventory with a clean conversion. R
 - [x] Verify the 59 loose files, notice and credit with `python3 tools/adwaita_quality.py --check`. Done when: every file matches the approved pack and attribution. Cheaper substitute: re-encoding the files.
 - [x] Write the Linux theme's `.cur` and `.ani` files from the decoded Adwaita images with `python3 tools/cursors.py build --theme linux`. Done when: every Windows role has a file. Cheaper substitute: leaving Windows programs on their default cursors.
 - [x] Keep `cursors/COPYING` with every copy of the theme in the pack. Done when: `python3 tools/pack.py check` fails if it is missing. Cheaper substitute: the root credits only.
-- [ ] Commit: `cursors: Adwaita becomes the Linux style theme`
+- [x] Commit: `cursors: Adwaita becomes the Linux style theme`
 
 **Test checkpoint:** `python3 -m pytest tests/test_xcursor.py -q` and `python3 -m pytest tests/test_wincursor.py -q` pass, `python3 tools/adwaita_quality.py --check` verifies the shipped Linux theme and `python3 tools/pack.py check` verifies the pack.
+
+> **Verified:** 2026-12-15 | §5 | 83c02b21027ea15aef2f52f84a10e3c4c4026212
+> **Review:** `docs/reviews/d05-t01-s5.json`
 
 ## 6. Windows 11 style theme wired
 
