@@ -42,7 +42,7 @@ depends_on: ["icon-engine"]
 | 3 | §3 | XCursor writer | §2 | [x] |
 | 4 | §4 | Windows cur and ani writer | §2, §3 | [x] |
 | 5 | §5 | Linux style theme from Adwaita | §3, §4 | [x] |
-| 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
+| 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [x] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
 | 9 | §9 | Cursor stage ownership expiry | §2 | [x] |
@@ -233,9 +233,12 @@ Inspect white and black at native scale as well as the recorded grey views. Veri
 - [x] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` for the operator instead of redrawing. Done when: every drawing is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
 - [x] Run `python3 tools/cursors.py build --theme windows-11`. Done when: every contract name has an XCursor file and every Windows role a `.cur` or `.ani`. Cheaper substitute: XCursor only.
 - [x] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
-- [ ] Commit: `cursors: Windows 11 style theme wired`
+- [x] Commit: `cursors: Windows 11 style theme wired`
 
 **Test checkpoint:** `python3 tools/cursors.py build --theme windows-11 && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
+
+> **Verified:** 2026-12-15 | §6 | 8f8845eb8e92f0217863a1309ac07c720e6b8fc7
+> **Review:** `docs/reviews/d05-t01-s6.json`
 
 ## 7. Mac style theme wired
 

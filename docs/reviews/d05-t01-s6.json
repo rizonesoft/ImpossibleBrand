@@ -1,0 +1,87 @@
+{
+  "ref": "D05 T01 \u00a76",
+  "title": "Windows 11 style theme wired",
+  "implementation_sha": "8f8845eb8e92f0217863a1309ac07c720e6b8fc7",
+  "date": "2026-12-15",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/05-cursors/D05-T01-s6.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 tools/cursors.py build --theme windows-11 && python3 tools/pack.py build && python3 tools/check.py passed twice, 478 files unchanged. 710 native views per ground pair, 37 final tests including Windows native load, pack check and archive verified. Hosted install 49639951725 and gallery 49639951634 green."
+  ],
+  "completion": {
+    "report": "docs/reviews/05-cursors/D05-T01-s6.md",
+    "verdict": "reconciled",
+    "candidate": "8f8845eb8e92f0217863a1309ac07c720e6b8fc7",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/05-cursors/D05-T01-s6.md",
+    "candidate": "4c0b2c05c12f9ac3add1ce59c7f0c5783b326cfd",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "4c0b2c05c12f9ac3add1ce59c7f0c5783b326cfd",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 8,
+  "pass_cap": 33
+}
