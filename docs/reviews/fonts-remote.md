@@ -299,3 +299,52 @@ OVERALL: needs-attention
 ## Writer note: program identity across remotes
 
 Refresh previously treated only the remote as retired, while the registry independently checked both identities. A stale app manifest can retain its old name after an origin change. Reserve each retired program name together with its remote history and check both dimensions when discovering programs. The SDK remains identified by its remote before this program-only rule. Both archive-remote regressions failed before this change. The six cases cover changed folder names, changed origins, former aliases and case differences.
+
+## Round 7: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T19:27:33Z
+- Candidate: 38e4ed2079d78491723359eba4094174c404af84
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 34
+- Digest: 0554f82d04cff75a
+
+### adversarial
+
+approve
+
+### integration
+
+approve
+
+### source-defect
+
+approve
+
+### consistency
+
+approve
+
+### quality
+
+needs-attention
+
+1. **P3** [tests/test_consumers.py:284](/home/derickpayne/impossible/Brand/tests/test_consumers.py:284) leaves two retired origins untested independently of the checkout name. Remove either `rizonesoft/fonts` or `rizonesoft/fontmanager` from `RETIRED_PROGRAMS` while keeping its name reserved. I evaluated the six test inputs against each change in memory. All six still matched the exclusion, although a differently named checkout using the removed origin would now reach manifest discovery. Add a case with a non-retired checkout name for each origin, as the test already does for `ImpossibleFonts`.
+
+### optimization
+
+approve
+
+LENS adversarial: clean
+LENS integration: clean
+LENS source-defect: clean
+LENS consistency: clean
+LENS quality: findings
+LENS optimization: clean
+HIGHEST: P3
+OVERALL: needs-attention
+
+## Writer note: coverage of each retired origin
+
+Added unrelated checkout names for both historical origins that were previously paired only with a retired folder. All eight combinations pass. All 28 targeted tests passed, registry refresh reproduced the 42 committed consumers, and collection found no requests. The final change adds test cases only.
