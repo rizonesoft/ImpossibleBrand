@@ -129,11 +129,11 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 1. Verify the encoder against independent expectations. Done when: a file it writes is read back by a decoder in the same module to the same images, sizes, hotspots and delays.
 2. Read the seeded Adwaita files with the decoder. Done when: all 59 decode, proving the decoder against real files.
 
-- [ ] Encode the header, table of contents and image chunks (type `0xfffd0002`, nominal size, hotspot, delay, ARGB premultiplied) in `tools/xcursor.py`. Done when: every frame at all five sizes matches independently expected pixels, order, hotspots and delays. Cheaper substitute: shelling out to `xcursorgen`, which is not installed.
-- [ ] Decode the same format. Done when: every seeded Adwaita file decodes with its sizes listed and malformed input raises a useful error. Cheaper substitute: decoding only our own files.
-- [ ] Write one file per contract name from `cursors/names.json` into `cursors/<theme>/xcursor/`, as full copies. Done when: a fresh build writes every alias with matching bytes and distinct file identities. Cheaper substitute: symlinks, which Windows clones mishandle.
-- [ ] Write deterministically. Done when: two fresh builds are byte-identical, including animated output. Cheaper substitute: none.
-- [ ] Write `tests/test_xcursor.py`. Done when: `python3 -m pytest tests/test_xcursor.py -q` passes and fails when premultiplication is removed.
+- [x] Encode the header, table of contents and image chunks (type `0xfffd0002`, nominal size, hotspot, delay, ARGB premultiplied) in `tools/xcursor.py`. Done when: every frame at all five sizes matches independently expected pixels, order, hotspots and delays. Cheaper substitute: shelling out to `xcursorgen`, which is not installed.
+- [x] Decode the same format. Done when: every seeded Adwaita file decodes with its sizes listed and malformed input raises a useful error. Cheaper substitute: decoding only our own files.
+- [x] Write one file per contract name from `cursors/names.json` into `cursors/<theme>/xcursor/`, as full copies. Done when: a fresh build writes every alias with matching bytes and distinct file identities. Cheaper substitute: symlinks, which Windows clones mishandle.
+- [x] Write deterministically. Done when: two fresh builds are byte-identical, including animated output. Cheaper substitute: none.
+- [x] Write `tests/test_xcursor.py`. Done when: `python3 -m pytest tests/test_xcursor.py -q` passes and fails when premultiplication is removed.
 - [ ] Commit: `cursors: XCursor writer`
 
 **Test checkpoint:** `python3 -m pytest tests/test_xcursor.py tests/test_os_pack.py::test_recovery -q` exits 0.
