@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_mediaplayer",
+    "light": "app_mediaplayer"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "It reproduces the shell mark seen on the system drive.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The outer bends surround a square opening.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Interlocking blue bands preserve the square opening on both backgrounds. Blue lower band clears ground on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper band catches cyan light.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the interlocking ribbons fills 44 by 44 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The interlocking ribbons distinguishes Start from Media Player at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Top cyan ribbon distinct at 20 px on light. Four folded bands meet cleanly at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "start",
+  "sheet_pixels": "6b212f106c7ec5a3d0cd4ab424c9be49a6dc18c2114b63b06870cdac973574c7",
+  "sources": {
+    "icons/src/start.16.svg": "ff4d1e6b82dff978843250bd9544555f8ab20853b06ddbbd9b3d5425a7342e22",
+    "icons/src/start.24.svg": "8a34baad028eddc1bf98bed4130d213089625ba03458c58b821622f424be9112",
+    "icons/src/start.svg": "b33e951b90e6e7d57a61ee186468654670849123dbcd2ca420eb54f1064d5874"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The pair of code brackets uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Opposing angle brackets keep an open gap where the large slash sits. Slash descends between separate arms on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the pair of code brackets fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The pair of code brackets distinguishes Source file from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Slash sits between brackets at 20 px on light. Left and right chevrons clear at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_code",
+  "sheet_pixels": "8c1f942c852bb002d7abc1e044a2c1a169c9271551868fa7afc78d257b2981cb",
+  "sources": {
+    "icons/src/file_code.16.svg": "b0dbae51c0b3bd83545ba1b90a8bf477ef20e2034f42a429fee91bdd405edd19",
+    "icons/src/file_code.24.svg": "6d328407518eeaacbb0d02bb26a9b9955c50fb5acc81ad78398dd0492872bb52",
+    "icons/src/file_code.svg": "53b8eea3d0d1a38de8977c4cdca6f49bbfe1e809dc508b32acb1911b41291931"
+  }
+}

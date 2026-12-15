@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The red PDF strip uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White P and D retain counters on the red band across the page. Band clear of paper fold on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the red PDF strip fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The red PDF strip distinguishes PDF from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Red sash retains white letter shapes at 20 px on light. Letter openings survive at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_pdf",
+  "sheet_pixels": "0f39113d4cacc43c49b2d4757387f4b5725027b81df1578a86fcf407aa8e0333",
+  "sources": {
+    "icons/src/file_pdf.16.svg": "3eec41141b557af7d9e3b5440ab667d0d7246c76767b61916f74a9193ae2a864",
+    "icons/src/file_pdf.24.svg": "317d440a80edac41816d04d6fa34dc6128ca5e13f83b6b94e6c84af30fb27bdf",
+    "icons/src/file_pdf.svg": "9a3cf8064d41a16b38a070026bec72b0647d908bbd8132eafdd6502e248f061c"
+  }
+}

@@ -79,7 +79,7 @@ The seven visual judgements and each recorded rejection start as `pending`. A me
 
 Run `python3 tools/icon_engine.py sheet folder_closed` using the public key. Open `build/icons/folder_closed.sheet.png` at 100 percent. Hide the terminal while judging recognition. Each half shows ten actual sizes, from 16 through 256 px. The first half uses the light theme and the second uses dark. The 20 px view uses the 24 drawing. The remaining sizes above 24 use the main drawing.
 
-The lower strip on each ground starts with the subject at 24 and 48 px, then up to six finished neighbours in category and key order. At 16 px the subject is on the left of its closest finished match across all categories, selected by the distance rule above. Ties use key order. Hand-authored app sheets show the same pair again at 24 px below the 16 px comparison. Check both pairs before recording recognition. At the right, check that the distinguishing detail remains visible where a white page crosses the icon. Read the keys in terminal output after judging. A draft can be the subject. Only generated and hand-authored icons qualify for comparison.
+The lower strip on each ground starts with the subject at 24 and 48 px, then up to six finished neighbours in category and key order. At 16 px the subject is on the left of its closest finished match across all categories, selected by the distance rule above. Ties use key order. Hand-authored app sheets and reviewed system icon sheets show the same pair again at 24 px below the 16 px comparison. Check both pairs before recording recognition. At the right, check that the distinguishing detail remains visible where a white page crosses the icon. Read the keys in terminal output after judging. A draft can be the subject. Only generated and hand-authored icons qualify for comparison.
 
 For an unpublished Brand draft, place the single drawing at `icons/drafts/<name>.svg` and its record at `icons/drafts/<name>.json`. For example, a system floor tile from the draft command uses the following record.
 
@@ -139,7 +139,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Event Viewer | `event_viewer.svg` | Event Viewer: a log with coloured levels and a warning |
 | System Information | `system_information.svg` | System Information: a monitor with an i badge |
 | ObBrowse | `obbrowse.svg` | ObBrowse: a folder with an object tree |
-| Registry Editor | `registry_editor.svg` | Registry Editor: Resolute RegStudio's icon, converted to the system profile (masks to clip paths) |
+| Registry Editor | `registry_editor.svg` | Resolute RegStudio cubes. Isometric view [failed: cohesion] |
 | Services | `services.svg` | Services: a service list with a gear |
 | Task Scheduler | `task_scheduler.svg` | Task Scheduler: a task list with a clock |
 | Computer Management | `computer_management.svg` | Computer Management: a monitor with a gear |
@@ -151,7 +151,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Voice Access | `voice_access.svg` | Voice access: a microphone in a blue circle |
 | Live Captions | `live_captions.svg` | Live captions: a caption bar with a CC mark |
 | Store | `store.svg` | Store: a shopping bag carrying the logo in white |
-| Installer | `installer.svg` | The installer: a box, a download arrow and the logo |
+| Installer | `installer.svg` | Download arrow and logo on a turned carton [failed: cohesion] |
 | Fixed drive | `drive_fixed.svg` | A data drive: the system drive without the OS badge |
 | Optical drive | `drive_optical.svg` | A CD, DVD or Blu-ray drive: a disc behind the drive |
 | Network drive | `drive_network.svg` | A mapped network drive: the drive with a cable to network nodes |
@@ -183,6 +183,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Widgets | `widgets.svg` | Widgets: three widget cards |
 
 Where an icon shows the Impossible OS logo, it is the logo from `identity/logo.svg`, embedded and never redrawn; its 24 and 16 px drawings snap the logo's own key coordinates to whole pixels, as the Start button's do.
+
+Registry Editor retains the Resolute RegStudio drawing with masks converted to clip paths. Its cubes and Installer’s carton show two sides at once. Both remain approved drawings with a cohesion failure under the front view rule.
 
 Every icon in the set, like every app icon, has a hand-drawn 24 px drawing (`<name>.24.svg`) and 16 px drawing (`<name>.16.svg`) beside its main drawing, held to the rules under App icons; `tools/check_icons.py` checks `icons/src/` and `icons/apps/` alike.
 

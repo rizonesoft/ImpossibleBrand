@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_privacy_security",
+    "light": "settings_privacy_security"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The ribbon mark matches Start.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The arched handle clears the soft bag corners.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue bag retains an open handle and centred pale mark. Light loop centred on bag on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The blue face darkens toward the base.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the bag handle fills 34 by 42 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The bag handle distinguishes Store from Privacy and security at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Bag handle remains open at 20 px on light. Curved handle clears logo at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "store",
+  "sheet_pixels": "5d558d6e4454c18eac6b6e04e70d3e93449eab274510f118b1d5e3a31f5be874",
+  "sources": {
+    "icons/src/store.16.svg": "14f04a4efe3a4e4fc47fc4c25bea40098be5e6a8d551a5901b8c49514eee953c",
+    "icons/src/store.24.svg": "4e1c8f6755dd8aa1c2aa8e84589f9cec365cd0e422f7909dbfa21f3ff6d1ddc5",
+    "icons/src/store.svg": "e729ac63d1507a2cb5234a828a800ea3203033a49008c59c4f3ce98768b7d227"
+  }
+}

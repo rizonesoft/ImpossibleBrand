@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "computer_management",
+    "light": "computer_management"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The chip at the screen corner keeps the straight elevation and slim stand of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The screen stays within the gently rounded bezel at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue chip core and light pins mark the lower right of the monitor even on charcoal. Cyan centre framed by pins on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper bezel catches light above the shaded stand.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the chip at the screen corner fills 42 by 39 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The chip at the screen corner distinguishes Device Manager from Computer Management at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Square chip clears most of screen at 20 px on light. Pins spaced around chip at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_manager",
+  "sheet_pixels": "5bd223609f86f2d78f9692cef453e86c1e273524a678676a8707ad1ec8398e2f",
+  "sources": {
+    "icons/src/device_manager.16.svg": "a106e26b0f7414f6fb2708cfada9a1f7997b2a5a81eadacba5bed41569a1d66f",
+    "icons/src/device_manager.24.svg": "a9e9d327468f8708edf0a27f2fbac1f16206f1e8201c77c5a39e06d1299d9c60",
+    "icons/src/device_manager.svg": "11ab809bd953e8997db53b13e2f2900245834e5c9a16b3dcfdf39d5c1d2d7683"
+  }
+}

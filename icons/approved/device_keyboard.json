@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "optimize_drives",
+    "light": "optimize_drives"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The silver deck matches the mouse.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case has a short radius around square keys.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Design deviation for contrast. Dark keys reverse the white main keys, matching the 24 px drawing. At (3,6) the grey value of 108 differs from the adjacent deck at 213 by 105 levels. White would give only 42. The rows and space bar remain distinct. Space key stays continuous on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The deck darkens below the keys.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the rows of keys fills 42 by 22 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The rows of keys distinguishes Keyboard from Optimise Drives at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Dark matrix softer but visible at 20 px on light. Dark dots retain light gaps at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_keyboard",
+  "sheet_pixels": "475c7927c370a70de2fc0eb6255fc76d0c85d75617aa787f457dafd82740d963",
+  "sources": {
+    "icons/src/device_keyboard.16.svg": "1ec2a537ac05bd14453fe46aabd4cc478ab8957bfc3fcd30b430909f51e6e103",
+    "icons/src/device_keyboard.24.svg": "1a703f6cd8502e06940c2655841890a2a6e5b1152620cf781d2448127b55f762",
+    "icons/src/device_keyboard.svg": "2aec1b7248c33891ab48d0a35b3dc824133ec36af3bbfd8235a3e0bc57f8716e"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue A on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue A keeps an open counter between diagonal legs. Blue feet sit above page edge on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the blue A on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The blue A on paper distinguishes Font file from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "A keeps small pale aperture at 20 px on light. Counter open over crossbar at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_font",
+  "sheet_pixels": "32662a12b914ba809de8c7bd80425dcf676db01ee64cff3c4a3bfb8819a21337",
+  "sources": {
+    "icons/src/file_font.16.svg": "7c6a2acba2e99da630e36f695abc6ac27e23dfb41b8f25df67aa520639a0ee0b",
+    "icons/src/file_font.24.svg": "c60279c8089fae02c4f5fd4fe9d986c581b8272e6878fda63de060af3180cb28",
+    "icons/src/file_font.svg": "684a1737ea195eb5405ce5405ad570fdaf0c137b594433cea7e1cf228202d49c"
+  }
+}

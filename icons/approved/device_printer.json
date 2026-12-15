@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The silver shell matches the scanner.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The soft case leaves the paper square.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Paper projects above and below the case with a blue printed line. Green lamp clear of sheet on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The case darkens toward the output slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the sheet projecting from the tray fills 38 by 37 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The sheet projecting from the tray distinguishes Printer from Fixed drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue line separates lower page at 20 px on light. Two rules on output remain split at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_printer",
+  "sheet_pixels": "9379cfd4ade3a8facb6946e2ac6ad96e18a04265d501568176ef66d3acd8361e",
+  "sources": {
+    "icons/src/device_printer.16.svg": "7d20561d6390a54c16b8723d317be727d667677a857156e958ad830e74739f8c",
+    "icons/src/device_printer.24.svg": "ce06774206ed8d4a745e7607f6995a3f8b9bd1341e8759fde7a4e1b07fcaf4e1",
+    "icons/src/device_printer.svg": "29590d33413fb644d656ad181f54f20c31ec4ac039cfac0f5536becc41e9045b"
+  }
+}

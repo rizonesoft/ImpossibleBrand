@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_desktop",
+    "light": "folder_desktop"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The arrow and landing bar leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Downward arrow has separate shoulders above its landing line. Shaft stays centred above foot on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the arrow and landing bar fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The arrow and landing bar distinguishes Downloads from Desktop at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Arrow shoulders visible at 20 px on light. Arrow points to horizontal line at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_downloads",
+  "sheet_pixels": "deb0efdd0c423d1ee83af9e18b45b8fdffe7f76bb5b7173e369235812ca5295a",
+  "sources": {
+    "icons/src/folder_downloads.16.svg": "83a01901c0b33b119280ae497f123e567487e2fca7189b5bd548d0810663d144",
+    "icons/src/folder_downloads.24.svg": "f1cc8c4450f87f6e6c84948d0b834f94a02171d984b9188b769f8ed7ff6a2d3d",
+    "icons/src/folder_downloads.svg": "57c70b08ab231ce15628dc97ac0bae3f6f49bbdbabdbc2ce2ed602b35cd7ba19"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The set of grey rules uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Grey text rules retain the shorter last line inside the pale page. White margin below last line on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the set of grey rules fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The set of grey rules distinguishes Text file from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Short grey rules retain gaps at 20 px on light. Alternating rule lengths crisp at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "text_file",
+  "sheet_pixels": "a2e9bbcfb3c5356e69f38b36c552883cf8bb5d6b473467031bc69661fad52303",
+  "sources": {
+    "icons/src/text_file.16.svg": "13b45f2905366b0a9b25cb0ac405ddc686f707715cb450d1ca849f667cb49694",
+    "icons/src/text_file.24.svg": "5fd8bb3026dc98deef29c8b71216d40b340bee5055f4e63ca1e565a0710acda2",
+    "icons/src/text_file.svg": "bda1c4c967a30cf169797b08f2f4b0edc14c4a0beda2f35878a2252c0bd1fd44"
+  }
+}

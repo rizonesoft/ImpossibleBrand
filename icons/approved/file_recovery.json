@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_mouse",
+    "light": "device_mouse"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The bin matches both Recycle Bin states.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The badge stays circular against the taper.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Green circular badge sits clear of the pale bin mouth. Rim and lower edge distinct on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The bright rim sits above the shaded glass.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green arrow beside the bin fills 38 by 37 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The green arrow beside the bin distinguishes File Recovery from Mouse at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Green badge with white arrow overlaps bin foot at 20 px on light. Round badge has white arrow at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_recovery",
+  "sheet_pixels": "47186aa411bb330a7098f5a04d1445883f06cc2fe93eddb4cfcdddf82e9800df",
+  "sources": {
+    "icons/src/file_recovery.16.svg": "b101f336d18f5e0eb3e9528cd977445f941c92e302385852fdbfb4d89f4ff2f1",
+    "icons/src/file_recovery.24.svg": "8e91f424b19c329020d4e212fda410a5094fecde3522b5fe15331a84b63d15e7",
+    "icons/src/file_recovery.svg": "c5d0c0725eda2aad345bc532b582622d5cfbcae8f18fd3ecef6e28cffb5f709c"
+  }
+}

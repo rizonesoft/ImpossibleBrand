@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_mail",
+    "light": "app_mail"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The waves repeat the wireless symbol blue.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The arcs keep even curvature beside the panel.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Two blue waves leave a gap beside the lined page. Two blue arcs clear right margin on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The sheet is brightest above its rules.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the waves beside the page fills 41 by 33 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The waves beside the page distinguishes Narrator from Mail at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue curves beyond page at 20 px on light. Page rules have equal gaps at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "narrator",
+  "sheet_pixels": "2bcf2fdd0e73750c832ebe4c52aea0cc50d95581fe355057ad0d971d7a550201",
+  "sources": {
+    "icons/src/narrator.16.svg": "7474756231df501e01f7fabffcb504da4d56f9678a21a02d13e10a3e2876fbd2",
+    "icons/src/narrator.24.svg": "2a28b1fd9a01cb74113139a39f3b55bf1cab25560a1b4b5d1afa854cb22f70e7",
+    "icons/src/narrator.svg": "1b3eef8c6c833b03033b16f2a7bcd0831519adcc39ceac4dff654fa87de11367"
+  }
+}

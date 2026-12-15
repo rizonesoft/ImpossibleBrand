@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue heading above blue rules uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Short blue heading separates from the longer blue rules below. Last line stops short on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the blue heading above blue rules fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The blue heading above blue rules distinguishes Document from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue rules below short heading at 20 px on light. Wide strokes keep white gaps at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_document",
+  "sheet_pixels": "d7ada04ee56eb678f4ca6b05d20c9985ac4666ecbfd79ed4864f5d0a409266ea",
+  "sources": {
+    "icons/src/file_document.16.svg": "38c0aa0010a6c6d7438fe97008465deb7b218d9a703088b647fa161be0c5e4e0",
+    "icons/src/file_document.24.svg": "8e5ffff63b551e1330c3ea21246164949ece830025237c0a1e7e27ecd8b698f4",
+    "icons/src/file_document.svg": "b1447f0e1b8e11352d9f5eec5ba7a2d3a79d9b9fe109b6a6975db461c3ed10ff"
+  }
+}

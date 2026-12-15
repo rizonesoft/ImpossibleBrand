@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The pale wall picks up the document whites.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The roof tip stays sharp above soft wall corners.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Broad blue roof overhangs both sides of the light wall and blue door. Pale walls flank doorway on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The roof fades to deep blue at the eaves.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the gable and blue door fills 38 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The gable and blue door distinguishes Home from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Roof overhang visible at 20 px on light. Roof apex aligns with door at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "home",
+  "sheet_pixels": "3d7383759e220848a3aeb9d464c69474948aa04c8d1941a3ea6b192a3e8e6e46",
+  "sources": {
+    "icons/src/home.16.svg": "34dd304f0f66185779e1d8e6ae692ecbb4f131f4b61af36a5c4b4d108c44a52d",
+    "icons/src/home.24.svg": "75c040af59e2917d171efd0576a22228d9e32193c47b346d5e866357726665e1",
+    "icons/src/home.svg": "38fcd0ef66ab867dc8042f8e9663f65928948e8c4c559d1de7a3300add9d9287"
+  }
+}

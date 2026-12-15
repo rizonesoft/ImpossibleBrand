@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_imprint",
+    "light": "app_imprint"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The corner faces forward and both side planes dominate the silhouette, breaking the front view rule.",
+      "status": "fail"
+    },
+    "corners": {
+      "reason": "The carton tips meet cleanly around a round badge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Green arrow lands on the box with a separate blue corner badge. Arrow lands above brown seam on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The lid is brighter than the two sides.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the logo on a carton fills 38 by 41 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The logo on a carton distinguishes Installer from Image Writer at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Green arrow over box at 20 px on light. Badge clears upper face at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "installer",
+  "sheet_pixels": "433822da9f72b8f1d77ee49d90ec24bd94138da2f94be24f6b57ce05575668ee",
+  "sources": {
+    "icons/src/installer.16.svg": "8007f3e8776238444452215a0c9f22a7d51f3b90378ac3623e50373a442670cd",
+    "icons/src/installer.24.svg": "29186f4c70215a0975bcf378f9e14f55ad24b30bbf43bf104ab41b4758327728",
+    "icons/src/installer.svg": "6f34a64d0743c16d17399e6afe5d5a1052ba69f7765f7a7b937c2539f0735758"
+  }
+}

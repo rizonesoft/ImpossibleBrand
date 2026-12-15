@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "terminal",
+    "light": "terminal"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The pair of traces on a dark monitor keeps the straight elevation and slim stand of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The screen stays within the gently rounded bezel at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Cyan and green traces cross on the dark display above its foot. Pale foot visible below graph on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper bezel catches light above the shaded stand.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the pair of traces on a dark monitor fills 42 by 39 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The pair of traces on a dark monitor distinguishes Resource Monitor from Terminal at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Coloured traces cross in dark panel at 20 px on light. Two traces remain distinct at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "resource_monitor",
+  "sheet_pixels": "fa12226701e0f4f26782c06a9af90bae27eddf695bd689e742451574b0b3a167",
+  "sources": {
+    "icons/src/resource_monitor.16.svg": "90d6eef8877264698901bb76ebad425832313f870dbe56003bb775ed1df71299",
+    "icons/src/resource_monitor.24.svg": "a1fc6bd8530a7e2b2a3afa56e14c06bd147546397bf03474e46ea5b610328518",
+    "icons/src/resource_monitor.svg": "e9c217941fee8e93110fedc10bef76a3e9dde29049482ac21ccdb10c67a1e31b"
+  }
+}

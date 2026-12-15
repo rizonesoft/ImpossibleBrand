@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "text_file",
+    "light": "text_file"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The unmarked folded sheet uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blank page shows a thin grey edge on light and a distinct folded corner on dark. Upper fold breaks white outline on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the unmarked folded sheet fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The unmarked folded sheet distinguishes Generic file from Text file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Light edge faint but continuous at 20 px on light. Grey border defines empty page at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_default",
+  "sheet_pixels": "d4ea1a4fd02e8c3e602a12c20ed66a0281c8b3eee78e94ec0ee83a2a4163e5f5",
+  "sources": {
+    "icons/src/file_default.16.svg": "c24f0c73584aa2d97153d09c2847212bddde66a9db1cea1ff3ee7d42b6953861",
+    "icons/src/file_default.24.svg": "1ba9883092a8e5495d1ce6c678635ae1973229d03d1ad346ded94b67fd74b0f6",
+    "icons/src/file_default.svg": "c4f39e2655259e825cb8047bc7759886ef17a8538e38449b53fc16901dbc5ba1"
+  }
+}

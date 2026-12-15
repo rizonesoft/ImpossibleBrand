@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_privacy_security",
+    "light": "settings_privacy_security"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue shield matches Privacy.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The circular badge meets a tapered shield.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White tick in a green circle overlaps the shield edge without hiding the blue field. White tick separates from green on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The shield brightens at the top.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green tick badge fills 37 by 43 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The green tick badge distinguishes Security from Privacy and security at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Shield retains pointed base at 20 px on light. Badge clears left flank at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "security",
+  "sheet_pixels": "f686a042e27c684615a13e86b482bbceef67b5cf7143dcaca64e3bd507b0c11e",
+  "sources": {
+    "icons/src/security.16.svg": "89d01d18b7ba1ed3d189b175838a2830ab3e7680b7d8033354ae3408a44209de",
+    "icons/src/security.24.svg": "ff26e87d77e79f12e6a2ac0f4e77c8fe95d81150057232647fae0a95d7042883",
+    "icons/src/security.svg": "93cc1584d82168751c49ef45aacd9503df02288529fcc75214ee2b2ec5987eef"
+  }
+}

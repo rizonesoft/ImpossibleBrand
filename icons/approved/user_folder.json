@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_desktop",
+    "light": "folder_desktop"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The bust on gold leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue head and shoulders sit below the paper stripe on gold. Shoulders clear bottom edge on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the bust on gold fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The bust on gold distinguishes User folder from Desktop at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue bust sits below paper at 20 px on light. Head remains apart from body at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "user_folder",
+  "sheet_pixels": "1c1700be9ae25cd73d6ede5f7fa395dba11fd8d94c5294d0de14eae5df382660",
+  "sources": {
+    "icons/src/user_folder.16.svg": "c5ce7fedf59f43ef323bc8d7d19abfa25bf297da9b1c0d4d5986e61428b9218e",
+    "icons/src/user_folder.24.svg": "0da56277f53c32780dbdd60e05aff79516980d55d279cee172269ed4154379e8",
+    "icons/src/user_folder.svg": "43851adda8b520c9c35835280aa2b37aa841ebf1db3f3971065c13f347d8805f"
+  }
+}

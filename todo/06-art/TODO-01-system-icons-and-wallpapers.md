@@ -58,10 +58,10 @@ The session's system icons (`design/system-icons.json`) for the shell surfaces t
 1. Check the set against The set of `docs/icons.md`. Done when: every icon has a row naming what it is used for.
 2. Validate, render and list each. Done when: every approved icon is in the manifest with its original requester list and correct ownership.
 
-- [ ] Check that every file in `design/system-icons.json` has a row in The set of `docs/icons.md` and every new row a file. Done when: a fixture with a missing row fails naming it. Cheaper substitute: rows added later.
-- [ ] Validate and score each icon against the contract profile and `docs/icons.md`; record a failing rubric point on its row instead of redrawing. Done when: every icon is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
-- [ ] Render each at the nine sizes into `icons/color/` and update `icons/color/SOURCES.sha256` with `tools/render.py`. Done when: `tools/check.py` reports no stale render. Cheaper substitute: rendering only 48.
-- [ ] Verify the approved families in `icons/status.json` and rebuild the manifest. Done when: `python3 tools/pack.py check` passes, the 19 migrated families with definitions remain generated, the other 69 remain hand-authored and all approved families retain their recorded requester lists. Check later additions separately. Cheaper substitute: assigning one status and requester to the entire set.
+- [x] Check that every file in `design/system-icons.json` has a row in The set of `docs/icons.md` and every new row a file. Done when: a fixture with a missing row fails naming it. Cheaper substitute: rows added later.
+- [x] Validate and score each icon against the contract profile and `docs/icons.md`; record a failing rubric point on its row instead of redrawing. Done when: every icon is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
+- [x] Render each at the nine sizes into `icons/color/` and update `icons/color/SOURCES.sha256` with `tools/render.py`. Done when: `tools/check.py` reports no stale render. Cheaper substitute: rendering only 48.
+- [x] Verify the approved families in `icons/status.json` and rebuild the manifest. Done when: `python3 tools/pack.py check` passes, the 19 migrated families with definitions remain generated, the other 69 remain hand-authored and all approved families retain their recorded requester lists. Check later additions separately. Cheaper substitute: assigning one status and requester to the entire set.
 - [ ] Commit: `icons: wire the designed-ahead system icons`
 
 **Test checkpoint:** `python3 tools/check.py && python3 -m pytest -q tests/test_seed_identity.py tests/test_pack.py tests/test_approved.py` exits 0. Compare every source listed in `design/system-icons.json` to its bytes at `a3d4b88832128ceeed49244a602f9a8b6a078079`. All approved drawings remain unchanged and resolve from the manifest.

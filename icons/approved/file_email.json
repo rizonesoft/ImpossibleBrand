@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_calendar",
+    "light": "file_calendar"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The envelope on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue envelope flap points down inside a pale frame. Dark tip clear of bottom on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the envelope on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The envelope on paper distinguishes Mail message from Calendar file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue flap points down at 20 px on light. Envelope corners remain square at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_email",
+  "sheet_pixels": "f4866ea493a8908d0fa3e1ea08301728ef47f5d8b9ffe0bfbf2dc6b2d2eed1a8",
+  "sources": {
+    "icons/src/file_email.16.svg": "c894e12cd9d27351dd401ae240100ffdebda2969da93b3f96168bad00e3cfd50",
+    "icons/src/file_email.24.svg": "66fcc87924c25e822f9deec861ba912f844974d54944187e97d6387f2a3fed18",
+    "icons/src/file_email.svg": "e9ec26ad36d3242bb1c8fe1717e3f3278f2dcb71a2bc367c84b0e742504718ed"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "dll_default",
+    "light": "dll_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The disc on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Disc hub stays clear of the fold and bottom edge. Open hub distinct from silver field on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the disc on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The disc on paper distinguishes Disk image from Library at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Hub lighter than ring at 20 px on light. Outer edge clears page margin at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_disk_image",
+  "sheet_pixels": "f28e7b709be20df62f8709a6f740df62a30dddce7a7d96a4e42a1736fe03b8a3",
+  "sources": {
+    "icons/src/file_disk_image.16.svg": "38d4a1800e81133294e2379be4d91d4025e780f92e26d0f1244f75e99707babb",
+    "icons/src/file_disk_image.24.svg": "5910a2699da9503657c87fb51dfc13ee3e02b8ddec9c497bdaf5b72958ed5e2a",
+    "icons/src/file_disk_image.svg": "1e1a7a3916701b39f4976dc0143ad3cff203e2b680f7defa67c3df5a83daa563"
+  }
+}

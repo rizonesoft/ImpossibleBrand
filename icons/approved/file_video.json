@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_email",
+    "light": "file_email"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The play tile on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White play triangle remains centred in the blue film panel. Wedge separates from white frame on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the play tile on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The play tile on paper distinguishes Video file from Mail message at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "White wedge in blue at 20 px on light. Point faces right with clear space at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_video",
+  "sheet_pixels": "483b700cdb4d7fbb63885cbd61992a6a14681aab86cd2f757f3f24dc626ab2a7",
+  "sources": {
+    "icons/src/file_video.16.svg": "832db25a9d20597faa0163b7523a650ca0b8b49742fb4e30442a8209c8515977",
+    "icons/src/file_video.24.svg": "a03dd4213e0fc1cd4a509b4aeda00e298e957c51352b62567cb8834127338eb0",
+    "icons/src/file_video.svg": "e39db3d66aa5e676de862ad47d49ab174baf25d9facf118db9a127bce3fa73c7"
+  }
+}

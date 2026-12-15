@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "task_manager",
+    "light": "task_manager"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue trim matches the other utility windows.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The frame keeps soft outer corners.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Window retains the blue title strip and left pane with space for lines at right. Grey lines separate on white on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The title strip lightens at the top.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the window with a left pane fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The window with a left pane distinguishes Application from Task Manager at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue left pane twice as tall as wide at 20 px on light. Title stripe clears blue pane at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "exe_default",
+  "sheet_pixels": "6f105e0fca0277f460b1141ebb588c6d18cd9cb2507d98d18c94111817bbbbac",
+  "sources": {
+    "icons/src/exe_default.16.svg": "3fc90f34ed4ba0534a07d567a6a6f4fcbb3d7697f8df3a190960877a9ac8e967",
+    "icons/src/exe_default.24.svg": "c133c37b0104316c1ed2a0fde6450d773ac871a8f54dab06c38b67989486edc7",
+    "icons/src/exe_default.svg": "b1734cf415c04e9340e11d691cc6e040d4a4a9c18f4e947a52de4779b67e7d79"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_libraries",
+    "light": "folder_libraries"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The network rail below the folder leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Gold folder sits above three blue network nodes with the rail visible. Grey stem joins gold folder to grey rail with blue endpoints on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the network rail below the folder fills 34 by 35 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The network rail below the folder distinguishes Network share from Libraries at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Yellow tab above rail at 20 px on light. Three nodes aligned at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "network_share",
+  "sheet_pixels": "e98f3faee440392537f0e3c84032bdfcb01d34318822c039df042e941706ddf9",
+  "sources": {
+    "icons/src/network_share.16.svg": "1cda1d8970b61e6c27d661148bf4a431aec097db5bebdcc46302f251bb76f432",
+    "icons/src/network_share.24.svg": "9b285f14d18f59f3cb461f5029f797d02812e0ad9ade2bb139d50dcd7e0ceee2",
+    "icons/src/network_share.svg": "dbedddea1b8c4003d0420941c67e49c2a7ba32837847a24a281df5676cfcf948"
+  }
+}

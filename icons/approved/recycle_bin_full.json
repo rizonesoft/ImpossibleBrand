@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "recycle_bin_empty",
+    "light": "recycle_bin_empty"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The taper matches the empty bin.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The oval rim encloses the top scrap.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White scraps break up the interior of the same taper on both grounds. Bright contents distinguish full state on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The paper catches the light above the shaded body.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the paper inside the glass fills 34 by 37 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The paper inside the glass distinguishes Recycle Bin (full) from Recycle Bin (empty) at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "White scraps interrupt blue at 20 px on light. Faceted scraps fill middle at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "recycle_bin_full",
+  "sheet_pixels": "9242a5a2fb763dbed22cbb6bbe738f435c34ff633ae47a30a534804f1cf5aca7",
+  "sources": {
+    "icons/src/recycle_bin_full.16.svg": "2e92e959d181bee326c49c002a06fdf65e0c9bb8779d4218acf88c9ec3654c52",
+    "icons/src/recycle_bin_full.24.svg": "ddf0ff9951273346ae08f7090406de5b31e2b477f9b5fe250e9d30c5b9ea143e",
+    "icons/src/recycle_bin_full.svg": "659271c9f2f3e404006fe46f9c5caf54c35de2dc85959b84c7d410ddf10d5ac6"
+  }
+}

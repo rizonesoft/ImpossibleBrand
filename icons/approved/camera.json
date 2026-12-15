@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_gaming",
+    "light": "settings_gaming"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue glass ties the camera to the webcam.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The housing curves around a round lens.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue lens holds its ring inside the black body, distinct from the webcam on a foot. Tiny red dot offsets blue glass on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The bright upper lip shades into slate.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the lens in the dark camera body fills 42 by 35 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The lens in the dark camera body distinguishes Camera from Gaming at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Dark body frames blue glass at 20 px on light. Shutter block clears lens at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "camera",
+  "sheet_pixels": "61a6b6889f81c6f6a8a848a67c8fb8ecc5e0001f5f56f262ea2703a66954fa41",
+  "sources": {
+    "icons/src/camera.16.svg": "41bdd6a6a9d4c20ae8b93bf832d29f950fb3e559d3490c9ca481b310c6f141c7",
+    "icons/src/camera.24.svg": "520e0cceedc81fa1b5c495eafe53bc9115fa57fad3c23056da9e21a22097876c",
+    "icons/src/camera.svg": "b667846e533efb1433901885f7330b72c13701a9013ce144ba1e64cd0225fe4c"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_soundrecorder",
+    "light": "device_speakers"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The silver foot matches the monitor stands.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The round head stays concentric.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Dark round lens separates from the webcam foot, with blue glass still visible. Bright foot marks the base on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The highlight sits high on the glass.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the lens on a short stand fills 28 by 38 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The lens on a short stand distinguishes Webcam from Sound Recorder and Speakers at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Dark head surrounds blue at 20 px on light. Lens centred above pedestal at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_camera",
+  "sheet_pixels": "bcfa16b12d549cbc91f52075ad01872db1b2958f676c98cb2097ff7a8b273ee2",
+  "sources": {
+    "icons/src/device_camera.16.svg": "67a20d3236946088b5a98feca98191b7fa09bacc7ab3aaa4963744f7b0820ea6",
+    "icons/src/device_camera.24.svg": "362b1d59767d56ffad72e82d16b7f44c321037a30a14c118bfc207584b49a8a1",
+    "icons/src/device_camera.svg": "1bae7d59a1e1210c4a206e7d42c94feacdb0782827a5c21103a631388a6067ae"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_browser",
+    "light": "settings_accounts"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The bust repeats the Accounts shape.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The round head follows the circular frame.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue bust remains framed by the circular light field. Blue bust framed by light disc on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The disc shades down behind the head.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the bust inside a disc fills 42 by 43 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The bust inside a disc distinguishes Account picture from Browser and Accounts at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue head inside pale circle at 20 px on light. Head gap distinct at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "user_avatar_default",
+  "sheet_pixels": "18268822737c9cae5ecad5fb7ef60c85264ff6f64125e75b8926e166f8aa0344",
+  "sources": {
+    "icons/src/user_avatar_default.16.svg": "0b034d084f1feb742b7b87564177b5b3f39f0b3b7a5ab9c680d4ccfa2b56933a",
+    "icons/src/user_avatar_default.24.svg": "1dfe02c429b19ce593ace10435a527d2d9f03b65bc02de97526832dcfeef813f",
+    "icons/src/user_avatar_default.svg": "2f3b6cef84f74ff4d843f4c531c984e52d0bb4ce41dfae8dacc1c1426ac4fbcd"
+  }
+}

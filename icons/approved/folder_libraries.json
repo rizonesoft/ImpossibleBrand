@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_screenshots",
+    "light": "folder_screenshots"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The row of book spines leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Upright coloured spines separate from the slanted last book. Separate spine tops visible on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the row of book spines fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The row of book spines distinguishes Libraries from Screenshots at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue and purple spines spaced at 20 px on light. Tall books bounded by gold at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_libraries",
+  "sheet_pixels": "5ed21e319e102d1b7d8ac11c7767321985f9cb89a39f3ae5677711062c80bf5e",
+  "sources": {
+    "icons/src/folder_libraries.16.svg": "a055fca0514c54fb9186b5ba0f5170c247b7bf99d550c6122694525e6c83e537",
+    "icons/src/folder_libraries.24.svg": "c3fd05b81245a118f8d3df721b3f7bd605e1b87ebd2a538e9f6a1b925e53109e",
+    "icons/src/folder_libraries.svg": "90a20cdfc2230a745ab305e309c44abaf98146756ef4bdb518c46539457f95d3"
+  }
+}

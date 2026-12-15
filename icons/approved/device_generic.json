@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_imprint",
+    "light": "app_imprint"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue body matches the removable drive.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The blue base has soft corners under the straight plug.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Upright blue stick leaves the pale USB plug clear at the top. Bright plug reads above blue on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The plug is brighter at the tip.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the upright USB plug fills 24 by 41 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The upright USB plug distinguishes Other device from Image Writer at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Silver tip above blue body at 20 px on light. Two plug holes distinct at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_generic",
+  "sheet_pixels": "945c3d73ea469e6efead9e9f96502f1d827e1d74b37ae653db3a75230222b4e5",
+  "sources": {
+    "icons/src/device_generic.16.svg": "57a0ef730cbd6e236c8f2ed401c81c42ed3ca14547aca3751ae325397d80eaa7",
+    "icons/src/device_generic.24.svg": "b6c0bc3dc1b7ae3d1d67b491a9b393a0a30116cb995f1179065a769891fb7a0d",
+    "icons/src/device_generic.svg": "1c9b9e51659e7fed9bbd54b6538ecc1dec86675c31ce2bc96fb5707ee9b163cc"
+  }
+}

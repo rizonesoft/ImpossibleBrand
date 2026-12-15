@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_imprint",
+    "light": "app_imprint"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue bust matches the user folder.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The round head clears curved shoulders.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue head sits above rounded shoulders with a clear gap. Blue shape rests on flat base on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The shoulders darken toward the base.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the unframed bust fills 30 by 38 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The unframed bust distinguishes Accounts from Image Writer at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Round head above shoulders at 20 px on light. Shoulders curve evenly at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_accounts",
+  "sheet_pixels": "f0c181d171b78dc8d28edfbfe6b43065d23e8f6220abcd105b190a9614508aad",
+  "sources": {
+    "icons/src/settings_accounts.16.svg": "3857f4cf0471be6b3721dc3c201c0fab7fd73b1166519013dd4b4c64d60ba097",
+    "icons/src/settings_accounts.24.svg": "ae40dea05150f54073cabdb239ab14180bf6f4a62c72b65c070a2506e184e4a9",
+    "icons/src/settings_accounts.svg": "3a0f5a65ab96ccb39c11fd778f6ed1da6e09cbee86eed1ab2b0ae326e49422e7"
+  }
+}

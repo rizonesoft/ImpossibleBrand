@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "cloud_files",
+    "light": "cloud_files"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The silver connector matches the other USB device.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The blue end rounds off before the straight plug.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Horizontal blue stick keeps the silver connector on the right. Fine line along plug visible on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The blue body darkens below the indicator.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the horizontal USB plug fills 40 by 20 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The horizontal USB plug distinguishes Removable drive from Cloud Files at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Silver contacts face right at 20 px on light. Blue body clears metal tip at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "drive_removable",
+  "sheet_pixels": "bba113ab927edf18e424d8ce10da8c3ebfe4da9cf08143f3aeca20ca32ee1f97",
+  "sources": {
+    "icons/src/drive_removable.16.svg": "d1c16d7d138a799814d3df0c7ebba9f73d4385f8c7b5c18ed03db5ceb31f03d4",
+    "icons/src/drive_removable.24.svg": "1c5d06bce09d62e64ba3a6529990d7de56ea85da21096f51dbe7c42e32b507eb",
+    "icons/src/drive_removable.svg": "cc3fd9a933c3efbbd3073a422c0c5c9887ccf79e9b8c1d35c0c3b7d522dd57e1"
+  }
+}

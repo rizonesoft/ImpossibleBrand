@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_removable",
+    "light": "drive_removable"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue cushions and a silver mouse match the device palette.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The band curves evenly over the pads.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue ear pads and pale mouse share the width without merging. Blue wheel visible beside headset on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The headband is lighter above the ear pads.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the headphones beside a mouse fills 41 by 36 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The headphones beside a mouse distinguishes Bluetooth and devices from Removable drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Headband arches above pads at 20 px on light. Pads sit level at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_devices",
+  "sheet_pixels": "8150834ba46da65140f43b54e107db258ed77fcc98b55d587720cee6f6255bb2",
+  "sources": {
+    "icons/src/settings_devices.16.svg": "2ea5560dac962caf21f987f9c899d0ed11c17c7d5ea805a7eced123eb29b2c22",
+    "icons/src/settings_devices.24.svg": "90254656727f60911b3de1978d14b915c81dc4e1862443fafe803384e9833355",
+    "icons/src/settings_devices.svg": "4b07b137b7535d0b60e33d79a6139459cfb40a6aaf166d259e74801374d6f55c"
+  }
+}

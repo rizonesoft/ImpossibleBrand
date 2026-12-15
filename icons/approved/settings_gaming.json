@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "camera",
+    "light": "drive_fixed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The dark case matches the camera.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The grips round away from the controls.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Cross and coloured buttons remain on opposite ends of the dark pad. Colour dots remain distinct on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper edge catches light on the dark shell.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the controller grips fills 40 by 25 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The controller grips distinguishes Gaming from Camera and Fixed drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Buttons spaced on dark pad at 20 px on light. Twin grips retain notch at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_gaming",
+  "sheet_pixels": "3e2587737955d91af63a703e64246466060737bb6a18980b6eb8f7ff9d862060",
+  "sources": {
+    "icons/src/settings_gaming.16.svg": "8900fea838f97c3de8bcfc416e1e82a035d7501010d9b8e24c80719009d3c94e",
+    "icons/src/settings_gaming.24.svg": "2acbb7241d238fb63348143772beba9c8a3951dcaa9083c6655791a556173481",
+    "icons/src/settings_gaming.svg": "ae2803ffa2539eb7b66c776223f5effff686633e9057f01089af88cb163a417e"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "snapshot_manager",
+    "light": "snapshot_manager"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The disc above the slot shares the low silver chassis of the drive set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case retains short rounded ends at 32 and 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Round disc rises above the case with its dark hub still distinct. Open centre contrasts with silver on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The silver case darkens from lid to slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the disc above the slot fills 40 by 39 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The disc above the slot distinguishes Optical drive from Snapshots at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Stronger arc above case at 20 px on light. One-pixel rim clear on white at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "drive_optical",
+  "sheet_pixels": "a5059219feba4183bd31b74a797d981a8abbcda6dea15048e90c9c3aee1f4568",
+  "sources": {
+    "icons/src/drive_optical.16.svg": "074fd64c83c833d5e7b217dabea24d5f8901e123b173a05072532f00360dd34a",
+    "icons/src/drive_optical.24.svg": "c2c23f89b227236a1f45a39b3221249021ed039a90f3b16cdb9cb8e7cb4331a5",
+    "icons/src/drive_optical.svg": "8e97eb1639d643dd4f7a34919ed34eff6b38f3a2c235fad23372f8d3b8cecb40"
+  }
+}

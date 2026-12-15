@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_documents",
+    "light": "folder_documents"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The monitor on the folder leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue monitor stands inside the gold front with the tab clear. Foot visible on gold on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the monitor on the folder fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The monitor on the folder distinguishes Desktop from Documents at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue display above short stand at 20 px on light. Screen centred below tab at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_desktop",
+  "sheet_pixels": "9a68cde9bf4aa5a7d02d3d945a7767bd7382c91e66a2cad204db090eaf7a9cbf",
+  "sources": {
+    "icons/src/folder_desktop.16.svg": "9ea91a294c0bf8a11417f693244ce28dbf0c61c8eed872ded710c26fcbd35830",
+    "icons/src/folder_desktop.24.svg": "c4f53ae2c4d0458208f2cf023e2476ca60b3beaa559a21d6ce122e0fe993fca0",
+    "icons/src/folder_desktop.svg": "d5f2ae7063b38f2eef2e8df1e496e9d9594f064026515dca9898af0807c9c9fa"
+  }
+}

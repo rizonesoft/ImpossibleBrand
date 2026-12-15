@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "optimize_drives",
+    "light": "optimize_drives"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The three coloured partitions shares the low silver chassis of the drive set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case retains short rounded ends at 32 and 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Partition strip preserves three colour blocks above the drive slot. Dark slot below coloured blocks on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The silver case darkens from lid to slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the three coloured partitions fills 42 by 27 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The three coloured partitions distinguishes Disk Management from Optimise Drives at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Three colours across the drive at 20 px on light. Purple separates green from blue at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "disk_management",
+  "sheet_pixels": "ff4da78ead05d176f4ce5f153cdbc707b1ef4308f035e7d66b1a67591eee2be4",
+  "sources": {
+    "icons/src/disk_management.16.svg": "4ebf8463c0281af74102b68bb7c9106114c0ef70507d341e0ab4d96e28ca53e7",
+    "icons/src/disk_management.24.svg": "91bdc9def706370f4f03905ba9d9f2f6a81da77533f83023352c94bff90fa39b",
+    "icons/src/disk_management.svg": "56bfdcb1695b6f37282eb2a57715cd96ed787e5cf4819f080e8cb9503f5f0290"
+  }
+}

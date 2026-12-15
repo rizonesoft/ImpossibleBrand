@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "computer_management",
+    "light": "computer_management"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The round information badge keeps the straight elevation and slim stand of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The screen stays within the gently rounded bezel at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue information circle meets the screen corner while the stand stays clear. Light dot above stem on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper bezel catches light above the shaded stand.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the round information badge fills 41 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The round information badge distinguishes System Information from Computer Management at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Info badge offset right at 20 px on light. Badge clears stand at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "system_information",
+  "sheet_pixels": "6816a3cf405e7576b70c017a7cc3c38b7b71a908fe1f83838d1ff3a853d3ccc9",
+  "sources": {
+    "icons/src/system_information.16.svg": "648b8ec7800b76338591fede3bacd1321bc7937ac49400123fd58782629b8ccf",
+    "icons/src/system_information.24.svg": "6b1dbc1b5190ad087379f1deabc6f747ff143669da6a3a2d1562fc5f89f83e7d",
+    "icons/src/system_information.svg": "4c9e4d244433539ce81f7fc7fd52608b414cd7ba42fb48c22223e86ef3c39bda"
+  }
+}

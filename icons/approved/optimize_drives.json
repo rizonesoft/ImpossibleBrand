@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "disk_management",
+    "light": "disk_management"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The series of narrow blue bars shares the low silver chassis of the drive set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case retains short rounded ends at 32 and 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Vertical blue bars remain spaced across the top of the drive. Green lamp apart from bars on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The silver case darkens from lid to slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the series of narrow blue bars fills 42 by 27 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The series of narrow blue bars distinguishes Optimise Drives from Disk Management at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue stripes above drive slot at 20 px on light. Fine vertical gaps remain at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "optimize_drives",
+  "sheet_pixels": "fd9bdffd2d1815360e800227fb9dcd8d06548be0f3c8ea5f49441701ee6a40ac",
+  "sources": {
+    "icons/src/optimize_drives.16.svg": "2b7457e21f746f496332f5134a1d3ce8c5f37a42f01328ec199cdc78d7289947",
+    "icons/src/optimize_drives.24.svg": "9499420777516527c3236708f008249f3f9e9c6203e5a701f2559b06428345ad",
+    "icons/src/optimize_drives.svg": "c0bb6637743ef1a79aba0aaf777def1a9d34a95a8ee82ab8594aaa752cacac15"
+  }
+}

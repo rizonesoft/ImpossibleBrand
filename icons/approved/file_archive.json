@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_stickynotes",
+    "light": "app_stickynotes"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The zipper on gold uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Dark zipper teeth run down the yellow page to the outlined pull. Pull opening shows yellow on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the zipper on gold fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The zipper on gold distinguishes Archive from Sticky Notes at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Zipper contrasts with gold at 20 px on light. Alternating teeth stay aligned at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_archive",
+  "sheet_pixels": "5024e5c87448355e5a1fbc09a0a0f19ed45835b7f1379e97f2609c15dc0913b6",
+  "sources": {
+    "icons/src/file_archive.16.svg": "32a0aec739a38fbfbd28583cd6755c0d2276ddb408364d76ae4e1926cfc433d7",
+    "icons/src/file_archive.24.svg": "3ca455b76c774a1ccd94caa1b541abcb9f01fe4ca1a58b5e89144fb6befef094",
+    "icons/src/file_archive.svg": "d2c0492255b7dd7f57518f55bd5713c620208371e4bf1377d2a17b004e6700d9"
+  }
+}

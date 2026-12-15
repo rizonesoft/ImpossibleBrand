@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "resource_monitor",
+    "light": "resource_monitor"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The brush on the sunset display keeps the straight elevation and slim stand of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The screen stays within the gently rounded bezel at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Diagonal gold brush clears the stand of the pink and blue screen. Stand clear beneath blue frame on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper bezel catches light above the shaded stand.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the brush on the sunset display fills 40 by 34 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The brush on the sunset display distinguishes Personalisation from Resource Monitor at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Gold brush clears monitor edge at 20 px on light. Brush tip meets screen at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_personalization",
+  "sheet_pixels": "fa286605c247aa8a9d9988d7657b59fe64487c479166f680d401687988bb840e",
+  "sources": {
+    "icons/src/settings_personalization.16.svg": "324b361da20795f74080589a01e3b41bf70faeb5a5a166cfae3359bf0cfcce6f",
+    "icons/src/settings_personalization.24.svg": "1206084165be2f96ff8a34a6d6b0023eed60345e745c09461ccb90b7cca5005b",
+    "icons/src/settings_personalization.svg": "0942ab8cd8db1c175c250f904c9bdca3b235d464936c23989b45737a30d130d8"
+  }
+}

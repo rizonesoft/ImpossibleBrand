@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_image",
+    "light": "drive_fixed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The hills repeat the image file motif.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The print corners follow the landscape inset.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Offset grey print peeks out behind the green hill and blue sky. Rear frame distinct above front on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The front print has a light upper edge.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the overlapping photo prints fills 42 by 36 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The overlapping photo prints distinguishes Gallery from Image file and Fixed drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Pale back print offset left at 20 px on light. Blue sky above hill at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "gallery",
+  "sheet_pixels": "816cb4ec6c4cc48267f4567b843b4271694cc0a0d06047311ad01651d1f87c14",
+  "sources": {
+    "icons/src/gallery.16.svg": "63356a58f064a62afac4964ab1598d31f41bcbfd600b702ee2f39f02d1e4fdf4",
+    "icons/src/gallery.24.svg": "493ca8f20843b980430d68fed96e795d34d683cfffa2c82b4c946b2905ed1aca",
+    "icons/src/gallery.svg": "dee0ad517ae6c9d2b30d5a04c879278f7ecfd3b88735401331fa10574160f39e"
+  }
+}

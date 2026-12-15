@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_removable",
+    "light": "drive_removable"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue shading matches the Settings symbols.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The scallops meet a smooth base.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue cloud retains the raised centre and flat base without the larger shine. Deep blue base holds a clean line on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The shine sits on the upper lobe.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the raised bank of cloud fills 42 by 28 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The raised bank of cloud distinguishes Cloud Files from Removable drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Low blue bank has two shoulders at 20 px on light. Raised centre keeps its curve at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "cloud_files",
+  "sheet_pixels": "3da89f92bea2c34fc651bbbe3c35def281c446088ec66afd483c5a134ce129a7",
+  "sources": {
+    "icons/src/cloud_files.16.svg": "3326f6f819365a48fd3697e193a02647728e74a55c235a01dbfe5ace432c9700",
+    "icons/src/cloud_files.24.svg": "878f03edf07b5fc13af8c4f18557f7b2354870a922230fe2f2a465a03697c4f0",
+    "icons/src/cloud_files.svg": "a90731855cfb2edd31591cba6dc621f6a4792fd036b49ba5a2d174bcbfea96d7"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_videos",
+    "light": "folder_videos"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The mountain on gold leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White peak sits within a blue landscape inset. Blue field separates peaks from paper on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the mountain on gold fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The mountain on gold distinguishes Pictures from Videos at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Pale peaks inside blue inset at 20 px on light. White mountain points distinct at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_pictures",
+  "sheet_pixels": "73f8e20bd2ec6c9730f10f63a693e9a0beba81fe3cb14ea5fdf0ab7747cda96a",
+  "sources": {
+    "icons/src/folder_pictures.16.svg": "7ac32c0ada2a83101a1edc015d48f65329135d40e08e2d389be5a2e9d60dc339",
+    "icons/src/folder_pictures.24.svg": "1da0ed317715b63df7fb7c2c32ae4ae95abdb8a0397366cdf61afbfc6cfffc57",
+    "icons/src/folder_pictures.svg": "cb1c2dba5fb7d7ee857f7c953e2658c546d8293a28fe529080507ad2896fdb0c"
+  }
+}

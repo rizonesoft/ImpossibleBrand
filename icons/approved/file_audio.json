@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The purple note on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Single purple note keeps a curved flag with room below the fold. Purple curve clear on white on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the purple note on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The purple note on paper distinguishes Audio file from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Single note keeps purple flag at 20 px on light. Note head separated from fold at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_audio",
+  "sheet_pixels": "d9fba44844be95db37ebf8d6689d8779a0b6a9c52376f5390f099cadce8394a2",
+  "sources": {
+    "icons/src/file_audio.16.svg": "7589e6ee0f4021e45e7630555b33f991f63c102f2c7de68aaa7e558e8dc8c1a0",
+    "icons/src/file_audio.24.svg": "49b65c41ecf354aab6119837650db3e12601f68c77e134fc64ce3bfd2785f99a",
+    "icons/src/file_audio.svg": "3b3c37bb67b01130c72dc4714af7e50544b4b835a9cb214334b5ed0819567e83"
+  }
+}

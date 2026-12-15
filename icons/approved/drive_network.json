@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "device_keyboard",
+    "light": "device_keyboard"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The rail below the drive shares the low silver chassis of the drive set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case retains short rounded ends at 32 and 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Three blue endpoints hang below the drive on a crisp horizontal rail. Blue dots visible below slot on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The silver case darkens from lid to slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the rail below the drive fills 40 by 33 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The rail below the drive distinguishes Network drive from Keyboard at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Three blue nodes below drive at 20 px on light. Stem meets rail centrally at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "drive_network",
+  "sheet_pixels": "131db8a14c4f539ed5be5745bc1529988f1b5c96e7c47b73a59970b45533c167",
+  "sources": {
+    "icons/src/drive_network.16.svg": "a49b9ad96cb4fcf8f693725fa78b7cf4f7227f94110b30c47dfd0d5ae7d613e9",
+    "icons/src/drive_network.24.svg": "551621af8e5eb59160f09687e5b9fd1788c502a53305660265a1f28c0d332951",
+    "icons/src/drive_network.svg": "1749ef4b61c718b06803bc1171d9351056504572b5661fcfd01bb5e261902404"
+  }
+}

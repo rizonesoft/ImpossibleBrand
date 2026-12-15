@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_removable",
+    "light": "security"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue anchors the smaller coloured panels.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tiles have matching rounded ends.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Tall blue panel and two shorter coloured tiles retain their gutters. Right stack clears tall tile on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The tile tops catch the light.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the three coloured tiles fills 42 by 35 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The three coloured tiles distinguishes Widgets from Removable drive and Security at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Tall blue tile at left at 20 px on light. Yellow spot distinct in blue at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "widgets",
+  "sheet_pixels": "641297e1a748d246e7ec1ac676116ba77e5f2e524cc39e46c3e409ac6efeab5e",
+  "sources": {
+    "icons/src/widgets.16.svg": "42bbfabb22cf03c8a1a337299907c87c17bf5fb5eb5d6972d9397deb9f53d5b6",
+    "icons/src/widgets.24.svg": "36b9650e98305cf7f2ced404123f111af61d981542662f5ad67f9d2eaf29ecdd",
+    "icons/src/widgets.svg": "80d9973fe56d79ef0d13656844256f98549848ccf92aa6482b6c13597734c3ec"
+  }
+}

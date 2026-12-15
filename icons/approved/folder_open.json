@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_closed",
+    "light": "folder_closed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The sloping front with exposed paper leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Sloping front exposes the paper and preserves the open silhouette. Pale sheet above angled flap on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the sloping front with exposed paper fills 40 by 30 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The sloping front with exposed paper distinguishes Open folder from Folder at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Raised front shows paper at 20 px on light. Fold leaves tab visible at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_open",
+  "sheet_pixels": "47e354c6c928e6bb4a2c1f4e49c3032bcf1d0992b9000749f187137d0a4cd574",
+  "sources": {
+    "icons/src/folder_open.16.svg": "4849df030fb5faccf87c469b8c80554c19877631d487f05fef50e6e2fc9eb738",
+    "icons/src/folder_open.24.svg": "0cc3ad256bc1e8fd5d096f2a36855a861a4edea37a184780c5d626853f604605",
+    "icons/src/folder_open.svg": "19ccff9bc5f8d34708fb83178b531a5f8c33bd568ec1a96e65d932a3f3005de7"
+  }
+}

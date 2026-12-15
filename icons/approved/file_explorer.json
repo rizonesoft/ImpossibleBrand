@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_closed",
+    "light": "folder_closed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue band under the folder leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue foot runs the full width below the gold folder. Gold silhouette clear above stripe on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the blue band under the folder fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The blue band under the folder distinguishes File Explorer from Folder at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue band below gold at 20 px on light. Blue base spans front at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_explorer",
+  "sheet_pixels": "fa40d7177d1cd6051bc54ec866bb3a59791a7c372c4c6b3eeca3775a6e3524ec",
+  "sources": {
+    "icons/src/file_explorer.16.svg": "ffb9ab862e7563059fbb9850cfc2379ca64f0d7a06c5631add5de18af8e7c0b5",
+    "icons/src/file_explorer.24.svg": "172d2d2c1ac443c3e00f56f8dc30bab8a39f7b4e172a6b0d35f5f30d2e618c30",
+    "icons/src/file_explorer.svg": "3de7647ea61404356b25e9d8c5340f93b5beb15f7abd06e9eb5f686a8c7745a0"
+  }
+}

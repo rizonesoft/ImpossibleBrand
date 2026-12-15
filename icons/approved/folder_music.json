@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_closed",
+    "light": "folder_closed"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The note on gold leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "One blue note retains a curved flag and distinct foot on gold. Blue curve distinct on yellow on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the note on gold fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The note on gold distinguishes Music from Folder at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Single note has blue foot at 20 px on light. Note head stays above base at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_music",
+  "sheet_pixels": "6c0fd515d113ec290762ef0144eb96fd8c5ec040fdf84fc8900f27de51137716",
+  "sources": {
+    "icons/src/folder_music.16.svg": "f083641f1295ec33bd15aef56bb4a14813890974bf0ba13a21ad8b21bcca2bd7",
+    "icons/src/folder_music.24.svg": "48505f4b8b5b946944a5ee67aa2200df3fdf6faa7caa4c63bfafc75a175e7c4f",
+    "icons/src/folder_music.svg": "4b009ede4928a07663109f889e5e114e4eda43d9729786512e904a0cf9dfe6f4"
+  }
+}

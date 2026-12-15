@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "computer",
+    "light": "computer"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The three nodes under the screen keeps the straight elevation and slim stand of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The screen stays within the gently rounded bezel at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Three terminals spread below the blue monitor on a thin bus. Nodes clear of display on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper bezel catches light above the shaded stand.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the three nodes under the screen fills 34 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The three nodes under the screen distinguishes Network from This PC at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Three nodes below screen at 20 px on light. Rail centred on monitor at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "network",
+  "sheet_pixels": "fe01669167d2d294a9485989061fb8178f8dcf7d14e5f72375a93ba0f1894f54",
+  "sources": {
+    "icons/src/network.16.svg": "507dcdd623c6cb94e9f446183a351267a562b8d74ce194eb881229c138c36e41",
+    "icons/src/network.24.svg": "35f3cc2629a82e550bcd7dc99eb82cf966cf15d1ccc0733a840ca45c820b112a",
+    "icons/src/network.svg": "ff040961fae70469848f9f917ff0ce4fb1317749ed0158efa3d9877a0731d090"
+  }
+}

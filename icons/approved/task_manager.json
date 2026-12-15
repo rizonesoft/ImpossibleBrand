@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "exe_default",
+    "light": "exe_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The chart matches the monitoring utilities.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The window corners soften around the sharp trace.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Green zigzag sits below a green header on the light chart. Green graph has white margins on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The header catches light along its top.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the green trace under a green bar fills 42 by 39 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The green trace under a green bar distinguishes Task Manager from Application at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Green trace crosses pale field at 20 px on light. Peaks stay below header at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "task_manager",
+  "sheet_pixels": "5836e3f6d88906223ca148b232cb18f6c4c3760291e6d86784e621ba2a8eedf8",
+  "sources": {
+    "icons/src/task_manager.16.svg": "a85cb3eb144ba5af63162fc668eb77c3408081ad09f6c22118b4737773d4a903",
+    "icons/src/task_manager.24.svg": "c5f32a7a1efeeb2dac88aa11e731805e57982015408587ce596e126ba63b6bd4",
+    "icons/src/task_manager.svg": "5881fb0fb8c1e3124e05b5ff6a21e7d46bef2860a7e9b5f0488fcf7e7bdcbccd"
+  }
+}

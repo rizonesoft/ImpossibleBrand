@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_downloads",
+    "light": "folder_downloads"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The flat gold front leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Flat gold front and pale paper stripe keep the closed profile. White line separates flap on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the flat gold front fills 40 by 32 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The flat gold front distinguishes Folder from Downloads at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Tab and paper strip visible at 20 px on light. Flat upper front edge crisp at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "folder_closed",
+  "sheet_pixels": "de12b7245bcf251423411f4b889d2f0d04ef11d31ad20596489f3c088d79e58d",
+  "sources": {
+    "icons/src/folder_closed.16.svg": "54ef44892eec1a826245eca579a5d79f817ed85395a8ff5a587fc90b74310ae7",
+    "icons/src/folder_closed.24.svg": "ba517a7dc9798e1fef1cf8b4f4cdd58bd758896b190769b3f56160a8fd93c4a7",
+    "icons/src/folder_closed.svg": "8dee3b28d1b50ed7e2ca9256cfb02428a3366cd43aefe5ef3349dac93192bffe"
+  }
+}

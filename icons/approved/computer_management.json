@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "network_computer",
+    "light": "system_information"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The gear at the screen corner keeps the straight elevation and slim stand of the monitor family.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The screen stays within the gently rounded bezel at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Cog stays on the lower right of the blue monitor without obscuring the screen. Lower corner still shows spokes on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper bezel catches light above the shaded stand.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the gear at the screen corner fills 41 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The gear at the screen corner distinguishes Computer Management from Network computer and System Information at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Cog clears the blue centre at 20 px on light. Cog hole remains open at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "computer_management",
+  "sheet_pixels": "e263a519255bba4fa63d9dc157cd3ee721f3f604e52a3a929dc45305b8c83885",
+  "sources": {
+    "icons/src/computer_management.16.svg": "bb0197c8df20759efa85d7266c4e63ecddb1beea06f854e1c9f2f699bcde3a8e",
+    "icons/src/computer_management.24.svg": "5613efab835c56facc006eb3f192a0c55c412f354cab97206f549a3509eb15df",
+    "icons/src/computer_management.svg": "42a7737b3e1149b1df439e26fc445bdbd3184d9a32cdbae435765b152a2e0e60"
+  }
+}

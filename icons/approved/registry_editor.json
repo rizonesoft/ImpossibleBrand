@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_network",
+    "light": "settings_network"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The isometric cube grid turns away from the front view used by the shell.",
+      "status": "fail"
+    },
+    "corners": {
+      "reason": "The cube corners meet at clean points.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Stepped teal blocks keep a projecting cube and light upper faces. Small protruding block clear on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top faces are brightest.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the stepped cluster of cubes fills 38 by 34 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The stepped cluster of cubes distinguishes Registry Editor from Network and internet at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Teal cluster retains stepped edge at 20 px on light. Cube seams stay legible at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "registry_editor",
+  "sheet_pixels": "05a593fc5f7feb3fd8ce36dd77e531874a98a0eb98f6858aaf2320921bb7819f",
+  "sources": {
+    "icons/src/registry_editor.16.svg": "1ef1a697ecdfd887441e405c68faa1537b4b01d2f7bffbbac0058f83c46e101b",
+    "icons/src/registry_editor.24.svg": "4c3bba1f9f18148bfc1e734af116a54a3d7984140634e778d4b19db55df85619",
+    "icons/src/registry_editor.svg": "ba7331311d7aa68faa9a1e3b74b0d0c8e0f4752ff62b943675653b3dac0052fd"
+  }
+}

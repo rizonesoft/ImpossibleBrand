@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_accounts",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The arcs share the wireless symbol gradient.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tips stay sharp against the circular sweep.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Two curved arrows leave an open centre and separate tips. Two blue arcs remain distinct on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper arrow is lighter.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the two curved arrows fills 36 by 36 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The two curved arrows distinguishes Update from Accounts and Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Open centre between arcs at 20 px on light. Tips clear opposing strokes at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_update",
+  "sheet_pixels": "35729fb848a4670474980cd2812a76fc0e8a786561046c53e14769641decbc54",
+  "sources": {
+    "icons/src/settings_update.16.svg": "9836b687367a56af449aa91d5f346ecfbb501480f7f2267d0b83bea788aadc73",
+    "icons/src/settings_update.24.svg": "cd8f9928ff502f64a37492a9d151abe5f3d41400e6d15d6ca6f63dfdf912ef1c",
+    "icons/src/settings_update.svg": "cb9c235bf05b315ee5be948eb656b166635f0616e3a00c67eec5ab9b13390a33"
+  }
+}

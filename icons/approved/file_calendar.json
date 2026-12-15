@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_email",
+    "light": "file_email"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The date grid under the blue bar uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue header caps a small date grid inside the document edge. White margin surrounds blue header on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the date grid under the blue bar fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The date grid under the blue bar distinguishes Calendar file from Mail message at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Blue header above grid at 20 px on light. Calendar sits inside page at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_calendar",
+  "sheet_pixels": "dc6924b151d80f0b2b1a8b39e6e46fcafc2e30cedf50b7cb4e0135e31a7fd56a",
+  "sources": {
+    "icons/src/file_calendar.16.svg": "ea5e6e501bca44f38a61a5e5820b9b58d009b149e3a2da8dd824aff61c4aed5e",
+    "icons/src/file_calendar.24.svg": "165b9a771644325bc5da23d7a659dfc9faab22b6f96ba447e6f401752fa49cea",
+    "icons/src/file_calendar.svg": "d0503d31522b5014fc80fea9d37e56aba9b2f8dafc8e2d027cb6790dddfb779f"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The download carton on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Green arrow points down onto the tan box with its two faces distinct. Tan parcel stands off page on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the download carton on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The download carton on paper distinguishes Package from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Green arrow above tan box at 20 px on light. Arrow centred over seam at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "file_package",
+  "sheet_pixels": "301dfe997714a77cdb0ac86d086e9a8bdbd08e10f9753674ef4070bb8cf23fa1",
+  "sources": {
+    "icons/src/file_package.16.svg": "309c5a5c3c9bb40a676f7246d6798eb55b97eef73b72fef2ebf0781d4317d929",
+    "icons/src/file_package.24.svg": "66dc46d6946d5189bee885d54fb6c4ffdc895cb7efad2dd08e57a56dbadb4180",
+    "icons/src/file_package.svg": "ddb491ed8385e44c17089ff54e3ec9a75e2f0996f8f352c402fad6811d69c2da"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "file_default"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The gear on paper uses the same upright page proportions as the other file types.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The diagonal fold breaks the top right corner without softening the page edge.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Cog has a pale central hole inside the folded page. White sheet frames grey teeth on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper sheet is brighter than the foot and the fold casts a darker facet.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the gear on paper fills 28 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The gear on paper distinguishes Library from Generic file at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Gear cuts into bright paper at 20 px on light. Cog teeth clear of fold at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "dll_default",
+  "sheet_pixels": "1fa5aef0b8560644773e1da59e1744d03c5e1fb29f5ab21e81b201508e5f66cf",
+  "sources": {
+    "icons/src/dll_default.16.svg": "2eb05fd6439f1b6830799ae8b3950e463358891b22b65d0a0223e58221e28033",
+    "icons/src/dll_default.24.svg": "49eeeb3cb7093d4524cb395f63f397aecee81a3baa0557963e2786e9ad2a5511",
+    "icons/src/dll_default.svg": "60b1251d8a1617abefdce269eb9e3d3524da6408c5d6f71dad20a2a1b2e30bba"
+  }
+}

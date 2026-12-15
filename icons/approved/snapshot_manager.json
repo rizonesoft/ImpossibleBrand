@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_optical",
+    "light": "drive_optical"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The stack over the drive shares the low silver chassis of the drive set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case retains short rounded ends at 32 and 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Stacked diamonds stay separate above the drive slot. Slot visible beneath layers on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The silver case darkens from lid to slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the stack over the drive fills 42 by 39 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The stack over the drive distinguishes Snapshots from Optical drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Layer edges above drive at 20 px on light. Stack centred over case at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "snapshot_manager",
+  "sheet_pixels": "0bef04ba11334fad1a5264c2bc34cd3b4db9f8bfc59eab027d4cd41e14ff1e08",
+  "sources": {
+    "icons/src/snapshot_manager.16.svg": "2e7a1b12099112c2289cf0bcea31179c68ff664c026dc5724c60df56b1e0b6a6",
+    "icons/src/snapshot_manager.24.svg": "509b4b477578d0ff00c65faf1e3756e9a2545a8ae0a8709862a7dab2e85da47a",
+    "icons/src/snapshot_manager.svg": "8c57ed298fc0fbe4e41eedf9cf843c3ae467986a049180ca1f1416e11ea7cb86"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "computer_management",
+    "light": "device_mouse"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The list and cog reuse the utility window finish.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The round gear hub clears the panel corner.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Small grey cog clears the coloured list markers at left. Dark hub contrasts with rows on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The bright header sits above shaded rows.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the gear beside the list fills 41 by 39 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The gear beside the list distinguishes Services from Computer Management and Mouse at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Cog at end of list at 20 px on light. Gear teeth clear right edge at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "services",
+  "sheet_pixels": "216cffef9bd1de92b54f885e58501050e3638fb63add8c73ba8430966caadb11",
+  "sources": {
+    "icons/src/services.16.svg": "c7346d4e5a5edca49870618ceb9827797411b97ee8a3a5ff3328de0e72142941",
+    "icons/src/services.24.svg": "5f94d061a6cbdae0818d19fb381ac81a6e4ea36cf362604c3885411504e498be",
+    "icons/src/services.svg": "27983d21801218e889fa6cda79271f70ec7a5f4d36e847581085d37281251806"
+  }
+}

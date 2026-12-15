@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "optimize_drives",
+    "light": "device_printer"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The plain case and slot shares the low silver chassis of the drive set.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The case retains short rounded ends at 32 and 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Green dot stays apart from the long dark slot on the plain drive. Dark slot spans pale face on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The silver case darkens from lid to slot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the plain case and slot fills 40 by 24 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The plain case and slot distinguishes Fixed drive from Optimise Drives and Printer at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Slot follows lower edge at 20 px on light. Green lamp sits apart at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "drive_fixed",
+  "sheet_pixels": "9df78a7e08fc8ce0482708a0509788fb3969c47a69794c8a5b4a854879d45959",
+  "sources": {
+    "icons/src/drive_fixed.16.svg": "f8f11e4ad2ebfd8cf69a1ead6bbc04c1dbc9b497c58e912dd6b2cfba7732be8e",
+    "icons/src/drive_fixed.24.svg": "07a3db199def0179445347fa6373fe8bff9c1510613cc7e318acc2e9ded86881",
+    "icons/src/drive_fixed.svg": "e9e77f0677534300e5413138ffe30003960b9a86bab628c3d6d56b3c2726b876"
+  }
+}

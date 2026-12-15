@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_charactermap",
+    "light": "device_mouse"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The rows match Services.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The clock rim clears the list corners.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Clock hands remain distinct from the rows on the schedule. Blue bullets clear of badge on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The blue header is lighter on top.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the clock over a checklist fills 41 by 42 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The clock over a checklist distinguishes Task Scheduler from Character Map and Mouse at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Clock overlaps upper right at 20 px on light. Hands distinct inside dial at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "task_scheduler",
+  "sheet_pixels": "6fdebe750947107aee9938d96e8e9463e4f501a4a5440f3d12f824c432514ef3",
+  "sources": {
+    "icons/src/task_scheduler.16.svg": "91fa59fb4cd9e039d0a8cbff1934cf1921c19fa1d15f18e3f25b8123681b9af7",
+    "icons/src/task_scheduler.24.svg": "df12ecba5d5a3f4939922de20c5f93d1b30a3b5e5e3470de6cf3b0159548ca22",
+    "icons/src/task_scheduler.svg": "2807f244304965e4b6d5507102484a3d6f6d8bf06ba33dd501275fddce556ee8"
+  }
+}

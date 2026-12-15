@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "file_default",
+    "light": "settings_devices"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The clock repeats the Scheduler symbol.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The clock face stays circular behind the tile.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Purple A tile sits at the clock edge without covering the hands. White A separates from dial on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The violet tile shades down from the top.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the A beside a clock fills 41 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The A beside a clock distinguishes Time and language from Generic file and Bluetooth and devices at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Purple letter tile below clock at 20 px on light. Clock hands point up and down-right at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_time_language",
+  "sheet_pixels": "21820890c4c1114bce64be8b13aecc236c3fc8c8b7bb8ba8bc3c4d61c1cd5aa3",
+  "sources": {
+    "icons/src/settings_time_language.16.svg": "cb7cac00bdd37e0c129650f923f78253405bbdb41f796858a3a5bf144cac6dd8",
+    "icons/src/settings_time_language.24.svg": "84983770fa3c5a492b41adddeeb62b3fe79e1902973a7af35d23a81c9eb927fc",
+    "icons/src/settings_time_language.svg": "18124d3ae1aa8848777eff5112803cec85001c06aada55156eb5a1f4e42ed945"
+  }
+}

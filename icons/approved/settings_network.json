@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "drive_removable",
+    "light": "drive_removable"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue shading matches Update.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The round tips follow the dot radius.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Blue arcs leave a gap above the Wi-Fi dot. Blue dot sits centrally below on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top arc is lighter than the dot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the three wireless arcs fills 36 by 26 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The three wireless arcs distinguishes Network and internet from Removable drive at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Arcs open above dot at 20 px on light. Nested curves keep their gaps at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_network",
+  "sheet_pixels": "99b7d7b010ed6be2075275aa02b28ec1d21297da2ab3700ccedee07c02686cd9",
+  "sources": {
+    "icons/src/settings_network.16.svg": "3c3d0eb121a20ce550313591f4cc47b6ff3fdf70072cf7f596d963658ae2aec3",
+    "icons/src/settings_network.24.svg": "d0e8b0878d0425c3cfcbe4ca54b3e968840e874cba9472d8acd1cb6532eed900",
+    "icons/src/settings_network.svg": "ae0e9a2a2c66107d2cd740846c9d3c26bc7b9c109db393f8ee8c47fe58845977"
+  }
+}

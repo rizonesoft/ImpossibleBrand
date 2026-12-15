@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_calculator",
+    "light": "app_calculator"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The speaker uses the camera body finish.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The cones remain round inside a soft rectangle.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Two cones remain vertically spaced inside the narrow dark tower. Grey edge traces both sides on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The upper rim lifts off the charcoal case.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the pair of stacked cones fills 24 by 41 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The pair of stacked cones distinguishes Speakers from Calculator at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Two cones in slim case at 20 px on light. Lower cone has nested rings at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_speakers",
+  "sheet_pixels": "eeadeb5f0a16a34cb92b997c762e88fe7438a0484285ae1f9c9d4aadb8584faf",
+  "sources": {
+    "icons/src/device_speakers.16.svg": "3d895cfd79554bd26ae43e43f390a81cab3ae940576d515e3c550edb6540f9ec",
+    "icons/src/device_speakers.24.svg": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",
+    "icons/src/device_speakers.svg": "59b67065acace00722e0d010bd93de4a6f198cfdb85f148a9aaa44ee46f98067"
+  }
+}

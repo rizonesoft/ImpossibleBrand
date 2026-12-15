@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "resource_monitor",
+    "light": "app_nibble"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Slate and cyan match Resource Monitor.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded outer frame holds the angled prompt.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Cyan chevron and short baseline stay apart against the dark window. Cyan elements stay separate on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The title bar is lighter than the slate body.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the cyan prompt fills 40 by 34 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The cyan prompt distinguishes Terminal from Resource Monitor and Hex Editor at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Teal prompt stays open at 20 px on light. Short baseline clear of chevron at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "terminal",
+  "sheet_pixels": "f7ae213ed82a3ee1b06411e19483934e3ee39a9b04dc34f997f74f0cc8c3fe3b",
+  "sources": {
+    "icons/src/terminal.16.svg": "6ab3c9e323b941bab8386dbdab74e721aa3d60993438e5c5e427c32fe8f021b8",
+    "icons/src/terminal.24.svg": "57b38d9594ad06195c4a7a4176612ff03ebc7cdc6f187a88cb72638a8359bdba",
+    "icons/src/terminal.svg": "fbe39820dade1b1cf852b3c3591869e00ca65dbd902d75d6b7aa8c06424e6ee1"
+  }
+}

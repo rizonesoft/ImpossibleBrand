@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_mediaplayer",
+    "light": "security"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The shield matches Security without its separate badge.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The shoulders taper smoothly into the point.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White check stays within the shield, distinct from the green security badge. Check clears rim on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The shield darkens toward the tip.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the white check inside the shield fills 34 by 43 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The white check inside the shield distinguishes Privacy and security from Media Player and Security at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "White tick centred on blue at 20 px on light. Long arm rises right at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "settings_privacy_security",
+  "sheet_pixels": "fe2bbb5cdef9f2ddb170127317a0871ab9c1c5b79a2e763b4ea375395b368f0b",
+  "sources": {
+    "icons/src/settings_privacy_security.16.svg": "6157eeb38711834c0acad6d48d06f445668e62b9598f6f1477304ae77dced260",
+    "icons/src/settings_privacy_security.24.svg": "8a38ebb90da7e136f81913a8c787ee716e1c738ff048d66e015b4b43da9af1bf",
+    "icons/src/settings_privacy_security.svg": "c49036b52a493535399f066742a74546d74a394f467080d2c20e5e2addbe7b8d"
+  }
+}

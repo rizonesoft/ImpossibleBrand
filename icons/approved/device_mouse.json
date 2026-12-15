@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "app_imprint",
+    "light": "file_recovery"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The wheel adds the same blue used on other devices.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The oval back keeps an even curve.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Thin cable curves above the pale mouse and the blue wheel stays central. Silver sides flank blue wheel on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The pale crown shades to grey at the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the cable and blue wheel fills 22 by 40 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The cable and blue wheel distinguishes Mouse from Image Writer and File Recovery at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Cable curves above pale shell at 20 px on light. Dark lead keeps its bend at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "device_mouse",
+  "sheet_pixels": "80c51bd4ec80adc74059274c92d502f0ae15cca877c983bafe3bbf96559ef925",
+  "sources": {
+    "icons/src/device_mouse.16.svg": "a92970abecd5d48083e6fe5064f601fb9368688ad3385b2006956e4bef7b5f69",
+    "icons/src/device_mouse.24.svg": "c410bdcf53f14202bfb481cbfd4c59b587c12be65e68225d126a2236f0d71754",
+    "icons/src/device_mouse.svg": "d4517907d8daebc0961bf2568435fe08fa613dfca5df325f73a70c85805c1929"
+  }
+}

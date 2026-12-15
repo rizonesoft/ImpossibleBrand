@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "task_manager",
+    "light": "task_manager"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "Blue controls repeat the shell accents.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The round sliders sit inside a softly squared panel.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Three slider stops keep their stagger across the pale panel. Blue stops pop against panel on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The white face cools toward the base.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the three slider stops fills 40 by 34 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The three slider stops distinguishes Control Panel from Task Manager at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Staggered blue handles read at 20 px on light. Three stops sit on distinct rails at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "control_panel",
+  "sheet_pixels": "1c7bbfa3835c8e466b34d979e37d0a5dba8d5ce0ac1565b3e6e5c7d057ea3928",
+  "sources": {
+    "icons/src/control_panel.16.svg": "529a0b3b48cb75819671281dc518952313dfb111fc00703db9559277f3dc7994",
+    "icons/src/control_panel.24.svg": "2dd7a19a756abe2a15766c232ceb0878db9fb03b31edba09a678bf22220d944c",
+    "icons/src/control_panel.svg": "42d7ddcd4389aca7a91e73546347426c550be32a7989004a5d7c9cf9e726e972"
+  }
+}

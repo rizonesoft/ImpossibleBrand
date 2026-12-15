@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "folder_screenshots",
+    "light": "folder_screenshots"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The wrench on gold leaves the familiar manila profile intact.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Diagonal wrench retains its open jaw on gold with the large companion cog omitted. Cog teeth clear of wrench on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The top of the gold face catches more light than the foot.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the wrench on gold fills 42 by 35 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The wrench on gold distinguishes Windows Tools from Screenshots at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Dark wrench against yellow at 20 px on light. Jaw stays open above shaft at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "windows_tools",
+  "sheet_pixels": "8d19fe84642b9372fffe81470090de0a7bc956605e7060f41bb5949fa91ee72c",
+  "sources": {
+    "icons/src/windows_tools.16.svg": "76321034ca195e536d301681943e10e64f3ca51df0c3e2c186880f89ab147038",
+    "icons/src/windows_tools.24.svg": "b9821635bf207e88516e7fa5b9f4d7caeb2be8a5fed91fa58cdee374059f9996",
+    "icons/src/windows_tools.svg": "e88f85d34dacb6d81ca260adc6bc64f9981aeed94478a286d07b96f7deb0985a"
+  }
+}

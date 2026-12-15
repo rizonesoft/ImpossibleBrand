@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "settings_accessibility",
+    "light": "settings_accessibility"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The blue disc matches Accessibility.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The rounded capsule fits the cradle.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "White microphone has a visible cradle and foot inside the blue disc. Blue gap separates cradle sides on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The disc brightens above the microphone.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the white microphone fills 42 by 43 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The white microphone distinguishes Voice Access from Accessibility at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "White capsule inside disc at 20 px on light. Stem clear below microphone at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "voice_access",
+  "sheet_pixels": "9f8c9911a089c300c26df891d015667f6ecd6790c4b542c4f4bea3d020c786fe",
+  "sources": {
+    "icons/src/voice_access.16.svg": "fd64fdf3ad5b410e41fb6173a16628f3719ca995f27f5247c56150843afe868c",
+    "icons/src/voice_access.24.svg": "c2197f96ac706604bd19447e06f724ad9822577733d2b9af69f061753fc9d2d4",
+    "icons/src/voice_access.svg": "83880ff531350d43cfae211f0089a50f39631aadbae9e8f83c86ab49703d3af9"
+  }
+}

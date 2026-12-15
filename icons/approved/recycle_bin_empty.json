@@ -1,0 +1,43 @@
+{
+  "closest": {
+    "dark": "recycle_bin_full",
+    "light": "recycle_bin_full"
+  },
+  "judged": {
+    "cohesion": {
+      "reason": "The glass matches the full bin.",
+      "status": "pass"
+    },
+    "corners": {
+      "reason": "The ellipse rounds out the top of the taper.",
+      "status": "pass"
+    },
+    "legibility": {
+      "reason": "Pale tapered bin has a clean interior under the dark oval rim. Pale side walls separate from ground on dark at 24 px.",
+      "status": "pass"
+    },
+    "light": {
+      "reason": "The bright rim surrounds a shaded interior.",
+      "status": "pass"
+    },
+    "optical_size": {
+      "reason": "The silhouette stays centred at 24 px. At 48 px the open empty rim fills 34 by 37 px.",
+      "status": "pass"
+    },
+    "recognition": {
+      "reason": "The open empty rim distinguishes Recycle Bin (empty) from Recycle Bin (full) at 16 and 24 px.",
+      "status": "pass"
+    },
+    "stroke": {
+      "reason": "Clean pale interior at 20 px on light. Smooth front without scraps at 24 px.",
+      "status": "pass"
+    }
+  },
+  "name": "recycle_bin_empty",
+  "sheet_pixels": "78efb0110ffce7b8f5d70cd483a02fd4f72b32b50e375e6a2e3e1f7943cd6c53",
+  "sources": {
+    "icons/src/recycle_bin_empty.16.svg": "96a3e8e2ddb6dd54c34b89a025f8499ce5fdeed57a8e524d8e35eac9519edd2c",
+    "icons/src/recycle_bin_empty.24.svg": "a1af540051bdaf5c86d62935e6087ec7cb3f6c8969f651ffc61025380b52ec7c",
+    "icons/src/recycle_bin_empty.svg": "654b2cf9e77e5fb3f7af837cd310f2a0969b265f9983aa5f4e30cd18c3115cad"
+  }
+}
