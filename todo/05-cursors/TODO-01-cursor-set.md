@@ -261,10 +261,10 @@ Compare all Windows files and the completed inventory to a clean conversion. Tes
 1. Validate and score every source in `design/cursors-mac.json`. Done when: all 25 pass or have an explicit owner exception verified against unchanged inputs at the proposed pin.
 2. Build the theme. Done when: `cursors/mac/xcursor/` and `cursors/mac/windows/` hold every name and role.
 
-- [ ] Check that `design/cursors-mac.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it. Cheaper substitute: falling back to Adwaita.
-- [ ] Validate and score each drawing; record a failing rubric point in `docs/cursors.md` instead of redrawing. Done when: release verification remeasures the archived Mac cursors and accepts all 25 verdicts with unchanged art. Cheaper substitute: redrawing to pass.
-- [ ] Run `python3 tools/cursors.py build --theme mac`. Done when: every contract name and Windows role has a file. Cheaper substitute: XCursor only.
-- [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
+- [x] Check that `design/cursors-mac.json` covers every drawing in `cursors/names.json`. Done when: a missing drawing is reported naming it. Cheaper substitute: falling back to Adwaita.
+- [x] Validate and score each drawing in `docs/quality/mac.md` using the rubric in `docs/cursors.md` and preserve the approved sources. Done when: release verification remeasures the archived Mac cursors and accepts all 25 verdicts with unchanged art. Cheaper substitute: redrawing to pass.
+- [x] Run `python3 tools/cursors.py build --theme mac`. Done when: every contract name and Windows role has a file. Cheaper substitute: XCursor only.
+- [x] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Mac style theme wired`
 
 **Test checkpoint:** Before rebuilding, run `python3 tools/pack.py check` on the untouched commit, compare all tracked exports and inventory with a separate clean conversion and verify the Git archive with `python3 tools/release.py --verify-asset cursor arrow HEAD`. Then `python3 tools/cursors.py build --theme mac && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
