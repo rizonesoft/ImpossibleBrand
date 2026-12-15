@@ -220,6 +220,10 @@ The session's Windows 11 style drawings (`design/cursors-windows-11.json`) are v
 
 **Corrected 2026-12-15:** Use the approved drawing inventory, the cursor SVG and frame validators, and the cursor rubric in docs/cursors.md. Check 25 drawings against 59 aliases, inspect the 710 native views and record a verdict for every drawing, including loop stability. Preserve the approved sources, Xcursors, manifest, sibling themes and OS default. Compare the committed Windows directory and completed inventory with a fresh conversion, test the 17 ordered roles, click positions, alpha, animation order and timing, and extend the disposable Windows installation check to this scheme. Run the checkpoint twice, proving no second writes or tracked changes.
 
+**After plan review:** Require the exact approval list for every SVG, numbered frame, delay file, hotspot map and alias map. Test omissions by path. Compare the shipped bytes and completed inventory against an independent clean build and make pack check and archive verification reject missing, pending or stale exports even with matching hashes. Exempt only historical releases by ancestry. Test the theme and all 59 hand-authored statuses independently, including wrong status cases.
+
+Inspect white and black at native scale as well as the recorded grey views. Verify exactly one passing or owner-approved verdict per drawing including the two loop seams. Return unresolved failures to the design session without publishing. Require a non-skipped native loader test against this theme's own hotspots, copied files and animated frames, plus successful hosted installation at the reviewed SHA.
+
 **Build order:**
 
 1. Validate and score every source in `design/cursors-windows-11.json`. Done when: each passes or its failing points are recorded for the operator.
