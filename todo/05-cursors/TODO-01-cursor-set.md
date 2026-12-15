@@ -164,12 +164,12 @@ Reject path-like and unknown themes before writing. Keep sibling themes unchange
 1. Write the `.cur` encoder and decoder. Done when: a round trip keeps every size and hotspot.
 2. Write the `.ani` encoder and decoder. Done when: a round trip keeps frames and rates.
 
-- [ ] Encode `.cur` with type 2, per-image hotspots, BMP frames below 48 and PNG frames at 48 and up, in `tools/wincursor.py`. Done when: the round trip matches. Cheaper substitute: one 32 frame.
-- [ ] Encode `.ani` as RIFF `ACON` with `anih`, `rate`, `seq` and a `fram` list of `.cur` frames. Done when: the round trip matches. Cheaper substitute: the first frame as a static `.cur`.
-- [ ] Implement `tools/cursors.py build [--theme NAME]` for the registered themes. Done when: the command builds the selected theme or all themes through the shared encoders. Cheaper substitute: a Windows-only command.
-- [ ] Name Windows files by role (`arrow.cur`, `hand.cur`, `busy.ani`, `working.ani`, `text.cur`) and write `install.inf` per theme mapping them to the Windows cursor roles. Done when: every Windows role has a file. Cheaper substitute: X11 names on Windows.
-- [ ] Load one `.cur` and one `.ani` with `LoadCursorFromFileW` on Windows from a test. Done when: both return a handle (the test is skipped without `windows-host`). Cheaper substitute: decoding only with our own reader.
-- [ ] Write `tests/test_wincursor.py`. Done when: `python3 -m pytest tests/test_wincursor.py -q` passes and fails when hotspots are dropped.
+- [x] Encode `.cur` with type 2, per-image hotspots, BMP frames below 48 and PNG frames at 48 and up, in `tools/wincursor.py`. Done when: the round trip matches. Cheaper substitute: one 32 frame.
+- [x] Encode `.ani` as RIFF `ACON` with `anih`, `rate`, `seq` and a `fram` list of `.cur` frames. Done when: the round trip matches. Cheaper substitute: the first frame as a static `.cur`.
+- [x] Implement `tools/cursors.py build [--theme NAME]` for the registered themes. Done when: the command builds the selected theme or all themes through the shared encoders. Cheaper substitute: a Windows-only command.
+- [x] Name Windows files by role (`arrow.cur`, `hand.cur`, `busy.ani`, `working.ani`, `text.cur`) and write `install.inf` per theme mapping them to the Windows cursor roles. Done when: every Windows role has a file. Cheaper substitute: X11 names on Windows.
+- [x] Load one `.cur` and one `.ani` with `LoadCursorFromFileW` on Windows from a test. Done when: both return a handle (the test is skipped without `windows-host`). Cheaper substitute: decoding only with our own reader.
+- [x] Write `tests/test_wincursor.py`. Done when: `python3 -m pytest tests/test_wincursor.py -q` passes and fails when hotspots are dropped.
 - [ ] Commit: `cursors: Windows cur and ani writer`
 
 **Test checkpoint:** `python3 -m pytest tests/test_wincursor.py -q` exits 0.
@@ -213,7 +213,7 @@ The session's Windows 11 style drawings (`design/cursors-windows-11.json`) are v
 - [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style theme wired`
 
-**Test checkpoint:** `python3 tools/cursors.py build --theme windows-11 && python3 tools/check.py` exits 0, and a second build changes nothing.
+**Test checkpoint:** `python3 tools/cursors.py build --theme windows-11 && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
 
 ## 7. Mac style theme wired
 
@@ -234,7 +234,7 @@ The session's Mac style drawings (`design/cursors-mac.json`) are validated, rend
 - [ ] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `tools/pack.py check` passes. Cheaper substitute: none.
 - [ ] Commit: `cursors: Mac style theme wired`
 
-**Test checkpoint:** `python3 tools/cursors.py build --theme mac && python3 tools/check.py` exits 0, and a second build changes nothing.
+**Test checkpoint:** `python3 tools/cursors.py build --theme mac && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
 
 ## 8. Windows 11 style as the default cursor theme
 
@@ -290,5 +290,5 @@ A completed render leaves the staging name on the parent. A later render can rem
 
 ## Verification
 
-- `python3 tools/cursors.py build` changes nothing on the committed tree, every contract cursor name exists in every theme's `xcursor/` and `windows/` folders, and `python3 -m pytest -q` passes.
+- `python3 tools/cursors.py build` changes nothing on the committed tree, each drawn theme has all 59 Xcursors, the 59 loose Linux files stay in `cursors/`, each Windows export includes all mapped names and 17 roles, and `python3 -m pytest -q` passes.
 - `python3 scripts/todo-graph.py validate` and `python3 scripts/todo-graph.py plan --check` pass.
