@@ -334,6 +334,7 @@ A completed render leaves the staging name on the parent. A later render can rem
 > **Spawned-by:** D05 T01 §7 (completion review)
 
 Both findings concern the same replay. Commit 51f2c75 separates the two output folders. Verify that the published instructions reproduce all ten sheets from the tagged release without write access to the original assets.
+\n**After plan review:** Name brand-2026.12.15.3 in the maintained replay and compare its Bash block with the tag. Reopen every saved PNG and compare all 1,420 tiles with tagged Xcursor frames composited at native size in the expected slots. Reject a missing, repeated or misplaced frame even if both runs agree.
 
 **Phase:** 6
 **Needs:** none
@@ -349,7 +350,7 @@ Both findings concern the same replay. Commit 51f2c75 separates the two output f
 - [ ] Record the tag and comparison in `docs/reviews/05-cursors/D05-T01-s10.md`. Done when: a second fresh replay matches all ten files byte for byte. Cheaper substitute: reusing the first directory.
 - [ ] Commit: `docs: verify Mac cursor replay from the release tag`
 
-**Test checkpoint:** Run the example twice from the tagged release in separate scratch directories. With their paths in `first` and `second`, `test "$(find "$first" -type f -name 'mac-*.png' | wc -l)" -eq 10 && diff -qr "$first" "$second"` exits 0.
+**Test checkpoint:** Run the example twice from the tagged release in separate scratch directories. With the distinct resolved output paths from `$sheets` in `first` and `second`, `test "$(find "$first" -type f -name 'mac-*.png' | wc -l)" -eq 10 && diff -qr "$first" "$second"` exits 0.
 
 ## Verification
 
