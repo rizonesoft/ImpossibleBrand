@@ -124,7 +124,7 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 - [ ] Check the committed archive with `python3 tools/release.py --verify-asset icon folder_fonts HEAD`. Done when: the family resolves from the archive before the verified tag is announced to the OS. Cheaper substitute: inspecting the checkout alone.
 - [ ] Commit: `icons: add the Fonts folder family`
 
-**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py tests/test_seed_identity.py tests/test_pack.py && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
+**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py tests/test_seed_identity.py tests/test_pack.py tests/test_gallery.py::test_published_artifact && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
 
 ## Verification
 

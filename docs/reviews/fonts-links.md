@@ -173,3 +173,45 @@ OVERALL: needs-attention
 ## Writer note: original and later inventory
 
 At a3d4b88 the approved list contains 19 generated icons matching the exact set of definition stems and 69 hand-authored families. All have empty requester lists. The old unstarted §1 would have overwritten both facts. Corrected its outcome, build order, checklist and checkpoint to preserve the migration and compare only the approved paths. Future additions have their own evidence and update the live README totals when shipped. No existing status or artwork changed.
+
+## Round 5: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T20:49:20Z
+- Candidate: 543f948dbd94869a9a52126645c429191b41ce57
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization, design
+- Lines: 27
+- Digest: 8cc086327833e122
+
+### adversarial: approve
+
+### integration: approve
+
+### source-defect: needs-attention
+
+1. **P3** `docs/icons.md:205` removes the reference to the SDK plan that owns the symbol work. Compare the paragraph with `git diff a3d4b888..543f948d -- docs/icons.md`, then check `../SDK/todo/01-interface/TODO-02-text.md:427`. That section records the Claude Opus assignment and redraw process. Linking it would let readers verify the owner decision from Brand.
+
+### consistency: approve
+
+### quality: needs-attention
+
+2. **P3** `todo/06-art/TODO-01-system-icons-and-wallpapers.md:127` omits the existing gallery test from the folder icon’s checkpoint. To reproduce the coverage gap, leave the generated gallery at its previous revision after adding the family. The listed commands do not inspect the published gallery. `tests/test_gallery.py:97` detects the missing family, and `tests/test_gallery.py:125` checks all nine sizes on both backgrounds. Include `tests/test_gallery.py::test_published_artifact` in the checkpoint for the gallery requirement at line 113.
+
+### optimization: approve
+
+### design: approve
+
+LENS adversarial: clean  
+LENS integration: clean  
+LENS source-defect: findings  
+LENS consistency: clean  
+LENS quality: findings  
+LENS optimization: clean  
+LENS design: clean  
+HIGHEST: P3  
+OVERALL: needs-attention
+
+## Writer note: final suggestions
+
+Linked the SDK plan at its verified revision and added the published browser test to the folder checkpoint. The existing tools/check.py also checks gallery freshness at lines 61 and 128 through 133. The browser adds direct coverage of the rendered cards.
