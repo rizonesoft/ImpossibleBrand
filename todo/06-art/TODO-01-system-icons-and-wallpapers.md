@@ -45,6 +45,8 @@ depends_on: ["icon-engine", "contract-and-pack"]
 
 **Implementation 2026-12-16:** Check the guide against the complete system family inventory in both directions using the existing catalogue parser. Exercise omitted, duplicate, unused and empty rows in a disposable guide. Compare approval, requester lists and every SVG to the pinned baseline, recompute the scores, inspect the size sheets and check every failed point against its guide row. Rebuild through the existing renderer and pack generator. Preserve unchanged output bytes.
 
+**Corrected 2026-12-16:** Run the bidirectional catalogue check in tools/check.py, including legitimate score continuations. Test omitted, duplicate, extra and empty cells. Recompute every measurement and comparison sheet in memory. Refuse incomplete evidence and failed reruns even when earlier reports exist. Save all seven visual decisions with reasons, three source hashes, sheet pixel hash and closest peers for each approved family. Verify both ownership modes through the generated gallery and compare exact failed points to guide rows. Reversal removes the system reviews and rebuilds the gallery without changing the drawings.
+
 The session's system icons (`design/system-icons.json`) for the shell surfaces the OS roadmap plans (Settings, file types, devices, tray) are validated, scored, rendered and listed; the run never redraws them.
 
 **Phase:** 7
@@ -62,7 +64,7 @@ The session's system icons (`design/system-icons.json`) for the shell surfaces t
 - [ ] Verify the approved families in `icons/status.json` and rebuild the manifest. Done when: `python3 tools/pack.py check` passes, the 19 migrated families with definitions remain generated, the other 69 remain hand-authored and all approved families retain their recorded requester lists. Check later additions separately. Cheaper substitute: assigning one status and requester to the entire set.
 - [ ] Commit: `icons: wire the designed-ahead system icons`
 
-**Test checkpoint:** `python3 tools/check.py && python3 -m pytest -q tests/test_seed_identity.py tests/test_pack.py` exits 0. Compare every source listed in `design/system-icons.json` to its bytes at `a3d4b88832128ceeed49244a602f9a8b6a078079`. All approved drawings remain unchanged and resolve from the manifest.
+**Test checkpoint:** `python3 tools/check.py && python3 -m pytest -q tests/test_seed_identity.py tests/test_pack.py tests/test_approved.py` exits 0. Compare every source listed in `design/system-icons.json` to its bytes at `a3d4b88832128ceeed49244a602f9a8b6a078079`. All approved drawings remain unchanged and resolve from the manifest.
 
 ## 2. Selected wallpaper pairs wired
 
