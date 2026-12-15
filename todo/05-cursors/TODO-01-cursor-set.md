@@ -2,7 +2,7 @@
 schema_version: 1
 id: cursor-set
 domain: 05-cursors
-status: active
+status: done
 title: "TODO-01 -- Cursor Themes"
 depends_on: ["icon-engine"]
 ---
@@ -47,7 +47,7 @@ depends_on: ["icon-engine"]
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [x] |
 | 9 | §9 | Cursor stage ownership expiry | §2 | [x] |
 | 10 | §10 | Mac cursor replay from the release tag | §7 | [x] |
-| 11 | §11 | Read-only cursor refusal in a fresh checkout | §8 | [ ] |
+| 11 | §11 | Read-only cursor refusal in a fresh checkout | §8 | [x] |
 
 ## 1. Cursor rules, themes and name map
 
@@ -390,9 +390,12 @@ A first check of a settled contract creates build/contract.lock even when a curs
 - [x] Compare the entire fixture in `tests/test_check.py`. Done when: refusal identifies the missing cursor or theme and leaves all files and directories unchanged. Cheaper substitute: ignoring build.
 - [x] Use a stable existing lock target in `tools/contract.py`. Done when: a settled fresh checkout needs no new lock files and existing locks are respected. Cheaper substitute: unlocking during verification.
 - [x] Verify contention, timeout, retry and recovery in `tests/test_contract.py`. Done when: a concurrent pull cannot replace the pin under a reader and succeeds after release. Cheaper substitute: sequential checks only.
-- [ ] Commit: `contract: keep cursor refusals read-only`
+- [x] Commit: `contract: keep cursor refusals read-only`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_contract.py tests/test_check.py::test_cursor_coverage tests/test_check.py::test_single_pin && python3 tools/check.py` exits 0.
+
+> **Verified:** 2026-12-16 | §11 | 0eda771e7df046d9d81659483150974231478858
+> **Review:** `docs/reviews/d05-t01-s11.json`
 
 ## Verification
 

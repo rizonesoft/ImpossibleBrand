@@ -117,7 +117,7 @@ Sections: 11 | Checklist items: 59
 | [x]    | D05 T01 §8  | Windows 11 style as the default cursor theme | none                       | 4     |
 | [x]    | D05 T01 §9  | Cursor stage ownership expiry                | none                       | 7     |
 | [x]    | D05 T01 §10 | Mac cursor replay from the release tag       | none                       | 4     |
-| [ ]    | D05 T01 §11 | Read-only cursor refusal in a fresh checkout | none                       | 4     |
+| [x]    | D05 T01 §11 | Read-only cursor refusal in a fresh checkout | none                       | 4     |
 
 ### Phase 7: System icons and wallpapers
 
@@ -130,6 +130,6 @@ Sections: 4 | Checklist items: 23
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 | [ ]    | D06 T01 §4 | Fonts folder icon                 | none                 | 11    |
 
-Progress: 74/82 verified sections, 6 ready to run now.
+Progress: 75/82 verified sections, 5 ready to run now.
 
-Checklist: 511/552 items completed (includes Commit items).
+Checklist: 512/552 items completed (includes Commit items).
