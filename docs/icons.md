@@ -204,7 +204,7 @@ The Start button (`start.svg`) is the same mark inside the standard 2 px padding
 
 **Owner decision, 2026-12-15.** Impossible SDK owns and draws every Impossible Symbol for controls, menus and status. Claude Opus draws the remaining symbols in the SDK. This drawing standard applies to both Impossible SDK and Impossible Fonts. An original symbol may share a metaphor and bounding rectangle with the Segoe glyph it replaces. Never trace or copy a Segoe or Fluent outline for an SDK drawing.
 
-Iodine, the icon font in [Impossible Fonts](https://fonts.impossibleos.co/), carries the SDK drawings to Windows programs that request Segoe Fluent Icons or Segoe MDL2 Assets. Until the SDK has drawn them all, Iodine fills only the missing glyphs with Microsoft's open [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons). Replace each fallback when the SDK supplies its drawing. This temporary exception applies only to Iodine. No other third-party icon set is used.
+Iodine, the icon font in [Impossible Fonts](https://fonts.impossibleos.co/), carries the SDK drawings to Windows programs that request Segoe Fluent Icons or Segoe MDL2 Assets. Until the SDK has drawn them all, Iodine fills only the missing glyphs with Microsoft's open [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons). Impossible Fonts records a verdict for each exact SDK drawing before importing it. Replace the fallback only after acceptance. Return a refused drawing to the SDK with the reason and keep the fallback until a revision passes. This temporary exception applies only to Iodine. No other third-party icon set is used.
 
 | Rule | Value |
 | --- | --- |

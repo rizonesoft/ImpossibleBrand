@@ -113,14 +113,16 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 2. Validate, render and publish. Done when: the gallery and archived pack contain all nine sizes and the existing Fonts families are unchanged.
 
 - [ ] Add `folder_fonts.svg` to The set in `docs/icons.md` before drawing. Done when: the row distinguishes the Fonts folder from a font file and the viewer. Cheaper substitute: an unlisted drawing.
-- [ ] Draw `icons/src/folder_fonts.svg`, `folder_fonts.24.svg` and `folder_fonts.16.svg` using the palette and known-folder geometry. Done when: the manila silhouette and specimen remain distinct on light and dark. Cheaper substitute: a scaled page icon.
-- [ ] Register `folder_fonts` in `icons/status.json` as a hand-authored folder requested by Impossible OS. Done when: the engine resolves the three sources without changing the signed-off design inventory. Cheaper substitute: a draft.
-- [ ] Inspect `build/icons/folder_fonts.sheet.png` at native sizes using the rubric in `docs/icons.md`. Done when: the score passes and a reviewer can distinguish the folder from both page icons on both grounds. Repair any failed drawing and rerun before shipping. Cheaper substitute: judging only 256 px.
+- [ ] Extend `tools/icon_quality.py` for later system families, starting with failing cases in `tests/test_icon_quality.py`. Done when: the original 88 triples and reports still verify against the unchanged approval, the new family has its own measured evidence, and missing, stale or unregistered drawings and exports fail. Cheaper substitute: ignoring extra files.
+- [ ] Register `folder_fonts` as a folder with draft status in `icons/status.json` and add its dated draft row in `docs/icons.md` for this owner request. Done when: the requester and public key agree across the records. Cheaper substitute: declaring finished art before review.
+- [ ] Compose the main folder and specimen in `icons/defs/folder_fonts.json` using the folder part and a registered overlay. Add a specimen part first if needed. Draw `icons/src/folder_fonts.24.svg` and `icons/src/folder_fonts.16.svg` on their native grids. Done when: the engine and pack builds produce a complete draft with a legible specimen. Cheaper substitute: scaling a page icon.
+- [ ] Run the score and sheet commands in `docs/icons.md` and inspect both grounds at native sizes. Submit the seven judgements and fresh evidence hashes through `python3 tools/icon_engine.py polish folder_fonts`. Done when: `icons/polish/folder_fonts.json` records a passing round. Revise failures within the five-round limit and leave capped attempts in draft. Cheaper substitute: a mechanical score alone.
+- [ ] Run `python3 tools/icon_engine.py promote folder_fonts` after a pass. Done when: fresh evidence matches, the draft row is removed and the catalogue records promotion with generated ownership. Cheaper substitute: editing the status by hand.
 - [ ] Run `python3 tools/icon_engine.py build`, `python3 tools/pack.py build` and `python3 tools/gallery.py`. Done when: the nine renders, fingerprints, gallery and manifest agree, a repeat build is unchanged and both older families retain their pixels. Cheaper substitute: publishing only the SVG.
 - [ ] Check the committed archive with `python3 tools/release.py --verify-asset icon folder_fonts HEAD`. Done when: the family resolves from the archive before the verified tag is announced to the OS. Cheaper substitute: inspecting the checkout alone.
 - [ ] Commit: `icons: add the Fonts folder family`
 
-**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
+**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
 
 ## Verification
 

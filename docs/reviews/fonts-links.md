@@ -1,0 +1,49 @@
+## Round 1: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T20:39:31Z
+- Candidate: 35eed38d88b04bd1fc1a9948e4f665d1e331ecff
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization, design
+- Lines: 31
+- Digest: 671ec1efb66f1fb5
+
+### adversarial: approve
+
+### integration: needs-attention
+
+1. **P2** `todo/06-art/TODO-01-system-icons-and-wallpapers.md:117` requires adding three `folder_fonts` sources while preserving the signed-off inventory, but the system-icon quality check rejects every source outside that inventory. **Path:** A Brand writer follows §4, then runs the existing system-icon quality tests. **Evidence:** traced `tests/test_icon_quality.py:134` into `tools/icon_quality.py:35-44`. It compares every file under `icons/src/` with the 88 approved triples and raises `ValueError` on the three new paths. The plan needs to cover how the quality tooling verifies the historical set while admitting and checking a later family.
+
+### source-defect: needs-attention
+
+2. **P2** `docs/icons.md:207` instructs Fonts to replace a fallback when the SDK supplies its drawing. That skips the decision Fonts owns about whether that particular drawing is ready for Iodine. **Path:** An SDK batch includes a glyph that Fonts rejects during its per-symbol review. Following Brand’s instruction would replace the working fallback with the rejected glyph. **Evidence:** traced `../Fonts/docs/specs/2026-12-15-font-system-design.md:78`, which requires a recorded verdict for the exact drawing before import and returns refused drawings to the SDK. The replacement trigger should be Fonts accepting the drawing.
+
+### consistency: needs-attention
+
+3. **P2** `todo/06-art/TODO-01-system-icons-and-wallpapers.md:117` registers the new folder directly as `hand-authored`. **Path:** A writer follows §4 for this newly requested icon, passes its mechanical score and inspects the sheet. The checklist can then finish without recording a polish round or promoting the accepted drawing. **Evidence:** traced the checklist at lines 115-123 against `docs/icons.md:245`, `docs/icons.md:253` and `docs/icons.md:282`, which prescribe a draft, recorded judgements and promotion against fresh evidence. The owner approved planning the folder, not an existing drawing that could carry forward an earlier approval.
+
+### quality: needs-attention
+
+4. **P3** `tests/test_gallery.py:78` checks README source text rather than a rendered link. Wrap the README project-link line in `<!--` and `-->`. All three substring assertions still pass while all three links disappear for README readers.
+
+### optimization: approve
+
+### design: approve
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: findings  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+LENS design: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: review and artwork checks
+
+The folder plan now preserves the original quality inventory and requires verification of later families, draft registration, polish and promotion. The Iodine rule follows the acceptance decision in Impossible Fonts' font system design. The browser test checks the rendered README because a commented link passed a source substring test.
+
+At Fonts identity commit 27a70c7, the eight PNGs and ten ICO frames reproduced from their assigned SVGs. The A and a overlap at the baseline in both drawings. The 16, 20 and 24 px renders share 1, 1 and 2 pixels with at least half opacity on each separate letter mask. The small tile spans 3..45 units and the large tile reaches 45.2 vertically. Both banners read clearly at native 2560 by 720 and half width. Reported spacing and bounds to impossible/fonts in 1797366963777870-4dc239. No edits there.
+
+OS usage and the separate file and folder roles were sent in 1797366963763233-427612. Brand validates both existing triples. The known light 32 px file_font contrast score remains 90 of 103 required pixels. The owner requested no new drawing. No pack change or asset release is needed.
