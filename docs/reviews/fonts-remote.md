@@ -104,3 +104,52 @@ Heliograph 1797361578646191-78baed withdrew the separate program. Impossible Fon
 1. Remove both programs and compare the registry against actual committed sibling discovery. Keep the SDK and other destination checks unchanged.
 2. The OS owns font management. Preserve the three drawings and app_fonts, and check the OS owner, key and file as a unit in the catalogue and promotion code.
 3. Reject both retired names and their remote identities explicitly. The inventory test failed with the withdrawn program and the original catalogue lookup failed on the OS-owned drawing. Both tests passed on the corrected inventory in isolation.
+
+## Round 3: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T19:17:50Z
+- Candidate: 77244403a321c52917b8dfde8cc1036803392e46
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 34
+- Digest: 4bb38034785db5c4
+
+### adversarial
+
+approve
+
+### integration
+
+needs-attention
+
+1. **P2** `tests/test_app_rules.py:27` ties the Fonts catalogue owner to the OS checkout folder name. **Path:** A maintainer renames the OS checkout and refreshes `consumers.json`, a supported operation documented in `README.md:96` and exercised by `tests/test_consumers.py:247`. The catalogue still identifies the repository as `OS`. **Evidence:** ran `test_catalogue()` with only the OS registry name changed to `ImpossibleOS` in memory. It raised `AssertionError` at `tests/test_app_rules.py:42`. Renaming the catalogue cell to match would also fail because `tools/promote.py:81` expects `os`. Check the stable `OS` catalogue label independently of the checkout folder name.
+
+### source-defect
+
+approve
+
+### consistency
+
+approve
+
+### quality
+
+approve
+
+### optimization
+
+approve
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: clean  
+LENS quality: clean  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: OS repository identity
+
+Reproduced the checkout rename failure in memory. Assert the registered OS remote independently of its local folder. The stable OS label still owns exactly app_fonts. The same test now passes with the local checkout named ImpossibleOS. Refresh found 42 consumers with no diff and collection reported no requests.
