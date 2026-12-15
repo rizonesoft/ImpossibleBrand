@@ -370,7 +370,7 @@ Both findings concern the same replay. Commit 51f2c75 separates the two output f
 
 > **Started:** 2026-12-15T21:59:42Z
 
-**Corrected 2026-12-15:** Serialize all current readers, recovery and pulls by the existing checkout root device and inode using a Linux abstract Unix socket bind on the local WSL host. No listening or messages. The checkout root flock already belongs to rendering and the contract directory can be replaced. Honor an existing build/contract.lock under the same timeout, without creating or deleting it. Test fresh and legacy contention in both directions, independent roots, alias paths, nested render, exceptions, release and retry. Preserve interrupted publication repairs. Compare all entries, file hashes, inode and modification times across each cursor refusal with no build exemption. Include the staged checker and archive-only roots.
+**Corrected 2026-12-16:** Serialize readers, recovery and pulls with a filesystem flock on the existing tools directory. The checkout root flock belongs to rendering and contract/ moves during publication. A detached archive without tools uses its root. Keep this directory layout stable while running. Resolve checkout aliases before waiting and use that same path throughout. An abstract socket failed in the review sandbox and split the lock across network namespaces. Honor an existing build/contract.lock under the same timeout without creating or deleting it. Reversal requires draining readers and pulls and coordinating a common lock across all versions. No pin migration is needed.
 
 > **Spawned-by:** D05 T01 §8 (completion review)
 
