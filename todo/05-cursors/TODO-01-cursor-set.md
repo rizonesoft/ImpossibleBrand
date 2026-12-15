@@ -380,6 +380,8 @@ A first check of a settled contract creates build/contract.lock even when a curs
 **Needs:** none
 **Surface:** no
 
+**After plan review, 2026-12-16:** Check a cold `python3 tools/check.py` invocation with ordinary bytecode settings, a real staged omission with restored working copy and an idle read-only legacy file. Verify complete checkout snapshots, bounded contention on each protocol and a competing current reader during the single-pin test. Use read-only access to an existing regular lock file. Document the two timeout messages and the transition boundary. Finish old callers before changing versions or rolling back, since older code can create its first file without taking the new lock. Prove exclusion after that transition on a lockless root.
+
 **Build order:**
 
 1. Reproduce the new lock entry. Done when: the cursor refusal fixture detects a change under build.
