@@ -93,7 +93,7 @@ After an interruption, make sure the renderer has exited. A hidden `.renders-*` 
 
 Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It reads local `origin/main` commits offline, using the OS checkout found by `tools/os_probe.py locate` and the sibling SDK and program repositories. Programs need a committed `app.json` of at most 1 MiB matching the pinned SDK manifest rules in `tools/sdk_manifest.py` and the checkout folder name. Use the rizonesoft GitHub origin over HTTPS or SSH. Linked lanes and working edits do not enroll programs.
 
-Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. A verified OS or SDK folder rename updates the checkout name automatically. Retiring a consumer or changing its remote requires a deliberate registry change.
+Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. A verified OS or SDK folder rename updates the checkout name automatically. Retiring a consumer or changing its remote requires a deliberate registry change. Record retired program origins in `RETIRED_PROGRAMS` in tools/consumers.py so stale sibling refs cannot enroll them again. The former Fonts and FontManager programs have retired. ImpossibleFonts ships a system font pack.
 
 ## How do programs opt in to Brand pull requests?
 

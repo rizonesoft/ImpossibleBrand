@@ -153,3 +153,54 @@ OVERALL: needs-attention
 ## Writer note: OS repository identity
 
 Reproduced the checkout rename failure in memory. Assert the registered OS remote independently of its local folder. The stable OS label still owns exactly app_fonts. The same test now passes with the local checkout named ImpossibleOS. Refresh found 42 consumers with no diff and collection reported no requests.
+
+## Round 4: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T19:19:44Z
+- Candidate: 93ab916ebeadda1fd4c250122fd777046f2ebd72
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 36
+- Digest: 8e4f0b8fba2368e6
+
+### adversarial
+
+approve
+
+### integration
+
+needs-attention
+
+1. **P2** `tools/consumers.py:79` can re-enroll Fonts after retirement. **Path:** A maintainer pulls the Brand change while the sibling Fonts checkout still points to `442cb43`, the parent of the font-pack conversion. The documented fetch command skips Fonts because it fetches only committed consumers (`tools/os_probe.py:960`). Registry refresh then discovers the old `app.json` and writes Fonts back. If that registry is committed, `tools/offer_pulls.py:316` rejects the entire offer batch before processing its first target. **Evidence:** ran `consumers.discover(Path.cwd())` with only the Fonts `origin/main` lookup pinned in memory to the real `442cb43` commit. It returned `Fonts` as a program with remote `rizonesoft/ImpossibleFonts`. The retirement assertion catches the resulting registry in tests, after refresh has already written it.
+
+### source-defect
+
+approve
+
+### consistency
+
+approve
+
+### quality
+
+needs-attention
+
+2. **P2** `tests/test_consumers.py:151` still rejects a supported OS checkout rename. **Path:** A maintainer renames `OS` to `ImpossibleOS` and refreshes the registry as documented in `README.md:96`. The catalogue test now accepts the stable OS identity, but the committed-inventory test still requires the literal `OS` row constructed at `tests/test_consumers.py:114`. **Evidence:** ran `test_committed_inventory()` against the candidate registry with only the OS checkout name changed to `ImpossibleOS` and the rows re-sorted. It raised `AssertionError` at line 151. Compare the OS entry by kind and remote while checking program membership separately.
+
+### optimization
+
+approve
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: clean  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: retirement in offline discovery
+
+The previous registry assertion caught stale checkouts only after refresh. Discovery now reserves the retired remote identities before inspecting any app manifest. Four regression cases failed first and now pass, including a differently named checkout and mixed-case origin. Reinstating one requires deliberately removing its reservation and reviewing the registry diff. The independent inventory test now checks OS and SDK by remote and kind, preserving exact program membership checks and the supported checkout renames. It also runs on the existing renamed OS fixture, which failed before the change. All 24 targeted checks passed and the real 42-consumer refresh produced no diff.
