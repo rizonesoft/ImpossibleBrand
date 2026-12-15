@@ -40,7 +40,7 @@ depends_on: ["icon-engine"]
 | 1 | §1 | Cursor rules, themes and name map | -- | [x] |
 | 2 | §2 | Cursor sources and rendering per theme | §1 | [x] |
 | 3 | §3 | XCursor writer | §2 | [x] |
-| 4 | §4 | Windows cur and ani writer | §2, §3 | [ ] |
+| 4 | §4 | Windows cur and ani writer | §2, §3 | [x] |
 | 5 | §5 | Linux style theme from Adwaita | §3 | [ ] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [ ] |
 | 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
@@ -170,9 +170,12 @@ Reject path-like and unknown themes before writing. Keep sibling themes unchange
 - [x] Name Windows files by role (`arrow.cur`, `hand.cur`, `busy.ani`, `working.ani`, `text.cur`) and write `install.inf` per theme mapping them to the Windows cursor roles. Done when: every Windows role has a file. Cheaper substitute: X11 names on Windows.
 - [x] Load one `.cur` and one `.ani` with `LoadCursorFromFileW` on Windows from a test. Done when: both return a handle (the test is skipped without `windows-host`). Cheaper substitute: decoding only with our own reader.
 - [x] Write `tests/test_wincursor.py`. Done when: `python3 -m pytest tests/test_wincursor.py -q` passes and fails when hotspots are dropped.
-- [ ] Commit: `cursors: Windows cur and ani writer`
+- [x] Commit: `cursors: Windows cur and ani writer`
 
 **Test checkpoint:** `python3 -m pytest tests/test_wincursor.py -q` exits 0.
+
+> **Verified:** 2026-12-15 | §4 | 9da88d3432a86763d774f19bbcb993db86bf5cc8
+> **Review:** `docs/reviews/d05-t01-s4.json`
 
 ## 5. Linux style theme from Adwaita
 
