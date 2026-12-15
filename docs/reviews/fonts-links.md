@@ -47,3 +47,45 @@ The folder plan now preserves the original quality inventory and requires verifi
 At Fonts identity commit 27a70c7, the eight PNGs and ten ICO frames reproduced from their assigned SVGs. The A and a overlap at the baseline in both drawings. The 16, 20 and 24 px renders share 1, 1 and 2 pixels with at least half opacity on each separate letter mask. The small tile spans 3..45 units and the large tile reaches 45.2 vertically. Both banners read clearly at native 2560 by 720 and half width. Reported spacing and bounds to impossible/fonts in 1797366963777870-4dc239. No edits there.
 
 OS usage and the separate file and folder roles were sent in 1797366963763233-427612. Brand validates both existing triples. The known light 32 px file_font contrast score remains 90 of 103 required pixels. The owner requested no new drawing. No pack change or asset release is needed.
+
+## Round 2: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T20:42:36Z
+- Candidate: d33532ff7af753791bfad0a3c37f7f702d62b412
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization, design
+- Lines: 27
+- Digest: 35cf5a60519bb74b
+
+### adversarial: approve
+
+### integration: approve
+
+### source-defect: needs-attention
+
+1. **P2** `docs/icons.md:207` tells Fonts to keep the Fluent fallback whenever it refuses an SDK drawing. That instruction misses two cases. A rejected revision can already have an approved SDK drawing in Iodine, and a first submission can target a code point with no suitable Fluent glyph. **Path:** During a routine SDK pin update, Fonts rejects a revision to a previously accepted symbol. Following Brand’s instruction would revert the shipped symbol to Fluent. **Evidence:** traced `../Fonts/todo/02-fonts/TODO-01-system-fonts.md:237`, which requires the previous drawing to remain until the revision passes. Line 211 also recognizes empty code points, and `../Fonts/families/iodine/docs/README.md:86` names four deliberately left empty. The rule should preserve the currently shipped state on refusal, whether that is an accepted SDK drawing, a Fluent fallback or an empty slot.
+
+### consistency: approve
+
+### quality: needs-attention
+
+2. **P3** `tests/test_gallery.py:81` makes each project link unique across the entire README. Reproduce by adding a second valid `[Impossible SDK](https://sdk.impossibleos.co/)` link in the SDK instructions. Both links render and work, but `reference.is_visible()` raises a Playwright strict-mode violation because the locator matches twice. Scope the assertion to the project-link paragraph or check for at least one visible link with the expected label and destination.
+
+### optimization: approve
+
+### design: approve
+
+LENS adversarial: clean  
+LENS integration: clean  
+LENS source-defect: findings  
+LENS consistency: clean  
+LENS quality: findings  
+LENS optimization: clean  
+LENS design: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: mapping and link checks
+
+Verified the three mapping states and the revision rule against Impossible Fonts' system font plan, lines 211 and 237. Refusal preserves the current code point, including an earlier approved glyph or an empty slot. Reproduced a strict-mode failure with a second visible SDK link. The README check now accepts any visible match with the exact accessible name and destination.
