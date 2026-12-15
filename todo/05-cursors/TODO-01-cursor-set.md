@@ -43,9 +43,10 @@ depends_on: ["icon-engine"]
 | 4 | §4 | Windows cur and ani writer | §2, §3 | [x] |
 | 5 | §5 | Linux style theme from Adwaita | §3, §4 | [x] |
 | 6 | §6 | Windows 11 style theme wired | §2, §3, §4 | [x] |
-| 7 | §7 | Mac style theme wired | §2, §3, §4 | [ ] |
+| 7 | §7 | Mac style theme wired | §2, §3, §4 | [x] |
 | 8 | §8 | Windows 11 style as the default cursor theme | §5, §6, §7 | [ ] |
 | 9 | §9 | Cursor stage ownership expiry | §2 | [x] |
+| 10 | §10 | Mac cursor replay from the release tag | §7 | [ ] |
 
 ## 1. Cursor rules, themes and name map
 
@@ -265,9 +266,12 @@ Compare all Windows files and the completed inventory to a clean conversion. Tes
 - [x] Validate and score each drawing in `docs/quality/mac.md` using the rubric in `docs/cursors.md` and preserve the approved sources. Done when: release verification remeasures the archived Mac cursors and accepts all 25 verdicts with unchanged art. Cheaper substitute: redrawing to pass.
 - [x] Run `python3 tools/cursors.py build --theme mac`. Done when: every contract name and Windows role has a file. Cheaper substitute: XCursor only.
 - [x] Verify the theme and its aliases are `hand-authored` in the generated `pack/manifest.json`. Done when: `python3 tools/pack.py check` passes. Cheaper substitute: none.
-- [ ] Commit: `cursors: Mac style theme wired`
+- [x] Commit: `cursors: Mac style theme wired`
 
 **Test checkpoint:** Before rebuilding, run `python3 tools/pack.py check` on the untouched commit, compare all tracked exports and inventory with a separate clean conversion and verify the Git archive with `python3 tools/release.py --verify-asset cursor arrow HEAD`. Then `python3 tools/cursors.py build --theme mac && python3 tools/pack.py build && python3 tools/check.py` exits 0, and a second build changes nothing.
+
+> **Verified:** 2026-12-15 | §7 | 0fdb099bc6fb66e42be25a7a6a8609d57e4b6971
+> **Review:** `docs/reviews/d05-t01-s7.json`
 
 ## 8. Windows 11 style as the default cursor theme
 
@@ -320,6 +324,28 @@ A completed render leaves the staging name on the parent. A later render can rem
 
 > **Verified:** 2026-12-15 | §9 | a3da9d36dbf19c45e403765dec3c52005dae1222
 > **Review:** `docs/reviews/d05-t01-s9.json`
+
+## 10. Mac cursor replay from the release tag
+
+> **Spawned-by:** D05 T01 §7 (completion review)
+
+Both findings concern the same replay. Commit 51f2c75 separates the two output folders. Verify that the published instructions reproduce all ten sheets from the tagged release without write access to the original assets.
+
+**Phase:** 6
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Check the tagged replay. Done when: both runs return 710 views each and retain all ten sheets.
+2. Compare the sheets. Done when: each file matches a second clean replay byte for byte.
+
+- [ ] Run the Bash example from `docs/quality/mac.md` using the released tree in scratch. Done when: both modes verify 710 views and the source tree stays unchanged. Cheaper substitute: running only the grey comparison.
+- [ ] Inspect `greys` and `extremes`. Done when: each has one sheet per size at 24, 32, 48, 64 and 96 px and the backgrounds differ. Cheaper substitute: counting files alone.
+- [ ] Record the tag and comparison in `docs/reviews/05-cursors/D05-T01-s10.md`. Done when: a second fresh replay matches all ten files byte for byte. Cheaper substitute: reusing the first directory.
+- [ ] Commit: `docs: verify Mac cursor replay from the release tag`
+
+**Test checkpoint:** Run the example twice from the tagged release in separate scratch directories. With their paths in `first` and `second`, `test "$(find "$first" -type f -name 'mac-*.png' | wc -l)" -eq 10 && diff -qr "$first" "$second"` exits 0.
 
 ## Verification
 

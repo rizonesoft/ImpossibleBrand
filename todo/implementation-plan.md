@@ -103,19 +103,20 @@ Sections: 16 | Checklist items: 129
 
 ### Phase 6: Cursors
 
-Sections: 9 | Checklist items: 51
+Sections: 10 | Checklist items: 55
 
-| Status | Reference  | Deliverable                                  | Needs                      | Items |
-| ------ | ---------- | -------------------------------------------- | -------------------------- | ----- |
-| [x]    | D05 T01 §1 | Cursor rules, themes and name map            | none                       | 7     |
-| [x]    | D05 T01 §2 | Cursor sources and rendering per theme       | none                       | 6     |
-| [x]    | D05 T01 §3 | XCursor writer                               | none                       | 6     |
-| [x]    | D05 T01 §4 | Windows cur and ani writer                   | none                       | 7     |
-| [x]    | D05 T01 §5 | Linux style theme from Adwaita               | none                       | 4     |
-| [x]    | D05 T01 §6 | Windows 11 style theme wired                 | designs-cursors-windows-11 | 5     |
-| [ ]    | D05 T01 §7 | Mac style theme wired                        | designs-cursors-mac        | 5     |
-| [ ]    | D05 T01 §8 | Windows 11 style as the default cursor theme | none                       | 4     |
-| [x]    | D05 T01 §9 | Cursor stage ownership expiry                | none                       | 7     |
+| Status | Reference   | Deliverable                                  | Needs                      | Items |
+| ------ | ----------- | -------------------------------------------- | -------------------------- | ----- |
+| [x]    | D05 T01 §1  | Cursor rules, themes and name map            | none                       | 7     |
+| [x]    | D05 T01 §2  | Cursor sources and rendering per theme       | none                       | 6     |
+| [x]    | D05 T01 §3  | XCursor writer                               | none                       | 6     |
+| [x]    | D05 T01 §4  | Windows cur and ani writer                   | none                       | 7     |
+| [x]    | D05 T01 §5  | Linux style theme from Adwaita               | none                       | 4     |
+| [x]    | D05 T01 §6  | Windows 11 style theme wired                 | designs-cursors-windows-11 | 5     |
+| [x]    | D05 T01 §7  | Mac style theme wired                        | designs-cursors-mac        | 5     |
+| [ ]    | D05 T01 §8  | Windows 11 style as the default cursor theme | none                       | 4     |
+| [x]    | D05 T01 §9  | Cursor stage ownership expiry                | none                       | 7     |
+| [ ]    | D05 T01 §10 | Mac cursor replay from the release tag       | none                       | 4     |
 
 ### Phase 7: System icons and wallpapers
 
@@ -128,6 +129,6 @@ Sections: 4 | Checklist items: 23
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 | [ ]    | D06 T01 §4 | Fonts folder icon                 | none                 | 11    |
 
-Progress: 71/80 verified sections, 6 ready to run now.
+Progress: 72/81 verified sections, 7 ready to run now.
 
-Checklist: 499/544 items completed (includes Commit items).
+Checklist: 500/548 items completed (includes Commit items).
