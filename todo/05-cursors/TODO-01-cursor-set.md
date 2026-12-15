@@ -327,6 +327,10 @@ A completed render leaves the staging name on the parent. A later render can rem
 
 ## 10. Mac cursor replay from the release tag
 
+> **Started:** 2026-12-15T21:24:26Z
+
+**Corrected 2026-12-15:** Compare the remote and local tag brand-2026.12.15.3 with 7c25d56. Extract two clean copies into scratch, remove write access in both copies, suppress Python bytecode writes, compare source hashes and run the exact Bash block in each. Require ten PNGs, the expected filenames, both pairs of background colours at native size, matching byte hashes and zero differences. Keep the tag, commands and results in the section review. A failed replay holds verification and leaves the release untouched.
+
 > **Spawned-by:** D05 T01 §7 (completion review)
 
 Both findings concern the same replay. Commit 51f2c75 separates the two output folders. Verify that the published instructions reproduce all ten sheets from the tagged release without write access to the original assets.
