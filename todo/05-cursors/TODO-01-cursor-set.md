@@ -285,6 +285,8 @@ The pack lists the three themes and its `defaults` map (D01 T01 §5) names `curs
 
 **Corrected 2026-12-15:** The generated manifest already selects windows-11 from defaults.json. Verify registry metadata, current default, alternate registered defaults, refusal of unknown settings and stale manifest defaults without changing assets. The 11 pinned names omit wait. Require the checker to identify missing aliases from the full approved map as well as every pinned name for every theme, including non-default themes. Test a missing wait through the checker, recovery after restoring the fixture and no writes on refusal. Document all three themes, the cursor guide, the manifest build order and adoption at the OS pin.
 
+**After plan review:** Read expected themes from the registry. In separate checker cases omit only the non-default Mac wait asset, only its Xcursor file, and the whole theme including its assets. Require the theme and missing name or missing theme diagnostic, unchanged inputs on refusal and successful recovery. Rebuild after switching to Mac in a disposable pack, verify the archive, restore the original default and require identical manifest and cursor bytes.
+
 **Build order:**
 
 1. Add themes to the manifest. Done when: `pack/manifest.json` has one entry per theme and `defaults.cursor_theme` is `windows-11`.
@@ -292,10 +294,10 @@ The pack lists the three themes and its `defaults` map (D01 T01 §5) names `curs
 
 - [ ] Verify the generated `themes` list (name, folder, licence, status) and `defaults.cursor_theme: windows-11` in `pack/manifest.json` from `tools/pack.py`. Done when: `python3 tools/pack.py check` fails when `defaults.cursor_theme` names no theme. Cheaper substitute: shipping only the default.
 - [ ] Refuse in `tools/check.py` any theme that lacks a contract cursor name. Done when: a fixture theme missing `wait` fails naming theme and name. Cheaper substitute: checking the default only.
-- [ ] Rewrite "What about cursors?" in `docs/icons.md` to describe the three themes and point at `docs/cursors.md`. Done when: the section names all three. Cheaper substitute: none.
+- [ ] Rewrite "What about cursors?" in `docs/icons.md` to describe the three themes and point at `docs/cursors.md`. Done when: it names all three, defaults.json, the build and check commands in order and OS pin adoption and reversal. Cheaper substitute: none.
 - [ ] Commit: `cursors: Windows 11 style is the default cursor theme`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['cursor_theme'])"` prints `windows-11`.
+**Test checkpoint:** `python3 -m pytest -q tests/test_pack.py::test_metadata tests/test_os_pack.py::test_defaults tests/test_check.py::test_cursor_coverage` passes. `python3 tools/check.py` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['cursor_theme'])"` prints `windows-11`.
 
 ## 9. Cursor stage ownership expiry
 
