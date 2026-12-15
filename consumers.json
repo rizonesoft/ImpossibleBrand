@@ -80,8 +80,8 @@
       "requests": "brand.json"
     },
     {
-      "name": "Fonts",
-      "remote": "rizonesoft/ImpossibleFonts",
+      "name": "FontManager",
+      "remote": "rizonesoft/FontManager",
       "kind": "program",
       "requests": "brand.json"
     },
