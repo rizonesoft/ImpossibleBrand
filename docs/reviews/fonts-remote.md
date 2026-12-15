@@ -47,3 +47,60 @@ OVERALL: needs-attention
 ## Writer note: corrected consumer identity
 
 Heliograph correction 1797361471642674-3fab64 supersedes 1797360550136286-bddc7f. The program now lives at rizonesoft/FontManager, confirmed by the committed manifest at 866a141 and its matching checkout and origin. Keep the existing app_fonts artwork and retire the previous Fonts program entry. The proposed change to allow renamed program remotes and its tests are removed in full, so both findings about the removed test no longer apply. The existing strict destination check stays intact.
+
+## Round 2: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T19:08:08Z
+- Candidate: c97d489d7f34d0bf4cceb70b0b6ce1ddbeacd31c
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 38
+- Digest: b5ad93ded4f2599c
+
+### adversarial
+
+approve
+
+### integration
+
+needs-attention
+
+1. **P2** `consumers.json:83` switches the registry before sibling discovery can reproduce it. **Path:** During the font-pack transition, `Fonts/origin/main` still contains `app.json`. With only the current siblings, refresh stops because FontManager is missing. Adding the FontManager checkout fixes that lookup, but refresh then enrolls both programs. Committing the regenerated registry blocks the entire offer batch because `rizonesoft/ImpossibleFonts` fails the strict destination check at `tools/offer_pulls.py:315`. **Evidence:** Ran `consumers.discover(Path.cwd())` against the review workspace. Its only font entry was `('Fonts', 'rizonesoft/ImpossibleFonts')`. Running `os_probe.consumer_checkout` on the candidate’s FontManager entry returned `(None, 'no checkout')`. Coordinate the registry switch with the refreshed sibling refs and verify that discovery yields FontManager alone.
+
+### source-defect
+
+approve
+
+### consistency
+
+needs-attention
+
+2. **P3** `docs/icons.md:372` still identifies `Fonts` as the repository for `app_fonts`. Compare the `Repository` column with `consumers.json:84`. Someone looking up the drawing’s consumer is directed to the retiring font pack. Update the repository cell to `FontManager` while preserving the public icon name and artwork path.
+
+### quality
+
+needs-attention
+
+3. **P2** `tests/test_consumers.py:149` checks that FontManager is present but allows Fonts to remain alongside it. **Path:** A registry refresh during the transition can reintroduce Fonts. The committed-inventory test accepts the result even though the requested replacement has failed. **Evidence:** Ran `test_committed_inventory()` with `Path.read_bytes` supplying the candidate inventory plus a sorted legacy Fonts row in memory. All assertions passed. Add an explicit retirement assertion so the test rejects that row while allowing unrelated new programs.
+
+### optimization
+
+approve
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: retirement supersedes the replacement
+
+Heliograph 1797361578646191-78baed withdrew the separate program. Impossible Fonts became the system font pack at 16c002c7510bf87f17b5bd774e38e601a132cc68 on published main. No app.json remains. The FontManager checkout has gone. Neither interim registry was pushed as the branch tip.
+
+1. Remove both programs and compare the registry against actual committed sibling discovery. Keep the SDK and other destination checks unchanged.
+2. The OS owns font management. Preserve the three drawings and app_fonts, and check the OS owner, key and file as a unit in the catalogue and promotion code.
+3. Reject both retired names and their remote identities explicitly. The inventory test failed with the withdrawn program and the original catalogue lookup failed on the OS-owned drawing. Both tests passed on the corrected inventory in isolation.

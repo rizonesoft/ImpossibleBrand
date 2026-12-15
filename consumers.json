@@ -80,12 +80,6 @@
       "requests": "brand.json"
     },
     {
-      "name": "FontManager",
-      "remote": "rizonesoft/FontManager",
-      "kind": "program",
-      "requests": "brand.json"
-    },
-    {
       "name": "Heliograph",
       "remote": "rizonesoft/Heliograph",
       "kind": "program",

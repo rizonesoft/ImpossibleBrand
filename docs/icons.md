@@ -310,7 +310,7 @@ Older drafts can retain their original Needed by reference. The score still requ
 
 ## App icons
 
-Brand owns 40 approved app families in `design/apps.json`. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
+Brand owns 40 approved app families in `design/apps.json`. Impossible OS owns font management. Keep the public key `app_fonts` and the three Fonts drawings for that interface. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
 
 Review each Brand family with `python3 tools/icon_engine.py score app_browser` and `python3 tools/icon_engine.py sheet app_browser`, substituting its name. Inspect the sheet at actual size on both #F3F3F3 and #202020. Record each visual judgement and reason under the polish rubric above. For approved work, record any failed point on the catalogue row and preserve the selection.
 
@@ -369,7 +369,7 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 | Clock | Clock | app_clock | icons/apps/clock.svg | White clock face in a blue ring |
 | Sticky Notes | StickyNotes | app_stickynotes | icons/apps/stickynotes.svg | Yellow note with a curled corner |
 | On-Screen Keyboard | OnScreenKeyboard | app_onscreenkeyboard | icons/apps/onscreenkeyboard.svg | On-screen keys |
-| Fonts | Fonts | app_fonts | icons/apps/fonts.svg | Specimen page with a large A and sample lines |
+| Fonts | OS | app_fonts | icons/apps/fonts.svg | Specimen page with a large A and sample lines |
 | Disk Map | DiskMap | app_diskmap | icons/apps/diskmap.svg | Drive under a coloured treemap |
 | Rename | Rename | app_rename | icons/apps/rename.svg | Blue name tag with a text caret |
 | Zip | Zip | app_zip | icons/apps/zip.svg | Folder with zipper teeth, slider and tab |
