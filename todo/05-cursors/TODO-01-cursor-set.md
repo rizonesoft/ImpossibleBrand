@@ -368,6 +368,10 @@ Both findings concern the same replay. Commit 51f2c75 separates the two output f
 
 ## 11. Read-only cursor refusal in a fresh checkout
 
+> **Started:** 2026-12-15T21:59:42Z
+
+**Corrected 2026-12-15:** Serialize all current readers, recovery and pulls by the existing checkout root device and inode using a Linux abstract Unix socket bind on the local WSL host. No listening or messages. The checkout root flock already belongs to rendering and the contract directory can be replaced. Honor an existing build/contract.lock under the same timeout, without creating or deleting it. Test fresh and legacy contention in both directions, independent roots, alias paths, nested render, exceptions, release and retry. Preserve interrupted publication repairs. Compare all entries, file hashes, inode and modification times across each cursor refusal with no build exemption. Include the staged checker and archive-only roots.
+
 > **Spawned-by:** D05 T01 §8 (completion review)
 
 A first check of a settled contract creates build/contract.lock even when a cursor is missing. Preserve exclusive access across readers and pulls while leaving a fresh checkout untouched. Interrupted pull recovery still repairs the contract under lock.
