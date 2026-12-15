@@ -204,3 +204,98 @@ OVERALL: needs-attention
 ## Writer note: retirement in offline discovery
 
 The previous registry assertion caught stale checkouts only after refresh. Discovery now reserves the retired remote identities before inspecting any app manifest. Four regression cases failed first and now pass, including a differently named checkout and mixed-case origin. Reinstating one requires deliberately removing its reservation and reviewing the registry diff. The independent inventory test now checks OS and SDK by remote and kind, preserving exact program membership checks and the supported checkout renames. It also runs on the existing renamed OS fixture, which failed before the change. All 24 targeted checks passed and the real 42-consumer refresh produced no diff.
+
+## Round 5: none
+
+- Writer: codex
+- Run: 2026-12-15T19:23:34Z
+- Candidate: f7553ca955765887c9761b0d6eb1af68920add0f
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Skipped: astra (incomplete: no final round verdict line)
+- Lines: 34
+- Digest: 4be096c46f2c4dd9
+
+### adversarial
+
+approve
+
+### integration
+
+approve
+
+### source-defect
+
+approve
+
+### consistency
+
+approve
+
+### quality
+
+approve
+
+### optimization
+
+approve
+
+```text
+LENS adversarial: clean
+LENS integration: clean
+LENS source-defect: clean
+LENS consistency: clean
+LENS quality: clean
+LENS optimization: clean
+HIGHEST: none
+OVERALL: approve
+```
+
+## Round 6: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: codex
+- Run: 2026-12-15T19:24:49Z
+- Candidate: f7553ca955765887c9761b0d6eb1af68920add0f
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 34
+- Digest: c98db2b8671359bc
+
+### adversarial
+
+approve
+
+### integration
+
+needs-attention
+
+1. **P2** `tools/consumers.py:80` checks retirement only by remote. A sibling with the retired manifest name `Fonts` can re-enter the registry under a different rizonesoft origin. **Path:** A maintainer repoints an old `Fonts` checkout to an archive remote. Until the next fetch, its local `origin/main` still contains the valid `Fonts` manifest. Refresh writes a row that the inventory test rejects at `tests/test_consumers.py:150`. If committed, that row blocks the entire offer batch at `tools/offer_pulls.py:315`. **Evidence:** Ran `consumers.discover(Path.cwd())` with the Fonts origin supplied as `https://github.com/rizonesoft/FontsArchive.git` and its ref pinned in memory to the real pre-conversion commit `442cb43`. Discovery returned `{'name': 'Fonts', 'remote': 'rizonesoft/FontsArchive', 'kind': 'program', 'requests': 'brand.json'}`. Apply the retired-name check during program discovery and cover this case alongside the existing remote-alias test.
+
+### source-defect
+
+approve
+
+### consistency
+
+approve
+
+### quality
+
+approve
+
+### optimization
+
+approve
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: clean  
+LENS quality: clean  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention
+
+## Writer note: program identity across remotes
+
+Refresh previously treated only the remote as retired, while the registry independently checked both identities. A stale app manifest can retain its old name after an origin change. Reserve each retired program name together with its remote history and check both dimensions when discovering programs. The SDK remains identified by its remote before this program-only rule. Both archive-remote regressions failed before this change. The six cases cover changed folder names, changed origins, former aliases and case differences.
