@@ -122,6 +122,8 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 
 **Corrected 2026-12-15:** The encoder and alias publication already ship in `tools/xcursor.py:163` and `tools/pack.py:290`. Keep that path, the 512 KiB OS selection check and the published bytes. Add ordered image readback for the pack format, including premultiplied pixel bytes, dimensions, nominal size, hotspot and delay. Reject malformed tables, chunk bounds and invalid hotspots. Linux keeps the 59 loose files. Exercise publication in a disposable pack fixture under the existing render lock.
 
+**Corrected after review 2026-12-15:** Use `python3 tools/pack.py build` here. Section 4 owns the combined `tools/cursors.py build [--theme NAME]` command. Compare two cold builds of both real drawn themes to the approved files at e4991239 and check an unchanged warm build preserves identities and modification times. Require exactly the 59 keys in `cursors/names.json` as independent regular files in each destination, matched to their mapped drawings. Preserve loose Linux bytes, paths and COPYING. Compare every decoded Adwaita frame to `tools/adwaita_quality.py`, including the corrected copy and no-drop hotspots and all 300 images of each animation. Test table mismatch, truncation and invalid hotspots with input-specific diagnostics, plus the OS prefix boundary independently of full decoding.
+
 **Build order:**
 
 1. Verify the encoder against independent expectations. Done when: a file it writes is read back by a decoder in the same module to the same images, sizes, hotspots and delays.
@@ -134,7 +136,7 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 - [ ] Write `tests/test_xcursor.py`. Done when: `python3 -m pytest tests/test_xcursor.py -q` passes and fails when premultiplication is removed.
 - [ ] Commit: `cursors: XCursor writer`
 
-**Test checkpoint:** `python3 -m pytest tests/test_xcursor.py -q` exits 0.
+**Test checkpoint:** `python3 -m pytest tests/test_xcursor.py tests/test_os_pack.py::test_recovery -q` exits 0.
 
 ## 4. Windows cur and ani writer
 
@@ -151,6 +153,7 @@ A drawn theme's sources live in `cursors/<theme>/src/<drawing>.svg` on a 32 grid
 
 - [ ] Encode `.cur` with type 2, per-image hotspots, BMP frames below 48 and PNG frames at 48 and up, in `tools/wincursor.py`. Done when: the round trip matches. Cheaper substitute: one 32 frame.
 - [ ] Encode `.ani` as RIFF `ACON` with `anih`, `rate`, `seq` and a `fram` list of `.cur` frames. Done when: the round trip matches. Cheaper substitute: the first frame as a static `.cur`.
+- [ ] Implement `tools/cursors.py build [--theme NAME]` for the registered themes. Done when: the command builds the selected theme or all themes through the shared encoders. Cheaper substitute: a Windows-only command.
 - [ ] Name Windows files by role (`arrow.cur`, `hand.cur`, `busy.ani`, `working.ani`, `text.cur`) and write `install.inf` per theme mapping them to the Windows cursor roles. Done when: every Windows role has a file. Cheaper substitute: X11 names on Windows.
 - [ ] Load one `.cur` and one `.ani` with `LoadCursorFromFileW` on Windows from a test. Done when: both return a handle (the test is skipped without `windows-host`). Cheaper substitute: decoding only with our own reader.
 - [ ] Write `tests/test_wincursor.py`. Done when: `python3 -m pytest tests/test_wincursor.py -q` passes and fails when hotspots are dropped.
