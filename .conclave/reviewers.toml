@@ -15,6 +15,7 @@
 # the project: it is a starting point, not a link.
 
 schema_version = 1
+same_family = ["codex"]
 
 # GPT-6.2 Astra through the Codex CLI, read-only sandbox. `effort` is optional
 # here and on every schedule step: with a schedule the step decides, and a
@@ -26,7 +27,7 @@ effort = "medium"
 
 # Claude, Antigravity and the Codex runner (scripts/codex-runner.sh) write; Astra reviews all three. Codex
 # reviewed by its own family is the one exception to the family rule (owner, 2026-12-12, as in Impossible OS),
-# held in review_pin.OWN_FAMILY_REVIEW.
+# enabled by same_family above and restricted to Astra.
 [routes]
 claude = ["astra"]
 agy = ["astra"]
@@ -56,6 +57,10 @@ codex = ["astra"]
 [schedule]
 policy = "three-pass"
 pass_cap = 33
+finding_classes = true
+recurrence_cap = 3
+replan_cap = 2
+threat_model = true
 # P1 and P2 hold the stamp (owner, 2026-11-19: P1 alone would ship real P2 defects); likelihood-weighted
 # SEVERITY_RUBRIC (D00 T01 §11) keeps synthetic edge cases at P3 without dropping reconciliation lenses.
 blocking = ["P1", "P2"]

@@ -15,6 +15,7 @@ def stop(monkeypatch, capsys):
     spec = importlib.util.spec_from_file_location("runner_hook", path)
     hook = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hook)
+    monkeypatch.delenv("CODEX_RUNNER_ON_CALL", raising=False)
     monkeypatch.setenv("CODEX_RUNNER_SESSION", "ours")
     guard = Mock()
     guard.stop_hook.return_value = (0, "")
