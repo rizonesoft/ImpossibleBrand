@@ -88,8 +88,8 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 1. Validate the catalogue. Done when: every pair resolves to its two master files.
 2. Package the catalogue. Done when: every packaged file matches its master.
 
-- [ ] Validate both files of each approved pair. Done when: a missing file fails naming its path. Cheaper substitute: one file per pair.
-- [ ] Verify each pair in the archived manifest at its existing Git paths. Done when: their hashes match the masters. Cheaper substitute: re-encode the files.
+- [x] Validate both files of each approved pair. Done when: a missing file fails naming its path. Cheaper substitute: one file per pair.
+- [x] Verify each pair in the archived manifest at its existing Git paths. Done when: their hashes match the masters. Cheaper substitute: re-encode the files.
 - [ ] Commit: `wallpapers: wire the selected pairs`
 
 **Test checkpoint:** After committing, run `python3 tools/pack.py check` and `python3 -m pytest -q tests/test_os_pack.py -k wallpaper`. Both exit 0, including the rebuilt-manifest regressions and the candidate archive comparisons with the approved masters.
