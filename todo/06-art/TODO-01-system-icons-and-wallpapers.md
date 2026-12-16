@@ -99,6 +99,10 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 
 ## 3. Wallpaper default in the manifest
 
+> **Started:** 2026-12-16T00:30:48Z
+
+**Corrected 2026-12-16:** Silk and Windows 11 already ship in defaults.json at 7e96f29. D02 T01 verifies the committed Silk Dark master. Preserve D01 T01's supported alternate defaults from defaults.json for generic pack builds. Verify separately that the shipped archive follows the approved catalogue default (Silk only when the field is absent), resolves a unique dark member with the approved bytes and contains no duplicate background. Exercise absent and invalid catalogue selections and an explicitly selected alternate pair in disposable fixtures. Share validation of the catalogue selection between pack and desktop inspection. Exercise both unknown defaults through build and check, including matching invalid manifest fixtures to distinguish unknown-name rejection from staleness. Run the checkpoint on the committed candidate, preserve the existing shipped defaults, and leave OS adoption to the consumer.
+
 `defaults.json` names the default pair, which the manifest's `defaults.wallpaper` carries; Impossible OS adopts it when it moves its pin. The silk pair stays the default unless the session's `design/wallpapers.json` names another as `default`.
 
 **Phase:** 7
