@@ -31,7 +31,7 @@ The tagline rectangles [220,347,1785,397) in both banners and [213,447,1067,475)
 
 Keep Brand's 1600 by 960 Silk Dark preview from 793a7a6. OS 35688c5f15258083c4db3c31109294e7f51b884b still ships its original 75c468c32 mockup. The decoded difference spans [0,0,1600,913). At native and 860 by 516 the Brand wave is narrower and textured, the OS wave broader and angular. The centred menu, unobscured outer desktop icons and bottom taskbar read in both. Small secondary labels soften at 860. No cropping, no unintended overlap. The frame is opaque, so the host ground does not change its pixels. OS scripts/site/render-brand.sh owns the mockup. Adoption is pending D03 T01 phase 4 reconciliation. Leave both originals intact.
 
-The separate protected scripts/codex-runner.sh installer at 74e04f1 enlarges the 16 px export. Applying the same campaign badge and number 16 to its base and to the shipped ICO gives 741, 950 and 1741 differing pixels at 40, 48 and 64. Owner finding 1797119411895094-4aa169 contains the reproduction and proposed direct ICO input. No change to that installer or any desktop shortcut in this row.
+The `scripts/codex-runner.sh` installer enlarges the 16 px export and adds the Codex corner badge without a lane number. Compared with the shipped ICO bearing the same badge, the runner icon differs by 856 pixels at 40 px, 1095 at 48 px and 2035 at 64 px. To reproduce the comparison, follow owner finding 1797119411895094-4aa169 and compare the RGBA frames of `a.ico` and `b.ico` before the numbering step.
 
 ## Replay
 
