@@ -34,6 +34,8 @@ title: "TODO-02 -- Review Tools"
 
 ## 1. Review chains that go in circles stop
 
+> **Started:** 2026-12-16T10:12:52Z
+
 > **Spawned-by:** root
 
 > **Requested-by:** impossible/main 1797414688281814-2416c9
