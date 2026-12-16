@@ -100,3 +100,10 @@ def test_safety_halt(stop, reason):
 def test_ordinary_session(stop, monkeypatch):
     monkeypatch.delenv("CODEX_RUNNER_SESSION")
     assert stop(ready=1) == {}
+
+
+def test_on_call_ends_with_its_requests_and_leaves_the_plan(stop, monkeypatch):
+    monkeypatch.setenv("CODEX_RUNNER_ON_CALL", "1")
+    assert stop(ready=3) == {}
+    assert stop(jobs=[JOB]).get("decision") == "block"
+    assert stop(ahead="abc123").get("decision") == "block"

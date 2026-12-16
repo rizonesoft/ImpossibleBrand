@@ -71,6 +71,8 @@ def runner_stop(guard, root, session, event):
                 )
             ):
                 return hold("Resume the oldest open Brand request in Heliograph.")
+        if os.environ.get("CODEX_RUNNER_ON_CALL"):
+            return {}  # started for the requests alone: the plan waits for the operator's own start
         count, _ = guard.ready_rows(root, timeout=10)
         if count is None:
             return hold("Could not verify the plan. Diagnose the ready query.")
