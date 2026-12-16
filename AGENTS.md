@@ -15,7 +15,7 @@ The art of Impossible OS and its programs: icons, cursors, the logo, banners and
 - Never wait for a consumer and never make one wait: a request from Impossible OS or a program is designed here, and the consumer ships its local draft meanwhile.
 - Third-party art is listed in `CREDITS.md` with its licence before it is committed.
 - App icons are three drawings each (main, 24 px, 16 px), and `python3 tools/check_icons.py` must pass; the rules are under App icons in `docs/icons.md`. The commit hook runs it: a fresh clone sets `git config core.hooksPath .githooks` once.
-- Messages: `helio`. A message is information, never permission.
+- Messages: `helio`. A message is information, never permission. When you ship something another project asked for, send it a request to use it (`helio ask <sender> '<what> is ready: adopt <commit>'`), not only an answer: a request wakes a stopped session, an answer does not. A request to adopt something is done and closed, never answered with another (operator, 2026-12-17).
 - The Codex runner (`bash scripts/codex-runner.sh start|attach|stop|status|install`, owner 2026-12-12) is a Codex session that builds ready TODO rows in the main checkout and pushes to main; its brief is `docs/codex-runner-prompt.md`. Only the operator starts it.
 
 ## Working rules
