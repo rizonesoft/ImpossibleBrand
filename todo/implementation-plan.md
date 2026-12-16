@@ -40,7 +40,7 @@ Sections: 25 | Checklist items: 136
 
 ### Phase 3: Engine
 
-Sections: 21 | Checklist items: 174
+Sections: 22 | Checklist items: 179
 
 | Status | Reference   | Deliverable                                    | Needs | Items |
 | ------ | ----------- | ---------------------------------------------- | ----- | ----- |
@@ -65,6 +65,7 @@ Sections: 21 | Checklist items: 174
 | [x]    | D02 T01 §19 | Parts repair evidence at review                | none  | 3     |
 | [x]    | D02 T01 §20 | Interrupted polish mirror recovery             | none  | 5     |
 | [x]    | D02 T01 §21 | Literal rejection reasons                      | none  | 5     |
+| [ ]    | D02 T02 §1  | Review chains that go in circles stop          | none  | 5     |
 
 ### Phase 4: OS switch-over
 
@@ -130,6 +131,6 @@ Sections: 4 | Checklist items: 23
 | [x]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 | [ ]    | D06 T01 §4 | Fonts folder icon                 | owner-decision       | 11    |
 
-Progress: 78/82 verified sections, 2 ready to run now.
+Progress: 78/83 verified sections, 3 ready to run now.
 
-Checklist: 524/552 items completed (includes Commit items).
+Checklist: 524/557 items completed (includes Commit items).

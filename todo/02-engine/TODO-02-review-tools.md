@@ -1,0 +1,62 @@
+---
+schema_version: 1
+id: review-tools
+domain: 02-engine
+status: active
+title: "TODO-02 -- Review Tools"
+---
+
+# TODO-02 -- Review Tools
+
+> **Goal:** Every section's review ends: with a clean pass, or at a limit that names what is left.
+
+> **Current state:** Measured 2026-12-16. The kits come from Conclave SDK `5378041`. A chain stops only at 33 passes, however often it returns to one class of finding.
+
+## Inputs
+
+- `.conclave/reviewers.toml`: the review pin and its schedule.
+- `.conclave/kits.json`: the installed kits, their commit and each file's digest.
+- Conclave SDK `todo/00-reviewer/TODO-05-review-convergence.md` §6: the rules' proof on past chains.
+
+## Outcome
+
+- `python3 scripts/review_pin.py --caps` prints `recurrence_cap 3`, and every section stamped before still validates.
+
+**Adjacency:** list=not-applicable (no list is shown); document=not-applicable (nothing is carried or printed); settings=applicable @ D02 T02 §1; reporting=not-applicable (the dispatcher's own report is unchanged); audit=not-applicable (receipts keep their format); exchange=not-applicable (no file format changes hands); notifications=not-applicable (no notification); permissions=not-applicable (no access rule); reverse=not-applicable (the pin is reverted with git)
+
+**Adjacency rationale:** The settings are the four schedule keys in the review pin, owned by §1.
+
+## Implementation Order
+
+| Order | Section | Deliverable | Depends On | Status |
+| ----- | ------- | ----------- | ---------- | ------ |
+| 1 | §1 | Review chains that go in circles stop | -- | [ ] |
+
+## 1. Review chains that go in circles stop
+
+> **Spawned-by:** root
+
+> **Requested-by:** impossible/main 1797414688281814-2416c9
+
+The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review chain that keeps returning to one class of finding. The operator assigns this section the protected files it changes: `.conclave/reviewers.toml`, `scripts/review-dispatch.py` and `scripts/review_pin.py`. Fonts runs these rules already. Conclave SDK proved them on its own record in its D00 T05 section 6: chains of 16 to 30 reconciliations would have stopped at reconciliation 3 to 10.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Update the reviewer and todo kits together from Conclave SDK `42cda31` or later with its `forge.py update`, then merge every file it reports as changed on both sides. Done when: `forge.py diff` reports no file left to merge and each local change is kept or replaced on purpose.
+2. Switch the rules on and prove the old receipts. Done when: every section stamped before this one still validates.
+
+- [ ] Update the reviewer and todo kits in one change. Done when: the kits' own tests pass. Cheaper substitute: updating the reviewer kit alone. A trial merge on 2026-12-16 showed why that fails: `scripts/lib/todo_graph.py` passes the model as the third argument of `counts_as_review`, where the new kit expects `same_family`, so Astra's reviews of the Codex runner would stop counting at the stamp.
+- [ ] Replace the local `OWN_FAMILY_REVIEW` exception with the kit's own setting, `same_family = ["codex"]` before the first table of `.conclave/reviewers.toml`. Done when: the route `codex = ["astra"]` loads, and a section reviewed by Astra for Codex before this change still validates with its receipt untouched.
+- [ ] Set `finding_classes = true`, `recurrence_cap = 3`, `replan_cap = 2` and `threat_model = true` under `[schedule]`, and leave `pass_cap` and every effort as they are. Done when: `python3 scripts/review_pin.py --caps` shows the limits and a section already under review keeps the pin it started with.
+- [ ] Keep this repository's own files unchanged: `scripts/codex-runner.sh`, `scripts/codex-campaign-hook.py` and `docs/codex-runner-prompt.md`. Done when: the section's diff does not name them.
+- [ ] Commit: `reviewer: a review chain that repeats itself stops`
+
+**Test checkpoint:** `python3 -m pytest scripts/tests -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0, and `python3 scripts/review_pin.py --caps` prints `recurrence_cap 3`.
+
+## Verification
+
+- [ ] The test checkpoint of §1 passes on `main` with green CI
