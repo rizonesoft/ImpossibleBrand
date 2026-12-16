@@ -4821,7 +4821,7 @@ def unstamp(root, ref, reason, date):
         _release_todo_lock(dispatch, repo_lock, repo_owned)
 
 
-def _write_withdrawal(root, ref, action, edit):
+def _write_withdrawal(root, ref, action, edit, reason=None):
     """The one write `withdraw` and `unwithdraw` share: under the section's locks, `edit(row, text, rows)` returns the
     new text of its TODO file, which is written atomically and the plan synchronized (generated when it was missing);
     an error or an interrupt puts the file and the plan back as they were."""
@@ -4839,6 +4839,19 @@ def _write_withdrawal(root, ref, action, edit):
             row = rows[ref]
             original_bytes = path.read_bytes()
             crlf = b"\r\n" in original_bytes
+            # After a hard stop between the two atomic writes, only the generated
+            # row still shows the previous state. Complete that exact transition.
+            plan = root / plan_file(root)
+            if plan.is_file() and not row.done and row.withdrawn == (action == "withdraw"):
+                old = "[ ]" if row.withdrawn else "[-]"
+                prior_row = any([part.strip() for part in line.split("|", 3)[1:3]] == [old, ref]
+                                for line in read_text(plan).splitlines() if line.startswith("|"))
+                same_reason = not row.withdrawn or any(
+                    line.startswith("> **Withdrawn:** ") and line.partition(" | ")[2] == reason
+                    for line in row.body.splitlines())
+                if prior_row and same_reason:
+                    projections(root, sync=True)
+                    return
             text = edit(row, read_text(path), rows)
             if crlf:
                 text = text.replace("\n", "\r\n")
@@ -4904,7 +4917,7 @@ def withdraw(root, ref, reason, date):
             require(n == 1, f"frontmatter status not found: {row.path}")
         return text
 
-    _write_withdrawal(root, ref, "withdraw", edit)
+    _write_withdrawal(root, ref, "withdraw", edit, reason.strip())
 
 
 def unwithdraw(root, ref):

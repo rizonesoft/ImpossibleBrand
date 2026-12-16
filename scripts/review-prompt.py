@@ -370,7 +370,7 @@ def _accepted_plan_candidate(root: Path, findings_rel: str | None) -> str | None
     found = dispatch.read_findings(text)
     if found is None:
         raise Refused(f"--findings {findings_rel} is malformed and cannot be read to recover the accepted threat model")
-    plans = [e for e in found.get("plans", []) if dispatch.returned_one_pass(e, "plan") and e.get("candidate")]
+    plans = [e for e in found.get("plans", []) if dispatch.accepted_plan(e) and e.get("candidate")]
     return plans[0]["candidate"] if plans else None
 
 

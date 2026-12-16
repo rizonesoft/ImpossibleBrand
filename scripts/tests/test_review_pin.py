@@ -1034,6 +1034,15 @@ class SameFamily(Cases):
         self.assertEqual(load(self.CODEX)["routes"]["codex"], ["astra"])
         self.assertEqual(review_pin.faults(data=self.CODEX.encode("utf-8")), [])
 
+    def test_brand_historical_pin_diagnostics_match_loader(self):
+        from unittest.mock import patch
+        import hashlib
+        data = self.CODEX.replace('same_family = ["codex"]\n', "").encode()
+        with patch.object(review_pin, "_LEGACY_ASTRA", {hashlib.sha256(data).hexdigest()}):
+            self.assertEqual(review_pin.load_pin(data=data)["same_family"], ["codex"])
+            self.assertEqual(review_pin.faults(data=data), [])
+            self.assertTrue(review_pin.faults(data=data + b"\n"))
+
     def test_brand_only_accepts_astra_for_codex(self):
         self.refuses(self.CODEX.replace("gpt-6.2-astra", "gpt-6.2"), "Astra")
         entry = {"reviewer": "astra", "writer": "codex", "cli": "codex", "review": "ok\nOVERALL: approve"}

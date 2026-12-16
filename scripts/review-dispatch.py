@@ -2247,12 +2247,21 @@ def section_record(record_path):
     return bool(section_findings_pattern().fullmatch(relative))
 
 
+def accepted_plan(entry):
+    """Read a Codex plan under its own committed permission, even before selecting the section pin."""
+    if entry.get("writer") == entry.get("cli") == "codex" and entry.get("candidate"):
+        held = committed_pin(entry["candidate"])
+        with review_pin.governed_by((held or {}).get("same_family", ())):
+            return returned_one_pass(entry, "plan")
+    return returned_one_pass(entry, "plan")
+
+
 def returned_plan(record_path):
     """The one returned plan review recorded in a findings file, or None."""
     if not record_path or not Path(record_path).exists():
         return None
     found = read_findings(existing_findings(Path(record_path), "review"))
-    plans = [e for e in (found or {"plans": []})["plans"] if returned_one_pass(e, "plan")]
+    plans = [e for e in (found or {"plans": []})["plans"] if accepted_plan(e)]
     return plans[0] if len(plans) == 1 else None
 
 
@@ -2654,7 +2663,7 @@ def check_section_threat_model(kind, record_path, candidate, schedule):
         return current
     raw_text = existing_findings(Path(record_path), f"{kind} review")
     found = read_findings(raw_text) or {"plans": []}
-    plans = [e for e in found.get("plans", []) if returned_one_pass(e, "plan") and e.get("candidate")]
+    plans = [e for e in found.get("plans", []) if accepted_plan(e) and e.get("candidate")]
     accepted_sha = plans[0]["candidate"] if plans else None
     if not accepted_sha:
         return current
@@ -2679,7 +2688,7 @@ def check_three_pass_order(kind, record_path, candidate, schedule):
     found = read_findings(raw_text)
     if found is None:
         raise Unrecorded(f"{record_path} cannot be read back ({RESERVED_NAMES}), so no {kind} review was run")
-    plans = [e for e in found["plans"] if returned_one_pass(e, "plan")]
+    plans = [e for e in found["plans"] if accepted_plan(e)]
     rounds = [e for e in found["rounds"] if returned_review(e)]
     completions = [e for e in found["completions"] if returned_one_pass(e, "completion")]
     reconciled = [e for e in found["reconciliations"] if returned_one_pass(e, "reconciliation")]
@@ -2757,7 +2766,7 @@ def check_three_pass_order(kind, record_path, candidate, schedule):
         )
         if recurred:
             pending = sorted(slug for slug, item in (ledger or {}).get("classes", {}).items()
-                             if item["state"] == "open")
+                             if item["state"] in ("open", "below"))
             outstanding = f". Open classes: {', '.join(pending)}" if pending else ""
         if recurred and ships:
             raise Refused(f"a finding that holds the stamp has been reported open in {recurred} passes "
@@ -5211,7 +5220,7 @@ def print_ledger(record, pin_path, as_json):
         text = Path(record).read_bytes().decode("utf-8")
         found = read_findings(text)
         # The chain's own plan review, a kept chain's included, so a replan never moves its history.
-        plan = next((e for e in (found or {}).get("plans", []) if returned_one_pass(e, "plan")), None)
+        plan = next((e for e in (found or {}).get("plans", []) if accepted_plan(e)), None)
         held = committed_pin(plan["candidate"]) if plan else None
         if plan and held is None:  # never today's pin for a chain planned under another (a shallow checkout)
             raise Refused(f"the pin this chain was planned under, at {plan['candidate']}, cannot be read here")
@@ -6073,6 +6082,12 @@ def write_done_when_block(record_path, block_path, timeout):
 
 
 def main(argv=None):
+    from contextlib import ExitStack
+    with ExitStack() as contexts:
+        return _main(argv, contexts)
+
+
+def _main(argv, contexts):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -6183,6 +6198,7 @@ def main(argv=None):
                           "the section's own findings file")
         # A section keeps the pin its plan review read, schedule and route both.
         pin = section_pin(args.pin, args.record, args.kind, args.candidate, args.writer)
+        contexts.enter_context(review_pin.governed_by(pin.get("same_family", ())))
         schedule = pin.get("schedule", {})
         three_pass = schedule.get("policy") == THREE_PASS
         paths = [p.replace("\\", "/") for p in args.paths]

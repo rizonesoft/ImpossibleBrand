@@ -88,11 +88,13 @@ jobs:
             echo "pre-commit-commits: trusted base ${TRUSTED_REF} predates --commit-range; refusing to trust candidate code" >&2
             exit 1
           fi
+          echo "before=$TRUSTED_REF" >> "$GITHUB_OUTPUT"
           echo "hook=$TRUSTED_DIR/scripts/hooks/pre-commit" >> "$GITHUB_OUTPUT"
       - name: Run pre-commit checks on every commit in range
         shell: bash
         env:
           HOOK: ${{ steps.trusted.outputs.hook }}
+          TRUSTED_BEFORE: ${{ steps.trusted.outputs.before }}
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -103,7 +105,7 @@ jobs:
           if [ "$EVENT_NAME" = "pull_request" ]; then
             sh "$HOOK" --commit-range "$PR_BASE" "$PR_HEAD"
           elif [ "$EVENT_NAME" = "push" ]; then
-            sh "$HOOK" --commit-range "$PUSH_BEFORE" "$PUSH_AFTER"
+            sh "$HOOK" --commit-range "${TRUSTED_BEFORE:-$PUSH_BEFORE}" "$PUSH_AFTER"
           else
             sh "$HOOK" --commit HEAD
           fi

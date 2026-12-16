@@ -181,7 +181,11 @@ def _read(path, data):
         if data is None:
             with open(path, "rb") as handle:
                 data = handle.read()
-        return tomllib.loads(data.decode("utf-8"))
+            return tomllib.loads(data.decode("utf-8"))
+        pin = tomllib.loads(data.decode("utf-8"))
+        if hashlib.sha256(data).hexdigest() in _LEGACY_ASTRA:
+            pin["same_family"] = ["codex"]
+        return pin
     except FileNotFoundError:
         raise Refused(f"no reviewer pin at {path}") from None
     except tomllib.TOMLDecodeError as exc:
@@ -305,8 +309,6 @@ def load_pin(path=PIN, data=None):
     a read-only caller needs no temporary file. It raises the first fault in its own fixed order; `faults` lists
     every independent one."""
     pin = _read(path, data)
-    if data is not None and hashlib.sha256(data).hexdigest() in _LEGACY_ASTRA:
-        pin["same_family"] = ["codex"]
     check_shape(pin)
     reviewers = pin["reviewers"]
     check_reviewers_table(reviewers)

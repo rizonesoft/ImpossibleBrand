@@ -208,12 +208,40 @@ class ThreePass(Harness):
 
 
 class Chain(ThreePass):
+    def test_interrupted_withdrawal_and_reversal_finish_only_the_stale_plan(self):
+        cli = SCRIPTS_DIR / "todo-graph.py"
+        self.commit("section", {"todo/00-core/TODO-01-core.md": TODO_FILE,
+                                "todo/00-core/INDEX.md": "# Index\n- TODO-01-core.md\n",
+                                "todo/TODO-00-INDEX.md": "# Index\n- 00-core/TODO-01-core.md\n"})
+
+        def run(*args, code=0):
+            result = subprocess.run([sys.executable, str(cli), "--root", str(self.repo), *args],
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, code, result.stderr)
+
+        run("plan", "--sync")
+        plan = self.repo / "todo/implementation-plan.md"
+        for args in (("withdraw", "D00 T01 §1", "--reason", "cancelled"), ("unwithdraw", "D00 T01 §1")):
+            previous = plan.read_bytes()
+            run(*args)
+            expected = plan.read_bytes()
+            plan.write_bytes(previous)
+            if args[0] == "withdraw":
+                run(*args[:-1], "different reason", code=2)
+            run(*args)
+            self.assertEqual(plan.read_bytes(), expected)
+            run(*args, code=2)
+
     def test_brand_recorded_plan_and_round_require_astra(self):
         path = ".conclave/reviewers.toml"
         pin = 'same_family = ["codex"]\n' + PIN.replace("sol", "astra").replace(
             "[routes]", '[routes]\ncodex = ["astra"]')
         sha = self.commit("opt in", {path: pin})
         self.ok("plan", sha, writer="codex")
+        (self.repo / path).unlink()
+        module = self.module()
+        self.assertEqual(module.section_pin(self.repo / path, self.record, "round", sha, "codex")["routes"]["codex"],
+                         ["astra"])
         self.ok("round", sha, writer="codex")
         module = self.module()
         with module.review_pin.governed_by(["codex"]):
@@ -1977,7 +2005,7 @@ class LedgerRecurrenceAndRedesign(ThreePass):
                 self.ok("reconciliation", r3, say=_class_reply(
                     "reconciliation",
                     ["1. **open, P2.** Still open after redesign.\n   Class: flaky-io",
-                     "2. **open, P2.** Separate defect.\n   Class: missing-label"],
+                     "2. **open, P3.** Separate defect.\n   Class: missing-label"],
                     recurring="none",
                 ))
                 r4 = self.commit("r4", {"src/app/a.py": "x = 5\n"})
