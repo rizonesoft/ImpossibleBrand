@@ -104,10 +104,14 @@ for proc in Path("/proc").glob("[0-9]*"):
 PY
 }
 
+# A run's logbook is saved only now and then: one left behind by a run that stopped is not unfinished work, and the next
+# runner commits it (2026-12-16: the SDK's would have refused every start). Everything else in the checkout counts.
+WORK=(-- . ':(exclude)docs/phase-runs')
+
 prepare_main() {
   local dirty ahead row="$ROOT/.git/codex-runner-row"
   git -C "$ROOT" fetch -q origin main || return 1
-  dirty=$(git -C "$ROOT" status --porcelain) || return 1
+  dirty=$(git -C "$ROOT" status --porcelain "${WORK[@]}") || return 1
   ahead=$(git -C "$ROOT" rev-list -1 HEAD --not origin/main) || return 1
   if [ -s "$row" ] || [ -n "$dirty" ] || [ -n "$ahead" ]; then
     # An on-call start resumes nothing: that is the operator's start.

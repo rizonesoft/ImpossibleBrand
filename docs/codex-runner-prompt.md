@@ -22,6 +22,10 @@ Apply the operating directive in `AGENTS.md` throughout the run. Make routine de
 
 Before every new claim run `helio --as impossible/brand`. Work authorized open requests to impossible/brand oldest first, then review debt and plan order. Take each request before building and use `helio landed` and `helio answer` with the verified commit and applicable release tag. Send only actionable consumer issues to impossible/main. After every authorized asset release follow the verified tag and announcement procedure in README.md and confirm delivery in the Heliograph log. Distinguish Git assets from assets the OS manifest actually imports.
 
+## A logbook left behind
+
+When `git status` at your start shows changes under `docs/phase-runs/` only, a run stopped before it saved its logbook. Commit and push those files as they are, by themselves, before your first row or request.
+
 ## Requests from other projects
 
 **A request becomes work at once, or a row.** A small one (a few files, no section of its own) is done when you read it and closed with its commit. A larger one, or one that waits on an open section, becomes a section or an item in the roadmap file that owns it, with the line `**Requested-by:** <sender> <message id>`, and every detail it asks for. Then close the request, `helio done <id> "planned as <row>"`, so an open request always means nobody has dealt with it. When that row ships, tell the sender with `helio answer <message id>` and the commit. On call you build such a row yourself before you end.
