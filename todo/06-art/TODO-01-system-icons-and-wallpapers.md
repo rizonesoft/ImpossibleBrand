@@ -130,8 +130,10 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 
 Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder with a type specimen. Keep `app_fonts` for the OS viewer, Settings and folder fallback. Keep `file_font` for .ttf, .otf, .ttc and .fon files. The approved set in §1 covers neither a new drawing nor this folder. OS owns the folder mapping and can keep its previous pack pin during adoption or rollback.
 
+**Timing, 2026-12-16.** The owner asked to plan the missing folder icon and defer drawing it. Keep this ordinary phase 7 section open. When the owner schedules the drawing, record the timing here and return Needs to `none`. No artwork or pack changes are needed to resume.
+
 **Phase:** 7
-**Needs:** none
+**Needs:** owner-decision
 **Surface:** no
 
 **Build order:**
