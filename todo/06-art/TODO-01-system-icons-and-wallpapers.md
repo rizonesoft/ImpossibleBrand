@@ -71,6 +71,10 @@ The session's system icons (`design/system-icons.json`) for the shell surfaces t
 
 ## 2. Selected wallpaper pairs wired
 
+> **Started:** 2026-12-16T00:08:49Z
+
+**Corrected 2026-12-16:** All five pairs are already published at their source paths. Packaging uses Git archive directly. Preserve the master bytes and validate the named light and dark files, their pair order and recorded ownership against design/wallpapers.json and the ten approved JPEGs at 18dadaa23e65152ad03c0df06aace869b6fe8152. Exercise missing paths, swapped files and inconsistent approval lists in disposable inputs. Verify the current archive, the existing desktop inspection and the pack check. Keep wallpaper default selection in §3.
+
 The approved raster masters and their filenames are listed in `design/wallpapers.json`.
 
 **Phase:** 7
