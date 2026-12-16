@@ -103,6 +103,8 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 
 **Corrected 2026-12-16:** Silk and Windows 11 already ship in defaults.json at 7e96f29. D02 T01 verifies the committed Silk Dark master. Preserve D01 T01's supported alternate defaults from defaults.json for generic pack builds. Verify separately that the shipped archive follows the approved catalogue default (Silk only when the field is absent), resolves a unique dark member with the approved bytes and contains no duplicate background. Exercise absent and invalid catalogue selections and an explicitly selected alternate pair in disposable fixtures. Share validation of the catalogue selection between pack and desktop inspection. Exercise both unknown defaults through build and check, including matching invalid manifest fixtures to distinguish unknown-name rejection from staleness. Run the checkpoint on the committed candidate, preserve the existing shipped defaults, and leave OS adoption to the consumer.
 
+**Plan review 2026-12-16:** Require tools/release.py to refuse an archived default that disagrees with the archived catalogue before announcement. A generic build with Vesper and a Silk catalogue must pass locally and fail release verification. Preserve the historical Silk regression at 46276f5, independently verify the current selection against its approved dark JPEG and exercise the missing-field fallback and matching Vesper release. Reversing the release restriction costs removing this comparison and its regression, with no schema or asset migration.
+
 `defaults.json` names the default pair, which the manifest's `defaults.wallpaper` carries; Impossible OS adopts it when it moves its pin. The silk pair stays the default unless the session's `design/wallpapers.json` names another as `default`.
 
 **Phase:** 7
@@ -119,7 +121,7 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 - [ ] Write `tests/test_defaults.py` for an unknown pair and an unknown cursor theme in `defaults.json`. Done when: `python3 -m pytest tests/test_defaults.py -q` passes and fails when the check is removed.
 - [ ] Commit: `wallpapers: the default pair in the manifest`
 
-**Test checkpoint:** `python3 -m pytest tests/test_defaults.py -q` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['wallpaper'])"` prints the default pair's name.
+**Test checkpoint:** `python3 -m pytest tests/test_defaults.py tests/test_wallpaper_quality.py -q` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['wallpaper'])"` prints the default pair's name.
 
 ## 4. Fonts folder icon
 
