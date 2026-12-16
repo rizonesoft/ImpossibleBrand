@@ -36,7 +36,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Designed-ahead system icons wired | -- | [x] |
 | 2 | §2 | Selected wallpaper pairs wired | -- | [x] |
-| 3 | §3 | Wallpaper default in the manifest | §2 | [ ] |
+| 3 | §3 | Wallpaper default in the manifest | §2 | [x] |
 | 4 | §4 | Fonts folder icon | -- | [ ] |
 
 ## 1. Designed-ahead system icons wired
@@ -119,9 +119,12 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 - [x] Set `wallpaper` in `defaults.json` to the pair `design/wallpapers.json` marks `default`, or `silk` when none is marked. Done when: `pack/manifest.json` `defaults.wallpaper` names it. Cheaper substitute: a default chosen by file order.
 - [x] Resolve the default background directly to the selected pair's dark JPEG. Done when: the resolved file is listed in the manifest. Cheaper substitute: duplicating the image under a separate filename.
 - [x] Write `tests/test_defaults.py` for an unknown pair and an unknown cursor theme in `defaults.json`. Done when: `python3 -m pytest tests/test_defaults.py -q` passes and fails when the check is removed.
-- [ ] Commit: `wallpapers: the default pair in the manifest`
+- [x] Commit: `wallpapers: the default pair in the manifest`
 
 **Test checkpoint:** `python3 -m pytest tests/test_defaults.py tests/test_wallpaper_quality.py -q` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['wallpaper'])"` prints the default pair's name.
+
+> **Verified:** 2026-12-16 | §3 | 7f52c844b0c679d7e349fd58ebddfb0d9f488a2c
+> **Review:** `docs/reviews/d06-t01-s3.json`
 
 ## 4. Fonts folder icon
 
