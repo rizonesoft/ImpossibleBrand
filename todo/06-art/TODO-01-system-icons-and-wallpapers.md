@@ -34,7 +34,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Designed-ahead system icons wired | -- | [ ] |
+| 1 | §1 | Designed-ahead system icons wired | -- | [x] |
 | 2 | §2 | Selected wallpaper pairs wired | -- | [ ] |
 | 3 | §3 | Wallpaper default in the manifest | §2 | [ ] |
 | 4 | §4 | Fonts folder icon | -- | [ ] |
@@ -62,9 +62,12 @@ The session's system icons (`design/system-icons.json`) for the shell surfaces t
 - [x] Validate and score each icon against the contract profile and `docs/icons.md`; record a failing rubric point on its row instead of redrawing. Done when: every icon is validated and none was changed by the run. Cheaper substitute: redrawing to pass.
 - [x] Render each at the nine sizes into `icons/color/` and update `icons/color/SOURCES.sha256` with `tools/render.py`. Done when: `tools/check.py` reports no stale render. Cheaper substitute: rendering only 48.
 - [x] Verify the approved families in `icons/status.json` and rebuild the manifest. Done when: `python3 tools/pack.py check` passes, the 19 migrated families with definitions remain generated, the other 69 remain hand-authored and all approved families retain their recorded requester lists. Check later additions separately. Cheaper substitute: assigning one status and requester to the entire set.
-- [ ] Commit: `icons: wire the designed-ahead system icons`
+- [x] Commit: `icons: wire the designed-ahead system icons`
 
 **Test checkpoint:** `python3 tools/check.py && python3 -m pytest -q tests/test_seed_identity.py tests/test_pack.py tests/test_approved.py` exits 0. Compare every source listed in `design/system-icons.json` to its bytes at `a3d4b88832128ceeed49244a602f9a8b6a078079`. All approved drawings remain unchanged and resolve from the manifest.
+
+> **Verified:** 2026-12-16 | §1 | 56874ad85dd0cabd0f2b48126deb3f18ba2506c8
+> **Review:** `docs/reviews/d06-t01-s1.json`
 
 ## 2. Selected wallpaper pairs wired
 
