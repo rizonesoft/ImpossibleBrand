@@ -126,10 +126,10 @@ Sections: 4 | Checklist items: 23
 | Status | Reference  | Deliverable                       | Needs                | Items |
 | ------ | ---------- | --------------------------------- | -------------------- | ----- |
 | [x]    | D06 T01 §1 | Designed-ahead system icons wired | designs-system-icons | 5     |
-| [ ]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
+| [x]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [ ]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 | [ ]    | D06 T01 §4 | Fonts folder icon                 | none                 | 11    |
 
-Progress: 76/82 verified sections, 4 ready to run now.
+Progress: 77/82 verified sections, 4 ready to run now.
 
-Checklist: 519/552 items completed (includes Commit items).
+Checklist: 520/552 items completed (includes Commit items).

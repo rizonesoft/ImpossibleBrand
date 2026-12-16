@@ -35,7 +35,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Designed-ahead system icons wired | -- | [x] |
-| 2 | §2 | Selected wallpaper pairs wired | -- | [ ] |
+| 2 | §2 | Selected wallpaper pairs wired | -- | [x] |
 | 3 | §3 | Wallpaper default in the manifest | §2 | [ ] |
 | 4 | §4 | Fonts folder icon | -- | [ ] |
 
@@ -90,9 +90,12 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 
 - [x] Validate both files of each approved pair. Done when: a missing file fails naming its path. Cheaper substitute: one file per pair.
 - [x] Verify each pair in the archived manifest at its existing Git paths. Done when: their hashes match the masters. Cheaper substitute: re-encode the files.
-- [ ] Commit: `wallpapers: wire the selected pairs`
+- [x] Commit: `wallpapers: wire the selected pairs`
 
 **Test checkpoint:** After committing, run `python3 tools/pack.py check` and `python3 -m pytest -q tests/test_os_pack.py -k wallpaper`. Both exit 0, including the rebuilt-manifest regressions and the candidate archive comparisons with the approved masters.
+
+> **Verified:** 2026-12-16 | §2 | e34ce29ec43908ec9c549c5f465e380dbdb69cb3
+> **Review:** `docs/reviews/d06-t01-s2.json`
 
 ## 3. Wallpaper default in the manifest
 
