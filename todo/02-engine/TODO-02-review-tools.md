@@ -22,7 +22,7 @@ title: "TODO-02 -- Review Tools"
 
 - `python3 scripts/review_pin.py --caps` prints `recurrence_cap 3`, and every section stamped before still validates.
 
-**Adjacency:** list=not-applicable (no list is shown); document=not-applicable (nothing is carried or printed); settings=applicable @ D02 T02 §1; reporting=not-applicable (the dispatcher's own report is unchanged); audit=not-applicable (receipts keep their format); exchange=not-applicable (no file format changes hands); notifications=not-applicable (no notification); permissions=not-applicable (no access rule); reverse=not-applicable (the pin is reverted with git)
+**Adjacency:** list=not-applicable (no list is shown); document=not-applicable (nothing is carried or printed); settings=applicable @ D02 T02 §1; reporting=not-applicable (the dispatcher's own report is unchanged); audit=not-applicable (receipts keep their format); exchange=not-applicable (no file format changes hands); notifications=not-applicable (no notification); permissions=not-applicable (no access rule); reverse=not-applicable (remove only the four new schedule keys)
 
 **Adjacency rationale:** The settings are the four schedule keys in the review pin, owned by §1.
 
@@ -41,6 +41,8 @@ title: "TODO-02 -- Review Tools"
 > **Requested-by:** impossible/main 1797414688281814-2416c9
 
 The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review chain that keeps returning to one class of finding. The operator assigns this section the protected files it changes: `.conclave/reviewers.toml`, `scripts/review-dispatch.py` and `scripts/review_pin.py`. Fonts runs these rules already. Conclave SDK proved them on its own record in its D00 T05 section 6: chains of 16 to 30 reconciliations would have stopped at reconciliation 3 to 10.
+
+**Corrected 2026-12-16:** The section assignment above invokes the explicit operator exception at docs/codex-runner-prompt.md line 21 for the three protected paths at line 73. Leave the brief itself unchanged. Run Forge update on this checkout for reviewer and todo with `--kit-new`, record retained merges with `record --merged` and check both revisions and all file states. Keep the Astra model restriction on routes and receipts. Replay the exact historical Brand pins for old receipts and passes. Exercise recurrence, distinct classes, redesign, replan limits and stamp replay against the installed scripts. Supply threat models for future plan reviews without starting those sections. Test disabling the four settings while keeping same_family and preserving active schedules.
 
 **Phase:** 3
 **Needs:** none

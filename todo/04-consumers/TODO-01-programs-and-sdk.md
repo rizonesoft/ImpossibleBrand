@@ -374,6 +374,7 @@ Each program gets one pull request from `impossible-brand/brand-json` adding `br
 **Phase:** 5
 **Needs:** app-pulls-brand
 **Surface:** no
+**Threat model:** Treat the program checkout, GitHub responses and branch tips as mutable. Isolate writes in a temporary worktree, protect concurrent pushes and never merge or expose credentials on failure.
 
 **Build order:**
 
@@ -396,6 +397,7 @@ Impossible SDK's identity images (`brand/icon/*.svg`, its PNGs, `icon.ico`, word
 **Phase:** 5
 **Needs:** sdk-pulls-brand
 **Surface:** no
+**Threat model:** Read only the committed SDK tree at the selected revision. Reject paths escaping the identity directory, preserve existing local work and verify licence and file integrity before opening the SDK pull request.
 
 **Build order:**
 
@@ -418,6 +420,7 @@ A program's executable carries its app icon from its pinned pack. The SDK build 
 **Phase:** 5
 **Needs:** sdk-pulls-brand
 **Surface:** no
+**Threat model:** Treat manifests and downloaded renders as untrusted build inputs. Verify the pack pin, reject missing or corrupt frames and keep builds without a manifest unchanged. Limit SDK edits to the proposed worktree.
 
 **Build order:**
 

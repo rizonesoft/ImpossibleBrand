@@ -135,6 +135,7 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 **Phase:** 7
 **Needs:** owner-decision
 **Surface:** no
+**Threat model:** Work only on the approved Fonts folder family after the owner releases the hold. Check for collisions with existing Fonts names and reject stale or incomplete renders before publishing the archive.
 
 **Build order:**
 
