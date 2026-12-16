@@ -116,9 +116,9 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 1. Set `defaults.wallpaper`. Done when: it names one of the selected pairs.
 2. Prove the check. Done when: a default naming no pair fails.
 
-- [ ] Set `wallpaper` in `defaults.json` to the pair `design/wallpapers.json` marks `default`, or `silk` when none is marked. Done when: `pack/manifest.json` `defaults.wallpaper` names it. Cheaper substitute: a default chosen by file order.
-- [ ] Resolve the default background directly to the selected pair's dark JPEG. Done when: the resolved file is listed in the manifest. Cheaper substitute: duplicating the image under a separate filename.
-- [ ] Write `tests/test_defaults.py` for an unknown pair and an unknown cursor theme in `defaults.json`. Done when: `python3 -m pytest tests/test_defaults.py -q` passes and fails when the check is removed.
+- [x] Set `wallpaper` in `defaults.json` to the pair `design/wallpapers.json` marks `default`, or `silk` when none is marked. Done when: `pack/manifest.json` `defaults.wallpaper` names it. Cheaper substitute: a default chosen by file order.
+- [x] Resolve the default background directly to the selected pair's dark JPEG. Done when: the resolved file is listed in the manifest. Cheaper substitute: duplicating the image under a separate filename.
+- [x] Write `tests/test_defaults.py` for an unknown pair and an unknown cursor theme in `defaults.json`. Done when: `python3 -m pytest tests/test_defaults.py -q` passes and fails when the check is removed.
 - [ ] Commit: `wallpapers: the default pair in the manifest`
 
 **Test checkpoint:** `python3 -m pytest tests/test_defaults.py tests/test_wallpaper_quality.py -q` exits 0 and `python3 -c "import json;print(json.load(open('pack/manifest.json'))['defaults']['wallpaper'])"` prints the default pair's name.
