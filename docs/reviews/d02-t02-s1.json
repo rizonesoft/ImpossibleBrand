@@ -1,0 +1,102 @@
+{
+  "ref": "D02 T02 \u00a71",
+  "title": "Review chains that go in circles stop",
+  "implementation_sha": "fc0f99b772a6682f1956cfa5017a3ef46e981a67",
+  "date": "2026-12-16",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-engine/D02-T02-s1.md",
+      "verdict": "fixed",
+      "writer_model": "gpt-6.3-astra"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest scripts/tests -q -> 739 passed, 143 skipped, 1294 subtests passed",
+    "python3 scripts/todo-graph.py validate -> valid: 83 sections",
+    "python3 scripts/todo-graph.py plan --check -> plan current",
+    "python3 scripts/review_pin.py --caps -> recurrence_cap 3, replan_cap 2, pass_cap 33",
+    "Forge diff -> zero both-changed files for reviewer and todo at 42cda31, all 78 earlier receipts unchanged"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-engine/D02-T02-s1.md",
+    "verdict": "reconciled",
+    "candidate": "fc0f99b772a6682f1956cfa5017a3ef46e981a67",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [],
+    "writer_model": "gpt-6.3-astra"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-engine/D02-T02-s1.md",
+    "candidate": "7b56fbffa3b6a5317a2575b1a1097f82dd0ce2bf",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "gpt-6.3-astra"
+  },
+  "schedule_sha": "7b56fbffa3b6a5317a2575b1a1097f82dd0ce2bf",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33,
+  "writer_model": "gpt-6.3-astra",
+  "reconciliations": [
+    {
+      "run": "2026-12-16T11:54:05Z",
+      "candidate": "fc0f99b772a6682f1956cfa5017a3ef46e981a67",
+      "writer_model": "gpt-6.3-astra"
+    }
+  ]
+}

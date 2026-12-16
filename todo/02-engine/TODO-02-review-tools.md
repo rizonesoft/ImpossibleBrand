@@ -2,7 +2,7 @@
 schema_version: 1
 id: review-tools
 domain: 02-engine
-status: active
+status: done
 title: "TODO-02 -- Review Tools"
 ---
 
@@ -10,7 +10,7 @@ title: "TODO-02 -- Review Tools"
 
 > **Goal:** Every section's review ends: with a clean pass, or at a limit that names what is left.
 
-> **Current state:** Measured 2026-12-16. The kits come from Conclave SDK `5378041`. A chain stops only at 33 passes, however often it returns to one class of finding.
+> **Current state:** The reviewer and todo kits use Conclave SDK `42cda31`. The third open report of a blocking class requires a redesign before another pass. The replan limit is two.
 
 ## Inputs
 
@@ -30,7 +30,7 @@ title: "TODO-02 -- Review Tools"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Review chains that go in circles stop | -- | [ ] |
+| 1 | §1 | Review chains that go in circles stop | -- | [x] |
 
 ## 1. Review chains that go in circles stop
 
@@ -63,10 +63,13 @@ The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review c
 - [x] Replace the local `OWN_FAMILY_REVIEW` exception with the kit's own setting, `same_family = ["codex"]` before the first table of `.conclave/reviewers.toml`. Done when: the route `codex = ["astra"]` loads, and a section reviewed by Astra for Codex before this change still validates with its receipt untouched.
 - [x] Set `finding_classes = true`, `recurrence_cap = 3`, `replan_cap = 2` and `threat_model = true` under `[schedule]`, and leave `pass_cap` and every effort as they are. Done when: `python3 scripts/review_pin.py --caps` shows the limits and a section already under review keeps the pin it started with.
 - [x] Keep this repository's own files unchanged: `scripts/codex-runner.sh`, `scripts/codex-campaign-hook.py` and `docs/codex-runner-prompt.md`. Done when: the section's diff does not name them.
-- [ ] Commit: `reviewer: a review chain that repeats itself stops`
+- [x] Commit: `reviewer: a review chain that repeats itself stops`
 
 **Test checkpoint:** `python3 -m pytest scripts/tests -q && python3 scripts/todo-graph.py validate && python3 scripts/todo-graph.py plan --check` exits 0, and `python3 scripts/review_pin.py --caps` prints `recurrence_cap 3`.
 
+> **Verified:** 2026-12-16 | §1 | fc0f99b772a6682f1956cfa5017a3ef46e981a67
+> **Review:** `docs/reviews/d02-t02-s1.json`
+
 ## Verification
 
-- [ ] The test checkpoint of §1 passes on `main` with green CI
+- [x] The test checkpoint of §1 passes on `main` with green CI (fc0f99b, runs 49790368317 and 49790368328).

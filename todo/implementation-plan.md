@@ -65,7 +65,7 @@ Sections: 22 | Checklist items: 179
 | [x]    | D02 T01 §19 | Parts repair evidence at review                | none  | 3     |
 | [x]    | D02 T01 §20 | Interrupted polish mirror recovery             | none  | 5     |
 | [x]    | D02 T01 §21 | Literal rejection reasons                      | none  | 5     |
-| [ ]    | D02 T02 §1  | Review chains that go in circles stop          | none  | 5     |
+| [x]    | D02 T02 §1  | Review chains that go in circles stop          | none  | 5     |
 
 ### Phase 4: OS switch-over
 
@@ -131,6 +131,6 @@ Sections: 4 | Checklist items: 23
 | [x]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
 | [ ]    | D06 T01 §4 | Fonts folder icon                 | owner-decision       | 11    |
 
-Progress: 78/83 verified sections, 3 ready to run now.
+Progress: 79/83 verified sections, 2 ready to run now.
 
-Checklist: 528/557 items completed (includes Commit items).
+Checklist: 529/557 items completed (includes Commit items).
