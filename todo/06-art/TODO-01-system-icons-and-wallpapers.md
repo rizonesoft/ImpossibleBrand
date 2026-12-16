@@ -11,7 +11,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 
 > **Goal:** The OS shell's colour system icons, designed ahead in session, and the five wallpaper pairs (the silk pair and four new ones), designed in session, are wired into the pack: validated, rendered, listed in the manifest, and the wallpaper default named in its `defaults` map.
 
-> **Current state:** Measured 2026-11-25. `icons/src/` holds the 26 seeded system icons; the OS code asks for 10 colour icons today (`include/icon_store.h`), all present. The wallpaper selection was updated on 2026-12-10. The four JPEG pairs are listed in `design/wallpapers.json`, with Silk Dark as the default.
+> **Current state:** Measured 2026-11-25. `icons/src/` holds the 26 seeded system icons; the OS code asks for 10 colour icons today (`include/icon_store.h`), all present. The wallpaper selection was updated on 2026-12-12. The five JPEG pairs are listed in `design/wallpapers.json`, with Silk Dark as the default.
 
 ## Inputs
 
@@ -75,6 +75,8 @@ The session's system icons (`design/system-icons.json`) for the shell surfaces t
 
 **Corrected 2026-12-16:** All five pairs are already published at their source paths. Packaging uses Git archive directly. Preserve the master bytes and validate the named light and dark files, their pair order and recorded ownership against design/wallpapers.json and the ten approved JPEGs at 18dadaa23e65152ad03c0df06aace869b6fe8152. Exercise missing paths, swapped files and inconsistent approval lists in disposable inputs. Verify the current archive, the existing desktop inspection and the pack check. Keep wallpaper default selection in §3.
 
+**Plan review 2026-12-16:** Pin the ordered pairs, new_pairs, files and status from 642c2137ae0017c2c720efa62729865f2b309e94 and the ten original digests independently of mutable inputs in pack_inputs.py. Require build and check to reject swapped masters, dropped approvals and synchronized status changes even with a matching rebuilt manifest, naming the path or field. After committing, extract the candidate Git archive, resolve its own manifest against the approved order and ownership and compare all ten members byte for byte with the pinned originals. Exercise missing and swapped archive members separately. Changing the selection later costs updating the pins and replaying the desktop and archive checks.
+
 The approved raster masters and their filenames are listed in `design/wallpapers.json`.
 
 **Phase:** 7
@@ -87,10 +89,10 @@ The approved raster masters and their filenames are listed in `design/wallpapers
 2. Package the catalogue. Done when: every packaged file matches its master.
 
 - [ ] Validate both files of each approved pair. Done when: a missing file fails naming its path. Cheaper substitute: one file per pair.
-- [ ] List each pair in the pack manifest and copy its files in their committed format. Done when: their hashes match the masters. Cheaper substitute: re-encode the files.
+- [ ] Verify each pair in the archived manifest at its existing Git paths. Done when: their hashes match the masters. Cheaper substitute: re-encode the files.
 - [ ] Commit: `wallpapers: wire the selected pairs`
 
-**Test checkpoint:** `python3 tools/pack.py check` exits 0 and the pack lists each selected pair and its light and dark files match the approved masters byte for byte.
+**Test checkpoint:** After committing, run `python3 tools/pack.py check` and `python3 -m pytest -q tests/test_os_pack.py -k wallpaper`. Both exit 0, including the rebuilt-manifest regressions and the candidate archive comparisons with the approved masters.
 
 ## 3. Wallpaper default in the manifest
 
