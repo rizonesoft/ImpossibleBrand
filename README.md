@@ -34,15 +34,16 @@ Run `python3 -m pytest -q tests/test_check.py` for the contract and broken-input
 
 ## How do I release a pack?
 
-The owner of each approved pack update runs these commands after its reviewed commit has reached main. Use a new tag and describe the change. Check that Heliograph is using the Impossible store before sending.
+The owner of each approved pack update runs these commands after its reviewed commit has reached main. Set `commit` to the full reviewed SHA. Use a new tag and describe the change. Check that Heliograph is using the Impossible store before sending.
 
 ```sh
-git tag "$tag" "$commit"
-git push origin "refs/tags/$tag"
+python3 tools/release.py --verify-asset wallpaper silk-dark "$commit" &&
+git tag "$tag" "$commit" &&
+git push origin "refs/tags/$tag" &&
 python3 tools/release.py "$tag" "$changes"
 ```
 
-The command checks the remote tag, main ancestry and archived pack, then tells impossible/main once per tag. If delivery fails after push, rerun only the last command with the same tag and description. Verify the notice with `helio log`. Keep the previous verified tag and commit from the last successful import. To roll back, pin that commit again. On the first import retain the existing OS assets until validation succeeds. Never move a published tag.
+The first command verifies the complete archive, including the selected wallpaper default, and checks that Silk Dark remains available. The final command checks the remote tag, main ancestry and archived pack, then tells impossible/main once per tag. If delivery fails after push, rerun only the last command with the same tag and description. Verify the notice with `helio log`. Keep the previous verified tag and commit from the last successful import. To roll back, pin that commit again. On the first import retain the existing OS assets until validation succeeds. Never move a published tag.
 
 ## What is here?
 
