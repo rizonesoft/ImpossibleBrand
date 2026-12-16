@@ -34,7 +34,11 @@ title: "TODO-02 -- Review Tools"
 
 ## 1. Review chains that go in circles stop
 
-> **Started:** 2026-12-16T10:12:52Z
+> **Started:** 2026-12-16T10:20Z
+
+**Corrected 2026-12-16:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-16T10:12:52Z; its review chain is kept as `docs/reviews/02-engine/D02-T02-s1-chain1.md`.
+
+**Corrected 2026-12-16:** The SDK requires writer attribution on every new pass. Freeze receipt digests at the last pre-upgrade commit 4937824, archive this migration’s first plan review and obtain an attributed review on the same schedule before committing the kits.
 
 > **Spawned-by:** root
 

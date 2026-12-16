@@ -20,3 +20,10 @@ LENS plan: findings
 HIGHEST: P1  
 PLAN: gaps  
 OVERALL: needs-attention
+- Planned: Replay historical pins in 4937824bdb1c2619680b457e091b17cb079a6038
+- Planned: Restrict same family reviews to Astra in 4937824bdb1c2619680b457e091b17cb079a6038
+- Planned: Supply open section threat models in 4937824bdb1c2619680b457e091b17cb079a6038
+- Planned: Exercise installed limits and receipt replay in 4937824bdb1c2619680b457e091b17cb079a6038
+- Planned: Identify operator exception in 4937824bdb1c2619680b457e091b17cb079a6038
+- Planned: Record retained Forge merges in 4937824bdb1c2619680b457e091b17cb079a6038
+- Planned: Reverse schedule settings independently in 4937824bdb1c2619680b457e091b17cb079a6038
