@@ -1,20 +1,20 @@
 {
   "files": {
-    "icons/color/64/computer.png": "8de26fa9eb1e8b3a93d170557ae29018e676699480cd2d96bae8596f1892fe89",
-    "icons/color/64/file_image.png": "b302759a8c41a823901b0cd37cecf41c9e6ea88c5811b421e7596cc8a36ab26d",
+    "icons/color/64/computer.png": "e83c31d8334e071ae6b83fc1267669558a6ceb0bdc2dbcb93430fa0e4980e8d2",
+    "icons/color/64/file_image.png": "517d392501d76f132f2f158487231801809a3ca2d96ddae4389219c9f8e3b7ce",
     "icons/color/64/folder_closed.png": "832a7644758b1d20c96180049ad84fce4ee750ca8c083fa7b1f8bca6027460d3",
     "icons/color/64/recycle_bin_full.png": "ce12cfe2662944622e7fa630e82593698e636a6d83da4a5b75a362703e00cbda",
     "icons/color/64/settings.png": "6fc2e554c6831b58cbb802adde905b27b655b33db267dd2317220f8920bac619",
     "icons/color/64/terminal.png": "dd75fd0dcb1322374bf749e0ac0e41fb11c2308a5e165d2c7809bb19fbd143d4",
-    "icons/color/96/computer.png": "0ac397695a78dda58e215aa521119bc3f0dbc21976dcbfb2423ee72782056902",
-    "icons/color/96/file_image.png": "d8e58a8bdc93d521a9334d8d6f9760df7a1776de6a9a7dd91cefeeeb8962a709",
+    "icons/color/96/computer.png": "418934eb6c162dcbda1ecae13dacb7df61e4fa67aec4b328901775a7c433bddc",
+    "icons/color/96/file_image.png": "9369f5a0defaf498e62cbe10fef5b93ed718e7c9bc8355100f71e9a61f1035fb",
     "icons/color/96/folder_closed.png": "9d12b7cac8ab8b137f4dbafeb7ddc6bef69764179bcacaa6eabf49b6667a3688",
     "icons/color/96/recycle_bin_full.png": "1a46458a7e821f86836dea0a6638ea1cc0a80b412a63c1239396911b9b365952",
     "icons/color/96/settings.png": "39162734bfdcf3f3356ef21895476878786d871ccaef5c9c548c17da26899d4f",
     "icons/color/96/terminal.png": "1a65bf435b38915130bda0fcf7fc1197cb39cc34005e60332945eeb630c645b6",
     "identity/desktop-preview.png": "055c16afed746da02e240fb27c426091ca4d5055a32b88bb820b4d704e6a1ffc",
-    "identity/impossible-brand/banner-dark.png": "c140c219d23719dbc3c75b243ff5957247aa62daa774c8cf58d0338cb15927a4",
-    "identity/impossible-brand/banner-light.png": "7babb74265d4da6ce8b6827190b1035b67e68344aa897e2266593f88cebae4c4",
+    "identity/impossible-brand/banner-dark.png": "bcc6e11e983a1247c7c266627e10f7be7628926d6c3fd07b2a2bfc809a6e7cab",
+    "identity/impossible-brand/banner-light.png": "1c6c57a3fab090359e265e8e7ba35efdf38b85dd98a82d64525d7c8ff4ed8727",
     "identity/impossible-brand/icon/icon-small.svg": "918b9cab2d3a759cad9cf857c27512ac912633057f7347506bf52c6ba7b661ac",
     "identity/impossible-brand/icon/icon.svg": "9b43f6e5dec6ccd3771e5cfe2f83982f357610a06ba2abc79e83dd1d5515c2b2",
     "identity/impossible-brand/icon.ico": "13019acd7df90a6b5a2dad641eb511ba25fa22712c683024093789539dd21668",
@@ -26,9 +26,9 @@
     "identity/impossible-brand/png/icon-32.png": "7293d85638dec625419267d14c5b7537bdb9142f6f797ba02d7596430fdfdd27",
     "identity/impossible-brand/png/icon-48.png": "521552a69fef6955ad3b7d5882bcecdab7881dbd909171675076d189e31b92e5",
     "identity/impossible-brand/png/icon-64.png": "8035932bd0c5d52280fb8f826b4dfff7c190c90388594da8f6de5a72cb0922e0",
-    "identity/impossible-brand/social-preview.png": "1c137b949bca056c685c0ca8cd529904cd3bbda7d306f125ee39e2f7c75c1167",
+    "identity/impossible-brand/social-preview.png": "b6890370c605fbba01f6d2eddca12052799c8836e9eb80a59c97df485db47664",
     "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d",
-    "tools/identity.py": "d3640136c19a6c8e7b7fba9d8cb532ff81c6fd3e1af578f70f0bf2c6cf05960b",
+    "tools/identity.py": "895f265af83f84cbc1e4fa03b8efa4d6d0532c937e4353f4d2ef605f17d57012",
     "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
     "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69"
   },
@@ -758,7 +758,7 @@
         2560,
         720
       ],
-      "rgb": "456571bb78d8abbcc8f98519a0556ebd256c541810be781adfd44a1381d7f4cc",
+      "rgb": "64a61bc7b60f9d015d59e36838ebbe1f23b865493b338e16fa725801f5327aac",
       "bounds": [
         0,
         0,
@@ -776,7 +776,7 @@
         1280,
         360
       ],
-      "rgb": "76b45d1c2cf603ef6c9c98c4cd3803518668d7b088afa61e69c813b888c1d338",
+      "rgb": "1ab6f3cdb33011ad3645b2d073e93df68711dfaf41e052a44992c50e844bd1d6",
       "bounds": [
         0,
         0,
@@ -794,7 +794,7 @@
         2560,
         720
       ],
-      "rgb": "7d36872930c4668699a460033f0f2d0d6e68f00b25c1e05cf3f4f936a60f0bca",
+      "rgb": "646b05de7b0b182ed96e5ca3e981fb4e330ed9981f5a7de58f4798fd2a91d2bb",
       "bounds": [
         0,
         0,
@@ -812,7 +812,7 @@
         1280,
         360
       ],
-      "rgb": "7440278fd8e0401bca29cf45af507cea98c2d6325005cf416e006fbe396d08c7",
+      "rgb": "e0222b32f8ab89ddf2eed6f8711c12bb7e972f0baa4cadb7eba1066f70f6c37a",
       "bounds": [
         0,
         0,
@@ -830,7 +830,7 @@
         1280,
         640
       ],
-      "rgb": "0c08de75bddb7b30d733e459ce27f774484d1b0f15ab69680f5c25bf0a7f9d00",
+      "rgb": "48c87460574eb688827122d63b0b77dc52f226fd5a725ae7b44a4b3dd956af6b",
       "bounds": [
         0,
         0,
@@ -848,7 +848,7 @@
         640,
         320
       ],
-      "rgb": "ba057536332b8cded714f91a64eba89eb4f31dcaffd5f0408f05c0b3af927cdb",
+      "rgb": "1a77706f065b2d4a1e3cc4a0cc64410378c8b3d7c3aa74d8ba29a43ddf82617a",
       "bounds": [
         0,
         0,
@@ -902,7 +902,7 @@
         800,
         225
       ],
-      "rgb": "3922a6f0f2c69be912675ece90bb7596b8d09935359d9a4931e8970e64a4cf30",
+      "rgb": "67cde64444543d4ec3bef1027b43329e5c5829572eff880251cc7f0dc094370d",
       "source": "banner-light.png",
       "decision": "keep"
     },
@@ -911,7 +911,7 @@
         800,
         225
       ],
-      "rgb": "6f58200b7304c395ed36ab2a47d3d03ea115f0f5b7fd433a3ceabe8ee3597d91",
+      "rgb": "279870606fe6d576114ef64a8241dfe6966d37fefd951112e827e807f824d548",
       "source": "banner-dark.png",
       "decision": "keep"
     },
@@ -920,10 +920,10 @@
         640,
         180
       ],
-      "rgb": "327a0da303815989855944368a51c0132ac8b9bc6c52bd5044ba2753869584e7",
+      "rgb": "3c929f2b31a4854dce5bf3437af2a0b1045939dcc5f9994bff1b63f3877124b6",
       "source": "banner-light.png",
       "decision": "keep"
     }
   },
-  "report": "96fe786e3aedd97c48ba08c542452d3eaa21848043e356d6721280eefaf800fc"
+  "report": "489e89c91cbdd52935bc09447142c9a7bebc06d452e0518a489d26ed1ec7e317"
 }
