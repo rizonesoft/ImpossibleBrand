@@ -466,12 +466,14 @@ Verify the operator's unfinished batch in `3219659..31f4683` (five commits, base
 
 ## 15. Approved improved drawings of 17 families
 
+> **Started:** 2026-12-21T21:02:34Z
+
 The operator approved 24 improved drawings on 2026-12-21: 22 native 16 and 24 px drawings and the hand-authored mains of `obbrowse` and `windows_tools`, across 17 families (two app families, `app_clock` and `app_weather`, and 15 system families). They were drawn and judged with resvg outside this repository, so each is a candidate that this repository's own checks must still pass. The input folder is the unpacked `impossible-brand-improved-drawings.zip` (outside the repository): `improved-svg/` holds the files and `items.json` (id, repo path, problem, change), and `before-after/` the comparison pictures.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** The drawings come from outside the repository: strip download metadata (`<metadata>`, `xmlns:c2pa`), let only the profile and palette checks admit them, change no other drawing, and keep every public name and path so consumers' pins still resolve.
+**Threat model:** Linux/WSL with Python 3 and rsvg-convert; one writer in the main checkout (the Codex runner and other sessions are not running on this tree, checked with `git status` before staging). The drawings come from outside the repository (a downloaded zip unpacked into scratch, never into `icons/`): strip download metadata (`<metadata>`, `xmlns:c2pa`), let only the profile and palette checks admit them, change no other drawing, and keep every public name and path so consumers' pins still resolve.
 
 **Build order:**
 
