@@ -123,15 +123,26 @@ Sections: 11 | Checklist items: 59
 
 ### Phase 7: System icons and wallpapers
 
-Sections: 4 | Checklist items: 23
+Sections: 15 | Checklist items: 145
 
-| Status | Reference  | Deliverable                       | Needs                | Items |
-| ------ | ---------- | --------------------------------- | -------------------- | ----- |
-| [x]    | D06 T01 §1 | Designed-ahead system icons wired | designs-system-icons | 5     |
-| [x]    | D06 T01 §2 | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
-| [x]    | D06 T01 §3 | Wallpaper default in the manifest | none                 | 4     |
-| [ ]    | D06 T01 §4 | Fonts folder icon                 | owner-decision       | 11    |
+| Status | Reference   | Deliverable                       | Needs                | Items |
+| ------ | ----------- | --------------------------------- | -------------------- | ----- |
+| [x]    | D06 T01 §1  | Designed-ahead system icons wired | designs-system-icons | 5     |
+| [x]    | D06 T01 §2  | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
+| [x]    | D06 T01 §3  | Wallpaper default in the manifest | none                 | 4     |
+| [ ]    | D06 T01 §4  | Fonts folder icon                 | owner-decision       | 11    |
+| [ ]    | D06 T03 §1  | Folder drawing                    | none                 | 11    |
+| [ ]    | D06 T03 §2  | Monitor drawing                   | none                 | 12    |
+| [ ]    | D06 T03 §3  | Drive drawing                     | none                 | 12    |
+| [ ]    | D06 T03 §6  | USB stick drawing                 | none                 | 11    |
+| [ ]    | D06 T03 §5  | Window drawing                    | none                 | 13    |
+| [ ]    | D06 T03 §7  | Recycle bin drawing               | none                 | 10    |
+| [ ]    | D06 T03 §8  | Gear drawing                      | none                 | 10    |
+| [ ]    | D06 T03 §9  | Picture drawing                   | none                 | 13    |
+| [ ]    | D06 T03 §10 | Diagonal resize cursors           | none                 | 8     |
+| [ ]    | D06 T03 §11 | Shield drawing                    | none                 | 10    |
+| [ ]    | D06 T03 §4  | Page drawing                      | none                 | 12    |
 
-Progress: 79/84 verified sections, 3 ready to run now.
+Progress: 79/95 verified sections, 3 ready to run now.
 
-Checklist: 538/569 items completed (includes Commit items).
+Checklist: 538/691 items completed (includes Commit items).

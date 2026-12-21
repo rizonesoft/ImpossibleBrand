@@ -10,5 +10,6 @@
 - [TODO-01 -- Cursor Themes](05-cursors/TODO-01-cursor-set.md)
 - [TODO-01 -- System Icons and Wallpapers](06-art/TODO-01-system-icons-and-wallpapers.md)
 - [TODO-02 -- Asset Quality](06-art/TODO-02-asset-quality.md)
+- [TODO-03 -- One Drawing per Object](06-art/TODO-03-one-drawing-per-object.md)
 
 ## Completed TODOs
