@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_gaming",
-    "light": "settings_gaming"
+    "dark": "live_captions",
+    "light": "live_captions"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The lens in the dark camera body distinguishes Camera from Gaming at 16 and 24 px.",
+      "reason": "The lens in the dark camera body distinguishes Camera from the yellow CC bar of Live captions at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "camera",
-  "sheet_pixels": "61a6b6889f81c6f6a8a848a67c8fb8ecc5e0001f5f56f262ea2703a66954fa41",
+  "sheet_pixels": "aba0c4c5ed666b978b7d0d8a8bb15777ded52671f828bea7196f81643d1c1c87",
   "sources": {
     "icons/src/camera.16.svg": "41bdd6a6a9d4c20ae8b93bf832d29f950fb3e559d3490c9ca481b310c6f141c7",
     "icons/src/camera.24.svg": "520e0cceedc81fa1b5c495eafe53bc9115fa57fad3c23056da9e21a22097876c",

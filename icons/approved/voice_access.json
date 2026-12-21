@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_accessibility",
-    "light": "settings_accessibility"
+    "dark": "app_mediaplayer",
+    "light": "app_mediaplayer"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "White microphone has a visible cradle and foot inside the blue disc. Blue gap separates cradle sides on dark at 24 px.",
+      "reason": "The white microphone stays centred and clear at 16 and 24 px on both grounds, with no faint edge pixels.",
       "status": "pass"
     },
     "light": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the white microphone fills 42 by 43 px.",
+      "reason": "The 16 px disc is exactly 14 px with one clear pixel all round, matching the other round system icons.",
       "status": "pass"
     },
     "recognition": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "voice_access",
-  "sheet_pixels": "9f8c9911a089c300c26df891d015667f6ecd6790c4b542c4f4bea3d020c786fe",
+  "sheet_pixels": "91460689c38bf4879491a02130b4615caad9369731b728bca5f2bb6c22149eae",
   "sources": {
-    "icons/src/voice_access.16.svg": "fd64fdf3ad5b410e41fb6173a16628f3719ca995f27f5247c56150843afe868c",
+    "icons/src/voice_access.16.svg": "dd2e9753aa2c632cdfd6b3a7d11839d474eed2568dea72bf900ac2c0bdd7a319",
     "icons/src/voice_access.24.svg": "c2197f96ac706604bd19447e06f724ad9822577733d2b9af69f061753fc9d2d4",
     "icons/src/voice_access.svg": "83880ff531350d43cfae211f0089a50f39631aadbae9e8f83c86ab49703d3af9"
   }

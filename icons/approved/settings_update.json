@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_accounts",
-    "light": "file_default"
+    "dark": "settings_network",
+    "light": "settings_network"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The two curved arrows distinguishes Update from Accounts and Generic file at 16 and 24 px.",
+      "reason": "The two curved arrows distinguish Update from the Network arcs at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_update",
-  "sheet_pixels": "35729fb848a4670474980cd2812a76fc0e8a786561046c53e14769641decbc54",
+  "sheet_pixels": "a9a4ed321dafa84d76e45957614e3632456b7af3260cada55bcd122e28a33cb8",
   "sources": {
     "icons/src/settings_update.16.svg": "9836b687367a56af449aa91d5f346ecfbb501480f7f2267d0b83bea788aadc73",
     "icons/src/settings_update.24.svg": "cd8f9928ff502f64a37492a9d151abe5f3d41400e6d15d6ca6f63dfdf912ef1c",

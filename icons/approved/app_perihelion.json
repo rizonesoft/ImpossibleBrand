@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_network",
-    "light": "settings_network"
+    "dark": "registry_editor",
+    "light": "registry_editor"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The gold planet inside a complete tilted orbit is distinct from the open blue arcs of Network on both grounds.",
+      "reason": "The gold planet inside a tilted orbit is distinct from the teal cube block of Registry Editor on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_perihelion",
-  "sheet_pixels": "86b5d5af8882b23f85b1950abcb0eb788abd55b9cfdb5c0e5f6c1b6bff681698",
+  "sheet_pixels": "e396bafd82d7eeb6c3ac24454274665bdd39f60fda6bebdbeb1b33b5d24cfc3e",
   "sources": {
     "icons/apps/perihelion.16.svg": "90651dbe8ca282307635dbf269d2934b4840dcb3e9ee552d735e0f18a5187c9d",
     "icons/apps/perihelion.24.svg": "3eef281b5002981825efa1f9424fcdf10a19bf7d79dfa0d6aa6cbc7fdf17fd0e",

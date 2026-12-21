@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "voice_access",
-    "light": "voice_access"
+    "dark": "app_browser",
+    "light": "app_browser"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The dark hands stand out on the pale dial from 16 to 48 px on both grounds, even at the white edge.",
+      "reason": "Both hands and the orange hub read at 16, 20 and 24 px on #F3F3F3 and #202020; no faint pixels on the canvas edge.",
       "status": "pass"
     },
     "light": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The ring sits centrally with an apparent diameter close to the neighbouring globe.",
+      "reason": "The 16 px face is now exactly 14 px with one clear pixel all round, matching Media Player and Browser.",
       "status": "pass"
     },
     "recognition": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "The vertical and diagonal hands keep clear endpoints and the narrow rim is continuous at both native sizes.",
+      "reason": "At 24 px the short hand is a solid 2 px stepped diagonal beside a 1 px upright hand; neither breaks up.",
       "status": "pass"
     }
   },
   "name": "app_clock",
-  "sheet_pixels": "179a23db5fe0314758b68b52cb883d6249c2d7b2cde7bfcc20219f3eec17bbf2",
+  "sheet_pixels": "3dbcc16af5fab0879e1420df6473c8cf399f35d4dbb2c418654a93e1ad799b6a",
   "sources": {
-    "icons/apps/clock.16.svg": "bf4f650c0ff9a905985dcb9817aa11d8280126d407f1bafe049d38578a0d3bff",
-    "icons/apps/clock.24.svg": "8b51175796875f9d65951b7322f95e0a4d304c1f60ae3b4c606b4c26b50fc12e",
+    "icons/apps/clock.16.svg": "6b59cea783163a76e2c336d29d8c530d4db62437c4dd312749dbc83e7137873f",
+    "icons/apps/clock.24.svg": "4bf13fe4faa2065e678ff017e9bfcc716df39e908b659c74e144c937d1a0fe57",
     "icons/apps/clock.svg": "0824f8f360eb19d3367c98839ad19cf9f18f61dccdc16b8e16aeff4d19cb6b39"
   }
 }

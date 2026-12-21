@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "voice_access",
-    "light": "voice_access"
+    "dark": "app_mediaplayer",
+    "light": "app_mediaplayer"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "White figure keeps its head separate and legs splayed inside the blue disc. Hands clear of blue edge on dark at 24 px.",
+      "reason": "The white figure keeps its head, arms and legs at 16 and 24 px on both grounds, with no faint edge pixels.",
       "status": "pass"
     },
     "light": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the outstretched figure fills 42 by 43 px.",
+      "reason": "The 16 px disc is exactly 14 px with one clear pixel all round, matching the other round system icons.",
       "status": "pass"
     },
     "recognition": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "settings_accessibility",
-  "sheet_pixels": "6e91c93d4b2539b147fdbc99e4d93efb1fd00bc35289f068ce3ddc1f5c247c11",
+  "sheet_pixels": "401e4a7bc7cb62d07152f6ca39769ba970c7cc85c0d19477048f1d783bc0d29e",
   "sources": {
-    "icons/src/settings_accessibility.16.svg": "e3704c5f6f0b784da4fad074d5d23c1fe3cf07f3897cb2b667f704d732b73797",
+    "icons/src/settings_accessibility.16.svg": "3e6b94425b988f6e40f5b16818bd68ffcbbbbb2300159fe2199d066816ac7931",
     "icons/src/settings_accessibility.24.svg": "c44f4e7decaf17c97c6b10b59fb36ba5b32cf3d0bb770f5730c604718851003c",
     "icons/src/settings_accessibility.svg": "5e98d1a648ae55d035820804d3a3ddd199d97822158167e302560a29f16979be"
   }

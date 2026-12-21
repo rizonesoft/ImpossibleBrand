@@ -5,11 +5,11 @@
   },
   "judged": {
     "cohesion": {
-      "reason": "The branching tree on gold leaves the familiar manila profile intact.",
+      "reason": "The main now uses the shared folder body of Documents and Downloads: no grey outline, shadow or lower tab.",
       "status": "pass"
     },
     "corners": {
-      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "reason": "The folder keeps the shared 2 px container radius from 32 to 256 px.",
       "status": "pass"
     },
     "legibility": {
@@ -17,7 +17,7 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The top of the gold face catches more light than the foot.",
+      "reason": "The shared folder's top-lit back, paper strip and front gradient match the other folders.",
       "status": "pass"
     },
     "optical_size": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The branching tree on gold distinguishes ObBrowse from Libraries at 16 and 24 px.",
+      "reason": "The blue and purple object tree on the folder face reads at 32 to 256 px and differs from every other folder glyph.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "obbrowse",
-  "sheet_pixels": "0044ebdeff5ed4c20b834dc00ea3b1e4eec63bdc170180c14610ac3c80cd4a99",
+  "sheet_pixels": "353963a7b73ec0e16cfa48a8aa5548c507f9a933a53b5b4d0b946d238f1fe884",
   "sources": {
     "icons/src/obbrowse.16.svg": "da04dbbcf74661c2bfd2f81ae5ef9ccf33da0d532e954c37f02e5e1e11db8e67",
     "icons/src/obbrowse.24.svg": "bfee0d75696ef50a2b6b242c052d985bba735830d76cede88f08565d99a89bee",
-    "icons/src/obbrowse.svg": "4690967e043fdd0765e159a30ac595ff805c68461bf3cdcd16784b8717c5ed21"
+    "icons/src/obbrowse.svg": "99c316c9e776fca0cce1aafaa9a3571a1418b3ee055c7868f56de0de89416e7e"
   }
 }

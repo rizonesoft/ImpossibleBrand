@@ -4,7 +4,7 @@
 <path d="M4 14H44V18H4Z" fill="palette:manila.reflected"/>
 <path d="M3.0 16.0H45.0a1.0 1.0 0 0 1 1.0 1.0V39.0a1.0 1.0 0 0 1-1.0 1.0H3.0a1.0 1.0 0 0 1-1.0-1.0V17.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#folder_downloads-24-g2)"/>
 <path d="M2.0 16.0H46.0V18.0H2.0Z" fill="palette:accent.amber" fill-opacity="1.0"/>
-<path d="M22.0 22.0H26.0V32.0H22.0Z" fill="palette:blue.700" fill-opacity="1.0"/>
-<path d="M19.0 28.0H29.0L24.0 34.0Z" fill="palette:blue.700" fill-opacity="1.0"/>
-<path d="M18.0 34.0H30.0V36.0H18.0Z" fill="palette:blue.700" fill-opacity="1.0"/>
+<path d="M22 20H26V28H22Z" fill="palette:blue.700"/>
+<path d="M16 26H32V28H30V30H28V32H26V34H22V32H20V30H18V28H16Z" fill="palette:blue.700"/>
+<path d="M16 36H32V38H16Z" fill="palette:blue.700"/>
 </svg>

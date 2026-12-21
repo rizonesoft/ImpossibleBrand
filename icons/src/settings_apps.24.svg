@@ -3,12 +3,12 @@
 <path d="M6.0 4.0H42.0a2.0 2.0 0 0 1 2.0 2.0V42.0a2.0 2.0 0 0 1-2.0 2.0H6.0a2.0 2.0 0 0 1-2.0-2.0V6.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#settings_apps-24-g1)"/>
 <path d="M6.0 5.0H42.0a1.0 1.0 0 0 1 1.0 1.0V42.0a1.0 1.0 0 0 1-1.0 1.0H6.0a1.0 1.0 0 0 1-1.0-1.0V6.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.0"/>
 <path d="M6.0 6.0H42.0V10.0H6.0Z" fill="palette:blue.600" fill-opacity="1.0"/>
-<path d="M8.0 12.0H14.0V18.0H8.0Z" fill="palette:logo.top.end" fill-opacity="1.0"/>
-<path d="M16.0 12.0H40.0V14.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/>
-<path d="M8.0 20.0H14.0V26.0H8.0Z" fill="palette:accent.purple.dark" fill-opacity="1.0"/>
-<path d="M16.0 20.0H36.0V22.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/>
-<path d="M8.0 28.0H14.0V34.0H8.0Z" fill="palette:accent.orange" fill-opacity="1.0"/>
-<path d="M16.0 28.0H40.0V30.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/>
-<path d="M8.0 36.0H14.0V42.0H8.0Z" fill="palette:accent.green.dark" fill-opacity="1.0"/>
-<path d="M16.0 36.0H36.0V38.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/>
+<path d="M8.0 14.0H14.0V20.0H8.0Z" fill="palette:logo.top.end" fill-opacity="1.0"/>
+<path d="M16.0 14.0H40.0V16.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/><path d="M16.0 18.0H32.0V20.0H16.0Z" fill="palette:neutral.484" fill-opacity="0.9"/>
+<path d="M8.0 24.0H14.0V30.0H8.0Z" fill="palette:accent.purple.dark" fill-opacity="1.0"/>
+<path d="M16.0 24.0H36.0V26.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/><path d="M16.0 28.0H28.0V30.0H16.0Z" fill="palette:neutral.484" fill-opacity="0.9"/>
+<path d="M8.0 34.0H14.0V40.0H8.0Z" fill="palette:accent.orange" fill-opacity="1.0"/>
+<path d="M16.0 34.0H40.0V36.0H16.0Z" fill="palette:blue.700" fill-opacity="0.8"/><path d="M16.0 38.0H32.0V40.0H16.0Z" fill="palette:neutral.484" fill-opacity="0.9"/>
+
+
 </svg>

@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Two blue waves leave a gap beside the lined page. Two blue arcs clear right margin on dark at 24 px.",
+      "reason": "Page and both waves read at 16 and 24 px; on #202020 the dark-blue waves are dimmer than on light but still visible.",
       "status": "pass"
     },
     "light": {
@@ -29,14 +29,14 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Blue curves beyond page at 20 px on light. Page rules have equal gaps at 24 px.",
+      "reason": "Two pixel-fitted waves end one pixel inside the canvas at 16 px instead of breaking into scattered pixels.",
       "status": "pass"
     }
   },
   "name": "narrator",
-  "sheet_pixels": "2bcf2fdd0e73750c832ebe4c52aea0cc50d95581fe355057ad0d971d7a550201",
+  "sheet_pixels": "7f9936b90abcb421fb96f673848c3ea84400c50b430d6de311970129595f9347",
   "sources": {
-    "icons/src/narrator.16.svg": "7474756231df501e01f7fabffcb504da4d56f9678a21a02d13e10a3e2876fbd2",
+    "icons/src/narrator.16.svg": "fb8c0800c6ab929ede3c67854de2fe41533ce975665b576f0cef4a094bd64ad6",
     "icons/src/narrator.24.svg": "2a28b1fd9a01cb74113139a39f3b55bf1cab25560a1b4b5d1afa854cb22f70e7",
     "icons/src/narrator.svg": "1b3eef8c6c833b03033b16f2a7bcd0831519adcc39ceac4dff654fa87de11367"
   }

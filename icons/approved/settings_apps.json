@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Coloured markers and aligned blue rows fit below the title bar. Short last line distinct on dark at 24 px.",
+      "reason": "The coloured squares and lines read at 24 px on both grounds, with no square flush on the frame.",
       "status": "pass"
     },
     "light": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Blue rules beside colour blocks at 20 px on light. Markers stack below header at 24 px.",
+      "reason": "Three rows with even gaps at 24 px, each with the main drawing's second grey line.",
       "status": "pass"
     }
   },
   "name": "settings_apps",
-  "sheet_pixels": "91807288643853707d63b94956650f9348972c509dff9554b514f66c5be477fd",
+  "sheet_pixels": "ae976c4f7e957588fddc9263df00f40256c5f20155f199ed3a2a7eb6e6d0dbc9",
   "sources": {
     "icons/src/settings_apps.16.svg": "6a3cda0eebbb110551b9e44e58ad1f9e55b94fd52a7c9529375ad2a3c09652b3",
-    "icons/src/settings_apps.24.svg": "5e1f79605ecb4814a42131fa4e1a27f7017f00e4c2a7302cc2fd9516fa10f9eb",
+    "icons/src/settings_apps.24.svg": "5399057d2d95c3a30ea1b21e6d30b01ad239b2f8f8141c15cc3cf06c01668fe5",
     "icons/src/settings_apps.svg": "9b076ca2b3b91909d1cb1ed9b868ed0d7a1133909010e2252d3a55258a7bde74"
   }
 }

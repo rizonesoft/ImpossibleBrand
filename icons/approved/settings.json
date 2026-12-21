@@ -1,11 +1,11 @@
 {
   "closest": {
-    "dark": "device_speakers",
-    "light": "device_speakers"
+    "dark": "settings_gaming",
+    "light": "device_scanner"
   },
   "judged": {
     "cohesion": {
-      "reason": "Steel and blue echo the management tools.",
+      "reason": "The 16 and 24 px gears use the main drawing's light-to-shade steel, so the tone no longer jumps at 32 px.",
       "status": "pass"
     },
     "corners": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Individual steel teeth surround an unbroken blue hub, darker at the foot. Blue core surrounded by steel on dark at 24 px.",
+      "reason": "Teeth and the blue hub read at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "settings",
-  "sheet_pixels": "bb7a30b6bbcb1dce7cd18b505fc3ebf41201d10af885422b5c77ef28cff3418a",
+  "sheet_pixels": "079560eb55f3f4cf624c14874514ab01e0847d38310199ef4c66eb01f1c1b2ec",
   "sources": {
-    "icons/src/settings.16.svg": "1f6ffd127ecaa68b75b40c5f7474fe58948ee39ae7ee9b6fc9975aba44536d0e",
-    "icons/src/settings.24.svg": "13992c4e8bbe27d4de74e1367ee880f3f0ecfbd44b38cbec36796f73a35f7e69",
+    "icons/src/settings.16.svg": "9e7dc267c050d181448354b8894b363a9489aae0e9a95cf3386d65e52412b32d",
+    "icons/src/settings.24.svg": "e20da1ba7d0d02699e176ea2386e32bd044357f9d29100656fd5186bf94f074e",
     "icons/src/settings.svg": "bb13280f0070210bfbf68feaeba461a2e8a1369a4f1577f617a9ac6b633123d1"
   }
 }

@@ -3,6 +3,6 @@
 <path d="M3 24a21 21 0 1 0 42 0a21 21 0 1 0 -42 0Z" fill="url(#clock-24-g1)"/>
 <path d="M7 24a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z" fill="url(#clock-24-g2)"/>
 <path d="M22 8H26V10H22Z M38 22H40V26H38Z M22 38H26V40H22Z M8 22H10V26H8Z" fill="#79899B"/>
-<path d="M23 13V23L32 29" fill="none" stroke="#253240" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="23" cy="23" r="1.8" fill="url(#clock-24-g3)"/>
+<path d="M22 12H24V24H22Z" fill="#253240"/><path d="M24 22H28V24H30V26H32V28H34V30H30V28H28V26H26V24H24Z" fill="#253240"/>
+<rect x="22" y="22" width="2" height="2" fill="url(#clock-24-g3)"/>
 </svg>

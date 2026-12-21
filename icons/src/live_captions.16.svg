@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="live_captions-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="live_captions-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.yellow"/><stop offset="1" stop-color="palette:manila.back.top"/></linearGradient></defs>
-<path d="M3 12H45Q48 12 48 15V33Q48 36 45 36H3Q0 36 0 33V15Q0 12 3 12Z" fill="url(#live_captions-16-g1)"/>
-<path d="M1.5 13.5H46.5V34.5H1.5Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3.0"/>
-<path d="M6 18H15V21H6Z" fill="palette:paper.white"/>
+<path d="M6 12H42Q45 12 45 15V33Q45 36 42 36H6Q3 36 3 33V15Q3 12 6 12Z" fill="url(#live_captions-16-g1)"/>
+<path d="M4.5 13.5H43.5V34.5H4.5Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3.0"/>
+<path d="M6 18H12V21H6Z" fill="palette:paper.white"/>
 <path d="M6 27H12V30H6Z" fill="palette:paper.white" fill-opacity=".7"/>
-<rect x="18" y="15" width="27" height="18" rx="2" fill="url(#live_captions-16-g2)"/>
-<path d="M30 18V21H24V27H30V30H24Q21 30 21 27V21Q21 18 24 18Z M42 18V21H36V27H42V30H36Q33 30 33 27V21Q33 18 36 18Z" fill="palette:manila.shadow"/>
+<rect x="15" y="15" width="27" height="18" rx="2" fill="url(#live_captions-16-g2)"/>
+<path d="M27 18V21H21V27H27V30H21Q18 30 18 27V21Q18 18 21 18Z M39 18V21H33V27H39V30H33Q30 30 30 27V21Q30 18 33 18Z" fill="palette:manila.shadow"/>
 </svg>

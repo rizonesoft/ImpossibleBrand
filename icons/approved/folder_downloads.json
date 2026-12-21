@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Downward arrow has separate shoulders above its landing line. Shaft stays centred above foot on dark at 24 px.",
+      "reason": "Arrow and tray read at 16 and 24 px on both grounds; the arrow no longer reads as a cross or a pin.",
       "status": "pass"
     },
     "light": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The arrow and landing bar distinguishes Downloads from Desktop at 16 and 24 px.",
+      "reason": "The centred down arrow reads as Downloads at 16 px, and at 24 px its 8 px head sits above a tray line as in the main drawing.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "folder_downloads",
-  "sheet_pixels": "deb0efdd0c423d1ee83af9e18b45b8fdffe7f76bb5b7173e369235812ca5295a",
+  "sheet_pixels": "fe6a6cbfdd3252f1e0bd1b1d988eac8f17388a7cfcc9b07dfe1a42589ae7db3a",
   "sources": {
-    "icons/src/folder_downloads.16.svg": "83a01901c0b33b119280ae497f123e567487e2fca7189b5bd548d0810663d144",
-    "icons/src/folder_downloads.24.svg": "f1cc8c4450f87f6e6c84948d0b834f94a02171d984b9188b769f8ed7ff6a2d3d",
+    "icons/src/folder_downloads.16.svg": "9480efd869762fe650294f0dd86db80b372b6fc3a7f173d02e8b8c7385c8eaad",
+    "icons/src/folder_downloads.24.svg": "197127c0ab1b2458dae800fbe438a140338774279b1df2f00d217d11d0a9ce95",
     "icons/src/folder_downloads.svg": "57c70b08ab231ce15628dc97ac0bae3f6f49bbdbabdbc2ce2ed602b35cd7ba19"
   }
 }

@@ -13,11 +13,11 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Blue bag retains an open handle and centred pale mark. Light loop centred on bag on dark at 24 px.",
+      "reason": "The handle now shows on #202020 at 16 and 24 px and sits one pixel below the top edge at 16 px.",
       "status": "pass"
     },
     "light": {
-      "reason": "The blue face darkens toward the base.",
+      "reason": "The handle uses the lighter end of the main drawing's handle, so the light falls the same way from 16 to 256 px.",
       "status": "pass"
     },
     "optical_size": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Bag handle remains open at 20 px on light. Curved handle clears logo at 24 px.",
+      "reason": "The handle loop stays open at 16, 20 and 24 px on both grounds.",
       "status": "pass"
     }
   },
   "name": "store",
-  "sheet_pixels": "5d558d6e4454c18eac6b6e04e70d3e93449eab274510f118b1d5e3a31f5be874",
+  "sheet_pixels": "3283ead1447221138c5e8ecf58a61872719c3387d2749086ae98addb67612279",
   "sources": {
-    "icons/src/store.16.svg": "14f04a4efe3a4e4fc47fc4c25bea40098be5e6a8d551a5901b8c49514eee953c",
-    "icons/src/store.24.svg": "4e1c8f6755dd8aa1c2aa8e84589f9cec365cd0e422f7909dbfa21f3ff6d1ddc5",
+    "icons/src/store.16.svg": "8ef3f6016e19a9475d839018765d03403252c57ebc016034ad18002448045679",
+    "icons/src/store.24.svg": "25775bf34706804146088fd29317fb16f3275c9fa226d3f248b27a96cf81a4fa",
     "icons/src/store.svg": "e729ac63d1507a2cb5234a828a800ea3203033a49008c59c4f3ce98768b7d227"
   }
 }

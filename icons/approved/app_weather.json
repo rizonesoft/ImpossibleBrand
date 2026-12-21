@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The gold sun stays clear of the pale cloud on white and charcoal from 16 through 48 px, including at the page edge.",
+      "reason": "Sun and cloud stay separate at 16 px on both grounds, with the cloud one pixel clear of the right edge.",
       "status": "pass"
     },
     "light": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The rays above the cloud balance the wide lower mass and give it a similar span to the neighbouring globe.",
+      "reason": "The 16 px cloud now sits inside the canvas, so the drawing no longer looks clipped beside its neighbours.",
       "status": "pass"
     },
     "recognition": {
@@ -29,14 +29,14 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "The short gold rays have consistent weight and the grey contour remains continuous around the cloud.",
+      "reason": "At 16 px the rays are whole pixels round a 5 px sun and no longer smudge brown on dark.",
       "status": "pass"
     }
   },
   "name": "app_weather",
-  "sheet_pixels": "bf107c9cdf4e1dc85792b229e0beb05fa7557800a2ecc3d498216fe21e7949ce",
+  "sheet_pixels": "b5381a95014e3f3934a07a3c8786e51de0d156746f8c927cc2ab109e5e0d1ad8",
   "sources": {
-    "icons/apps/weather.16.svg": "06b1cf106b2d766c68eaed294882b1143c6203098d199dafe935297f8e185dfe",
+    "icons/apps/weather.16.svg": "78db434156914243e77103ffd8078f34af302b1df81ed6180c85672b6bfedcbf",
     "icons/apps/weather.24.svg": "a3ce383e9a88ec4f83da9e30b87beb366bc822b760f777042de5fc5b1525f332",
     "icons/apps/weather.svg": "347893863c2939ebfdad591dd4a668e5d4ee63012a50ec92fb5725e7df885674"
   }

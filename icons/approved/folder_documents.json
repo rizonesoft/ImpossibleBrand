@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Blue sheet holds a white rule and stays below the paper stripe. Blue page stays clear of gold edge on dark at 24 px.",
+      "reason": "Page, corner and lines read at 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The page on the folder distinguishes Documents from Desktop at 16 and 24 px.",
+      "reason": "The 24 px page is wider with a folded corner and two text lines, so it reads as a document, matching 16 px and the main.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "folder_documents",
-  "sheet_pixels": "bcfc906ae07cc6c8b008b21930011170cf026b3b9aa46dc4ef44196480999947",
+  "sheet_pixels": "87a1010326a8ba1aa16d9b14f296214cfbb8378ed7d4b73a2998612fc483faf5",
   "sources": {
     "icons/src/folder_documents.16.svg": "9459b5f7a77729e36a3056bd9f68caf2e6095372c8e4ed1b44f32e6fe55726e5",
-    "icons/src/folder_documents.24.svg": "c1303280d5b7a0b9d01ccec76c0c3d17d071c93fc537f2ebc20bd9f3cf9849cd",
+    "icons/src/folder_documents.24.svg": "7b12d7be4fca240ddce456a34435817ab7007fcdefc4a85e5fed9e679816d9c0",
     "icons/src/folder_documents.svg": "db7d490aa1aa537090044914afbde5173d81b2181fc19fecaae9ac6382c95809"
   }
 }

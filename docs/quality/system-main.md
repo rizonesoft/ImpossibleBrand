@@ -4,7 +4,9 @@ Brand input `2dfb7931be1dc04b09457b44deb1a276ace7f01d`. Repairs `b548a55` and `9
 
 December 2026 inspection after `11cf232`. I inspected all 88 strips at seven sizes on both grounds. The three silver monitors keep the screen reflection inside the bezel. The System and Personalization wallpapers follow both bottom corners. Device Manager leaves space between the foot and the chip pins. The image file ridge ends at the picture edge and the Gallery hills follow the rounded frame. The package and installer seams stop at the carton tips. The PDF label is centred. Wi-Fi sits higher, Update has continuous colour at the arrowheads and Voice Access has a curved microphone highlight.
 
-Measurement SHA-256 `0ba7e9e780ca053dac9dd571fac9642d022d863ac3d78f455861663d99a61cd3`
+21 December 2026 inspection (D06 T02 §15). The operator approved 24 redrawn drawings; I compared each changed view with its approved before and after picture and inspected it at actual size on #F3F3F3 and #202020. The obbrowse and Windows Tools mains now use the shared folder body of Documents and Downloads, without the grey outline, drop shadow and lower tab; their glyphs are unchanged. Every other main is unchanged.
+
+Measurement SHA-256 `431d65681a1bb4bbc4656b2dffb35eb92d6299a0ea1b2ba6ed94d45dd743a184`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
@@ -165,8 +167,8 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - network_computer | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Stem meets the midpoint beneath the screen
 - network_share | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three blue nodes balance beneath the folder
 - network_share | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Middle branch joins the gold base cleanly
-- obbrowse | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Purple dot ends the longer of two branches
-- obbrowse | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two cyan nodes align inside gold face
+- obbrowse | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Object tree sits on the shared folder face
+- obbrowse | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Purple and cyan nodes clear on the gold face
 - optimize_drives | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Five blue bars precede two grey ones
 - optimize_drives | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Small green lamp sits to the right of the slot
 - recycle_bin_empty | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Clear blue opening above uninterrupted tapered glass
@@ -229,7 +231,7 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - voice_access | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White stem remains centred inside the disc
 - widgets | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Yellow sun occupies the tall left tile
 - widgets | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark gap divides purple bar and green chart
-- windows_tools | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Wrench jaw stays open beside the gear
-- windows_tools | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Yellow shows through gear hub and handle hole
+- windows_tools | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Wrench and gear sit on the shared folder face
+- windows_tools | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Steel tools clear on gold without outline or shadow
 
 Registry Editor, 2026-12-13. Removing unsupported gradient fallbacks changed only the resolved source digest. I checked the stepped cubes on both backgrounds. The pixel hashes, measurements and previous visual judgments match the original records.

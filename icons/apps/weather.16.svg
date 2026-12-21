@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="weather-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F5A623"/></linearGradient><linearGradient id="weather-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3DEEA"/></linearGradient></defs>
-<path d="M9 19.5H6 M12 12L9 9 M19.5 9V6 M24 12L27 9 M12 24L9 27" fill="none" stroke="#F0B429" stroke-width="3" stroke-linecap="round"/>
-<path d="M12 18a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="url(#weather-16-g1)"/>
-<path d="M16 37.5C11 37.5 8 36 8 32S11 25.5 16 25.5H19C20 20 23 17 28 17C34 17 38 21 38 26C42 26 45 29 45 33S42 37.5 38 37.5Z" fill="url(#weather-16-g2)" stroke="#7D93AD" stroke-width="3" stroke-linejoin="round"/>
+<path d="M18 6H21V9H18Z M6 18H9V21H6Z M9 9H12V12H9Z M27 9H30V12H27Z M9 27H12V30H9Z" fill="#F0B429"/>
+<path d="M12 19.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z" fill="url(#weather-16-g1)"/>
+<path d="M14 37.5C9.5 37.5 7.5 36 7.5 32.5S10 26 14 25.5H17C18 20.5 21.5 18 26.5 18C32 18 36 21.5 36 26.5C40.5 26.5 43.5 29 43.5 33S40.5 37.5 36 37.5Z" fill="url(#weather-16-g2)" stroke="#7D93AD" stroke-width="3" stroke-linejoin="round"/>
 </svg>

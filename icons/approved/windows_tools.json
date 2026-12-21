@@ -5,11 +5,11 @@
   },
   "judged": {
     "cohesion": {
-      "reason": "The wrench on gold leaves the familiar manila profile intact.",
+      "reason": "The main now uses the shared folder body of Documents and Downloads: no grey outline, shadow or lower tab.",
       "status": "pass"
     },
     "corners": {
-      "reason": "The tab steps down cleanly and the lower corners soften at 48 px.",
+      "reason": "The folder keeps the shared 2 px container radius from 32 to 256 px.",
       "status": "pass"
     },
     "legibility": {
@@ -17,7 +17,7 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The top of the gold face catches more light than the foot.",
+      "reason": "The shared folder's top-lit back, paper strip and front gradient match the other folders.",
       "status": "pass"
     },
     "optical_size": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The wrench on gold distinguishes Windows Tools from Screenshots at 16 and 24 px.",
+      "reason": "The steel wrench and gear on the folder face read at 32 to 256 px and differ from every other folder glyph.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "windows_tools",
-  "sheet_pixels": "8d19fe84642b9372fffe81470090de0a7bc956605e7060f41bb5949fa91ee72c",
+  "sheet_pixels": "d582ba93770494a21a8e64f61472dfcf01eb728c242e7ffb5023c37303d2de39",
   "sources": {
     "icons/src/windows_tools.16.svg": "76321034ca195e536d301681943e10e64f3ca51df0c3e2c186880f89ab147038",
     "icons/src/windows_tools.24.svg": "b9821635bf207e88516e7fa5b9f4d7caeb2be8a5fed91fa58cdee374059f9996",
-    "icons/src/windows_tools.svg": "e88f85d34dacb6d81ca260adc6bc64f9981aeed94478a286d07b96f7deb0985a"
+    "icons/src/windows_tools.svg": "5e9875b888ee8bbdb18e4bdc6359b2f5937cbc54165cbe673345c0d913020ef9"
   }
 }

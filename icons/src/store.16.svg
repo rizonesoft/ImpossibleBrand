@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="store-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
-<path d="M16.5 12.0V9.0A7.5 7.5 0 0 1 31.5 9.0V12.0" fill="none" stroke="palette:neutral.820" stroke-width="3.0"/>
+<path d="M16.5 12V9A7.5 4.5 0 0 1 31.5 9V12" fill="none" stroke="palette:neutral.580" stroke-width="3.0"/>
 <path d="M6.0 12.0H42.0L39.0 45.0H9.0Z" fill="url(#store-16-g1)"/>
 <path d="M19.500 18.000L29.625 18.000C30.141 18.000 30.623 18.267 30.895 18.703L32.747 21.666C32.475 21.262 32.016 21.000 31.500 21.000L21.000 21.000L21.000 30.000L18.000 30.000L18.000 19.500C18.000 18.670 18.670 18.000 19.500 18.000Z" fill="palette:paper.white" fill-opacity="1"/>
 <path d="M33.000 22.500L33.000 32.625C33.000 33.141 32.733 33.623 32.297 33.895L29.339 35.747C29.737 35.475 30.000 35.016 30.000 34.500L30.000 24.000L21.000 24.000L21.000 21.000L31.500 21.000C32.330 21.000 33.000 21.670 33.000 22.500Z" fill="palette:paper.white" fill-opacity="0.86"/>

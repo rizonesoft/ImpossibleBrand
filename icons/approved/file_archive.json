@@ -1,11 +1,11 @@
 {
   "closest": {
-    "dark": "app_stickynotes",
-    "light": "app_stickynotes"
+    "dark": "file_package",
+    "light": "file_package"
   },
   "judged": {
     "cohesion": {
-      "reason": "The zipper on gold uses the same upright page proportions as the other file types.",
+      "reason": "The 16 and 24 px pages now use the main drawing's pale yellow page and corner, so the colour holds from 16 to 256 px.",
       "status": "pass"
     },
     "corners": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Dark zipper teeth run down the yellow page to the outlined pull. Pull opening shows yellow on dark at 24 px.",
+      "reason": "The zipper and pull read at 16 and 24 px, and the warm gold outline holds the page on #F3F3F3 and #202020.",
       "status": "pass"
     },
     "light": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_archive",
-  "sheet_pixels": "5024e5c87448355e5a1fbc09a0a0f19ed45835b7f1379e97f2609c15dc0913b6",
+  "sheet_pixels": "2c7e0b3583b6d944721c53e6bf53fa2b6814252a3855d9a27778e857881e7111",
   "sources": {
-    "icons/src/file_archive.16.svg": "32a0aec739a38fbfbd28583cd6755c0d2276ddb408364d76ae4e1926cfc433d7",
-    "icons/src/file_archive.24.svg": "3ca455b76c774a1ccd94caa1b541abcb9f01fe4ca1a58b5e89144fb6befef094",
+    "icons/src/file_archive.16.svg": "725c4d120371b505cd2918157e99b7cbe590781e7bd494234d6d75d74e1d2517",
+    "icons/src/file_archive.24.svg": "1aee407869c4e65b477912fa6e492a6cde6488576c98606c65b67d73d80f6dae",
     "icons/src/file_archive.svg": "d2c0492255b7dd7f57518f55bd5713c620208371e4bf1377d2a17b004e6700d9"
   }
 }

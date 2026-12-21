@@ -4,7 +4,9 @@ The input is Brand `9579a1170406fbd473f6ad392e6b2175a18eec8e`. Its 40 design ent
 
 December 2026 inspection after `11cf232`. I inspected all 40 applications at ten sizes on both grounds. In the main drawings I centred the Chess rook and Sound Recorder vertically, aligned the three rook highlights and curved the microphone reflection. The Compare highlight clears the front page. The Magnifier reflection clears the plus. The Mail shadow follows the flap. The Photos and Stillframe hills reach both bottom corners. The Rename stem ends inside the crossbars and the Solitaire ace has an open A.
 
-Measurement SHA-256 `a8720a2e425f5a0946519651001f6e303a23bb3b5700d3aa3a002982e3a5a988`
+21 December 2026 inspection (D06 T02 §15). The operator approved 24 redrawn drawings; I compared each changed view with its approved before and after picture and inspected it at actual size on #F3F3F3 and #202020. Clock: the 16 px face is exactly 14 px with one clear pixel all round, and at 24 px the short hand is a solid stepped diagonal. Weather: the 16 px rays are whole pixels round a 5 px sun and the cloud clears the right edge. Every other application view is unchanged.
+
+Measurement SHA-256 `bf149c0fbb52d9a87caa883fe48b8b0e40bd94b1b10c756b2bbf54a80ea1ac06`
 
 ## Replay
 
@@ -130,9 +132,9 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - chess | 96 px | light pass | dark pass | top flat
 - chess | 128 px | light pass | dark pass | rim clear
 - chess | 256 px | light pass | dark pass | foot level
-- clock | 16 px | light pass | dark pass | hands clear
-- clock | 20 px | light pass | dark pass | ticks soft
-- clock | 24 px | light pass | dark pass | hub clear
+- clock | 16 px | light pass | dark pass | face clear of edges
+- clock | 20 px | light pass | dark pass | hands solid
+- clock | 24 px | light pass | dark pass | stepped hand solid
 - clock | 32 px | light pass | dark pass | rim even
 - clock | 48 px | light pass | dark pass | hands split
 - clock | 64 px | light pass | dark pass | hub clear
@@ -440,7 +442,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - sudoku | 96 px | light pass | dark pass | grid even
 - sudoku | 128 px | light pass | dark pass | four open
 - sudoku | 256 px | light pass | dark pass | digits aligned
-- weather | 16 px | light pass | dark pass | rays clear
+- weather | 16 px | light pass | dark pass | rays whole pixels
 - weather | 20 px | light pass | dark pass | edge soft
 - weather | 24 px | light pass | dark pass | sun clear
 - weather | 32 px | light pass | dark pass | pale rim

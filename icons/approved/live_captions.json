@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Yellow CC panel sits beside two light caption strokes on a dark screen. Dark stems remain distinct on gold on dark at 24 px.",
+      "reason": "The yellow CC mark keeps its size and reads at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the yellow CC tile fills 42 by 27 px.",
+      "reason": "The 16 px bar is 14 px wide with one clear pixel each side, so it no longer looks larger than its neighbours.",
       "status": "pass"
     },
     "recognition": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "live_captions",
-  "sheet_pixels": "e8d5a5f73c8a5d202d5be96615241047f9671bdbd6350e5725a019b848b343e4",
+  "sheet_pixels": "36f7a96d9515b9e43d01d3556ba9ac40cc13d6c1df2ae19c58e82c674b1142c2",
   "sources": {
-    "icons/src/live_captions.16.svg": "02cfde7934dc77d7b8c792fa8fe4c5738037f09c75a4f2f5726496f5af847bfe",
+    "icons/src/live_captions.16.svg": "eedaa9d6a6fac15f41ae57d5b24e6ad614c9d4c3564bf4a637e47709679b8dd3",
     "icons/src/live_captions.24.svg": "e602c93385fb1a42cc47c4ffd1cfece8423c44d8d8fb672605370c6fb61a905b",
     "icons/src/live_captions.svg": "03f9ea05610325847d5c27a2da95c757aaa9c9a731018f3c2e3188eacd68d526"
   }

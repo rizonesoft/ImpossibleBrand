@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Stepped teal blocks keep a projecting cube and light upper faces. Small protruding block clear on dark at 24 px.",
+      "reason": "The block and the loose cube stay separate at 16 and 24 px on both grounds instead of a teal mass.",
       "status": "pass"
     },
     "light": {
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The stepped cluster of cubes distinguishes Registry Editor from Network and internet at 16 and 24 px.",
+      "reason": "The new 16 and 24 px drawings read as one block of cubes with a loose cube at the top right, as in the main drawing.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Teal cluster retains stepped edge at 20 px on light. Cube seams stay legible at 24 px.",
+      "reason": "Cube faces are whole-pixel blocks; the row seams are one pixel wide at reduced opacity, so they read as the approved faint seams.",
       "status": "pass"
     }
   },
   "name": "registry_editor",
-  "sheet_pixels": "05a593fc5f7feb3fd8ce36dd77e531874a98a0eb98f6858aaf2320921bb7819f",
+  "sheet_pixels": "8f2a79666d6124e1cc1a288a1e553cbf314cd2eb0e959c3cdf7d4df6b0a63f9e",
   "sources": {
-    "icons/src/registry_editor.16.svg": "1ef1a697ecdfd887441e405c68faa1537b4b01d2f7bffbbac0058f83c46e101b",
-    "icons/src/registry_editor.24.svg": "4c3bba1f9f18148bfc1e734af116a54a3d7984140634e778d4b19db55df85619",
+    "icons/src/registry_editor.16.svg": "1e8a1d61724a3d953a25bbaadb4de94b9c6d72efd6a614a58361a0e15589ee51",
+    "icons/src/registry_editor.24.svg": "e7abf4c9b85a58e216e2bdc2da147138652621f5bd0d5f43d66c21205e053b0c",
     "icons/src/registry_editor.svg": "ba7331311d7aa68faa9a1e3b74b0d0c8e0f4752ff62b943675653b3dac0052fd"
   }
 }

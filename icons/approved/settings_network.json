@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "drive_removable",
-    "light": "drive_removable"
+    "dark": "app_chess",
+    "light": "app_rename"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Blue arcs leave a gap above the Wi-Fi dot. Blue dot sits centrally below on dark at 24 px.",
+      "reason": "Both arcs stay separate at 16 and 24 px on both grounds instead of merging.",
       "status": "pass"
     },
     "light": {
@@ -29,14 +29,14 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Arcs open above dot at 20 px on light. Nested curves keep their gaps at 24 px.",
+      "reason": "Two solid arcs sit on the pixel grid with clear gaps and a square 2 px dot at 16 px.",
       "status": "pass"
     }
   },
   "name": "settings_network",
-  "sheet_pixels": "99b7d7b010ed6be2075275aa02b28ec1d21297da2ab3700ccedee07c02686cd9",
+  "sheet_pixels": "66358265036f5ac824d12f4b6daa745af86661d0c3f91233ed67c5529a09fba8",
   "sources": {
-    "icons/src/settings_network.16.svg": "3c3d0eb121a20ce550313591f4cc47b6ff3fdf70072cf7f596d963658ae2aec3",
+    "icons/src/settings_network.16.svg": "fbe3bae9a239ac6f2a878440741ffd5d9624062fd1c55c8993119a8950f99dcb",
     "icons/src/settings_network.24.svg": "d0e8b0878d0425c3cfcbe4ca54b3e968840e874cba9472d8acd1cb6532eed900",
     "icons/src/settings_network.svg": "ae0e9a2a2c66107d2cd740846c9d3c26bc7b9c109db393f8ee8c47fe58845977"
   }

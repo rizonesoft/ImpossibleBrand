@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_mediaplayer",
-    "light": "app_mediaplayer"
+    "dark": "settings_accessibility",
+    "light": "settings_accessibility"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The blue globe has a white grid where Media Player has one triangle, clear at both 16 and 24 px.",
+      "reason": "The blue globe has a white grid where Accessibility has a white figure in its disc, clear at both 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_browser",
-  "sheet_pixels": "bcc11104080fe7720d3598e214a73e9dbc8773fceae741c988beef668f7c0591",
+  "sheet_pixels": "5cf894be33ac6c8e73a56fcc3c2050cfacc6b619379cbc39705c88b85813cf67",
   "sources": {
     "icons/apps/browser.16.svg": "15c8a7c20f6b93a80ace017835b291dca849ef3e0251c28a7b65eeeb81d61bd0",
     "icons/apps/browser.24.svg": "a069076b259959bb233f4196e308365fc28e7f478b9c2bf1345a468054d7a6a2",
