@@ -516,6 +516,7 @@ def fill(body: str, args: argparse.Namespace, todo: str | None, gates: str | Non
 
     out_lines: list[str] = []
     gate_mark = "\0" + os.urandom(8).hex() + "\0"   # NUL cannot arrive in an argument or a template line
+    tm_mark = "\0" + os.urandom(8).hex() + "\0"
     gate_hit = [False]
     for line in body.splitlines():
         if not args.ref and SECTION_TOKEN in line:
@@ -532,11 +533,14 @@ def fill(body: str, args: argparse.Namespace, todo: str | None, gates: str | Non
         if FIDELITY_SPAN in line:
             used.add("--fidelity")
             line = line.replace(FIDELITY_SPAN, ticked(fidelity or DEFAULT_FIDELITY))
+        tm_hit = False
         if THREAT_MODEL_SPAN in line:
             if not threat_model_val:
                 continue
             used.add("--threat-model")
-            line = line.replace(THREAT_MODEL_SPAN, threat_model_val)
+            # The writer's text goes in after the placeholder scan, like the gates, so markup it quotes is kept.
+            line = line.replace(THREAT_MODEL_SPAN, tm_mark)
+            tm_hit = True
         if not tm_enabled and line.startswith("- Threat model: accept the section's proposed "):
             continue
         gate_hit[0] = False
@@ -548,6 +552,8 @@ def fill(body: str, args: argparse.Namespace, todo: str | None, gates: str | Non
                 line = line.replace(gate_mark, "").rstrip().rstrip(".").rstrip() + "\n\n" + fence(gates) + "\n"
             else:
                 line = line.replace(gate_mark, f"`{gates}`")
+        if tm_hit:
+            line = line.replace(tm_mark, threat_model_val)
         out_lines.append(line)
     return "\n".join(out_lines).rstrip("\n") + "\n", used, unresolved
 

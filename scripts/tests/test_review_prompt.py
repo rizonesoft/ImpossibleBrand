@@ -987,6 +987,12 @@ class ThreatModelPromptTests(Filler):
         with_tm = self.ok("reconciliation", "--threat-model", self.TM)
         self.assertIn(f"- Threat model: {self.TM}", with_tm)
 
+    def test_threat_model_text_is_never_read_as_a_placeholder(self):
+        # A writer's threat model may quote markup such as `<metadata>`: it is a value, not a template token.
+        quoted = "Strip `<metadata>` and `<FULL_SHA>` from downloaded SVGs; Linux only."
+        out = self.ok("reconciliation", "--threat-model", quoted)
+        self.assertIn(f"- Threat model: {quoted}", out)
+
     def test_ref_with_exact_match_and_contradiction_refusal(self):
         exact = self.ok("completion", "--ref", REF, "--threat-model", self.TM)
         self.assertIn(f"- Threat model: {self.TM}", exact)
