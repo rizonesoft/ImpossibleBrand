@@ -28,7 +28,7 @@ Run `python3 tools/check.py` at the repository root. It uses the pinned OS contr
 
 Set `git config core.hooksPath .githooks` once per clone. After the kit and icon checks, the hook runs `python3 tools/check.py --staged` when pack inputs change. It reads raw Git index blobs in a temporary directory. Stage the matching manifest and fingerprints with the assets.
 
-Run `python3 scripts/unattended-preflight.py` to check an unattended start. It refreshes OS and consumer refs first among the project checks, then verifies the graph, plan, review pin, icons, pack and all four test batches. Resume keeps unfinished files and repeats the checks. If an interrupted edit fails a check, its owner can finish the edit in place, rerun the failed command and retry resume. The interactive Codex launcher is separate.
+Run `python3 scripts/unattended-preflight.py` to check an unattended start. It refreshes OS and consumer refs first among the project checks, then verifies the graph, plan, review pin, icons and pack. It does not run the test suite: a start never waits hours on it, and the suite runs in CI and in each section's gates. Resume keeps unfinished files and repeats the checks. If an interrupted edit fails a check, its owner can finish the edit in place, rerun the failed command and retry resume. The interactive Codex launcher is separate.
 
 Run `python3 -m pytest -q tests/test_check.py` for the contract and broken-input cases. The small files under `tests/fixtures/check/` supply individual mistakes. The recovery test copies the pack to an isolated directory.
 
@@ -170,7 +170,7 @@ GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). Third-party art keeps its
 
 ## How do I run the full suite?
 
-Run `bosun run -- bash scripts/test.sh` in WSL. Without Bosun use `bash scripts/test.sh`. Preflight selects the available command through `bash scripts/test.sh --queued`. The command starts a fresh pytest process for each of four batches and stops on failure. For separate queue slots, run `bosun run -- bash scripts/test.sh NAME` for each of `brand`, `review`, `runner` and `other`. All four must pass on the same revision.
+Run `bosun run -- bash scripts/test.sh` in WSL. Without Bosun use `bash scripts/test.sh`. `bash scripts/test.sh --queued` selects the available command. The command starts a fresh pytest process for each of four batches and stops on failure. For separate queue slots, run `bosun run -- bash scripts/test.sh NAME` for each of `brand`, `review`, `runner` and `other`. All four must pass on the same revision.
 
 Run `python3 tools/reconcile.py run` from Brand after refreshing the OS checkout's `origin/main`. The tool compares committed OS art against the mapped base and Brand's working files. It leaves the index alone. Resolve staged changes on affected paths first. A conflict stops the batch before publication. Inspect both revisions and the named local file or heading, merge by hand if necessary, then rerun to get a current `--accept` value for each resolution. Repeat that option for each chosen Brand result. Each value applies only to that content, path and pair of OS commits.
 

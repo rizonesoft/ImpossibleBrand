@@ -71,15 +71,6 @@
         "tools/check.py"
       ],
       "timeout_seconds": 300
-    },
-    {
-      "name": "tests",
-      "command": [
-        "bash",
-        "scripts/test.sh",
-        "--queued"
-      ],
-      "timeout_seconds": 10800
     }
   ],
   "runners": {
