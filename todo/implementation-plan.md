@@ -81,13 +81,13 @@ Sections: 5 | Checklist items: 31
 
 ### Phase 5: Programs and SDK
 
-Sections: 16 | Checklist items: 129
+Sections: 16 | Checklist items: 130
 
 | Status | Reference   | Deliverable                                              | Needs           | Items |
 | ------ | ----------- | -------------------------------------------------------- | --------------- | ----- |
 | [x]    | D04 T01 §1  | Consumer list                                            | none            | 7     |
 | [x]    | D04 T01 §2  | Request collection                                       | none            | 15    |
-| [x]    | D04 T01 §3  | Programs offered this repository's pull requests         | none            | 11    |
+| [x]    | D04 T01 §3  | Programs offered this repository's pull requests         | none            | 12    |
 | [x]    | D04 T01 §4  | App icon rules                                           | none            | 7     |
 | [x]    | D04 T01 §5  | App icons: text and documents                            | designs-apps    | 8     |
 | [x]    | D04 T01 §6  | App icons: pictures, sound and video                     | designs-apps    | 12    |
@@ -133,4 +133,4 @@ Sections: 4 | Checklist items: 23
 
 Progress: 79/83 verified sections, 2 ready to run now.
 
-Checklist: 529/557 items completed (includes Commit items).
+Checklist: 530/558 items completed (includes Commit items).
