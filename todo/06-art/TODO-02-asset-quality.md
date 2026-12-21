@@ -2,7 +2,7 @@
 schema_version: 1
 id: asset-quality
 domain: 06-art
-status: done
+status: active
 title: "TODO-02 -- Asset Quality"
 ---
 
@@ -45,6 +45,7 @@ title: "TODO-02 -- Asset Quality"
 | 12 | §12 | Windows cursor correction evidence | §1 | [x] |
 | 13 | §13 | OS identity browser and reversal evidence | §9 | [x] |
 | 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [x] |
+| 15 | §15 | Approved improved drawings of 17 families | §14 | [ ] |
 
 ## 1. Windows 11 cursors
 
@@ -462,6 +463,33 @@ Verify the operator's unfinished batch in `3219659..31f4683` (five commits, base
 
 > **Verified:** 2026-12-13 | §14 | 78b39b59f8df3c3238a8eae2ea304436989da6ce
 > **Review:** `docs/reviews/d06-t02-s14.json`
+
+## 15. Approved improved drawings of 17 families
+
+The operator approved 24 improved drawings on 2026-12-21: 22 native 16 and 24 px drawings and the hand-authored mains of `obbrowse` and `windows_tools`, across 17 families (two app families, `app_clock` and `app_weather`, and 15 system families). They were drawn and judged with resvg outside this repository, so each is a candidate that this repository's own checks must still pass. The input folder is the unpacked `impossible-brand-improved-drawings.zip` (outside the repository): `improved-svg/` holds the files and `items.json` (id, repo path, problem, change), and `before-after/` the comparison pictures.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** The drawings come from outside the repository: strip download metadata (`<metadata>`, `xmlns:c2pa`), let only the profile and palette checks admit them, change no other drawing, and keep every public name and path so consumers' pins still resolve.
+
+**Build order:**
+
+1. Copy the 24 files over their `repo` paths. Done when: `git status` lists only those 24 drawings under `icons/src/` and `icons/apps/`.
+2. Pass `tools/palette.py lint` and `tools/check_icons.py`, fixing any failure in the drawing itself. Done when: both exit 0 and each altered drawing is named with its change.
+3. Rebuild renders, pack and gallery. Done when: `python3 tools/check.py` exits 0.
+4. Re-record the 17 reviews and the quality evidence. Done when: `tools/approved.py` and `tools/icon_quality.py --check` pass for all four groups.
+
+- [ ] Copy each `improved-svg/<id>.svg` over the `repo` path in `items.json`, after removing any `<metadata>` element or `xmlns:c2pa` attribute. Done when: exactly the 24 paths differ from HEAD under `icons/`. Cheaper substitute: retyping the changes by hand.
+- [ ] Run `python3 tools/palette.py lint` and `python3 tools/check_icons.py` over the new drawings. Done when: both exit 0, with any repair made in the drawing and keeping its before and after look. Cheaper substitute: relaxing the check.
+- [ ] Compare the new `obbrowse` and `windows_tools` mains with a composition of `parts/folder.py`. Done when: the record says whether the composed main gives the same picture and which one is kept. Cheaper substitute: keeping the hand-authored main unexamined.
+- [ ] Run `python3 tools/icon_engine.py build`, `python3 tools/pack.py build` and `python3 tools/gallery.py`. Done when: renders, `icons/color/SOURCES.sha256`, `icons/fingerprints.json`, `pack/manifest.json` and `site/` are regenerated and `python3 tools/check.py` exits 0. Cheaper substitute: rendering only the changed sizes by hand.
+- [ ] Score and sheet each of the 17 families with `python3 tools/icon_engine.py score` and `sheet`, inspecting the sheet at true size on #F3F3F3 and #202020. Done when: every family's score has no failed mechanical point, and any render that differs from its before and after picture is named. Cheaper substitute: trusting the resvg judgement.
+- [ ] Record each review in `icons/approved/<key>.json` and run `python3 tools/approved.py <pre-build commit> <stems>`. Done when: the checkpoint passes and the gallery shows no family waiting for review. Cheaper substitute: editing hashes alone.
+- [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for apps, system-16, system-24 and system-main. Done when: each `--check` exits 0. Cheaper substitute: deleting the evidence.
+- [ ] Commit: `art: bring in 24 approved improved drawings of 17 families`
+
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check && python3 tools/icon_quality.py system-16 --check && python3 tools/icon_quality.py system-24 --check && python3 tools/icon_quality.py system-main --check` exits 0, and the gallery shows no family pending.
 
 ## Verification
 
