@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_network",
-    "light": "settings_network"
+    "dark": "app_rename",
+    "light": "app_chat"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "Capture brackets enclose a miniature picture, unlike the open arcs of Network settings on both grounds.",
+      "reason": "Capture brackets enclose a miniature picture, unlike the speech bubbles of Chat on light and the tag of Rename on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_stillframe",
-  "sheet_pixels": "25ebaeb5862f964d8f6f6dba1537dbbcbd2b3b4aef4b495b9ba818bfc221fabd",
+  "sheet_pixels": "3946af32e4ce08f5f89a043d2ef389e39d6cb0b4db2fcab746551f515ecbe53e",
   "sources": {
     "icons/apps/stillframe.16.svg": "5c7b5c0b9d30ade4286fe8280df8fd01167f064062b4d4d120c8324df501a448",
     "icons/apps/stillframe.24.svg": "cc2433d8e583cf82eddb3506a6bcfe7c892c467059aa92fe02367b7ccddaab6a",

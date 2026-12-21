@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_chess",
-    "light": "app_rename"
+    "dark": "app_nibble",
+    "light": "settings_update"
   },
   "judged": {
     "cohesion": {
@@ -25,18 +25,18 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The three wireless arcs distinguishes Network and internet from Removable drive at 16 and 24 px.",
+      "reason": "The arcs over a dot read as Wi-Fi beside the two turning arrows of Update on light and the byte grid of Hex Editor on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Two solid arcs sit on the pixel grid with clear gaps and a square 2 px dot at 16 px.",
+      "reason": "Two smooth arcs keep a clear gap above a round dot at 16 px, in the shape of the larger drawings.",
       "status": "pass"
     }
   },
   "name": "settings_network",
-  "sheet_pixels": "66358265036f5ac824d12f4b6daa745af86661d0c3f91233ed67c5529a09fba8",
+  "sheet_pixels": "18dfd59dbc2ec36d4057c6d166c6c0c18fffb4723e25d3977b5d136ec229c690",
   "sources": {
-    "icons/src/settings_network.16.svg": "fbe3bae9a239ac6f2a878440741ffd5d9624062fd1c55c8993119a8950f99dcb",
+    "icons/src/settings_network.16.svg": "34c474799bdecddf0c293c6aef868b3c604c70eebf32318ff88f3cc320af1c96",
     "icons/src/settings_network.24.svg": "d0e8b0878d0425c3cfcbe4ca54b3e968840e874cba9472d8acd1cb6532eed900",
     "icons/src/settings_network.svg": "ae0e9a2a2c66107d2cd740846c9d3c26bc7b9c109db393f8ee8c47fe58845977"
   }

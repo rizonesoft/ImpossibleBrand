@@ -6,6 +6,6 @@
 <path d="M9.0 21.0H18.0V24.0H9.0Z" fill="palette:blue.500" fill-opacity="1.0"/>
 <path d="M9.0 27.0H21.0V30.0H9.0Z" fill="palette:blue.500" fill-opacity="1.0"/>
 <path d="M9.0 33.0H18.0V36.0H9.0Z" fill="palette:blue.500" fill-opacity="1.0"/>
-<path d="M30 15H33V18H36V30H33V33H30V30H33V18H30Z" fill="palette:blue.600"/>
-<path d="M36 9H39V12H42V15H45V33H42V36H39V39H36V36H39V33H42V15H39V12H36Z" fill="palette:blue.600"/>
+<path d="M31.5 17.5A8.54 8.54 0 0 1 31.5 30.5" fill="none" stroke="palette:blue.600" stroke-width="3" stroke-linecap="round"/>
+<path d="M36 10.5A15.9 15.9 0 0 1 36 37.5" fill="none" stroke="palette:blue.600" stroke-width="3" stroke-linecap="round"/>
 </svg>

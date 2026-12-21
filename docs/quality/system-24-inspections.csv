@@ -1,353 +1,353 @@
 measurement,name,size,ground,result,note,owner,disposition,edges,spacing,contrast,identity,weight,alignment,clipping
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,camera,20,light,pass,Dark body frames blue glass,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,camera,20,dark,pass,Lens rim picks out the centre,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,camera,24,light,pass,Shutter block clears lens,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,camera,24,dark,pass,Tiny red dot offsets blue glass,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,cloud_files,20,light,pass,Low blue bank has two shoulders,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,cloud_files,20,dark,pass,Light upper lobe stands out,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,cloud_files,24,light,pass,Raised centre keeps its curve,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,cloud_files,24,dark,pass,Deep blue base holds a clean line,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer,20,light,pass,Pale foot visible below blue,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer,20,dark,pass,Screen edge separates from black,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer,24,light,pass,Stand stays centred,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer,24,dark,pass,Highlight runs across display,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer_management,20,light,pass,Cog clears the blue centre,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer_management,20,dark,pass,Steel teeth break monitor edge,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer_management,24,light,pass,Cog hole remains open,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,computer_management,24,dark,pass,Lower corner still shows spokes,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,control_panel,20,light,pass,Staggered blue handles read,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,control_panel,20,dark,pass,Pale plate separates rows,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,control_panel,24,light,pass,Three stops sit on distinct rails,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,control_panel,24,dark,pass,Blue stops pop against panel,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_camera,20,light,pass,Dark head surrounds blue,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_camera,20,dark,pass,Blue iris picks out lens,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_camera,24,light,pass,Lens centred above pedestal,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_camera,24,dark,pass,Bright foot marks the base,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_generic,20,light,pass,Silver tip above blue body,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_generic,20,dark,pass,Light slot crosses body,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_generic,24,light,pass,Two plug holes distinct,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_generic,24,dark,pass,Bright plug reads above blue,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_keyboard,20,light,pass,Dark matrix softer but visible,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_keyboard,20,dark,pass,Bar remains darker than deck,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_keyboard,24,light,pass,Dark dots retain light gaps,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_keyboard,24,dark,pass,Space key stays continuous,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_manager,20,light,pass,Square chip clears most of screen,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_manager,20,dark,pass,Bright core survives dark surround,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_manager,24,light,pass,Pins spaced around chip,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_manager,24,dark,pass,Cyan centre framed by pins,,,clear,separate,subtle-visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_mouse,20,light,pass,Cable curves above pale shell,,,soft-readable,separate,subtle-visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_mouse,20,dark,pass,Wheel marks the upper centre,,,soft-readable,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_mouse,24,light,pass,Dark lead keeps its bend,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_mouse,24,dark,pass,Silver sides flank blue wheel,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_printer,20,light,pass,Blue line separates lower page,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_printer,20,dark,pass,Paper stands proud of case,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_printer,24,light,pass,Two rules on output remain split,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_printer,24,dark,pass,Green lamp clear of sheet,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_scanner,20,light,pass,Lid edge above blue slit,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_scanner,20,dark,pass,Bright horizontal stack reads,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_scanner,24,light,pass,Pale lid outlined at top,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_scanner,24,dark,pass,Cyan strip clear of bottom edge,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_speakers,20,light,pass,Two cones in slim case,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_speakers,20,dark,pass,Small upper highlight visible,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_speakers,24,light,pass,Lower cone has nested rings,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,device_speakers,24,dark,pass,Grey edge traces both sides,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,disk_management,20,light,pass,Three colours across the drive,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,disk_management,20,dark,pass,Green partition keeps width,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,disk_management,24,light,pass,Purple separates green from blue,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,disk_management,24,dark,pass,Dark slot below coloured blocks,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,dll_default,20,light,pass,Gear cuts into bright paper,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,dll_default,20,dark,pass,Light hole centred in gear,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,dll_default,24,light,pass,Cog teeth clear of fold,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,dll_default,24,dark,pass,White sheet frames grey teeth,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_fixed,20,light,pass,Slot follows lower edge,,,soft-readable,separate,subtle-visible,matches,light,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_fixed,20,dark,pass,Grey case separate from ground,,,soft-readable,separate,visible,matches,light,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_fixed,24,light,pass,Green lamp sits apart,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_fixed,24,dark,pass,Dark slot spans pale face,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_network,20,light,pass,Three blue nodes below drive,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_network,20,dark,pass,Nodes stay separate,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_network,24,light,pass,Stem meets rail centrally,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_network,24,dark,pass,Blue dots visible below slot,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_optical,20,light,pass,Stronger arc above case,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_optical,20,dark,pass,Hub shows ground through ring,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_optical,24,light,pass,One-pixel rim clear on white,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_optical,24,dark,pass,Open centre contrasts with silver,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_removable,20,light,pass,Silver contacts face right,,,soft-readable,separate,visible,matches,light,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_removable,20,dark,pass,Blue stick remains horizontal,,,soft-readable,separate,visible,matches,light,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_removable,24,light,pass,Blue body clears metal tip,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_removable,24,dark,pass,Fine line along plug visible,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_system,20,light,pass,Blue inset marks left side,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_system,20,dark,pass,Green lamp clear at right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_system,24,light,pass,Blue square holds open centre,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,drive_system,24,dark,pass,Ribbon sits above dark slot,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,event_viewer,20,light,pass,Warning triangle clears dots,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,event_viewer,20,dark,pass,Yellow base anchors list,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,event_viewer,24,light,pass,Exclamation stem visible,,,clear,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,event_viewer,24,dark,pass,Orange warning clear of blue bullets,,,clear,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,exe_default,20,light,pass,Blue left pane twice as tall as wide,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,exe_default,20,dark,pass,White panel divided into rows,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,exe_default,24,light,pass,Title stripe clears blue pane,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,exe_default,24,dark,pass,Grey lines separate on white,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_archive,20,light,pass,Zipper contrasts with pale page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_archive,20,dark,pass,Gold outline holds the page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_archive,24,light,pass,Alternating teeth stay aligned,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_archive,24,dark,pass,Pale page matches the main,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_audio,20,light,pass,Single note keeps purple flag,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_audio,20,dark,pass,Stem distinct against paper,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_audio,24,light,pass,Note head separated from fold,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_audio,24,dark,pass,Purple curve clear on white,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_calendar,20,light,pass,Blue header above grid,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_calendar,20,dark,pass,Rows of dates discernible,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_calendar,24,light,pass,Calendar sits inside page,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_calendar,24,dark,pass,White margin surrounds blue header,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_code,20,light,pass,Slash sits between brackets,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_code,20,dark,pass,Blue angles stay open,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_code,24,light,pass,Left and right chevrons clear,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_code,24,dark,pass,Slash descends between separate arms,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_default,20,light,pass,Light edge faint but continuous,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_default,20,dark,pass,Blank centre and fold clear,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_default,24,light,pass,Grey border defines empty page,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_default,24,dark,pass,Upper fold breaks white outline,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_disk_image,20,light,pass,Hub lighter than ring,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_disk_image,20,dark,pass,Grey disc stands off page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_disk_image,24,light,pass,Outer edge clears page margin,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_disk_image,24,dark,pass,Open hub distinct from silver field,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_document,20,light,pass,Blue rules below short heading,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_document,20,dark,pass,Lower lines separated,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_document,24,light,pass,Wide strokes keep white gaps,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_document,24,dark,pass,Last line stops short,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_email,20,light,pass,Blue flap points down,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_email,20,dark,pass,Pale rectangle inside page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_email,24,light,pass,Envelope corners remain square,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_email,24,dark,pass,Dark tip clear of bottom,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_explorer,20,light,pass,Blue band below gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_explorer,20,dark,pass,Paper line separates tab,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_explorer,24,light,pass,Blue base spans front,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_explorer,24,dark,pass,Gold silhouette clear above stripe,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_font,20,light,pass,A keeps small pale aperture,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_font,20,dark,pass,Legs diverge clearly,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_font,24,light,pass,Counter open over crossbar,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_font,24,dark,pass,Blue feet sit above page edge,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_image,20,light,pass,Green peaks on cyan field,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_image,20,dark,pass,White frame surrounds scene,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_image,24,light,pass,Two peaks at different heights,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_image,24,dark,pass,Blue sky clear below fold,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_package,20,light,pass,Green arrow above tan box,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_package,20,dark,pass,Box faces differ in shade,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_package,24,light,pass,Arrow centred over seam,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_package,24,dark,pass,Tan parcel stands off page,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_pdf,20,light,pass,Red sash retains white letter shapes,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_pdf,20,dark,pass,White strokes legible in red,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_pdf,24,light,pass,Letter openings survive,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_pdf,24,dark,pass,Band clear of paper fold,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_recovery,20,light,pass,Green badge with white arrow overlaps bin foot,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_recovery,20,dark,pass,Pale mouth clear,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_recovery,24,light,pass,Round badge has white arrow,,,clear,separate,subtle-visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_recovery,24,dark,pass,Rim and lower edge distinct,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_video,20,light,pass,White wedge in blue,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_video,20,dark,pass,Blue inset below page fold,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_video,24,light,pass,Point faces right with clear space,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,file_video,24,dark,pass,Wedge separates from white frame,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_closed,20,light,pass,Tab and paper strip visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_closed,20,dark,pass,Unmarked gold face continuous,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_closed,24,light,pass,Flat upper front edge crisp,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_closed,24,dark,pass,White line separates flap,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_desktop,20,light,pass,Blue display above short stand,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_desktop,20,dark,pass,Inset clear of corners,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_desktop,24,light,pass,Screen centred below tab,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_desktop,24,dark,pass,Foot visible on gold,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_documents,20,light,pass,Wider page shows folded corner,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_documents,20,dark,pass,Two lines on the blue page,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_documents,24,light,pass,Folded corner on wider page,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_documents,24,dark,pass,Blue page stays clear of gold edge,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_downloads,20,light,pass,Stepped arrow head visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_downloads,20,dark,pass,Blue shaft clear on gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_downloads,24,light,pass,Wide head above tray line,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_downloads,24,dark,pass,Shaft stays centred above tray,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_libraries,20,light,pass,Blue and purple spines spaced,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_libraries,20,dark,pass,Orange spine tilts left at the top,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_libraries,24,light,pass,Tall books bounded by gold,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_libraries,24,dark,pass,Separate spine tops visible,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_music,20,light,pass,Single note has blue foot,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_music,20,dark,pass,Flag projects right,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_music,24,light,pass,Note head stays above base,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_music,24,dark,pass,Blue curve distinct on yellow,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_open,20,light,pass,Raised front shows paper,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_open,20,dark,pass,Sloping edge clear on right,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_open,24,light,pass,Fold leaves tab visible,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_open,24,dark,pass,Pale sheet above angled flap,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_pictures,20,light,pass,Pale peaks inside blue inset,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_pictures,20,dark,pass,Gold border visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_pictures,24,light,pass,White mountain points distinct,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_pictures,24,dark,pass,Blue field separates peaks from paper,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_screenshots,20,light,pass,Fine corners keep centre open,,,soft-readable,separate,subtle-visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_screenshots,20,dark,pass,Four breaks around frame,,,soft-readable,separate,subtle-visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_screenshots,24,light,pass,Blue corner arms evenly spaced,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_screenshots,24,dark,pass,Gold gaps interrupt capture frame,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_videos,20,light,pass,Wedge remains white on blue,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_videos,20,dark,pass,Gold border around badge,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_videos,24,light,pass,Play triangle stays inside inset,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,folder_videos,24,dark,pass,Bright tip points right,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,gallery,20,light,pass,Pale back print offset left,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,gallery,20,dark,pass,Green ridge defines front print,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,gallery,24,light,pass,Blue sky above hill,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,gallery,24,dark,pass,Rear frame distinct above front,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,home,20,light,pass,Roof overhang visible,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,home,20,dark,pass,Blue doorway marks base,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,home,24,light,pass,Roof apex aligns with door,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,home,24,dark,pass,Pale walls flank doorway,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,installer,20,light,pass,Green arrow over box,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,installer,20,dark,pass,Blue corner badge distinct,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,installer,24,light,pass,Badge clears upper face,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,installer,24,dark,pass,Arrow lands above brown seam,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,live_captions,20,light,pass,Both letters open right,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,live_captions,20,dark,pass,Two caption lines stay apart,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,live_captions,24,light,pass,Twin Cs have clear gutter,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,live_captions,24,dark,pass,Dark stems remain distinct on gold,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,narrator,20,light,pass,Blue curves beyond page,,,soft-readable,separate,visible,matches,light,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,narrator,20,dark,pass,Sound arcs stay separate,,,soft-readable,separate,subtle-visible,matches,light,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,narrator,24,light,pass,Page rules have equal gaps,,,clear,separate,visible,matches,light,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,narrator,24,dark,pass,Two blue arcs clear right margin,,,clear,separate,visible,matches,light,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network,20,light,pass,Three nodes below screen,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network,20,dark,pass,Grey bus links blue dots,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network,24,light,pass,Rail centred on monitor,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network,24,dark,pass,Nodes clear of display,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_computer,20,light,pass,Single node offset right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_computer,20,dark,pass,Stepped link under stand,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_computer,24,light,pass,Blue endpoint clear of foot,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_computer,24,dark,pass,Silver neck above link,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_share,20,light,pass,Yellow tab above rail,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_share,20,dark,pass,Blue endpoints stay distinct,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_share,24,light,pass,Three nodes aligned,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,network_share,24,dark,pass,Grey stem joins gold folder to grey rail with blue endpoints,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,obbrowse,20,light,pass,Fork contrasts with gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,obbrowse,20,dark,pass,Branch visible below tab,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,obbrowse,24,light,pass,Connected blue nodes stay apart,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,obbrowse,24,dark,pass,Separate endpoints sit inside front,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,optimize_drives,20,light,pass,Blue stripes above drive slot,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,optimize_drives,20,dark,pass,Pale margin frames row,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,optimize_drives,24,light,pass,Fine vertical gaps remain,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,optimize_drives,24,dark,pass,Green lamp apart from bars,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_empty,20,light,pass,Clean pale interior,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_empty,20,dark,pass,Dark oval rim above taper,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_empty,24,light,pass,Smooth front without scraps,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_empty,24,dark,pass,Pale side walls separate from ground,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_full,20,light,pass,White scraps interrupt blue,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_full,20,dark,pass,Paper shows below rim,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_full,24,light,pass,Faceted scraps fill middle,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,recycle_bin_full,24,dark,pass,Bright contents distinguish full state,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,registry_editor,20,light,pass,Block and loose cube separate,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,registry_editor,20,dark,pass,Top faces visible,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,registry_editor,24,light,pass,Cube block reads as one mass,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,registry_editor,24,dark,pass,Loose cube clear at top right,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,resource_monitor,20,light,pass,Coloured traces cross in dark panel,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,resource_monitor,20,dark,pass,Frame faint but continuous,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,resource_monitor,24,light,pass,Two traces remain distinct,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,resource_monitor,24,dark,pass,Pale foot visible below graph,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,security,20,light,pass,Shield retains pointed base,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,security,20,dark,pass,Green circle holds white check,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,security,24,light,pass,Badge clears left flank,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,security,24,dark,pass,White tick separates from green,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,services,20,light,pass,Cog at end of list,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,services,20,dark,pass,Coloured bullets spaced,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,services,24,light,pass,Gear teeth clear right edge,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,services,24,dark,pass,Dark hub contrasts with rows,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings,20,light,pass,Blue centre stays round,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings,20,dark,pass,Light steel teeth catch light,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings,24,light,pass,Steel teeth have clear gaps,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings,24,dark,pass,Blue core surrounded by steel,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accessibility,20,light,pass,Open arms read across disc,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accessibility,20,dark,pass,White legs visibly split,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accessibility,24,light,pass,Head separates from arms,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accessibility,24,dark,pass,Hands clear of blue edge,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accounts,20,light,pass,Round head above shoulders,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accounts,20,dark,pass,Gap beneath chin visible,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accounts,24,light,pass,Shoulders curve evenly,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_accounts,24,dark,pass,Blue shape rests on flat base,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_apps,20,light,pass,Three rows evenly spaced,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_apps,20,dark,pass,White panel separates rows,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_apps,24,light,pass,Each row has two grey lines,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_apps,24,dark,pass,No square flush on the frame,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_devices,20,light,pass,Headband arches above pads,,,soft-readable,separate,visible,matches,light,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_devices,20,dark,pass,Pale mouse separates at right,,,soft-readable,separate,subtle-visible,matches,light,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_devices,24,light,pass,Pads sit level,,,clear,separate,visible,matches,light,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_devices,24,dark,pass,Blue wheel visible beside headset,,,clear,separate,visible,matches,light,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_gaming,20,light,pass,Buttons spaced on dark pad,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_gaming,20,dark,pass,Cross visible on left,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_gaming,24,light,pass,Grips curve inside margin,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_gaming,24,dark,pass,Colour dots remain distinct,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_network,20,light,pass,Arcs open above dot,,,soft-readable,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_network,20,dark,pass,Cyan band visible,,,soft-readable,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_network,24,light,pass,Nested curves keep their gaps,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_network,24,dark,pass,Blue dot sits centrally below,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_personalization,20,light,pass,Gold brush clears monitor edge,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_personalization,20,dark,pass,Pink landscape visible,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_personalization,24,light,pass,Brush tip meets screen,,,clear,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_personalization,24,dark,pass,Stand clear beneath blue frame,,,clear,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_privacy_security,20,light,pass,White tick centred on blue,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_privacy_security,20,dark,pass,Shield point visible,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_privacy_security,24,light,pass,Long arm rises right,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_privacy_security,24,dark,pass,Check clears rim,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_system,20,light,pass,Hill curves inside display,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_system,20,dark,pass,Foot visible below bezel,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_system,24,light,pass,Blue arch fills lower half,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_system,24,dark,pass,Light neck aligned with stand,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_time_language,20,light,pass,Purple letter tile below clock,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_time_language,20,dark,pass,Dark hands remain clear,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_time_language,24,light,pass,Clock hands point up and down-right,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_time_language,24,dark,pass,White A separates from dial,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_update,20,light,pass,Open centre between arcs,,,soft-readable,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_update,20,dark,pass,Arrowheads face opposite ways,,,soft-readable,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_update,24,light,pass,Tips clear opposing strokes,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,settings_update,24,dark,pass,Two blue arcs remain distinct,,,clear,separate,visible,matches,light,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,snapshot_manager,20,light,pass,Layer edges above drive,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,snapshot_manager,20,dark,pass,Blue diamond separates levels,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,snapshot_manager,24,light,pass,Stack centred over case,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,snapshot_manager,24,dark,pass,Slot visible beneath layers,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,start,20,light,pass,Top cyan ribbon distinct,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,start,20,dark,pass,Dark central opening visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,start,24,light,pass,Four folded bands meet cleanly,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,start,24,dark,pass,Blue lower band clears ground,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,store,20,light,pass,Bag handle remains open,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,store,20,dark,pass,Light handle shows on dark,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,store,24,light,pass,Curved handle clears logo,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,store,24,dark,pass,Light handle loop visible on dark,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,system_information,20,light,pass,Info badge offset right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,system_information,20,dark,pass,White stem legible,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,system_information,24,light,pass,Badge clears stand,,,clear,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,system_information,24,dark,pass,Light dot above stem,,,clear,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_manager,20,light,pass,Green trace crosses pale field,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_manager,20,dark,pass,Header visible above chart,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_manager,24,light,pass,Peaks stay below header,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_manager,24,dark,pass,Green graph has white margins,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_scheduler,20,light,pass,Clock overlaps upper right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_scheduler,20,dark,pass,Short rules below clock,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_scheduler,24,light,pass,Hands distinct inside dial,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,task_scheduler,24,dark,pass,Blue bullets clear of badge,,,clear,separate,visible,matches,normal,offset,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,terminal,20,light,pass,Teal prompt stays open,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,terminal,20,dark,pass,Thin frame encloses prompt,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,terminal,24,light,pass,Short baseline clear of chevron,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,terminal,24,dark,pass,Cyan elements stay separate,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,text_file,20,light,pass,Short grey rules retain gaps,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,text_file,20,dark,pass,Fold visible above lines,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,text_file,24,light,pass,Alternating rule lengths crisp,,,clear,separate,subtle-visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,text_file,24,dark,pass,White margin below last line,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_avatar_default,20,light,pass,Blue head inside pale circle,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_avatar_default,20,dark,pass,Shoulders follow lower arc,,,clear,separate,visible,matches,normal,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_avatar_default,24,light,pass,Head gap distinct,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_avatar_default,24,dark,pass,Blue bust framed by light disc,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_folder,20,light,pass,Blue bust sits below paper,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_folder,20,dark,pass,Gold space above head,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_folder,24,light,pass,Head remains apart from body,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,user_folder,24,dark,pass,Shoulders clear bottom edge,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,voice_access,20,light,pass,White capsule inside disc,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,voice_access,20,dark,pass,Cradle visible at base,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,voice_access,24,light,pass,Stem clear below microphone,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,voice_access,24,dark,pass,Blue gap separates cradle sides,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,widgets,20,light,pass,Tall blue tile at left,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,widgets,20,dark,pass,Green and purple tiles split,,,soft-readable,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,widgets,24,light,pass,Yellow spot distinct in blue,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,widgets,24,dark,pass,Right stack clears tall tile,,,clear,separate,visible,matches,normal,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,windows_tools,20,light,pass,Dark wrench against yellow,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,windows_tools,20,dark,pass,Gear beside handle,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,windows_tools,24,light,pass,Jaw stays open above shaft,,,clear,separate,visible,matches,bold,centred,inside
-820f9fbdf27c3257126020404327b20badd94816be3ce77948d9aacb779561e9,windows_tools,24,dark,pass,Cog teeth clear of wrench,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,camera,20,light,pass,Dark body frames blue glass,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,camera,20,dark,pass,Lens rim picks out the centre,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,camera,24,light,pass,Shutter block clears lens,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,camera,24,dark,pass,Tiny red dot offsets blue glass,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,cloud_files,20,light,pass,Low blue bank has two shoulders,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,cloud_files,20,dark,pass,Light upper lobe stands out,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,cloud_files,24,light,pass,Raised centre keeps its curve,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,cloud_files,24,dark,pass,Deep blue base holds a clean line,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer,20,light,pass,Pale foot visible below blue,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer,20,dark,pass,Screen edge separates from black,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer,24,light,pass,Stand stays centred,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer,24,dark,pass,Highlight runs across display,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer_management,20,light,pass,Cog clears the blue centre,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer_management,20,dark,pass,Steel teeth break monitor edge,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer_management,24,light,pass,Cog hole remains open,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,computer_management,24,dark,pass,Lower corner still shows spokes,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,control_panel,20,light,pass,Staggered blue handles read,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,control_panel,20,dark,pass,Pale plate separates rows,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,control_panel,24,light,pass,Three stops sit on distinct rails,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,control_panel,24,dark,pass,Blue stops pop against panel,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_camera,20,light,pass,Dark head surrounds blue,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_camera,20,dark,pass,Blue iris picks out lens,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_camera,24,light,pass,Lens centred above pedestal,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_camera,24,dark,pass,Bright foot marks the base,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_generic,20,light,pass,Silver tip above blue body,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_generic,20,dark,pass,Light slot crosses body,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_generic,24,light,pass,Two plug holes distinct,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_generic,24,dark,pass,Bright plug reads above blue,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_keyboard,20,light,pass,Dark matrix softer but visible,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_keyboard,20,dark,pass,Bar remains darker than deck,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_keyboard,24,light,pass,Dark dots retain light gaps,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_keyboard,24,dark,pass,Space key stays continuous,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_manager,20,light,pass,Square chip clears most of screen,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_manager,20,dark,pass,Bright core survives dark surround,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_manager,24,light,pass,Pins spaced around chip,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_manager,24,dark,pass,Cyan centre framed by pins,,,clear,separate,subtle-visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_mouse,20,light,pass,Cable curves above pale shell,,,soft-readable,separate,subtle-visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_mouse,20,dark,pass,Wheel marks the upper centre,,,soft-readable,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_mouse,24,light,pass,Dark lead keeps its bend,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_mouse,24,dark,pass,Silver sides flank blue wheel,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_printer,20,light,pass,Blue line separates lower page,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_printer,20,dark,pass,Paper stands proud of case,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_printer,24,light,pass,Two rules on output remain split,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_printer,24,dark,pass,Green lamp clear of sheet,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_scanner,20,light,pass,Lid edge above blue slit,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_scanner,20,dark,pass,Bright horizontal stack reads,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_scanner,24,light,pass,Pale lid outlined at top,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_scanner,24,dark,pass,Cyan strip clear of bottom edge,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_speakers,20,light,pass,Two cones in slim case,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_speakers,20,dark,pass,Small upper highlight visible,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_speakers,24,light,pass,Lower cone has nested rings,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,device_speakers,24,dark,pass,Grey edge traces both sides,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,disk_management,20,light,pass,Three colours across the drive,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,disk_management,20,dark,pass,Green partition keeps width,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,disk_management,24,light,pass,Purple separates green from blue,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,disk_management,24,dark,pass,Dark slot below coloured blocks,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,dll_default,20,light,pass,Gear cuts into bright paper,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,dll_default,20,dark,pass,Light hole centred in gear,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,dll_default,24,light,pass,Cog teeth clear of fold,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,dll_default,24,dark,pass,White sheet frames grey teeth,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_fixed,20,light,pass,Slot follows lower edge,,,soft-readable,separate,subtle-visible,matches,light,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_fixed,20,dark,pass,Grey case separate from ground,,,soft-readable,separate,visible,matches,light,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_fixed,24,light,pass,Green lamp sits apart,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_fixed,24,dark,pass,Dark slot spans pale face,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_network,20,light,pass,Three blue nodes below drive,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_network,20,dark,pass,Nodes stay separate,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_network,24,light,pass,Stem meets rail centrally,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_network,24,dark,pass,Blue dots visible below slot,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_optical,20,light,pass,Stronger arc above case,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_optical,20,dark,pass,Hub shows ground through ring,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_optical,24,light,pass,One-pixel rim clear on white,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_optical,24,dark,pass,Open centre contrasts with silver,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_removable,20,light,pass,Silver contacts face right,,,soft-readable,separate,visible,matches,light,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_removable,20,dark,pass,Blue stick remains horizontal,,,soft-readable,separate,visible,matches,light,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_removable,24,light,pass,Blue body clears metal tip,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_removable,24,dark,pass,Fine line along plug visible,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_system,20,light,pass,Blue inset marks left side,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_system,20,dark,pass,Green lamp clear at right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_system,24,light,pass,Blue square holds open centre,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,drive_system,24,dark,pass,Ribbon sits above dark slot,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,event_viewer,20,light,pass,Warning triangle clears dots,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,event_viewer,20,dark,pass,Yellow base anchors list,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,event_viewer,24,light,pass,Exclamation stem visible,,,clear,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,event_viewer,24,dark,pass,Orange warning clear of blue bullets,,,clear,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,exe_default,20,light,pass,Blue left pane twice as tall as wide,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,exe_default,20,dark,pass,White panel divided into rows,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,exe_default,24,light,pass,Title stripe clears blue pane,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,exe_default,24,dark,pass,Grey lines separate on white,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_archive,20,light,pass,Zipper contrasts with pale page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_archive,20,dark,pass,Gold outline holds the page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_archive,24,light,pass,Alternating teeth stay aligned,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_archive,24,dark,pass,Pale page matches the main,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_audio,20,light,pass,Single note keeps purple flag,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_audio,20,dark,pass,Stem distinct against paper,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_audio,24,light,pass,Note head separated from fold,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_audio,24,dark,pass,Purple curve clear on white,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_calendar,20,light,pass,Blue header above grid,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_calendar,20,dark,pass,Rows of dates discernible,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_calendar,24,light,pass,Calendar sits inside page,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_calendar,24,dark,pass,White margin surrounds blue header,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_code,20,light,pass,Slash sits between brackets,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_code,20,dark,pass,Blue angles stay open,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_code,24,light,pass,Left and right chevrons clear,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_code,24,dark,pass,Slash descends between separate arms,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_default,20,light,pass,Light edge faint but continuous,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_default,20,dark,pass,Blank centre and fold clear,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_default,24,light,pass,Grey border defines empty page,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_default,24,dark,pass,Upper fold breaks white outline,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_disk_image,20,light,pass,Hub lighter than ring,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_disk_image,20,dark,pass,Grey disc stands off page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_disk_image,24,light,pass,Outer edge clears page margin,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_disk_image,24,dark,pass,Open hub distinct from silver field,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_document,20,light,pass,Blue rules below short heading,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_document,20,dark,pass,Lower lines separated,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_document,24,light,pass,Wide strokes keep white gaps,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_document,24,dark,pass,Last line stops short,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_email,20,light,pass,Blue flap points down,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_email,20,dark,pass,Pale rectangle inside page,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_email,24,light,pass,Envelope corners remain square,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_email,24,dark,pass,Dark tip clear of bottom,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_explorer,20,light,pass,Blue band below gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_explorer,20,dark,pass,Paper line separates tab,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_explorer,24,light,pass,Blue base spans front,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_explorer,24,dark,pass,Gold silhouette clear above stripe,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_font,20,light,pass,A keeps small pale aperture,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_font,20,dark,pass,Legs diverge clearly,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_font,24,light,pass,Counter open over crossbar,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_font,24,dark,pass,Blue feet sit above page edge,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_image,20,light,pass,Green peaks on cyan field,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_image,20,dark,pass,White frame surrounds scene,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_image,24,light,pass,Two peaks at different heights,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_image,24,dark,pass,Blue sky clear below fold,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_package,20,light,pass,Green arrow above tan box,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_package,20,dark,pass,Box faces differ in shade,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_package,24,light,pass,Arrow centred over seam,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_package,24,dark,pass,Tan parcel stands off page,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_pdf,20,light,pass,Red sash retains white letter shapes,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_pdf,20,dark,pass,White strokes legible in red,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_pdf,24,light,pass,Letter openings survive,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_pdf,24,dark,pass,Band clear of paper fold,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_recovery,20,light,pass,Green badge with white arrow overlaps bin foot,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_recovery,20,dark,pass,Pale mouth clear,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_recovery,24,light,pass,Round badge has white arrow,,,clear,separate,subtle-visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_recovery,24,dark,pass,Rim and lower edge distinct,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_video,20,light,pass,White wedge in blue,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_video,20,dark,pass,Blue inset below page fold,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_video,24,light,pass,Point faces right with clear space,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,file_video,24,dark,pass,Wedge separates from white frame,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_closed,20,light,pass,Tab and paper strip visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_closed,20,dark,pass,Unmarked gold face continuous,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_closed,24,light,pass,Flat upper front edge crisp,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_closed,24,dark,pass,White line separates flap,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_desktop,20,light,pass,Blue display above short stand,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_desktop,20,dark,pass,Inset clear of corners,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_desktop,24,light,pass,Screen centred below tab,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_desktop,24,dark,pass,Foot visible on gold,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_documents,20,light,pass,Wider page shows folded corner,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_documents,20,dark,pass,Two lines on the blue page,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_documents,24,light,pass,Folded corner on wider page,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_documents,24,dark,pass,Blue page stays clear of gold edge,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_downloads,20,light,pass,Pointed arrow head visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_downloads,20,dark,pass,Blue shaft clear on gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_downloads,24,light,pass,Wide head above tray line,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_downloads,24,dark,pass,Shaft stays centred above tray,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_libraries,20,light,pass,Blue and purple spines spaced,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_libraries,20,dark,pass,Orange spine tilts left at the top,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_libraries,24,light,pass,Tall books bounded by gold,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_libraries,24,dark,pass,Separate spine tops visible,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_music,20,light,pass,Single note has blue foot,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_music,20,dark,pass,Flag projects right,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_music,24,light,pass,Note head stays above base,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_music,24,dark,pass,Blue curve distinct on yellow,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_open,20,light,pass,Raised front shows paper,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_open,20,dark,pass,Sloping edge clear on right,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_open,24,light,pass,Fold leaves tab visible,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_open,24,dark,pass,Pale sheet above angled flap,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_pictures,20,light,pass,Pale peaks inside blue inset,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_pictures,20,dark,pass,Gold border visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_pictures,24,light,pass,White mountain points distinct,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_pictures,24,dark,pass,Blue field separates peaks from paper,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_screenshots,20,light,pass,Fine corners keep centre open,,,soft-readable,separate,subtle-visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_screenshots,20,dark,pass,Four breaks around frame,,,soft-readable,separate,subtle-visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_screenshots,24,light,pass,Blue corner arms evenly spaced,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_screenshots,24,dark,pass,Gold gaps interrupt capture frame,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_videos,20,light,pass,Wedge remains white on blue,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_videos,20,dark,pass,Gold border around badge,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_videos,24,light,pass,Play triangle stays inside inset,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,folder_videos,24,dark,pass,Bright tip points right,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,gallery,20,light,pass,Pale back print offset left,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,gallery,20,dark,pass,Green ridge defines front print,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,gallery,24,light,pass,Blue sky above hill,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,gallery,24,dark,pass,Rear frame distinct above front,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,home,20,light,pass,Roof overhang visible,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,home,20,dark,pass,Blue doorway marks base,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,home,24,light,pass,Roof apex aligns with door,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,home,24,dark,pass,Pale walls flank doorway,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,installer,20,light,pass,Green arrow over box,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,installer,20,dark,pass,Blue corner badge distinct,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,installer,24,light,pass,Badge clears upper face,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,installer,24,dark,pass,Arrow lands above brown seam,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,live_captions,20,light,pass,Both letters open right,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,live_captions,20,dark,pass,Two caption lines stay apart,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,live_captions,24,light,pass,Twin Cs have clear gutter,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,live_captions,24,dark,pass,Dark stems remain distinct on gold,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,narrator,20,light,pass,Blue curves beyond page,,,soft-readable,separate,visible,matches,light,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,narrator,20,dark,pass,Sound arcs stay separate,,,soft-readable,separate,subtle-visible,matches,light,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,narrator,24,light,pass,Page rules have equal gaps,,,clear,separate,visible,matches,light,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,narrator,24,dark,pass,Two blue arcs clear right margin,,,clear,separate,visible,matches,light,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network,20,light,pass,Three nodes below screen,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network,20,dark,pass,Grey bus links blue dots,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network,24,light,pass,Rail centred on monitor,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network,24,dark,pass,Nodes clear of display,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_computer,20,light,pass,Single node offset right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_computer,20,dark,pass,Stepped link under stand,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_computer,24,light,pass,Blue endpoint clear of foot,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_computer,24,dark,pass,Silver neck above link,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_share,20,light,pass,Yellow tab above rail,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_share,20,dark,pass,Blue endpoints stay distinct,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_share,24,light,pass,Three nodes aligned,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,network_share,24,dark,pass,Grey stem joins gold folder to grey rail with blue endpoints,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,obbrowse,20,light,pass,Fork contrasts with gold,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,obbrowse,20,dark,pass,Branch visible below tab,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,obbrowse,24,light,pass,Connected blue nodes stay apart,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,obbrowse,24,dark,pass,Separate endpoints sit inside front,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,optimize_drives,20,light,pass,Blue stripes above drive slot,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,optimize_drives,20,dark,pass,Pale margin frames row,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,optimize_drives,24,light,pass,Fine vertical gaps remain,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,optimize_drives,24,dark,pass,Green lamp apart from bars,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_empty,20,light,pass,Clean pale interior,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_empty,20,dark,pass,Dark oval rim above taper,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_empty,24,light,pass,Smooth front without scraps,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_empty,24,dark,pass,Pale side walls separate from ground,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_full,20,light,pass,White scraps interrupt blue,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_full,20,dark,pass,Paper shows below rim,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_full,24,light,pass,Faceted scraps fill middle,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,recycle_bin_full,24,dark,pass,Bright contents distinguish full state,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,registry_editor,20,light,pass,Block and loose cube separate,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,registry_editor,20,dark,pass,Top faces visible,,,soft-readable,separate,subtle-visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,registry_editor,24,light,pass,Cube block reads as one mass,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,registry_editor,24,dark,pass,Loose cube clear at top right,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,resource_monitor,20,light,pass,Coloured traces cross in dark panel,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,resource_monitor,20,dark,pass,Frame faint but continuous,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,resource_monitor,24,light,pass,Two traces remain distinct,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,resource_monitor,24,dark,pass,Pale foot visible below graph,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,security,20,light,pass,Shield retains pointed base,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,security,20,dark,pass,Green circle holds white check,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,security,24,light,pass,Badge clears left flank,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,security,24,dark,pass,White tick separates from green,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,services,20,light,pass,Cog at end of list,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,services,20,dark,pass,Coloured bullets spaced,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,services,24,light,pass,Gear teeth clear right edge,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,services,24,dark,pass,Dark hub contrasts with rows,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings,20,light,pass,Blue centre stays round,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings,20,dark,pass,Light steel teeth catch light,,,soft-readable,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings,24,light,pass,Steel teeth have clear gaps,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings,24,dark,pass,Blue core surrounded by steel,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accessibility,20,light,pass,Open arms read across disc,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accessibility,20,dark,pass,White legs visibly split,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accessibility,24,light,pass,Head separates from arms,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accessibility,24,dark,pass,Hands clear of blue edge,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accounts,20,light,pass,Round head above shoulders,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accounts,20,dark,pass,Gap beneath chin visible,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accounts,24,light,pass,Shoulders curve evenly,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_accounts,24,dark,pass,Blue shape rests on flat base,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_apps,20,light,pass,Three rows evenly spaced,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_apps,20,dark,pass,White panel separates rows,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_apps,24,light,pass,Each row has two grey lines,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_apps,24,dark,pass,No square flush on the frame,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_devices,20,light,pass,Headband arches above pads,,,soft-readable,separate,visible,matches,light,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_devices,20,dark,pass,Pale mouse separates at right,,,soft-readable,separate,subtle-visible,matches,light,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_devices,24,light,pass,Pads sit level,,,clear,separate,visible,matches,light,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_devices,24,dark,pass,Blue wheel visible beside headset,,,clear,separate,visible,matches,light,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_gaming,20,light,pass,Buttons spaced on dark pad,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_gaming,20,dark,pass,Cross visible on left,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_gaming,24,light,pass,Grips curve inside margin,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_gaming,24,dark,pass,Colour dots remain distinct,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_network,20,light,pass,Arcs open above dot,,,soft-readable,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_network,20,dark,pass,Cyan band visible,,,soft-readable,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_network,24,light,pass,Nested curves keep their gaps,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_network,24,dark,pass,Blue dot sits centrally below,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_personalization,20,light,pass,Gold brush clears monitor edge,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_personalization,20,dark,pass,Pink landscape visible,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_personalization,24,light,pass,Brush tip meets screen,,,clear,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_personalization,24,dark,pass,Stand clear beneath blue frame,,,clear,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_privacy_security,20,light,pass,White tick centred on blue,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_privacy_security,20,dark,pass,Shield point visible,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_privacy_security,24,light,pass,Long arm rises right,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_privacy_security,24,dark,pass,Check clears rim,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_system,20,light,pass,Hill curves inside display,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_system,20,dark,pass,Foot visible below bezel,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_system,24,light,pass,Blue arch fills lower half,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_system,24,dark,pass,Light neck aligned with stand,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_time_language,20,light,pass,Purple letter tile below clock,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_time_language,20,dark,pass,Dark hands remain clear,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_time_language,24,light,pass,Clock hands point up and down-right,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_time_language,24,dark,pass,White A separates from dial,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_update,20,light,pass,Open centre between arcs,,,soft-readable,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_update,20,dark,pass,Arrowheads face opposite ways,,,soft-readable,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_update,24,light,pass,Tips clear opposing strokes,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,settings_update,24,dark,pass,Two blue arcs remain distinct,,,clear,separate,visible,matches,light,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,snapshot_manager,20,light,pass,Layer edges above drive,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,snapshot_manager,20,dark,pass,Blue diamond separates levels,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,snapshot_manager,24,light,pass,Stack centred over case,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,snapshot_manager,24,dark,pass,Slot visible beneath layers,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,start,20,light,pass,Top cyan ribbon distinct,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,start,20,dark,pass,Dark central opening visible,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,start,24,light,pass,Four folded bands meet cleanly,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,start,24,dark,pass,Blue lower band clears ground,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,store,20,light,pass,Bag handle remains open,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,store,20,dark,pass,Light handle shows on dark,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,store,24,light,pass,Curved handle clears logo,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,store,24,dark,pass,Light handle loop visible on dark,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,system_information,20,light,pass,Info badge offset right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,system_information,20,dark,pass,White stem legible,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,system_information,24,light,pass,Badge clears stand,,,clear,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,system_information,24,dark,pass,Light dot above stem,,,clear,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_manager,20,light,pass,Green trace crosses pale field,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_manager,20,dark,pass,Header visible above chart,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_manager,24,light,pass,Peaks stay below header,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_manager,24,dark,pass,Green graph has white margins,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_scheduler,20,light,pass,Clock overlaps upper right,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_scheduler,20,dark,pass,Short rules below clock,,,soft-readable,separate,visible,matches,normal,offset,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_scheduler,24,light,pass,Hands distinct inside dial,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,task_scheduler,24,dark,pass,Blue bullets clear of badge,,,clear,separate,visible,matches,normal,offset,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,terminal,20,light,pass,Teal prompt stays open,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,terminal,20,dark,pass,Thin frame encloses prompt,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,terminal,24,light,pass,Short baseline clear of chevron,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,terminal,24,dark,pass,Cyan elements stay separate,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,text_file,20,light,pass,Short grey rules retain gaps,,,soft-readable,separate,subtle-visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,text_file,20,dark,pass,Fold visible above lines,,,soft-readable,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,text_file,24,light,pass,Alternating rule lengths crisp,,,clear,separate,subtle-visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,text_file,24,dark,pass,White margin below last line,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_avatar_default,20,light,pass,Blue head inside pale circle,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_avatar_default,20,dark,pass,Shoulders follow lower arc,,,clear,separate,visible,matches,normal,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_avatar_default,24,light,pass,Head gap distinct,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_avatar_default,24,dark,pass,Blue bust framed by light disc,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_folder,20,light,pass,Blue bust sits below paper,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_folder,20,dark,pass,Gold space above head,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_folder,24,light,pass,Head remains apart from body,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,user_folder,24,dark,pass,Shoulders clear bottom edge,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,voice_access,20,light,pass,White capsule inside disc,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,voice_access,20,dark,pass,Cradle visible at base,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,voice_access,24,light,pass,Stem clear below microphone,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,voice_access,24,dark,pass,Blue gap separates cradle sides,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,widgets,20,light,pass,Tall blue tile at left,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,widgets,20,dark,pass,Green and purple tiles split,,,soft-readable,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,widgets,24,light,pass,Yellow spot distinct in blue,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,widgets,24,dark,pass,Right stack clears tall tile,,,clear,separate,visible,matches,normal,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,windows_tools,20,light,pass,Dark wrench against yellow,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,windows_tools,20,dark,pass,Gear beside handle,,,soft-readable,separate,visible,matches,bold,centred,edge-contained
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,windows_tools,24,light,pass,Jaw stays open above shaft,,,clear,separate,visible,matches,bold,centred,inside
+8d72987aed5c50e2dd47f196fe79d6279c1ce4f586f66958c847e8398af0e5cf,windows_tools,24,dark,pass,Cog teeth clear of wrench,,,clear,separate,visible,matches,bold,centred,inside

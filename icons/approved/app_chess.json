@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_network",
-    "light": "settings_network"
+    "dark": "settings_accounts",
+    "light": "settings_accounts"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The crenellated top identifies a rook at both native sizes; the closest, Network, is open arcs over a dot.",
+      "reason": "The crenellated top identifies a rook at both native sizes. Accounts has a separate round head.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_chess",
-  "sheet_pixels": "a5a641ccda8ab5e860d06788d8b52bd1a1e15f46525fde51f7f47249943b9a54",
+  "sheet_pixels": "1716f22fa32ad0d6ee3ee9ebc213c814df5c3f58d1fe47af9adfacf98a013fc8",
   "sources": {
     "icons/apps/chess.16.svg": "f158d69c90deb49741b26988c548719b9f69fff9012b1cca03f9aae3f52596b6",
     "icons/apps/chess.24.svg": "65432656b68d837c94f3745c8c1072a2f7376c9abd301261d66bf4a2d3d45cc9",

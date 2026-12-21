@@ -46,6 +46,8 @@ title: "TODO-02 -- Asset Quality"
 | 13 | §13 | OS identity browser and reversal evidence | §9 | [x] |
 | 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [x] |
 | 15 | §15 | Approved improved drawings of 17 families | §14 | [ ] |
+| 16 | §16 | Consistency checks for icon families | §15 | [ ] |
+| 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
 
 ## 1. Windows 11 cursors
 
@@ -479,6 +481,8 @@ The operator approved 24 improved drawings on 2026-12-21: 22 native 16 and 24 px
 
 **Corrected 2026-12-22 while building:** The release was a checklist item that had to be ticked before the stamp it follows. It is now a step after the stamp, as in section 14: release by the README procedure and record the new tag, reviewed SHA, previous verified pin and verified OS notice in the run file, retrying a failed notice with the same tag. Two test files freeze every icon byte at an older commit, so moving that baseline to the approved art is now an item.
 
+**Corrected 2026-12-22 after the operator looked at the art:** The 16 px controller read as a table and the 24 px clock hand was a pixel staircase. Both break `docs/icons.md`, which wins over the approved pictures: small drawings keep the silhouette of the main and never step a diagonal or curve. Those two, and the same stepping in narrator 16, settings_network 16 and folder_downloads 16 and 24, are redrawn smooth while keeping each approved correction, so these six differ from their before and after pictures on purpose. `tools/check_icons.py` now refuses pixel stairs.
+
 **Build order:**
 
 1. Verify the batch in scratch, then copy it in. Done when: the archive digest is `aa9de84612bb649aaa8aee5b9005a7229b9415f406087dd6c71ee68b7acc07fe`, the 24 ids map one to one onto 24 distinct tracked regular files under `icons/src/` and `icons/apps/` across the 17 listed families, and `git status` lists exactly those 24 paths.
@@ -499,6 +503,57 @@ The operator approved 24 improved drawings on 2026-12-21: 22 native 16 and 24 px
 - [ ] Commit: `art: bring in 24 approved improved drawings of 17 families`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 tools/approved.py <candidate> clock weather && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0 on the committed candidate, and every affected gallery card reads Finished.
+
+## 16. Consistency checks for icon families
+
+The operator asked on 2026-12-22 for more checks and rules, after seeing small inconsistencies and faults that every check had passed. A measurement of all 128 families that day found four kinds. Faint or clipped pixels on the canvas edge: 11 families at 16 px and 5 at 24 px. Small drawings whose silhouette departs from the main: the median overlap is 0.94 at 16 px, against 0.40 to 0.75 for the worst ten. Colour that shifts between sizes: the median is 12 levels at 16 px, against 38 to 47 for the worst five. Drawings more than one pixel off centre: 2 at 16 px and 7 at 24 px. Each becomes a rule in `docs/icons.md` and a check that names the icon, the size and the value.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; every input is a drawing or a render of this repository.
+
+**Build order:**
+
+1. Write the rules, then the measurements in `tools/check_icons.py`. Done when: each check refuses its own broken fixture and passes its sound one.
+2. Run them over the set. Done when: every finding is repaired in section 17 or carries a written exception.
+
+- [ ] Add a clear-margin rule to `docs/icons.md` and a check to `tools/check_icons.py`: at 16 and 24 px no pixel with alpha above 0 lies on the canvas edge. Done when: a 14.7 px circle at 16 px is refused naming the icon, size and side, and a 14 px circle passes. Cheaper substitute: testing only the SVG geometry.
+- [ ] Add a silhouette rule and check: the outline of each small drawing, scaled to its bounding box, overlaps that of the main by a stated minimum, and its width to height ratio stays within a stated range. Done when: the square-legged 16 px controller from 1235ec3 is refused and the redrawn one passes. Cheaper substitute: comparing file names.
+- [ ] Add a colour rule and check: the mean painted colour of each small drawing stays within a stated distance of the main. Done when: the deep gold `file_archive.16.svg` from febaada is refused against its pale main and the approved one passes. Cheaper substitute: comparing palette names.
+- [ ] Add a centring rule and check: the painted bounds sit within one pixel of the canvas centre at 16 and 24 px, badges excepted by a listed reason. Done when: a drawing shifted two pixels is refused. Cheaper substitute: checking one axis.
+- [ ] Add a size rule and check: the painted height or width of each family stays within a stated range of its category at 48 px. Done when: a drawing scaled to 70 percent is refused. Cheaper substitute: the reviewer's eye alone.
+- [ ] Set each limit from the measured set, above the values of drawings the operator approved and below the faults named here, and record the figures in `docs/quality/consistency.md`. Done when: the record lists the limit, the nearest passing and the nearest failing family for each rule. Cheaper substitute: a round number.
+- [ ] Hold exceptions in one reviewed file, `icons/exceptions.json`, with key, rule, size and reason. Done when: an unknown key, an unused exception or an empty reason is refused. Cheaper substitute: a list in the code.
+- [ ] Report the new measurements in `tools/icon_engine.py score` and on the review sheet, with the 16 and 24 px drawings enlarged beside the main. Done when: a sheet shows the three silhouettes side by side, so a shape change is visible at a glance. Cheaper substitute: numbers only.
+- [ ] Run the checks in the commit hook and in `tools/check.py`, refusing only families that are neither repaired nor excepted. Done when: a staged faulty drawing stops the commit. Cheaper substitute: a manual command.
+- [ ] Commit: `icons: check margin, silhouette, colour, centring and size across each family`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_check_icons.py tests/test_check.py && python3 tools/check_icons.py && python3 tools/check.py` exits 0, and each new check fails on its named faulty drawing.
+
+## 17. Repairs the consistency checks find
+
+Repair every family that section 16 names, at its source. Families that `todo/06-art/TODO-03-one-drawing-per-object.md` redraws anyway (the drives, the monitors and the page icons) are repaired there, so no drawing is made twice.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; every input is a drawing or a render of this repository.
+
+**Build order:**
+
+1. List each finding with its icon, size, rule and value. Done when: every row is assigned to this section, to a numbered section of the one-drawing file or to a written exception.
+2. Repair the rows of this section. Done when: the checks of section 16 pass with no exception that lacks a reason.
+
+- [ ] Write the finding list from `tools/check_icons.py` into `docs/quality/consistency.md`. Done when: each row has an owner. Cheaper substitute: a count.
+- [ ] Repair the edge pixels at 16 and 24 px in `icons/src/` and `icons/apps/`. Done when: every listed drawing keeps one clear pixel on each side. Cheaper substitute: clipping the render.
+- [ ] Repair the silhouettes that change between sizes. Done when: each small drawing passes the silhouette rule and still reads at its size. Cheaper substitute: shrinking the main drawing.
+- [ ] Repair the colour shifts and the off-centre drawings. Done when: both rules pass. Cheaper substitute: raising the limit.
+- [ ] Review every changed family at true size and enlarged, on both grounds, and record it in `icons/approved/<key>.json` with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Refresh `docs/quality/`, move the shared art baseline in `tests/gitfixtures.py` and update the showcase canvas with before and after pictures. Done when: each `tools/icon_quality.py --check --release` exits 0 and the canvas shows each repair. Cheaper substitute: a text list.
+- [ ] Commit: `art: repair the faults the consistency checks find`
+
+**Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0.
 
 ## Verification
 

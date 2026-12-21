@@ -5,6 +5,6 @@
 <path d="M3.0 16.0H45.0a1.0 1.0 0 0 1 1.0 1.0V39.0a1.0 1.0 0 0 1-1.0 1.0H3.0a1.0 1.0 0 0 1-1.0-1.0V17.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#folder_downloads-24-g2)"/>
 <path d="M2.0 16.0H46.0V18.0H2.0Z" fill="palette:accent.amber" fill-opacity="1.0"/>
 <path d="M22 20H26V28H22Z" fill="palette:blue.700"/>
-<path d="M16 26H32V28H30V30H28V32H26V34H22V32H20V30H18V28H16Z" fill="palette:blue.700"/>
+<path d="M16 26H32L24 34Z" fill="palette:blue.700"/>
 <path d="M16 36H32V38H16Z" fill="palette:blue.700"/>
 </svg>

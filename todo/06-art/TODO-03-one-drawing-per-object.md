@@ -17,7 +17,7 @@ title: "TODO-03 -- One Drawing per Object"
 - The operator brief of 2026-12-22, "give the Impossible Brand art one drawing per object". Section numbers match its numbers, so section 4 is S4. Each section names the drawing that becomes the standard as PICK.
 - Every PICK is a suggestion the operator can still change. If the operator gives the other side for a number, swap its reference and change lists and do the same work in the other direction.
 - `docs/icons.md` and `docs/cursors.md` govern the art and win over the brief where they differ.
-- The 24 approved drawings of D06 T02 §15, which this work builds on.
+- The 24 approved drawings of D06 T02 §15, which this work builds on, and the consistency checks of D06 T02 §16, which each redraw must pass.
 
 ## Outcome
 
@@ -35,7 +35,7 @@ One number at a time, in the operator's order: 1, 2, 3, 6, 5, 7, 8, 9, 10, 11, t
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Folder drawing | D06 T02 §15 | [ ] |
+| 1 | §1 | Folder drawing | D06 T02 §17 | [ ] |
 | 2 | §2 | Monitor drawing | §1 | [ ] |
 | 3 | §3 | Drive drawing | §2 | [ ] |
 | 4 | §4 | Page drawing | §11 | [ ] |
@@ -281,7 +281,7 @@ Operator number S8. PICK: the upright gear with flared teeth. Reference: setting
 
 ## 9. Picture drawing
 
-Operator number S9. PICK: the picture with rolling hills and a sun. Reference: app_photos, app_gallery where it exists, app_stillframe. Change: `file_image`, `app_wordpad`. Both have pointed peaks now; in app_wordpad it is the small picture inside the page. The white glyph on folder_pictures and app_iconeditor is folder glyph language and stays. The brief names app gallery as a reference, and no such family was found in `icons/apps/` on 2026-12-22, so confirm that before using it.
+Operator number S9. PICK: the picture with rolling hills and a sun. Reference: app_photos, gallery, app_stillframe. Change: `file_image`, `app_wordpad`. Both have pointed peaks now; in app_wordpad it is the small picture inside the page. The white glyph on folder_pictures and app_iconeditor is folder glyph language and stays. The brief says app gallery; the family is the system icon `icons/src/gallery.svg`.
 
 **Phase:** 7
 **Needs:** none

@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The centred down arrow reads as Downloads at 16 px, and at 24 px its 8 px head sits above a tray line as in the main drawing.",
+      "reason": "A centred arrow with a smooth pointed head reads as Downloads at 16 px, and at 24 px it sits above a tray line as in the main drawing.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "folder_downloads",
-  "sheet_pixels": "fe6a6cbfdd3252f1e0bd1b1d988eac8f17388a7cfcc9b07dfe1a42589ae7db3a",
+  "sheet_pixels": "a940efc8cec54c0fad8cbddd43257fd0496f80a8028656d7249ec51ee89dac3b",
   "sources": {
-    "icons/src/folder_downloads.16.svg": "9480efd869762fe650294f0dd86db80b372b6fc3a7f173d02e8b8c7385c8eaad",
-    "icons/src/folder_downloads.24.svg": "197127c0ab1b2458dae800fbe438a140338774279b1df2f00d217d11d0a9ce95",
+    "icons/src/folder_downloads.16.svg": "4816c415f88a4e966169e04d578ed1d2348f321c84c8c178fe2bc2439accb51a",
+    "icons/src/folder_downloads.24.svg": "c94ef2df6b30141758a5d16aea5cd26ea649fe1fe5511a03d066b2de0d1de48e",
     "icons/src/folder_downloads.svg": "57c70b08ab231ce15628dc97ac0bae3f6f49bbdbabdbc2ce2ed602b35cd7ba19"
   }
 }

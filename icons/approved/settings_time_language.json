@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "app_weather",
-    "light": "app_weather"
+    "light": "settings_network"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The A beside a clock distinguishes Time and language from the sun and cloud of Weather at 16 and 24 px.",
+      "reason": "The A beside a clock distinguishes Time and language from the Network arcs on light and the sun and cloud of Weather on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_time_language",
-  "sheet_pixels": "97a80c37f69f8cf1867bd43ae4708d2685629fd0f761a3e06ecc893d538bafd0",
+  "sheet_pixels": "ae265af930fb90079492661ffbbcec94b3d032613ec753a8b69a82f4df0bd176",
   "sources": {
     "icons/src/settings_time_language.16.svg": "cb7cac00bdd37e0c129650f923f78253405bbdb41f796858a3a5bf144cac6dd8",
     "icons/src/settings_time_language.24.svg": "84983770fa3c5a492b41adddeeb62b3fe79e1902973a7af35d23a81c9eb927fc",

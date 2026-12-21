@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="settings_network-16-g1" gradientUnits="userSpaceOnUse" x1="24" y1="16" x2="24" y2="42"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient></defs>
-<path d="M15 9H33V12H15ZM9 12H39V15H9ZM6 15H15V18H6ZM33 15H42V18H33ZM3 18H9V21H3ZM39 18H45V21H39ZM18 21H30V24H18ZM15 24H33V27H15ZM12 27H18V30H12ZM30 27H36V30H30ZM21 33H27V36H21ZM21 36H27V39H21Z" fill="url(#settings_network-16-g1)"/>
+<path d="M6 18.5A24.25 24.25 0 0 1 42 18.5" fill="none" stroke="url(#settings_network-16-g1)" stroke-width="4" stroke-linecap="round"/>
+<path d="M14 26.5A12 12 0 0 1 34 26.5" fill="none" stroke="url(#settings_network-16-g1)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="24" cy="36" r="3.3" fill="url(#settings_network-16-g1)"/>
 </svg>

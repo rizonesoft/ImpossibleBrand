@@ -9,7 +9,7 @@
       "status": "pass"
     },
     "corners": {
-      "reason": "The grips now end in square, pixel-fitted feet at 16 px and curve inside the margin at 24 px.",
+      "reason": "The 16 px grips are smooth curves that match the 24 px and main silhouettes and stay inside the canvas.",
       "status": "pass"
     },
     "legibility": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The controller grips distinguishes Gaming from Camera and Fixed drive at 16 and 24 px.",
+      "reason": "The curved grips, D-pad and colour buttons read as a controller at 16 px, unlike the flat CC bar of Live captions.",
       "status": "pass"
     },
     "stroke": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "settings_gaming",
-  "sheet_pixels": "006f9cdeecf1ec15a8e46a1756ec0eaa7a3edbacdb7e00618d652adf7c415203",
+  "sheet_pixels": "f425a1c413455ec7e0fc239a04b75824604db8e43e3415078dd01a9357ac2986",
   "sources": {
-    "icons/src/settings_gaming.16.svg": "e08a96c7bb9249d67d8c4b03cb73d35141ee2d425607c904cb817caccf33e88b",
+    "icons/src/settings_gaming.16.svg": "820413e3eb14c0f30004e47e4f4b0683938579c75acb849c08c2866aafd4b30a",
     "icons/src/settings_gaming.24.svg": "6e86dc5fda417bf4cff0d414802dab14021a278e60664e6ebaecb2d2a4aa525f",
     "icons/src/settings_gaming.svg": "ae2803ffa2539eb7b66c776223f5effff686633e9057f01089af88cb163a417e"
   }

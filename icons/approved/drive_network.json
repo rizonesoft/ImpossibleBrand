@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "device_keyboard",
-    "light": "device_keyboard"
+    "light": "settings_network"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The rail below the drive distinguishes Network drive from Keyboard at 16 and 24 px.",
+      "reason": "The rail and three nodes below the drive distinguish Network drive from the open arcs of Network on light and Keyboard on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "drive_network",
-  "sheet_pixels": "131db8a14c4f539ed5be5745bc1529988f1b5c96e7c47b73a59970b45533c167",
+  "sheet_pixels": "a86ea3dc5b4d159e1624a16864a95d694e0310ee808335a194e05add2e994a50",
   "sources": {
     "icons/src/drive_network.16.svg": "a49b9ad96cb4fcf8f693725fa78b7cf4f7227f94110b30c47dfd0d5ae7d613e9",
     "icons/src/drive_network.24.svg": "551621af8e5eb59160f09687e5b9fd1788c502a53305660265a1f28c0d332951",

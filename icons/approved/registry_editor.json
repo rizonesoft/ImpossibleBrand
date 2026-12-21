@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "settings_network",
+    "dark": "app_perihelion",
     "light": "settings_network"
   },
   "judged": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The new 16 and 24 px drawings read as one block of cubes with a loose cube at the top right, as in the main drawing.",
+      "reason": "One block of cubes with a loose cube at the top right is distinct from the Network arcs on light and the ringed planet of Perihelion on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "registry_editor",
-  "sheet_pixels": "8f2a79666d6124e1cc1a288a1e553cbf314cd2eb0e959c3cdf7d4df6b0a63f9e",
+  "sheet_pixels": "5744df72a339208733c828cfffe806e25cd09cdca2f14bd9e56cd2228dd76d73",
   "sources": {
     "icons/src/registry_editor.16.svg": "1e8a1d61724a3d953a25bbaadb4de94b9c6d72efd6a614a58361a0e15589ee51",
     "icons/src/registry_editor.24.svg": "e7abf4c9b85a58e216e2bdc2da147138652621f5bd0d5f43d66c21205e053b0c",
