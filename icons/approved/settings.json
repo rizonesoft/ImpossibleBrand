@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_gaming",
-    "light": "device_scanner"
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
   },
   "judged": {
     "cohesion": {
@@ -9,11 +9,11 @@
       "status": "pass"
     },
     "corners": {
-      "reason": "The hub remains circular within the teeth.",
+      "reason": "The hub is round, with an even gap to the teeth at every size.",
       "status": "pass"
     },
     "legibility": {
-      "reason": "Teeth and the blue hub read at 16 and 24 px on both grounds.",
+      "reason": "The teeth, the gap and the blue hub read at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The gear with a blue hub distinguishes Settings from Speakers at 16 and 24 px.",
+      "reason": "The gear with a blue hub is distinct from the flat case of Fixed drive on both grounds.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Blue centre stays round at 20 px on light. Dark teeth have clear gaps at 24 px.",
+      "reason": "One gear outline serves all three sizes, so the teeth have the same number and width.",
       "status": "pass"
     }
   },
   "name": "settings",
-  "sheet_pixels": "1cb2ba5b204f0accc39e94d974d2d3d859d9c88a84c499ba51f7c2a0f69aa42b",
+  "sheet_pixels": "3cd66afc8ded5efaf189d4af064343d640d858c1745c5dc1d27167b60e866949",
   "sources": {
-    "icons/src/settings.16.svg": "9e7dc267c050d181448354b8894b363a9489aae0e9a95cf3386d65e52412b32d",
-    "icons/src/settings.24.svg": "e20da1ba7d0d02699e176ea2386e32bd044357f9d29100656fd5186bf94f074e",
+    "icons/src/settings.16.svg": "79ff2f0cdf134b75b9f5a91dfaf9429a056d82e4f7c519e93c9e4c4cc8035b8b",
+    "icons/src/settings.24.svg": "24a89359d1623338bd1ee710c9f27edffa59658d4c1c7b478e2e684ff1267d97",
     "icons/src/settings.svg": "bb13280f0070210bfbf68feaeba461a2e8a1369a4f1577f617a9ac6b633123d1"
   }
 }

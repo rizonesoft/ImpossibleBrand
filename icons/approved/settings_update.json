@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "settings_network",
+    "dark": "app_chess",
     "light": "settings_network"
   },
   "judged": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Two curved arrows leave an open centre and separate tips. Two blue arcs remain distinct on dark at 24 px.",
+      "reason": "Two arrows leave an open centre and separate tips at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -21,23 +21,23 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the two curved arrows fills 36 by 36 px.",
+      "reason": "The arrows fill the live area at every size and have the same weight as the arcs of Network.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The two curved arrows distinguish Update from the Network arcs at 16 and 24 px.",
+      "reason": "The two turning arrows are distinct from the arcs of Network on light and the rook of Chess on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Open centre between arcs at 20 px on light. Tips clear opposing strokes at 24 px.",
+      "reason": "The arcs are two pixels wide at 16 px, and the heads are clearly wider than the arcs.",
       "status": "pass"
     }
   },
   "name": "settings_update",
-  "sheet_pixels": "8ffd7b2632b8d4c09c8c46dbcfb8b0e10b101c0914fd688d69d6306f23ef5439",
+  "sheet_pixels": "b6e65dbdf7ef525a1140872320ec08384bd683e3b8f89bc4116c70fdf2cf615c",
   "sources": {
-    "icons/src/settings_update.16.svg": "9836b687367a56af449aa91d5f346ecfbb501480f7f2267d0b83bea788aadc73",
-    "icons/src/settings_update.24.svg": "cd8f9928ff502f64a37492a9d151abe5f3d41400e6d15d6ca6f63dfdf912ef1c",
-    "icons/src/settings_update.svg": "cb9c235bf05b315ee5be948eb656b166635f0616e3a00c67eec5ab9b13390a33"
+    "icons/src/settings_update.16.svg": "704965efb8cf63fa5e26c189c37bf81116e120cb28a734bd3d2da5f27f404d17",
+    "icons/src/settings_update.24.svg": "b5ac4db3e123de3ad7bd471482480d86d04116b74fb3c507e46caad2335a7e52",
+    "icons/src/settings_update.svg": "a86632b58581fbfabe775e277f6a7533ff6b94f73ed396175d710e551d7b9901"
   }
 }

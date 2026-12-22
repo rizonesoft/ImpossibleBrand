@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "app_solitaire",
-    "light": "app_calendar"
+    "light": "task_scheduler"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "At 16 and 24 px the multicolour treemap over a drive differs from Calendar on light and Solitaire on dark.",
+      "reason": "The multicolour treemap over a drive differs from the window and clock of Task Scheduler on light and Solitaire on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_diskmap",
-  "sheet_pixels": "ecbadb0cb6ffebe83efa70aef30fc58c1bef6bd1945c3606e11d244694d24f99",
+  "sheet_pixels": "79c274def4af1163b7de1fc9e265c7f4246e4a4c624d57265dd0d48cd69f4b60",
   "sources": {
     "icons/apps/diskmap.16.svg": "e67a993342541b0b49ced5e60bfea36fab79db2f1a0268a78ca5fcbcb19541a8",
     "icons/apps/diskmap.24.svg": "b1dd722725ca4d54593729e3ee60ec7da46201bd17de8323799f0c9a4b27d311",

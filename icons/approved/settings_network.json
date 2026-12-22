@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "app_nibble",
+    "dark": "settings_update",
     "light": "settings_update"
   },
   "judged": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Both arcs stay separate at 16 and 24 px on both grounds instead of merging.",
+      "reason": "Two arcs and a dot stay separate at 16 and 24 px on both grounds. The main has the same parts.",
       "status": "pass"
     },
     "light": {
@@ -21,23 +21,23 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the three wireless arcs fills 36 by 26 px.",
+      "reason": "At 48 px the two arcs and the dot fill the live area, and the small drawings keep that shape.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The arcs over a dot read as Wi-Fi beside the two turning arrows of Update on light and the byte grid of Hex Editor on dark.",
+      "reason": "The arcs over a dot read as Wi-Fi beside the two turning arrows of Update on both grounds.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Two smooth arcs keep a clear gap above a round dot at 16 px, in the shape of the larger drawings.",
+      "reason": "The arcs are two pixels wide at 16 px with a clear gap to the dot.",
       "status": "pass"
     }
   },
   "name": "settings_network",
-  "sheet_pixels": "18dfd59dbc2ec36d4057c6d166c6c0c18fffb4723e25d3977b5d136ec229c690",
+  "sheet_pixels": "d7f2e3ef24ef7fe8e0a79e70aa192da617f1475c785f49e8bf5706dc5fda9aba",
   "sources": {
-    "icons/src/settings_network.16.svg": "34c474799bdecddf0c293c6aef868b3c604c70eebf32318ff88f3cc320af1c96",
-    "icons/src/settings_network.24.svg": "d0e8b0878d0425c3cfcbe4ca54b3e968840e874cba9472d8acd1cb6532eed900",
-    "icons/src/settings_network.svg": "ae0e9a2a2c66107d2cd740846c9d3c26bc7b9c109db393f8ee8c47fe58845977"
+    "icons/src/settings_network.16.svg": "8ef7b815fdb70a17083887719d30b2f4c265eeb5e25a64a608982c7223facc8f",
+    "icons/src/settings_network.24.svg": "43716764a9a3e0ef2b8a803c253f8b74a5854f6fe429196b6d9961edf132daf0",
+    "icons/src/settings_network.svg": "58ab07fe3021d6fe67902bce99df66e46436a6872f369af302ad24d9dfd3d9b5"
   }
 }

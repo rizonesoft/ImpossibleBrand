@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "settings_network",
+    "dark": "terminal",
     "light": "terminal"
   },
   "judged": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The byte grid with three coloured cells is distinct from the terminal prompt on light and the open Network arcs on dark.",
+      "reason": "The byte grid with three coloured cells is distinct from the prompt of Terminal on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_nibble",
-  "sheet_pixels": "7ccdd8d4532f2512429bbec1308123a3a000653afe5fb41f7d4895cf8c1e81ef",
+  "sheet_pixels": "06d8246b60fa97c6c055594edbe7128d275236ee8a1ceb877071426f94fedd3a",
   "sources": {
     "icons/apps/nibble.16.svg": "dd743ac4adeb8f86cfdbac4e344b93af6912e63e7f71248648d1fb65e8bd941c",
     "icons/apps/nibble.24.svg": "447fa8593292a6c8f8af8c7f97d64624b46c8b3fc32a9cc077140f6cc439f313",

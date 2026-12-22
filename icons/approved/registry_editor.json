@@ -1,23 +1,23 @@
 {
   "closest": {
-    "dark": "app_perihelion",
-    "light": "settings_network"
+    "dark": "app_chess",
+    "light": "app_soundrecorder"
   },
   "judged": {
     "cohesion": {
-      "reason": "The isometric cube grid turns away from the front view used by the shell.",
-      "status": "fail"
+      "reason": "The operator decided on 2026-12-22: \"Keep both\". The angled cube grid is an accepted exception to the front view rule, and its teal finish and soft top light match the set.",
+      "status": "pass"
     },
     "corners": {
       "reason": "The cube corners meet at clean points.",
       "status": "pass"
     },
     "legibility": {
-      "reason": "The block and the loose cube stay separate at 16 and 24 px on both grounds instead of a teal mass.",
+      "reason": "The block and both loose cubes can be told apart at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
-      "reason": "The top faces are brightest.",
+      "reason": "The top faces are brightest and the left faces darkest at every size, as in the main drawing.",
       "status": "pass"
     },
     "optical_size": {
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "One block of cubes with a loose cube at the top right is distinct from the Network arcs on light and the ringed planet of Perihelion on dark.",
+      "reason": "A block of cubes with two loose cubes at the right is distinct from the microphone of Sound Recorder on light and the rook of Chess on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Cube faces are whole-pixel blocks; the row seams are one pixel wide at reduced opacity, so they read as the approved faint seams.",
+      "reason": "The cube faces are whole-pixel blocks and the row seams are one pixel at reduced opacity.",
       "status": "pass"
     }
   },
   "name": "registry_editor",
-  "sheet_pixels": "5744df72a339208733c828cfffe806e25cd09cdca2f14bd9e56cd2228dd76d73",
+  "sheet_pixels": "becc5638bc0ab9121f3e2ce3e021ef714a97ae4a50d25cdd7b1544c219ea9275",
   "sources": {
-    "icons/src/registry_editor.16.svg": "1e8a1d61724a3d953a25bbaadb4de94b9c6d72efd6a614a58361a0e15589ee51",
-    "icons/src/registry_editor.24.svg": "e7abf4c9b85a58e216e2bdc2da147138652621f5bd0d5f43d66c21205e053b0c",
+    "icons/src/registry_editor.16.svg": "f5438c60ff62cf51e48d029618bc6991cb052752e8470dba10fb7749e000699c",
+    "icons/src/registry_editor.24.svg": "cde18a65f347f16d3b1013381de072bfd36f87aadbfb1e855035d98142f528cb",
     "icons/src/registry_editor.svg": "ba7331311d7aa68faa9a1e3b74b0d0c8e0f4752ff62b943675653b3dac0052fd"
   }
 }

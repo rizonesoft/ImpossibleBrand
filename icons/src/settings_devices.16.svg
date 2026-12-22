@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="settings_devices-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient><linearGradient id="settings_devices-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient><linearGradient id="settings_devices-16-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.460"/></linearGradient></defs>
-<path d="M4.5 21.0V18.0A13.5 13.5 0 0 1 31.5 18.0V21.0" fill="none" stroke="palette:neutral.820" stroke-width="3.0"/>
-<path d="M6.0 21.0H9.0a3.0 3.0 0 0 1 3.0 3.0V33.0a3.0 3.0 0 0 1-3.0 3.0H6.0a3.0 3.0 0 0 1-3.0-3.0V24.0a3.0 3.0 0 0 1 3.0-3.0Z" fill="url(#settings_devices-16-g1)"/>
-<path d="M27.0 21.0H30.0a3.0 3.0 0 0 1 3.0 3.0V33.0a3.0 3.0 0 0 1-3.0 3.0H27.0a3.0 3.0 0 0 1-3.0-3.0V24.0a3.0 3.0 0 0 1 3.0-3.0Z" fill="url(#settings_devices-16-g2)"/>
-<path d="M39.0 18.0H39.0a6.0 6.0 0 0 1 6.0 6.0V36.0a6.0 6.0 0 0 1-6.0 6.0H39.0a6.0 6.0 0 0 1-6.0-6.0V24.0a6.0 6.0 0 0 1 6.0-6.0Z" fill="url(#settings_devices-16-g3)"/>
-<path d="M39.0 19.5H39.0a4.5 4.5 0 0 1 4.5 4.5V36.0a4.5 4.5 0 0 1-4.5 4.5H39.0a4.5 4.5 0 0 1-4.5-4.5V24.0a4.5 4.5 0 0 1 4.5-4.5Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3.0"/>
-<path d="M36.0 21.0H39.0V27.0H36.0Z" fill="palette:blue.700" fill-opacity="1.0"/>
+<defs><linearGradient id="settings_devices-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.580"/><stop offset="1" stop-color="palette:neutral.820"/></linearGradient><linearGradient id="settings_devices-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient><linearGradient id="settings_devices-16-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.460"/></linearGradient></defs>
+<path d="M7.5 21V18.6A9 9 0 0 1 25.5 18.6V21" fill="none" stroke="url(#settings_devices-16-g1)" stroke-width="3"/>
+<path d="M5 21H10a2 2 0 0 1 2 2V34a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V23a2 2 0 0 1 2 -2Z" fill="url(#settings_devices-16-g2)"/>
+<path d="M23 21H28a2 2 0 0 1 2 2V34a2 2 0 0 1 -2 2H23a2 2 0 0 1 -2 -2V23a2 2 0 0 1 2 -2Z" fill="url(#settings_devices-16-g2)"/>
+<path d="M39 18H39a6 6 0 0 1 6 6V36a6 6 0 0 1 -6 6H39a6 6 0 0 1 -6 -6V24a6 6 0 0 1 6 -6Z" fill="url(#settings_devices-16-g3)"/>
+<path d="M39 19.5H39a4.5 4.5 0 0 1 4.5 4.5V36a4.5 4.5 0 0 1 -4.5 4.5H39a4.5 4.5 0 0 1 -4.5 -4.5V24a4.5 4.5 0 0 1 4.5 -4.5Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3"/>
+<path d="M39 21H42V27H39V21Z" fill="palette:blue.700"/>
 </svg>

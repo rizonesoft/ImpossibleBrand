@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="chess-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB8FA"/><stop offset="1" stop-color="#1450C8"/></linearGradient></defs>
-<g transform="translate(0 -2.5)">
+<g transform="translate(24 24) scale(1.12) translate(-24 -26.5)">
 <path d="M13 43H35V39.5C35 38.4 34.1 37.5 33 37.5H31.5L30 22H32.5V10H28.5V14H26V10H22V14H19.5V10H15.5V22H18L16.5 37.5H15C13.9 37.5 13 38.4 13 39.5Z" fill="#08245F" fill-opacity="0.2" transform="translate(0 1.2)"/>
 <path d="M13 43H35V39.5C35 38.4 34.1 37.5 33 37.5H31.5L30 22H32.5V10H28.5V14H26V10H22V14H19.5V10H15.5V22H18L16.5 37.5H15C13.9 37.5 13 38.4 13 39.5Z" fill="url(#chess-g1)"/>
 <path d="M13 43H35V39.5C35 38.4 34.1 37.5 33 37.5H31.5L30 22H32.5V10H28.5V14H26V10H22V14H19.5V10H15.5V22H18L16.5 37.5H15C13.9 37.5 13 38.4 13 39.5Z" fill="none" stroke="#33465F" stroke-opacity=".28" stroke-width=".8"/>

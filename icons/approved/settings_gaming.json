@@ -5,7 +5,7 @@
   },
   "judged": {
     "cohesion": {
-      "reason": "The dark case matches the camera.",
+      "reason": "The main case now has the same slate as the small drawings, so the tone no longer changes at 32 px.",
       "status": "pass"
     },
     "corners": {
@@ -17,7 +17,7 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The upper edge catches light on the dark shell.",
+      "reason": "The upper edge catches light and the case darkens toward the grips.",
       "status": "pass"
     },
     "optical_size": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "settings_gaming",
-  "sheet_pixels": "f425a1c413455ec7e0fc239a04b75824604db8e43e3415078dd01a9357ac2986",
+  "sheet_pixels": "f86e8bb1e9466bd17e7bd839780e329b92c09cdc966be8db424bec992be2d3fd",
   "sources": {
     "icons/src/settings_gaming.16.svg": "820413e3eb14c0f30004e47e4f4b0683938579c75acb849c08c2866aafd4b30a",
     "icons/src/settings_gaming.24.svg": "6e86dc5fda417bf4cff0d414802dab14021a278e60664e6ebaecb2d2a4aa525f",
-    "icons/src/settings_gaming.svg": "ae2803ffa2539eb7b66c776223f5effff686633e9057f01089af88cb163a417e"
+    "icons/src/settings_gaming.svg": "4e6172e2eff0231ec2609ab3f1d4f79b28efc19795990b12246f85d904575e71"
   }
 }

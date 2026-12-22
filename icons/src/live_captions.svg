@@ -5,8 +5,8 @@
 <path d="M8 12H40a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M8 12.6H40" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
 <rect x="4.6" y="12.6" width="38.8" height="22.8" rx="3.5" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="1"/>
-<path d="M9 21L25 21" stroke="palette:paper.white" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M9 27.5L21 27.5" stroke="palette:paper.white" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M30.4 17H37.6a2.4 2.4 0 0 1 2.4 2.4V28.6a2.4 2.4 0 0 1-2.4 2.4H30.4a2.4 2.4 0 0 1-2.4-2.4V19.4a2.4 2.4 0 0 1 2.4-2.4Z" fill="url(#live_captions-g2)"/>
-<path d="M33 20.5H31Q29 20.5 29 22.5V25.5Q29 27.5 31 27.5H33V26H31Q30.5 26 30.5 25.5V22.5Q30.5 22 31 22H33Z M39 20.5H37Q35 20.5 35 22.5V25.5Q35 27.5 37 27.5H39V26H37Q36.5 26 36.5 25.5V22.5Q36.5 22 37 22H39Z" fill="palette:manila.shadow"/>
+<path d="M8.4 20.6L15.4 20.6" stroke="palette:paper.white" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8.4 27.6L13.4 27.6" stroke="palette:paper.white" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M21.4 15.6H39.6a2 2 0 0 1 2 2V30.4a2 2 0 0 1-2 2H21.4a2 2 0 0 1-2-2V17.6a2 2 0 0 1 2-2Z" fill="url(#live_captions-g2)"/>
+<path d="M29.5 18.8V21.6H26.3Q24.9 21.6 24.9 23V25Q24.9 26.4 26.3 26.4H29.5V29.2H24.9Q21.9 29.2 21.9 26.2V21.8Q21.9 18.8 24.9 18.8Z M39.1 18.8V21.6H35.9Q34.5 21.6 34.5 23V25Q34.5 26.4 35.9 26.4H39.1V29.2H34.5Q31.5 29.2 31.5 26.2V21.8Q31.5 18.8 34.5 18.8Z" fill="palette:manila.shadow"/>
 </svg>

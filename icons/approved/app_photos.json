@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_apps",
-    "light": "app_newsreader"
+    "dark": "app_weather",
+    "light": "app_weather"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The landscape distinguishes Photos from Newsreader on light and the Apps settings grid on dark.",
+      "reason": "The landscape in a frame distinguishes Photos from the sun and cloud of Weather on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_photos",
-  "sheet_pixels": "fee66d1007e3a4fc77ea4ed7ae799ffd5a0f7dc6a3cf098f41ff24e38686f381",
+  "sheet_pixels": "77bfc735a2e814cab7ac0f10012bd54b929ee59095e13744955d2df168e91f05",
   "sources": {
     "icons/apps/photos.16.svg": "57782f547be7880141015b73c004f69e18a68f72cbe0e23876270b6ca9793d43",
     "icons/apps/photos.24.svg": "ddce098aed4115c73b89ae7d6c09eda167446c31d3426b8469fb702a9d5c9bf9",

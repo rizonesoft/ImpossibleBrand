@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_rename",
-    "light": "app_chat"
+    "dark": "registry_editor",
+    "light": "app_chess"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "Capture brackets enclose a miniature picture, unlike the speech bubbles of Chat on light and the tag of Rename on dark.",
+      "reason": "Capture brackets round a small picture are unlike the rook of Chess on light and the cubes of Registry Editor on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_stillframe",
-  "sheet_pixels": "3946af32e4ce08f5f89a043d2ef389e39d6cb0b4db2fcab746551f515ecbe53e",
+  "sheet_pixels": "75eca9dfbef4a980dee7c580c71acc1c397afc93a98b97d09f2cc79131aa7220",
   "sources": {
     "icons/apps/stillframe.16.svg": "5c7b5c0b9d30ade4286fe8280df8fd01167f064062b4d4d120c8324df501a448",
     "icons/apps/stillframe.24.svg": "cc2433d8e583cf82eddb3506a6bcfe7c892c467059aa92fe02367b7ccddaab6a",

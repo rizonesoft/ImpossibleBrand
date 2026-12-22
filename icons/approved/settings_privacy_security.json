@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_mediaplayer",
-    "light": "security"
+    "dark": "app_rename",
+    "light": "app_rename"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The white check inside the shield distinguishes Privacy and security from Media Player and Security at 16 and 24 px.",
+      "reason": "The white check in a shield distinguishes Privacy and security from the tag and caret of Rename on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_privacy_security",
-  "sheet_pixels": "fe2bbb5cdef9f2ddb170127317a0871ab9c1c5b79a2e763b4ea375395b368f0b",
+  "sheet_pixels": "9a797c91092590787e308029448a0e934cb077488cf08b92f52f4a6489a9a45c",
   "sources": {
     "icons/src/settings_privacy_security.16.svg": "6157eeb38711834c0acad6d48d06f445668e62b9598f6f1477304ae77dced260",
     "icons/src/settings_privacy_security.24.svg": "8a38ebb90da7e136f81913a8c787ee716e1c738ff048d66e015b4b43da9af1bf",

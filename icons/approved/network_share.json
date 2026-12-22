@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "folder_libraries",
-    "light": "folder_libraries"
+    "dark": "app_stickynotes",
+    "light": "app_stickynotes"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Gold folder sits above three blue network nodes with the rail visible. Grey stem joins gold folder to grey rail with blue endpoints on dark at 24 px.",
+      "reason": "The folder, the grey rail and three blue nodes stay apart at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -21,23 +21,23 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the network rail below the folder fills 34 by 35 px.",
+      "reason": "The folder has the same proportions at 16, 24 and 48 px, and the nodes stand under its width.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The network rail below the folder distinguishes Network share from Libraries at 16 and 24 px.",
+      "reason": "The rail and three nodes under a folder tell it from the plain square of Sticky Notes on both grounds.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Yellow tab above rail at 20 px on light. Three nodes aligned at 24 px.",
+      "reason": "The rail and stem are one pixel at 16 px and two at 24 px, with a clear step to the nodes.",
       "status": "pass"
     }
   },
   "name": "network_share",
-  "sheet_pixels": "e21510332809d2d99efca930120cbe4f4d3464168f8cb9ce8ee37f8dec04c6c1",
+  "sheet_pixels": "e0d6fe5fecb8df69d1a51be85bad1137c25ffe79041c8fa52f8b2846b69d6610",
   "sources": {
-    "icons/src/network_share.16.svg": "1cda1d8970b61e6c27d661148bf4a431aec097db5bebdcc46302f251bb76f432",
-    "icons/src/network_share.24.svg": "9b285f14d18f59f3cb461f5029f797d02812e0ad9ade2bb139d50dcd7e0ceee2",
-    "icons/src/network_share.svg": "dbedddea1b8c4003d0420941c67e49c2a7ba32837847a24a281df5676cfcf948"
+    "icons/src/network_share.16.svg": "915614a4bc7a83b9ccc144ad001dad1f13db3b8e68dc95618eb8c67ca4802db2",
+    "icons/src/network_share.24.svg": "59aec855e7c23cffdce0d619fd6094ef3e308877faed79c8af9e9e8b719f9b1e",
+    "icons/src/network_share.svg": "dc5a363328baaa01b2377d2d486ff19f6e576f628ce032e0c48230bc97e46382"
   }
 }

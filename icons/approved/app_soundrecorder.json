@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "device_camera",
-    "light": "device_generic"
+    "light": "app_imprint"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The red dot stays separate from the microphone at 16 and 24 px against both backgrounds.",
+      "reason": "The red dot stands clear of the microphone and of the edge at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -21,23 +21,23 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The tall stand gives the microphone a similar height to the calculator beside it.",
+      "reason": "The main microphone now fills the live area, and the small stands have its proportions.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The cradle and recording lamp distinguish the microphone from the generic device on light and the camera on dark.",
+      "reason": "The cradle and recording lamp distinguish the microphone from the stick and arrow of Image Writer on light and the camera on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Thin grille lines sit within a stronger supporting arc and base.",
+      "reason": "The cradle and foot are one pixel at 16 px and the stem two.",
       "status": "pass"
     }
   },
   "name": "app_soundrecorder",
-  "sheet_pixels": "50ecaf51babf82866c58067a96c60cb4eedd3d785bf57de3802495617d645736",
+  "sheet_pixels": "50ea5b9c2d8ad06a146e49f55ef6b6352783da9ba235d9215e9c3b225f0dfcc4",
   "sources": {
-    "icons/apps/soundrecorder.16.svg": "1d0278e0c2a9895cba1ae314dd148d43d1506317d21c4abd17cd880c9d8cfb43",
-    "icons/apps/soundrecorder.24.svg": "9b5cd554e50ef7a627109bc305e6d59b9fbbe605142153a680d09712d52fea94",
-    "icons/apps/soundrecorder.svg": "c7e583f55fe91e98bf366a80fb8656a69dfe0bc4d79e89fe130a137568a08472"
+    "icons/apps/soundrecorder.16.svg": "82c0e794fca2e918c2b5efb930c32bb1bc31175e7efe8c222d1f51fc105aac65",
+    "icons/apps/soundrecorder.24.svg": "e82f3fdd4dcaedd1f394e2610b8a5440fac12fdee8ca56ccc06fc7ee0995c69b",
+    "icons/apps/soundrecorder.svg": "7ea6f1d646dd95be1cb37854949bda6a6cb3f06a4dccaa33ac8b28b4fb7b457e"
   }
 }

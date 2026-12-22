@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_calendar",
-    "light": "app_calendar"
+    "dark": "file_document",
+    "light": "file_document"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Blue rules stay separate on white and charcoal at 16 and 24 px, including against the white page edge.",
+      "reason": "Three blue rules and four rings read at 16 px on both grounds, one pixel below the top edge.",
       "status": "pass"
     },
     "light": {
@@ -25,18 +25,18 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "Horizontal lines distinguish this spiral pad from Calendar's date cells even at 16 px.",
+      "reason": "The rings along the top distinguish this pad from the folded page of Document file on both grounds.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "Three blue rules step down in length and keep even weight beside the dark rings.",
+      "reason": "The rules are one pixel at 16 px with even gaps, and the last one is shorter.",
       "status": "pass"
     }
   },
   "name": "app_notepad",
-  "sheet_pixels": "27dac145fdce629a84d2433fcde9a3364c40ffe32032375312597f23a3f71890",
+  "sheet_pixels": "455b68fd4e2f0bc0928ff79dad647f9e9dcc31998302f680f8baffcb8d09a68e",
   "sources": {
-    "icons/apps/notepad.16.svg": "847dab0b2f37c862ff418c17e4d4473a4f392f433ab31283563d61a3c0121e1a",
+    "icons/apps/notepad.16.svg": "7d4cc16b33c5178a561e911334401f9875a2f5c9fe97b2c81c02a41c7e88723b",
     "icons/apps/notepad.24.svg": "f35b2666cea206aa07205b09e417946461c13edfda9dfe0c6604078d74577b4b",
     "icons/apps/notepad.svg": "f0ab01e5c45cbb3a2585886d03560a26d5bb5bf2f91394b2d75aa701e8c1a88a"
   }

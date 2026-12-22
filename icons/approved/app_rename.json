@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "drive_removable",
+    "dark": "settings_privacy_security",
     "light": "drive_removable"
   },
   "judged": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The broad tag balances its pointed right end with a white rule on the left and sits across the centre.",
+      "reason": "The small tags have the same width to height as the main tag.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "At both native sizes the tag point and editing caret distinguish Rename from the rectangular Removable Drive on either ground.",
+      "reason": "The tag point and the caret distinguish Rename from the stick of Removable drive on light and the shield of Privacy and security on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "app_rename",
-  "sheet_pixels": "1823674bc6c99cd87602f409f41b07161b14e4d81ad367c6cdb48a8a6397eb5c",
+  "sheet_pixels": "bf2a6931667dc7ea21770d0c5c0ab2126ca730181f83bc95aee37385977a5d6b",
   "sources": {
-    "icons/apps/rename.16.svg": "75766e2d97999a0415fba8d62591d6e697fa3bf8a986a8437658ce93bda4cd3f",
-    "icons/apps/rename.24.svg": "40a9cb56364c32d218cc11cb7de2011790fa97764c17435f3a7ca3637d57ad99",
+    "icons/apps/rename.16.svg": "e26ac58c259293e8a1a90e7801f4c89bf20c1b79c616a467c3e3afa39d3feed4",
+    "icons/apps/rename.24.svg": "dee6586f06e3d88efb124783408e71a20520025cecf2533317ba5b7f373e5319",
     "icons/apps/rename.svg": "2800f812dd54cf3b0c1373cea99dd39c3154c42a6f58fedf16a1b2be1c9d141e"
   }
 }

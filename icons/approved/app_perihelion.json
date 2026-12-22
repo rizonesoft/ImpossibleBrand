@@ -1,43 +1,43 @@
 {
   "closest": {
-    "dark": "registry_editor",
+    "dark": "settings_network",
     "light": "registry_editor"
   },
   "judged": {
     "cohesion": {
-      "reason": "The bright cyan sweep echoes the Browser globe and the warm centre uses the same polished finish.",
+      "reason": "The cyan ring echoes the Browser globe and the navy field matches the night screen of Screen Savers.",
       "status": "pass"
     },
     "corners": {
-      "reason": "The smooth orbit and circular planet contrast with the deliberately angular probe in the main drawing.",
+      "reason": "The tilted ring, the planet and the probe are smooth ovals and discs at every size.",
       "status": "pass"
     },
     "legibility": {
-      "reason": "At 16 px the tiny white probe merges into the orbit against a bright page edge. Its diamond shape is clear at 48 px.",
-      "status": "fail"
+      "reason": "The white probe stands on the navy field, so it reads at 16 and 24 px on both grounds.",
+      "status": "pass"
     },
     "light": {
-      "reason": "The gold disc brightens at the top and casts a short lower shadow in the main drawing.",
+      "reason": "The gold planet is brighter at the top and the field darkens toward the foot.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The tilted orbit spans a width similar to Browser and keeps the round planet at its centre.",
+      "reason": "The tilted ring spans the width of the live area with the planet at its centre.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The gold planet inside a tilted orbit is distinct from the teal cube block of Registry Editor on both grounds.",
+      "reason": "The gold planet in a tilted ring is distinct from the cubes of Registry Editor on light and the arcs of Network on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "The cyan ellipse stays continuous with a fine even weight around the planet at both native sizes.",
+      "reason": "The ring is continuous and has an even weight at 16, 24 and 48 px.",
       "status": "pass"
     }
   },
   "name": "app_perihelion",
-  "sheet_pixels": "e396bafd82d7eeb6c3ac24454274665bdd39f60fda6bebdbeb1b33b5d24cfc3e",
+  "sheet_pixels": "8e30095efa2edfe102ede5b32253fd116d888a4f3f72c6b7851aff47660e69f8",
   "sources": {
-    "icons/apps/perihelion.16.svg": "90651dbe8ca282307635dbf269d2934b4840dcb3e9ee552d735e0f18a5187c9d",
-    "icons/apps/perihelion.24.svg": "3eef281b5002981825efa1f9424fcdf10a19bf7d79dfa0d6aa6cbc7fdf17fd0e",
-    "icons/apps/perihelion.svg": "7528d71ebcc02aa6d4eed710b21dbf85b1b70b17dc783cb13f8a6fd697aa0acc"
+    "icons/apps/perihelion.16.svg": "1599a656516b5c89182a320f67ab3788e985a0aab0bd911781f5a0cf2d4105d6",
+    "icons/apps/perihelion.24.svg": "0f8a3e2a8fe9ba6de9ed2ec20507a1c26f398a9509c7a4e8af220b101c868e54",
+    "icons/apps/perihelion.svg": "df025b1e1340f6f13072e0494449ce15e015c57ba3a00096b0877622816b30ba"
   }
 }

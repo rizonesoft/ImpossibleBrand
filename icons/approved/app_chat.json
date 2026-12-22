@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "device_manager",
+    "dark": "computer_management",
     "light": "computer_management"
   },
   "judged": {
@@ -13,8 +13,8 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The gaps between the three typing dots close on both grounds at 16 px, including at the white edge.",
-      "status": "fail"
+      "reason": "Three separate typing dots read at 16 and 24 px, and the tail of the pale bubble shows on both grounds.",
+      "status": "pass"
     },
     "light": {
       "reason": "The upper edges are lighter and short shadows fall below the overlapping bubbles in the main view.",
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "At 16 and 24 px the blue and white speech bubbles with tails are distinct from Computer Management on light and Device Manager on dark.",
+      "reason": "The blue and white bubbles with tails are distinct from the monitor and gear of Computer Management on both grounds.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "At 16 px the three dots run together into a grey bar across the front bubble. They separate at 24 px.",
-      "status": "fail"
+      "reason": "The dots are one pixel each with gaps of one pixel at 16 px.",
+      "status": "pass"
     }
   },
   "name": "app_chat",
-  "sheet_pixels": "70a8b35ce6c9fe191573a76d5fe3fbe15619e136e0cb6645d3d776b302bab073",
+  "sheet_pixels": "92e49827195791c06c84d5eba29b8be86defc9fa77dc4ff1304231db1d32b011",
   "sources": {
-    "icons/apps/chat.16.svg": "b9aec0f5a130344e8f77533d8a310f564d94d7a136fb710b246fd152624d4b91",
-    "icons/apps/chat.24.svg": "75804455d0846b6e0fbdf4487ef248e6667ad062dba2e0b2e202b4650177a2a0",
+    "icons/apps/chat.16.svg": "91c9b3c6af025b200b20fac414bd248b2e62ffd65cba38255813a5d9c17e1e19",
+    "icons/apps/chat.24.svg": "d48800f3716e1ed1980028cea237d5adc1f369a4f4754aee02599fa8aa080806",
     "icons/apps/chat.svg": "01ca67981c4b8947c1f385f7ebea096606a4336a56c7abf7814bed607a1f40b9"
   }
 }

@@ -1,11 +1,11 @@
 {
   "closest": {
-    "dark": "app_calendar",
-    "light": "app_calendar"
+    "dark": "settings_apps",
+    "light": "app_weather"
   },
   "judged": {
     "cohesion": {
-      "reason": "The pale face, blue entries and grey dividers match the nearby calendar while retaining a distinct grid.",
+      "reason": "The pale face, blue digits and grey dividers match Calendar while the grid stays distinct.",
       "status": "pass"
     },
     "corners": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Five blue marks survive on both grounds and at the white edge. At 32 and 48 px they resolve into numbers.",
+      "reason": "A slate frame holds the pale grid on a light window. The 7, 4 and 1 read at 16 px and all five digits at 24 px.",
       "status": "pass"
     },
     "light": {
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The three by three puzzle with a marked centre and four corners differs from Calendar with its bound blue header.",
+      "reason": "The three by three grid of digits differs from the sun and cloud of Weather on light and the list of Apps on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "The two rules in each direction have even weight and leave clear spaces around the marks.",
+      "reason": "The frame is darker than the dividers, and both are one pixel at 16 and 24 px.",
       "status": "pass"
     }
   },
   "name": "app_sudoku",
-  "sheet_pixels": "625b5a8199d0be897942ba44ac1b45fc039e5fc4960c5b6db153829f5f76f02a",
+  "sheet_pixels": "f9420551a280a2eca6b371c92de01b836253d52b496662f3b0a4e94f5e8183c1",
   "sources": {
-    "icons/apps/sudoku.16.svg": "70bf7b539b9ce55603ddbac3d968643d5c2aaeb04eb7f9c5f42971bd65042e25",
-    "icons/apps/sudoku.24.svg": "275adaa785d316f3d317852a722d0900efb34465e0ccdb5d8359a3b433954ef2",
+    "icons/apps/sudoku.16.svg": "f97ff39358fc4a0bd2810f1ff61f2ebd5e8d6d4b42b251e1c25401e87235c4f3",
+    "icons/apps/sudoku.24.svg": "8b135c1946780bbded3603d05774499203093b6b58804a484a94f5e42a7298ab",
     "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de"
   }
 }

@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_privacy_security",
-    "light": "settings_privacy_security"
+    "dark": "app_rename",
+    "light": "app_rename"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The bag handle distinguishes Store from Privacy and security at 16 and 24 px.",
+      "reason": "The bag with a handle distinguishes Store from the tag and caret of Rename on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "store",
-  "sheet_pixels": "3283ead1447221138c5e8ecf58a61872719c3387d2749086ae98addb67612279",
+  "sheet_pixels": "27b6897805801bf2ed742d98d9c11817a632f6ca41339c33e2a93f8a1d174752",
   "sources": {
     "icons/src/store.16.svg": "8ef3f6016e19a9475d839018765d03403252c57ebc016034ad18002448045679",
     "icons/src/store.24.svg": "25775bf34706804146088fd29317fb16f3275c9fa226d3f248b27a96cf81a4fa",

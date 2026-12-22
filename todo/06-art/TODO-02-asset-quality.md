@@ -48,7 +48,7 @@ title: "TODO-02 -- Asset Quality"
 | 15 | §15 | Approved improved drawings of 17 families | §14 | [x] |
 | 16 | §16 | Consistency checks for icon families | §15 | [x] |
 | 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
-| 18 | §18 | Front view for Registry Editor and Installer | §17 | [ ] |
+| 18 | §18 | Front view for Registry Editor and Installer | §17 | [-] |
 
 ## 1. Windows 11 cursors
 
@@ -576,6 +576,8 @@ Repair every family that section 16 names, at its source. Families that `todo/06
 
 **Corrected 2026-12-22:** the plan review asked for falsifiable ends. The pre-build revision is db10449. The 40 records that name this section there are the fixed ledger, and moving one to another owner no longer closes it. The art is committed first and the shared baseline then names that commit.
 
+**Corrected 2026-12-22:** the operator has since decided "Keep both" for Registry Editor and Installer (section 18), so their cards read Finished and are no longer handed on.
+
 **Build order:**
 
 1. Copy the repaired drawings into `icons/src/` and `icons/apps/`. Done when: each of the 40 records of db10449 is gone from `icons/exceptions.json` and `python3 tools/consistency.py` exits 0.
@@ -585,15 +587,15 @@ Repair every family that section 16 names, at its source. Families that `todo/06
 5. Move `APPROVED_ART` to that commit and run the app check on it. Done when: the test checkpoint exits 0.
 6. Update the canvas and read it back. Done when: it shows a labelled pair for each of the 24 families.
 
-- [ ] Hold the 40 records of `icons/exceptions.json` at db10449 that name this section in a test in `tests/test_consistency.py`. Done when: the test fails while one of those icon, rule and size triples has a record under any owner, and refreshes of the table in `docs/quality/consistency.md` with `--table` match the drawings. Cheaper substitute: a count, or another owner.
-- [ ] Repair the edge pixels at 16 and 24 px in `icons/src/` and `icons/apps/`. Done when: every listed drawing keeps one clear pixel on each side. Cheaper substitute: clipping the render.
-- [ ] Repair the silhouettes that change between sizes in `icons/src/` and `icons/apps/`. Done when: each small drawing passes the outline and shape rules and still reads at its size. Cheaper substitute: shrinking the main drawing.
-- [ ] Repair the colour shifts, the off-centre drawings and the small mains in `icons/src/` and `icons/apps/`. Done when: the three rules pass. Cheaper substitute: raising a limit in `tools/consistency.py`.
-- [ ] Repair the recorded visual fails in `icons/apps/` that predate the 2026-12-21 batch: perihelion (legibility), chat, calculator, calendar and ftp (stroke and legibility). Done when: their cards read Finished and their `[failed: ...]` marks are gone from `docs/icons.md`. Cheaper substitute: rewriting the verdict.
-- [ ] Repair the Sudoku tile at 16 px in `icons/apps/sudoku.16.svg`, reported faint on a light window in Heliograph message 1797899502463563-491be7. Done when: `tests/test_consistency.py` measures its frame on #EEF4FA at a contrast of at least 2 to 1, which the drawing of db10449 fails, and the review names the marks that stay readable. Cheaper substitute: the card, which already read Finished.
-- [ ] Hand on the other cards that read Needs review, with an owner for each in `docs/quality/consistency.md`. Done when: `dll_default`, `file_audio`, `file_code`, `file_default`, `file_disk_image`, `file_email`, `file_font` and `text_file` (light contrast) name D06 T03 §4, and `registry_editor` and `installer` (cohesion) name section 18. Cheaper substitute: leaving them out of the list.
-- [ ] Review every changed family at true size and enlarged, on both grounds, and record it in `icons/approved/<key>.json` with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending and no failed point except those handed on above. Cheaper substitute: editing hashes alone.
-- [ ] Refresh `docs/quality/` for the changed drawings. Done when: each `tools/icon_quality.py --check --release` exits 0. Cheaper substitute: new hashes over old notes.
+- [x] Hold the 40 records of `icons/exceptions.json` at db10449 that name this section in a test in `tests/test_consistency.py`. Done when: the test fails while one of those icon, rule and size triples has a record under any owner, and refreshes of the table in `docs/quality/consistency.md` with `--table` match the drawings. Cheaper substitute: a count, or another owner.
+- [x] Repair the edge pixels at 16 and 24 px in `icons/src/` and `icons/apps/`. Done when: every listed drawing keeps one clear pixel on each side. Cheaper substitute: clipping the render.
+- [x] Repair the silhouettes that change between sizes in `icons/src/` and `icons/apps/`. Done when: each small drawing passes the outline and shape rules and still reads at its size. Cheaper substitute: shrinking the main drawing.
+- [x] Repair the colour shifts, the off-centre drawings and the small mains in `icons/src/` and `icons/apps/`. Done when: the three rules pass. Cheaper substitute: raising a limit in `tools/consistency.py`.
+- [x] Repair the recorded visual fails in `icons/apps/` that predate the 2026-12-21 batch: perihelion (legibility), chat, calculator, calendar and ftp (stroke and legibility). Done when: their cards read Finished and their `[failed: ...]` marks are gone from `docs/icons.md`. Cheaper substitute: rewriting the verdict.
+- [x] Repair the Sudoku tile at 16 px in `icons/apps/sudoku.16.svg`, reported faint on a light window in Heliograph message 1797899502463563-491be7. Done when: `tests/test_consistency.py` measures its frame on #EEF4FA at a contrast of at least 2 to 1, which the drawing of db10449 fails, and the review names the marks that stay readable. Cheaper substitute: the card, which already read Finished.
+- [x] Hand on the other cards that read Needs review, with an owner for each in `docs/quality/consistency.md`. Done when: `dll_default`, `file_audio`, `file_code`, `file_default`, `file_disk_image`, `file_email`, `file_font` and `text_file` (light contrast) name D06 T03 §4, and `registry_editor` and `installer` (cohesion) hold the decision of the operator of section 18. Cheaper substitute: leaving them out of the list.
+- [x] Review every changed family at true size and enlarged, on both grounds, and record it in `icons/approved/<key>.json` with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending and no failed point except those handed on above. Cheaper substitute: editing hashes alone.
+- [x] Refresh `docs/quality/` for the changed drawings. Done when: each `tools/icon_quality.py --check --release` exits 0. Cheaper substitute: new hashes over old notes.
 - [ ] Move `APPROVED_ART` in `tests/gitfixtures.py` to the art commit, and pin the missing arc test in `tests/test_consistency.py` to the old faulty revision. Done when: names, statuses and import paths equal those of db10449, `python3 tools/approved.py` passes for the changed apps in Chromium against the art commit, and the checkpoint exits 0. Cheaper substitute: a baseline that moves with an unrelated change.
 - [ ] Update the canvas "Impossible Brand" (artifact 87ccc2f8-059c-48e0-afb3-71d11f8c1b12) with the before pictures from db10449. Done when: the saved page is read back and holds a labelled before and after for each of the 24 families, and the run file records its version. Cheaper substitute: a text list.
 - [ ] Commit: `art: repair the faults the consistency checks find`
@@ -604,8 +606,10 @@ Repair every family that section 16 names, at its source. Families that `todo/06
 
 Both icons show two sides of a box at once, which breaks the front view rule in `docs/icons.md`. The operator approved both drawings, so the operator decides: draw them from the front, or accept the view in writing.
 
+**Decided 2026-12-22:** "Keep both", a decision of the operator that the watcher relayed at 20:30 SAST. Registry Editor and Installer keep their angled view as accepted exceptions. The decision is recorded in `docs/icons.md` and in both records in `icons/approved/` with the art of section 17, and no drawing work is left.
+
 **Phase:** 2
-**Needs:** owner-decision
+**Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; every input is a drawing or a render of this repository.
 
@@ -621,6 +625,8 @@ Both icons show two sides of a box at once, which breaks the front view rule in 
 - [ ] Commit: `art: settle the view of Registry Editor and Installer`
 
 **Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 -m pytest -q tests/test_approved.py tests/test_consistency.py` exits 0.
+
+> **Withdrawn:** 2026-12-22 | The operator decided "Keep both" (2026-12-22, relayed by the watcher): both keep their angled view, recorded in docs/icons.md and the approved records, so no drawing work is left.
 
 ## Verification
 

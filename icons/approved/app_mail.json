@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "control_panel",
-    "light": "narrator"
+    "dark": "app_weather",
+    "light": "app_weather"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "At 16 and 24 px the flap identifies mail beside the Narrator page with sound waves on light and the Control Panel sliders on dark.",
+      "reason": "The blue flap identifies mail beside the sun and cloud of Weather on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_mail",
-  "sheet_pixels": "ffddb9a49b9dffc0368cdd564a62e8337e0674af3e37fa6670ada8416a1feaa1",
+  "sheet_pixels": "e1f60648ec23e2b9b18bed8ff0d0351984a76cb53d270eedcf3ee60e80e47415",
   "sources": {
     "icons/apps/mail.16.svg": "f7b5f90270c548562bc4908b167788bb350d6bcb096fd2b5bc1c82fa4381f96b",
     "icons/apps/mail.24.svg": "af969cca55ca040df495e57a48bbc9aa41c9340296a8d603d0276728e57fcad5",

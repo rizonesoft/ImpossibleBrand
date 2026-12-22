@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_imprint",
-    "light": "file_recovery"
+    "dark": "app_weather",
+    "light": "app_weather"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Thin cable curves above the pale mouse and the blue wheel stays central. Silver sides flank blue wheel on dark at 24 px.",
+      "reason": "The thin cable starts one pixel below the top edge at 16 px and the blue wheel stays central on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The cable and blue wheel distinguishes Mouse from Image Writer and File Recovery at 16 and 24 px.",
+      "reason": "The upright shell with a cable and a blue wheel is distinct from the sun and cloud of Weather on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "device_mouse",
-  "sheet_pixels": "80c51bd4ec80adc74059274c92d502f0ae15cca877c983bafe3bbf96559ef925",
+  "sheet_pixels": "86e0be68b5a0ed4d42d7ae287c2bfe40f6fe40b430aa25ac720cf504d39051a6",
   "sources": {
-    "icons/src/device_mouse.16.svg": "a92970abecd5d48083e6fe5064f601fb9368688ad3385b2006956e4bef7b5f69",
+    "icons/src/device_mouse.16.svg": "5d660eaaf64f03dea70ffd0c9652fdec27ad2be8bd7d4a2eb6e7f594eab8c611",
     "icons/src/device_mouse.24.svg": "c410bdcf53f14202bfb481cbfd4c59b587c12be65e68225d126a2236f0d71754",
     "icons/src/device_mouse.svg": "d4517907d8daebc0961bf2568435fe08fa613dfca5df325f73a70c85805c1929"
   }

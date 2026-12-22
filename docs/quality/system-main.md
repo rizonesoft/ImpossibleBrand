@@ -6,7 +6,9 @@ December 2026 inspection after `11cf232`. I inspected all 88 strips at seven siz
 
 21 December 2026 inspection (D06 T02 §15). The operator approved 24 redrawn drawings; I compared each changed view with its approved before and after picture and inspected it at actual size on #F3F3F3 and #202020. The obbrowse and Windows Tools mains now use the shared folder body of Documents and Downloads, without the grey outline, drop shadow and lower tab; their glyphs are unchanged. Every other main is unchanged.
 
-Measurement SHA-256 `431d65681a1bb4bbc4656b2dffb35eb92d6299a0ea1b2ba6ed94d45dd743a184`
+22 December 2026 inspection (D06 T02 §17). 24 families were repaired so that their three drawings look like one icon. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. The changed families are listed in docs/quality/consistency.md.
+
+Measurement SHA-256 `7187cd6586b58c700b2104c16a579047b1dc8e13637026e709902ddd74f4acae`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
@@ -71,8 +73,8 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - device_camera | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Thin rim follows the round head above a bright base
 - device_generic | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two dark contact holes stay apart in the silver plug
 - device_generic | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue rounded body retains its short pale stripe
-- device_keyboard | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White keys stay in rows with a wider space bar below
-- device_keyboard | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Light top edge traces the case without merging the lower keys
+- device_keyboard | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark keys stay in rows with a wider space bar below
+- device_keyboard | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark keys stand out from the pale deck
 - device_manager | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Left chip pins clear the monitor foot
 - device_manager | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Cyan core stays framed by a dark border inside the silver pins
 - device_mouse | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Cable curves right above the pale body on the wheel axis
@@ -157,15 +159,15 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - home | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Knob stays visible on the right of the door
 - installer | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green arrow points down to the carton top
 - installer | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White ring frames the lower right blue badge
-- live_captions | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two open Cs separated by yellow
-- live_captions | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Steel rim traces dark case and pale lines clear the letters
+- live_captions | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two open Cs on a wide yellow badge
+- live_captions | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Steel rim traces dark case and two short lines clear the badge
 - narrator | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two concentric arcs clear the four rules
 - narrator | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue waves separate from the white page
 - network | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three endpoints line up under the monitor
 - network | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Grey branches connect all blue nodes
 - network_computer | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Single blue node sits under the stand
 - network_computer | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Stem meets the midpoint beneath the screen
-- network_share | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three blue nodes balance beneath the folder
+- network_share | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three blue nodes stand under the width of the folder
 - network_share | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Middle branch joins the gold base cleanly
 - obbrowse | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Object tree sits on the shared folder face
 - obbrowse | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Purple and cyan nodes clear on the gold face
@@ -191,12 +193,12 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - settings_accounts | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Upper circle stays centred above a straight base
 - settings_apps | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Four coloured tiles align with pairs of rules
 - settings_apps | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Pale list remains distinct from blue header
-- settings_devices | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Mouse sits close against the right ear cup
-- settings_devices | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue wheel reads against pale mouse beside dark arch
-- settings_gaming | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White cross balances four coloured buttons
+- settings_devices | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | A clear gap lies between the right ear cup and the mouse
+- settings_devices | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue wheel reads against pale mouse beside the slate arch
+- settings_gaming | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Slate case in the tone of the small drawings with a white cross and four buttons
 - settings_gaming | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Grey outline keeps both grips visible
-- settings_network | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three arcs radiate above a single blue dot
-- settings_network | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark channels separate the curved bands
+- settings_network | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two bold arcs radiate above a single blue dot
+- settings_network | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | A wide channel separates the two arcs
 - settings_personalization | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Brush tip crosses the pink hill towards lower bezel
 - settings_personalization | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Handle extends beyond the upper right corner
 - settings_privacy_security | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White check clears both shield sides
@@ -205,8 +207,8 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - settings_system | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Silver foot is centred beneath the blue screen
 - settings_time_language | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Clock hands clear the purple A badge
 - settings_time_language | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White A has a triangular opening on purple
-- settings_update | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two blue arrows circle a clear centre
-- settings_update | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Opposing tips clear the rounded tails
+- settings_update | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two bold blue arrows circle a clear centre
+- settings_update | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Opposing tips clear the flat tails
 - snapshot_manager | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three diamond layers step down towards the drive
 - snapshot_manager | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green lamp stays clear of the slate slot
 - start | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Square centre stays open with a clean lower fold

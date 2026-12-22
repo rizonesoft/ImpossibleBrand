@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The yellow CC mark keeps its size and reads at 16 and 24 px on both grounds.",
+      "reason": "The yellow CC badge has nearly the same share of the bar at every size and reads at 16 and 24 px on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Both letters open right at 20 px on light. Twin Cs have clear gutter at 24 px.",
+      "reason": "Both letters are open to the right and keep a clear gap between them at 16, 24 and 48 px.",
       "status": "pass"
     }
   },
   "name": "live_captions",
-  "sheet_pixels": "36f7a96d9515b9e43d01d3556ba9ac40cc13d6c1df2ae19c58e82c674b1142c2",
+  "sheet_pixels": "8f6618a5204c88cbc4a04413f5c18ebd24a5e85e3a5916c702d935d971b49568",
   "sources": {
     "icons/src/live_captions.16.svg": "eedaa9d6a6fac15f41ae57d5b24e6ad614c9d4c3564bf4a637e47709679b8dd3",
     "icons/src/live_captions.24.svg": "e602c93385fb1a42cc47c4ffd1cfece8423c44d8d8fb672605370c6fb61a905b",
-    "icons/src/live_captions.svg": "03f9ea05610325847d5c27a2da95c757aaa9c9a731018f3c2e3188eacd68d526"
+    "icons/src/live_captions.svg": "328fe401a1e5ff84303823a40cb2b003d173655f70faf442861faddaf0029b74"
   }
 }

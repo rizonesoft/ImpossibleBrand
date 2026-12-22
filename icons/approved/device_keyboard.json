@@ -5,7 +5,7 @@
   },
   "judged": {
     "cohesion": {
-      "reason": "The silver deck matches the mouse.",
+      "reason": "The silver deck matches the mouse. The keys are dark at every size now, so the main and the small drawings agree.",
       "status": "pass"
     },
     "corners": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Design deviation for contrast. Dark keys reverse the white main keys, matching the 24 px drawing. At (3,6) the grey value of 108 differs from the adjacent deck at 213 by 105 levels. White would give only 42. The rows and space bar remain distinct. Space key stays continuous on dark at 24 px.",
+      "reason": "The dark keys stand out from the pale deck on both grounds, and the space bar stays one piece at 16 and 24 px.",
       "status": "pass"
     },
     "light": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Dark matrix softer but visible at 20 px on light. Dark dots retain light gaps at 24 px.",
+      "reason": "The key rows keep even gaps at 16, 24 and 48 px.",
       "status": "pass"
     }
   },
   "name": "device_keyboard",
-  "sheet_pixels": "475c7927c370a70de2fc0eb6255fc76d0c85d75617aa787f457dafd82740d963",
+  "sheet_pixels": "7106b265c5a384bfe892c23c928e84350610371ba70056ee8e397c7b28246479",
   "sources": {
     "icons/src/device_keyboard.16.svg": "1ec2a537ac05bd14453fe46aabd4cc478ab8957bfc3fcd30b430909f51e6e103",
     "icons/src/device_keyboard.24.svg": "1a703f6cd8502e06940c2655841890a2a6e5b1152620cf781d2448127b55f762",
-    "icons/src/device_keyboard.svg": "2aec1b7248c33891ab48d0a35b3dc824133ec36af3bbfd8235a3e0bc57f8716e"
+    "icons/src/device_keyboard.svg": "7bbde87c828faaca108bba4f770e8569446fc4070f46b0d8e1884fc2633a8fa8"
   }
 }

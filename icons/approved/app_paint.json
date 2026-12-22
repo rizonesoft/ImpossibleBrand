@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "installer",
+    "dark": "drive_removable",
     "light": "installer"
   },
   "judged": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The handle reaches above the palette without crowding its upper margin.",
+      "reason": "The brush now ends one clear pixel before the right edge at 16 and 24 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The scalloped palette and brush differ from the installer package in both closest comparisons.",
+      "reason": "The scalloped palette and brush differ from the carton of Installer on light and the stick of Removable drive on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "app_paint",
-  "sheet_pixels": "52aa3612d11cf63fa3c8b622e4094bf4f2b739296197c79014f2f4da4e751c4e",
+  "sheet_pixels": "c8750839eb539e0f4097e645ccb6d3f68b3a45e500c73327b8a0f92013672f1e",
   "sources": {
-    "icons/apps/paint.16.svg": "f73e9189d0d0ba49f008be0e8fed3d00bdaad445be45c10f40c60a761d63660f",
-    "icons/apps/paint.24.svg": "41babbeaa34264317aa411fc79108c2fdd17d51cbdfa69cfc503f4130a498b4c",
+    "icons/apps/paint.16.svg": "8598ff3487e72c7efae65952888f9755a3571a1eed4717c1f95fa46b2e3d4a3b",
+    "icons/apps/paint.24.svg": "e1a14f1d578170b145b631c451a18be1ffe5cda2ab26ef7b97c73aa60c59a381",
     "icons/apps/paint.svg": "76d8b4074116ffb20cce1ca6cb05ce5f2c9dad131c600339b55b356fc1d15031"
   }
 }

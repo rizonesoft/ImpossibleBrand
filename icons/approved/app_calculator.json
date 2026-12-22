@@ -5,7 +5,7 @@
   },
   "judged": {
     "cohesion": {
-      "reason": "The dark case and cool upper glow match the equipment icons. The single orange key keeps the accent local.",
+      "reason": "The slate case matches the equipment icons. The single orange key keeps the accent local.",
       "status": "pass"
     },
     "corners": {
@@ -13,11 +13,11 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The orange key and cyan display remain legible but the outer grey keys merge with the rim on both grounds at 16 and 24 px.",
-      "status": "fail"
+      "reason": "The display, eight grey keys and the orange key each stand alone at 16 and 24 px on both grounds.",
+      "status": "pass"
     },
     "light": {
-      "reason": "The blue display brightens above the keys and the lower edge of the main case carries a short shadow.",
+      "reason": "The case and the display are lighter at the top and darken toward the foot.",
       "status": "pass"
     },
     "optical_size": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "At 16 and 24 px the grey outer keys touch the side rails while the middle key has dark gutters on both sides.",
-      "status": "fail"
+      "reason": "Every key has a gap of one pixel to its neighbours and to the edge of the case at 16 and 24 px.",
+      "status": "pass"
     }
   },
   "name": "app_calculator",
-  "sheet_pixels": "a044d83cd91ca8dc6f45489e62cbfbe92c78f2285651ec451455c1d6cff94b2f",
+  "sheet_pixels": "b60b3b578dbaa8a5fb6d7c23621959cc5510201af55d494bb042375448f4e46e",
   "sources": {
-    "icons/apps/calculator.16.svg": "92560d3ec6931c1b60b5a00a9fe1f0a3770403641d9aabe28a7e302c9b8299f4",
-    "icons/apps/calculator.24.svg": "614be40d183071f7fd221e0bc562acfc4ee6cf523602fbd5b6b5abd5f6990b84",
+    "icons/apps/calculator.16.svg": "399f5ab80aa5edcb074d143921797b2dec48b044624ccd3613f48a6cb68e82cf",
+    "icons/apps/calculator.24.svg": "c9c0c3a9ddb908829c165c10bb819f74a67b7006ffee7b14efcc010a6c6119e4",
     "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de"
   }
 }

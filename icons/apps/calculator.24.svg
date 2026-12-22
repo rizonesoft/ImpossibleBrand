@@ -1,15 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="calculator-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452"/><stop offset="1" stop-color="#1E252E"/></linearGradient><linearGradient id="calculator-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8"/><stop offset="1" stop-color="#22B4E8"/></linearGradient></defs>
-<path d="M15.0 4.0H35.0a3.0 3.0 0 0 1 3.0 3.0V41.0a3.0 3.0 0 0 1-3.0 3.0H15.0a3.0 3.0 0 0 1-3.0-3.0V7.0a3.0 3.0 0 0 1 3.0-3.0Z" fill="url(#calculator-24-g1)"/>
-<path d="M13.0 5.0H37.0V43.0H13.0Z" fill="none" stroke="#8A98AA" stroke-opacity=".6" stroke-width="2.0"/>
-<path d="M15.0 6.0H35.0a1.0 1.0 0 0 1 1.0 1.0V13.0a1.0 1.0 0 0 1-1.0 1.0H15.0a1.0 1.0 0 0 1-1.0-1.0V7.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#calculator-24-g2)"/>
-<path d="M14.0 18.0H20.0V24.0H14.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M22.0 18.0H28.0V24.0H22.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M30.0 18.0H36.0V24.0H30.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M14.0 26.0H20.0V32.0H14.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M22.0 26.0H28.0V32.0H22.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M30.0 26.0H36.0V32.0H30.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M14.0 34.0H20.0V40.0H14.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M22.0 34.0H28.0V40.0H22.0Z" fill="#6A7889" fill-opacity="1.0"/>
-<path d="M30.0 34.0H36.0V40.0H30.0Z" fill="#F07A1A" fill-opacity="1.0"/>
+<defs><linearGradient id="calculator-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#546274"/><stop offset="1" stop-color="#333E4C"/></linearGradient><linearGradient id="calculator-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8"/><stop offset="1" stop-color="#22B4E8"/></linearGradient></defs>
+<path d="M14 4H36a2 2 0 0 1 2 2V42a2 2 0 0 1 -2 2H14a2 2 0 0 1 -2 -2V6a2 2 0 0 1 2 -2Z" fill="url(#calculator-24-g1)"/>
+<path d="M14 6H36V14H14V6Z" fill="url(#calculator-24-g2)"/>
+<path d="M14 18H20V24H14V18Z" fill="#95A3B5"/>
+<path d="M22 18H28V24H22V18Z" fill="#95A3B5"/>
+<path d="M30 18H36V24H30V18Z" fill="#95A3B5"/>
+<path d="M14 26H20V32H14V26Z" fill="#95A3B5"/>
+<path d="M22 26H28V32H22V26Z" fill="#95A3B5"/>
+<path d="M30 26H36V32H30V26Z" fill="#95A3B5"/>
+<path d="M14 34H20V40H14V34Z" fill="#95A3B5"/>
+<path d="M22 34H28V40H22V34Z" fill="#95A3B5"/>
+<path d="M30 34H36V40H30V34Z" fill="#F07A1A"/>
 </svg>

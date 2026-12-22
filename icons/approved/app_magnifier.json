@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "settings_network",
-    "light": "settings_network"
+    "dark": "registry_editor",
+    "light": "app_chat"
   },
   "judged": {
     "cohesion": {
@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The plus stays readable against cyan on both grounds and the handle clears the page edge.",
+      "reason": "The navy plus stands on the cyan lens at every size and the handle ends inside the canvas on both grounds.",
       "status": "pass"
     },
     "light": {
@@ -21,23 +21,23 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The diagonal handle balances the lens while leaving clear space around both.",
+      "reason": "The larger main lens has the weight of the small drawings and of the neighbouring icons.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "A plus inside a lens with a handle separates this tool from the arcs of Network settings.",
+      "reason": "A plus in a lens with a handle is distinct from the bubbles of Chat on light and the cubes of Registry Editor on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "The plus has even arms that remain distinct from the rim at 16 and 24 px.",
+      "reason": "The plus has even arms that are clear of the rim at 16 and 24 px.",
       "status": "pass"
     }
   },
   "name": "app_magnifier",
-  "sheet_pixels": "345d0750512758a71cb07e4a2e860b0658a032c8516c00efa8784e1011077ad6",
+  "sheet_pixels": "4c5c0c7c859133c064cdb57a0e629b66b44144ce1e5b6768af1ef7e4547cb93f",
   "sources": {
-    "icons/apps/magnifier.16.svg": "7931624d573b4b0de82ceaec92ab03eb860fb2225b83ca115cd3a83207c9a222",
-    "icons/apps/magnifier.24.svg": "76bba232211711946146f787a55654d4972e86033b78a15e5b90c75359839b20",
-    "icons/apps/magnifier.svg": "c09f54975c89b8055a6cf4ec9f8585be38eccbc4834fc6f0d724be153087077d"
+    "icons/apps/magnifier.16.svg": "bea3f263c044bdd191f0e20479fef4939b19b6c8fa5a12010e64804872f867a6",
+    "icons/apps/magnifier.24.svg": "30fdd437b22be6b42d9b8347a052e559045d15895bada115b2712d99812dd8c2",
+    "icons/apps/magnifier.svg": "d720d82217f3523e4862e67a4b1109e13270b0c7d11018c2afbfa3af243dd933"
   }
 }

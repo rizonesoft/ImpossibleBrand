@@ -7,7 +7,7 @@ The colour icons are original artwork that reads instantly as Windows 11 while e
 | Rule | Value |
 | --- | --- |
 | Grid | 48 x 48 viewBox, 2 px outer padding, so live art sits inside 4..44 |
-| View | Front-facing with gentle depth, never isometric |
+| View | Front-facing with gentle depth, never isometric. Registry Editor and Installer are the two accepted exceptions |
 | Light | One key light from straight above |
 | Fills | Soft vertical gradients, lighter at the top |
 | Highlight | A 1 px lighter edge along top surfaces |
@@ -152,7 +152,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Event Viewer | `event_viewer.svg` | Event Viewer: a log with coloured levels and a warning |
 | System Information | `system_information.svg` | System Information: a monitor with an i badge |
 | ObBrowse | `obbrowse.svg` | ObBrowse: a folder with an object tree |
-| Registry Editor | `registry_editor.svg` | Resolute RegStudio cubes. Isometric view [failed: cohesion] |
+| Registry Editor | `registry_editor.svg` | Resolute RegStudio cubes. Isometric view |
 | Services | `services.svg` | Services: a service list with a gear |
 | Task Scheduler | `task_scheduler.svg` | Task Scheduler: a task list with a clock |
 | Computer Management | `computer_management.svg` | Computer Management: a monitor with a gear |
@@ -164,7 +164,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Voice Access | `voice_access.svg` | Voice access: a microphone in a blue circle |
 | Live Captions | `live_captions.svg` | Live captions: a caption bar with a CC mark |
 | Store | `store.svg` | Store: a shopping bag carrying the logo in white |
-| Installer | `installer.svg` | Download arrow and logo on a turned carton [failed: cohesion] |
+| Installer | `installer.svg` | Download arrow and logo on a turned carton |
 | Fixed drive | `drive_fixed.svg` | A data drive: the system drive without the OS badge |
 | Optical drive | `drive_optical.svg` | A CD, DVD or Blu-ray drive: a disc behind the drive |
 | Network drive | `drive_network.svg` | A mapped network drive: the drive with a cable to network nodes |
@@ -197,7 +197,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 
 Where an icon shows the Impossible OS logo, it is the logo from `identity/logo.svg`, embedded and never redrawn; its 24 and 16 px drawings snap the logo's own key coordinates to whole pixels, as the Start button's do.
 
-Registry Editor retains the Resolute RegStudio drawing with masks converted to clip paths. Its cubes and Installer’s carton show two sides at once. Both remain approved drawings with a cohesion failure under the front view rule.
+Registry Editor retains the Resolute RegStudio drawing with masks converted to clip paths. Its cubes and Installer’s carton show two sides at once. The operator decided on 2026-12-22: "Keep both". They keep their angled view as the two accepted exceptions to the front view rule. Every other icon keeps the rule.
 
 Every icon in the set, like every app icon, has a hand-drawn 24 px drawing (`<name>.24.svg`) and 16 px drawing (`<name>.16.svg`) beside its main drawing, held to the rules under App icons; `tools/check_icons.py` checks `icons/src/` and `icons/apps/` alike.
 
@@ -371,20 +371,17 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 | Solitaire | Solitaire | app_solitaire | icons/apps/solitaire.svg | Two cards with the ace of spades in front |
 | Sudoku | Sudoku | app_sudoku | icons/apps/sudoku.svg | Number grid with marked cells |
 | Perihelion | Perihelion | app_perihelion | icons/apps/perihelion.svg | Golden planet, orbit and probe |
-| + | app_perihelion | | | [failed: legibility] |
 | Browser | Browser | app_browser | icons/apps/browser.svg | Blue globe with white meridians |
 | Mail | Mail | app_mail | icons/apps/mail.svg | White envelope with a blue flap |
-| Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles [failed: stroke,legibility] |
+| Chat | Chat | app_chat | icons/apps/chat.svg | Blue and white speech bubbles |
 | News Reader | NewsReader | app_newsreader | icons/apps/newsreader.svg | Newspaper with picture and columns |
 | Weather | Weather | app_weather | icons/apps/weather.svg | Sun behind a cloud |
-| FTP | FTP | app_ftp | icons/apps/ftp.svg | Server stack with up and down arrows [failed: stroke,legibility] |
+| FTP | FTP | app_ftp | icons/apps/ftp.svg | Server stack with up and down arrows |
 | SSH | SSH | app_ssh | icons/apps/ssh.svg | Terminal with a padlock |
 | Remote Desktop | RemoteDesktop | app_remotedesktop | icons/apps/remotedesktop.svg | Monitor showing another monitor |
 | Heliograph | Heliograph | heliograph | brand/icon/icon.svg | Cyan beam between the arms of an H |
 | Calculator | Calculator | app_calculator | icons/apps/calculator.svg | Calculator with orange equals key |
-| + | app_calculator | | | [failed: stroke,legibility] |
 | Calendar | Calendar | app_calendar | icons/apps/calendar.svg | Month page with a highlighted day |
-| + | app_calendar | | | [failed: stroke,legibility] |
 | Clock | Clock | app_clock | icons/apps/clock.svg | White clock face in a blue ring |
 | Sticky Notes | StickyNotes | app_stickynotes | icons/apps/stickynotes.svg | Yellow note with a curled corner |
 | On-Screen Keyboard | OnScreenKeyboard | app_onscreenkeyboard | icons/apps/onscreenkeyboard.svg | On-screen keys |

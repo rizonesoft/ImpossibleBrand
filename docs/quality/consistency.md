@@ -13,17 +13,17 @@ Measured on 2026-12-22 over all 128 families with `python3 tools/consistency.py 
 
 | Rule | Outside | Farthest | Nearest outside | Nearest inside |
 | --- | --- | --- | --- | --- |
-| margin at 16 px | 12 | system_information, bottom 196 | app_magnifier, right 6 | windows_tools, top 0 |
-| margin at 24 px | 5 | drive_optical, top 113 | folder_open, right 11 | windows_tools, top 0 |
-| outline at 16 px | 10 | settings_network, 0.395 | drive_network, 0.738 | app_magnifier, 0.764 |
-| outline at 24 px | 8 | settings, 0.567 | settings_devices, 0.738 | settings_accounts, 0.763 |
-| shape at 16 px | 5 | file_pdf, 1.427 | network_computer, 1.284 | drive_system, 0.844 |
-| shape at 24 px | 7 | drive_fixed, 1.474 | network, 1.297 | resource_monitor, 1.248 |
-| colour at 16 px | 8 | live_captions, red 47.439 | app_weather, red -30.975 | registry_editor, green 27.79 |
-| colour at 24 px | 2 | device_keyboard, red -43.938 | settings_gaming, blue 39.682 | app_colophon, red -29.721 |
-| centre at 16 px | 2 | file_recovery, down 1.5 | app_soundrecorder, across 1.5 | settings_personalization, down -1 |
-| centre at 24 px | 7 | settings_personalization, down -2 | app_soundrecorder, across 1.5 | windows_tools, down 1 |
-| size | 5 | app_chess, 0.844 | app_soundrecorder, 0.867 | settings_update, 0.891 |
+| margin at 16 px | 6 | system_information, bottom 196 | event_viewer, right 28 | windows_tools, top 0 |
+| margin at 24 px | 4 | drive_optical, top 113 | settings_personalization, right 30 | windows_tools, top 0 |
+| outline at 16 px | 2 | app_diskmap, 0.723 | drive_network, 0.738 | settings_network, 0.751 |
+| outline at 24 px | 2 | app_diskmap, 0.725 | app_stillframe, 0.728 | settings_accounts, 0.763 |
+| shape at 16 px | 4 | file_pdf, 1.427 | network_computer, 1.284 | drive_system, 0.844 |
+| shape at 24 px | 5 | drive_fixed, 1.474 | network, 1.297 | resource_monitor, 1.248 |
+| colour at 16 px | 2 | file_pdf, blue -40.024 | file_disk_image, red -32.307 | dll_default, red -27.408 |
+| colour at 24 px | 0 | none | none | app_colophon, red -29.721 |
+| centre at 16 px | 1 | file_recovery, down 1.5 | file_recovery, down 1.5 | settings_personalization, down -1 |
+| centre at 24 px | 5 | settings_personalization, down -2 | event_viewer, across 1.5 | windows_tools, down 1 |
+| size | 0 | none | none | settings_accounts, 0.9 |
 
 ## How were the limits set?
 
@@ -49,4 +49,19 @@ The live area is 40 units for every icon. Start may fill 44, so it passes as wel
 
 ## Which icons are outside?
 
-[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
+[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and 31 for 16 icons are left. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
+
+## Which cards still read Needs review?
+
+| Icon | Failed point | Owner |
+| --- | --- | --- |
+| dll_default | light contrast | D06 T03 §4 |
+| file_audio | light contrast | D06 T03 §4 |
+| file_code | light contrast | D06 T03 §4 |
+| file_default | light contrast | D06 T03 §4 |
+| file_disk_image | light contrast | D06 T03 §4 |
+| file_email | light contrast | D06 T03 §4 |
+| file_font | light contrast | D06 T03 §4 |
+| text_file | light contrast | D06 T03 §4 |
+
+Registry Editor and Installer kept a cohesion fault for their angled view until 2026-12-22, when the operator decided "Keep both". The view is now an accepted exception, written in both records in `icons/approved/`.

@@ -10,7 +10,9 @@ December 2026 inspection after `11cf232`. I compared all 88 small drawings again
 
 21 December 2026 inspection (D06 T02 §15). The operator approved 24 redrawn drawings; I compared each changed view with its approved before and after picture and inspected it at actual size on #F3F3F3 and #202020. Eleven 16 px drawings changed: file_archive, folder_downloads, live_captions, narrator, registry_editor, settings, settings_accessibility, settings_gaming, settings_network, store and voice_access. Each reads as its subject on both grounds; on #202020 the narrator waves are dimmer than on light but still visible. The other 77 are unchanged. After the operator pointed out stepped curves on 2026-12-22, the gaming, narrator, network and downloads drawings were redrawn with smooth curves.
 
-Measurement SHA-256 `03329e35885a8b0830c5efe4e0d0f02d111141a28ddaa97bb4c39d2997e8ed0f`
+22 December 2026 inspection (D06 T02 §17). 24 families were repaired so that their three drawings look like one icon. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. The changed families are listed in docs/quality/consistency.md.
+
+Measurement SHA-256 `01da2306eff4e5cc3e865418418d9a7178c38d44bf4e3fd51537c58e55773a74`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
@@ -37,9 +39,9 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - control_panel | 16 px | light pass | dark pass | Three slider stops keep their stagger across the pale panel.
 - device_camera | 16 px | light pass | dark pass | Dark round lens separates from the webcam foot, with blue glass still visible.
 - device_generic | 16 px | light pass | dark pass | Upright blue stick leaves the pale USB plug clear at the top.
-- device_keyboard | 16 px | light pass | dark pass | Design deviation for contrast. Dark keys reverse the white main keys, matching the 24 px drawing. At (3,6) the grey value of 108 differs from the adjacent deck at 213 by 105 levels. White would give only 42. The rows and space bar remain distinct.
+- device_keyboard | 16 px | light pass | dark pass | Dark keys on the pale deck, as in the main drawing. The rows and the space bar remain distinct.
 - device_manager | 16 px | light pass | dark pass | Blue chip core and light pins mark the lower right of the monitor even on charcoal.
-- device_mouse | 16 px | light pass | dark pass | Thin cable curves above the pale mouse and the blue wheel stays central.
+- device_mouse | 16 px | light pass | dark pass | Thin cable starts one pixel below the top edge and the blue wheel stays central.
 - device_printer | 16 px | light pass | dark pass | Paper projects above and below the case with a blue printed line.
 - device_scanner | 16 px | light pass | dark pass | Fine blue scan band separates the flat lid from the base.
 - device_speakers | 16 px | light pass | dark pass | Two cones remain vertically spaced inside the narrow dark tower.
@@ -73,38 +75,38 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - folder_downloads | 16 px | light pass | dark pass | Centred down arrow has a 2 px stem and a smooth pointed head on the folder face.
 - folder_libraries | 16 px | light pass | dark pass | Upright coloured spines separate from the slanted last book.
 - folder_music | 16 px | light pass | dark pass | One blue note retains a curved flag and distinct foot on gold.
-- folder_open | 16 px | light pass | dark pass | Sloping front exposes the paper and preserves the open silhouette.
+- folder_open | 16 px | light pass | dark pass | Sloping front exposes the paper and ends one pixel before the right edge.
 - folder_pictures | 16 px | light pass | dark pass | White peak sits within a blue landscape inset.
 - folder_screenshots | 16 px | light pass | dark pass | Blue corner marks stay separated around the centred capture area.
 - folder_videos | 16 px | light pass | dark pass | White play wedge points right inside the blue badge.
 - gallery | 16 px | light pass | dark pass | Offset grey print peeks out behind the green hill and blue sky.
 - home | 16 px | light pass | dark pass | Broad blue roof overhangs both sides of the light wall and blue door.
 - installer | 16 px | light pass | dark pass | Green arrow lands on the box with a separate blue corner badge.
-- live_captions | 16 px | light pass | dark pass | Yellow CC panel sits on a 14 px dark bar with one clear pixel each side.
+- live_captions | 16 px | light pass | dark pass | Yellow CC panel takes most of the 14 px dark bar, as in the main drawing.
 - narrator | 16 px | light pass | dark pass | Two smooth blue waves end inside the canvas beside the lined page.
 - network | 16 px | light pass | dark pass | Three terminals spread below the blue monitor on a thin bus.
 - network_computer | 16 px | light pass | dark pass | Single blue terminal below the monitor distinguishes one machine from the network.
-- network_share | 16 px | light pass | dark pass | Gold folder sits above three blue network nodes with the rail visible.
+- network_share | 16 px | light pass | dark pass | Gold folder in the proportions of the main sits above a grey rail and three blue nodes.
 - obbrowse | 16 px | light pass | dark pass | Blue branch forks across the gold folder leaving the tab free.
 - optimize_drives | 16 px | light pass | dark pass | Vertical blue bars remain spaced across the top of the drive.
 - recycle_bin_empty | 16 px | light pass | dark pass | Pale tapered bin has a clean interior under the dark oval rim.
 - recycle_bin_full | 16 px | light pass | dark pass | White scraps break up the interior of the same taper on both grounds.
-- registry_editor | 16 px | light pass | dark pass | One block of teal cubes keeps a separate loose cube at the top right.
+- registry_editor | 16 px | light pass | dark pass | One block of teal cubes with two loose cubes at the right, lit from above.
 - resource_monitor | 16 px | light pass | dark pass | Cyan and green traces cross on the dark display above its foot.
 - security | 16 px | light pass | dark pass | White tick in a green circle overlaps the shield edge without hiding the blue field.
 - services | 16 px | light pass | dark pass | Small grey cog clears the coloured list markers at left.
-- settings | 16 px | light pass | dark pass | Light steel teeth surround an unbroken blue hub, in the main drawing's tone.
+- settings | 16 px | light pass | dark pass | Teeth of the main outline surround a round blue hub with a pale gap.
 - settings_accessibility | 16 px | light pass | dark pass | White figure keeps its head separate and legs splayed inside a 14 px blue disc.
 - settings_accounts | 16 px | light pass | dark pass | Blue head sits above rounded shoulders with a clear gap.
 - settings_apps | 16 px | light pass | dark pass | Coloured markers and aligned blue rows fit below the title bar.
-- settings_devices | 16 px | light pass | dark pass | Blue ear pads and pale mouse share the width without merging.
-- settings_gaming | 16 px | light pass | dark pass | Cross and coloured buttons sit on a dark pad with smooth curved grips inside the canvas.
-- settings_network | 16 px | light pass | dark pass | Two smooth blue arcs keep clear gaps above a round dot.
+- settings_devices | 16 px | light pass | dark pass | Blue ear pads and pale mouse stand apart. The one pixel band is pale at the crown.
+- settings_gaming | 16 px | light pass | dark pass | Cross and coloured buttons sit on a slate pad with smooth curved grips inside the canvas.
+- settings_network | 16 px | light pass | dark pass | Two arcs of two pixels keep clear gaps above a round dot.
 - settings_personalization | 16 px | light pass | dark pass | Diagonal gold brush clears the stand of the pink and blue screen.
 - settings_privacy_security | 16 px | light pass | dark pass | White check stays within the shield, distinct from the green security badge.
 - settings_system | 16 px | light pass | dark pass | Blue hill fills the framed display over a centred stand.
 - settings_time_language | 16 px | light pass | dark pass | Purple A tile sits at the clock edge without covering the hands.
-- settings_update | 16 px | light pass | dark pass | Two curved arrows leave an open centre and separate tips.
+- settings_update | 16 px | light pass | dark pass | Two arrows with arcs of two pixels leave an open centre and separate tips.
 - snapshot_manager | 16 px | light pass | dark pass | Stacked diamonds stay separate above the drive slot.
 - start | 16 px | light pass | dark pass | Interlocking blue bands preserve the square opening on both backgrounds.
 - store | 16 px | light pass | dark pass | Blue bag keeps an open light handle one pixel below the top and a centred pale mark.

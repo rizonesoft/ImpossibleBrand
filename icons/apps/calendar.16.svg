@@ -5,16 +5,10 @@
 <path d="M6.0 9.0H42.0V15.0H6.0Z" fill="#1B74E2" fill-opacity="1.0"/>
 <path d="M15.0 3.0H18.0V12.0H15.0Z" fill="#4A5768" fill-opacity="1.0"/>
 <path d="M30.0 3.0H33.0V12.0H30.0Z" fill="#4A5768" fill-opacity="1.0"/>
-<path d="M12.0 18.0H15.0V21.0H12.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M18.0 18.0H21.0V21.0H18.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M27.0 18.0H30.0V21.0H27.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M36.0 18.0H39.0V21.0H36.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M12.0 27.0H15.0V30.0H12.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M18.0 27.0H21.0V30.0H18.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M27.0 27.0H30.0V30.0H27.0Z" fill="#1B74E2" fill-opacity="1.0"/>
-<path d="M36.0 27.0H39.0V30.0H36.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M12.0 36.0H15.0V39.0H12.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M18.0 36.0H21.0V39.0H18.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M27.0 36.0H30.0V39.0H27.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
-<path d="M36.0 36.0H39.0V39.0H36.0Z" fill="#AEBCCB" fill-opacity="1.0"/>
+<path d="M12 21H18V27H12V21Z" fill="#AEBCCB"/>
+<path d="M21 21H27V27H21V21Z" fill="#AEBCCB"/>
+<path d="M30 21H36V27H30V21Z" fill="#AEBCCB"/>
+<path d="M12 30H18V36H12V30Z" fill="#AEBCCB"/>
+<path d="M21 30H27V36H21V30Z" fill="#1B74E2"/>
+<path d="M30 30H36V36H30V30Z" fill="#AEBCCB"/>
 </svg>

@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "drive_removable",
+    "dark": "app_rename",
     "light": "security"
   },
   "judged": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The three coloured tiles distinguishes Widgets from Removable drive and Security at 16 and 24 px.",
+      "reason": "The coloured tiles distinguish Widgets from the shield of Security on light and the tag of Rename on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "widgets",
-  "sheet_pixels": "641297e1a748d246e7ec1ac676116ba77e5f2e524cc39e46c3e409ac6efeab5e",
+  "sheet_pixels": "e681515accedcbf6e5b75368ad68ac5a51bb4b9bc4a810fb12414030568261b1",
   "sources": {
     "icons/src/widgets.16.svg": "42bbfabb22cf03c8a1a337299907c87c17bf5fb5eb5d6972d9397deb9f53d5b6",
     "icons/src/widgets.24.svg": "36b9650e98305cf7f2ced404123f111af61d981542662f5ad67f9d2eaf29ecdd",

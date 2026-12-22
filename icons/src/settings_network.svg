@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="settings_network-g1" gradientUnits="userSpaceOnUse" x1="24" y1="16" x2="24" y2="42"><stop offset="0" stop-color="palette:blue.250"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient></defs>
-<g transform="translate(0 -5)">
-<path d="M9.18 26.22A19 19 0 0 1 38.82 26.22" fill="none" stroke="url(#settings_network-g1)" stroke-width="4.4" stroke-linecap="round"/>
-<path d="M13.86 29.94A13 13 0 0 1 34.14 29.94" fill="none" stroke="url(#settings_network-g1)" stroke-width="4.4" stroke-linecap="round"/>
-<path d="M18.54 33.66A7 7 0 0 1 29.46 33.66" fill="none" stroke="url(#settings_network-g1)" stroke-width="4.4" stroke-linecap="round"/>
-<path d="M20.8 37.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="palette:logo.shadow" fill-opacity="0.2" transform="translate(0 1.2)"/>
-<path d="M20.8 37.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="url(#settings_network-g1)"/>
-<path d="M20.8 37.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
-</g>
+<defs><linearGradient id="settings_network-g1" gradientUnits="userSpaceOnUse" x1="24" y1="10.8" x2="24" y2="42"><stop offset="0" stop-color="palette:blue.250"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient></defs>
+<path d="M7.6 20.8A23.2 23.2 0 0 1 40.4 20.8" fill="none" stroke="url(#settings_network-g1)" stroke-width="6.4" stroke-linecap="round"/>
+<path d="M15.23 28.43A12.4 12.4 0 0 1 32.77 28.43" fill="none" stroke="url(#settings_network-g1)" stroke-width="6.4" stroke-linecap="round"/>
+<path d="M19.2 38.4a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0Z" fill="palette:logo.shadow" fill-opacity="0.2"/>
+<path d="M19.2 37.2a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0Z" fill="url(#settings_network-g1)"/>
 </svg>

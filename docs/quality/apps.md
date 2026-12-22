@@ -6,7 +6,9 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 21 December 2026 inspection (D06 T02 §15). The operator approved 24 redrawn drawings; I compared each changed view with its approved before and after picture and inspected it at actual size on #F3F3F3 and #202020. Clock: the 16 px face is exactly 14 px with one clear pixel all round, and at 24 px the short hand is a solid smooth diagonal. Weather: the 16 px rays are whole pixels round a 5 px sun and the cloud clears the right edge. Every other application view is unchanged.
 
-Measurement SHA-256 `c29b455b312d7617db54b50370965aa8bcda65245ebf58e26aa06c959199af9f`
+22 December 2026 inspection (D06 T02 §17). 24 families were repaired so that their three drawings look like one icon. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. The changed families are listed in docs/quality/consistency.md.
+
+Measurement SHA-256 `a4a510ba7a96fe281723ad7145c69011563aef31257a66a4499ff2ed045e3b47`
 
 ## Replay
 
@@ -27,10 +29,10 @@ The initial checkpoint ran from a Git archive of df804a57a1426f9b52adadbe33fe9ac
 Each observation covers all ten columns on both grounds. I checked edge definition, silhouette, weight, internal spacing, clipping, contrast and alignment across the three drawings. I checked baseline, counters and overlap wherever lettering or foreground objects occur. The small columns simplify detail, particularly at 16 px. At 20 px the 24 px grid is resampled so fine edges soften.
 
 - browser | The grid stays inside the circular rim at both poles and along the sides. The crossings match the brightness of the bands.
-- calculator | Three key columns stay apart. The orange key anchors the lower right below the cyan display.
+- calculator | Three key columns stay apart from each other and from the rim. The orange key anchors the lower right below the cyan display.
 - calendar | Both binding posts clear the rim. The grid is faint on light at 20 px but the blue header still separates the page.
 - charactermap | The A has a triangular opening, level feet and a crossbar that blends into both legs. The rear grid remains visible at upper right.
-- chat | The white balloon overlaps the lower right of the blue one. Their tails point apart. The 16 px line replaces the wider three-dot detail.
+- chat | The white balloon overlaps the lower right of the blue one. Their tails point apart. Three dots stay separate at 16 px.
 - chess | Both slots in the crown stay open. The base is wider than the shaft and lies flat.
 - clock | The hands meet at the hub and clear the rim. The simplified small dial preserves the same time.
 - colophon | The hash opening remains visible over the short text lines. The folded corner does not touch the glyph.
@@ -42,7 +44,7 @@ Each observation covers all ten columns on both grounds. I checked edge definiti
 - ftp | Three units remain distinct on dark. Opposite arrows clear the rack and align along a common shaft.
 - iconeditor | Four handles surround the smaller image without closing the sky. The sun and mountain remain inside the selection.
 - imprint | The arrow points to the center of the plug. The metal neck remains between the arrow and blue body.
-- magnifier | The plus stays centered in the lens. Its nearby curved glint is absent at small sizes. The handle joins at lower right.
+- magnifier | The plus stays centered in the lens. It is navy at every size. Its nearby curved glint is absent at small sizes. The handle joins at lower right.
 - mail | The blue flap converges at center. A gray edge keeps the light envelope visible on the light sheet.
 - mediaplayer | The triangle stays optically centered with a clear gap to the circular boundary on all three sides.
 - minesweeper | The radial marks remain within the raised border. The central dark shape reads against both backgrounds.
@@ -52,7 +54,7 @@ Each observation covers all ten columns on both grounds. I checked edge definiti
 - notepad | The rings stay on the blue binding. Body lines share a left edge and the last is shortest.
 - onscreenkeyboard | Keys stay within the floating lower panel. The screen stand is centered under the panel.
 - paint | The thumb hole reveals each ground. The brush crosses the palette without covering a paint spot.
-- perihelion | Both ends of the tilted orbit stay distinct. The small marker straddles the upper right arc and clears the sun.
+- perihelion | Both ends of the tilted orbit stay distinct. The white probe stands on the navy field and clears the sun.
 - photos | The right hill overlaps the left within the picture frame. The sun clears both slopes.
 - remotedesktop | The small screen stays inside the blue field and both stands remain centered beneath their screens.
 - rename | The white caret clears the tag hole. Its stem remains vertical and the entry stroke stays at mid-height.
@@ -62,8 +64,8 @@ Each observation covers all ten columns on both grounds. I checked edge definiti
 - ssh | The lock overlaps the lower right corner and leaves the prompt clear. Its shackle retains a dark center.
 - stickynotes | The lower right fold and descending line lengths read even on the pale ground. Rules share a left margin.
 - stillframe | All four corner marks clear the centered image. The capture frame stays open at the sides.
-- sudoku | Small cells use marks in place of numerals. At 32 px and above the central nine and four corner digits clear the dividers.
-- weather | The cloud covers the bottom of the sun. The outer gray line separates the cloud from light, including the low-difference 32 px case.
+- sudoku | Three digits read at 16 px and five at 24 px in a slate frame. At 32 px and above the central nine and four corner digits clear the dividers.
+- weather | The cloud covers the bottom of the sun. The outer pale gray line separates the cloud from light, including the low-difference 32 px case.
 - wordpad | The picture sits below the heading. The short right column and full-width rules stay aligned within the page.
 - zip | The teeth alternate down the central join and the slider stays above the bottom edge. The tab clears the zipper.
 
@@ -82,9 +84,9 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - browser | 96 px | light pass | dark pass | grid even
 - browser | 128 px | light pass | dark pass | rim thin
 - browser | 256 px | light pass | dark pass | crossings even
-- calculator | 16 px | light pass | dark pass | keys tight
+- calculator | 16 px | light pass | dark pass | keys apart
 - calculator | 20 px | light pass | dark pass | case soft
-- calculator | 24 px | light pass | dark pass | keys split
+- calculator | 24 px | light pass | dark pass | keys apart
 - calculator | 32 px | light pass | dark pass | cyan clear
 - calculator | 48 px | light pass | dark pass | rows even
 - calculator | 64 px | light pass | dark pass | key bright
@@ -92,7 +94,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - calculator | 96 px | light pass | dark pass | grid even
 - calculator | 128 px | light pass | dark pass | dot clear
 - calculator | 256 px | light pass | dark pass | equal gaps
-- calendar | 16 px | light pass | dark pass | grid pale
+- calendar | 16 px | light pass | dark pass | six days clear
 - calendar | 20 px | light pass | dark pass | grid soft
 - calendar | 24 px | light pass | dark pass | posts clear
 - calendar | 32 px | light pass | dark pass | blue date
@@ -112,9 +114,9 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - charactermap | 96 px | light pass | dark pass | A open
 - charactermap | 128 px | light pass | dark pass | gap clear
 - charactermap | 256 px | light pass | dark pass | card offset
-- chat | 16 px | light pass | dark pass | line clear
+- chat | 16 px | light pass | dark pass | dots split
 - chat | 20 px | light pass | dark pass | dots soft
-- chat | 24 px | light pass | dark pass | dots split
+- chat | 24 px | light pass | dark pass | tail clear
 - chat | 32 px | light pass | dark pass | tails clear
 - chat | 48 px | light pass | dark pass | tips clear
 - chat | 64 px | light pass | dark pass | dots even
@@ -125,7 +127,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - chess | 16 px | light pass | dark pass | slots open
 - chess | 20 px | light pass | dark pass | edge soft
 - chess | 24 px | light pass | dark pass | slots open
-- chess | 32 px | light pass | dark pass | base flat
+- chess | 32 px | light pass | dark pass | tower taller
 - chess | 48 px | light pass | dark pass | neck clear
 - chess | 64 px | light pass | dark pass | band clear
 - chess | 72 px | light pass | dark pass | slots even
@@ -202,7 +204,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - fonts | 96 px | light pass | dark pass | A open
 - fonts | 128 px | light pass | dark pass | gaps even
 - fonts | 256 px | light pass | dark pass | margins even
-- ftp | 16 px | light pass | dark pass | rack dense
+- ftp | 16 px | light pass | dark pass | three units
 - ftp | 20 px | light pass | dark pass | rack soft
 - ftp | 24 px | light pass | dark pass | units split
 - ftp | 32 px | light pass | dark pass | arrows fit
@@ -232,16 +234,16 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - imprint | 96 px | light pass | dark pass | neck short
 - imprint | 128 px | light pass | dark pass | slots even
 - imprint | 256 px | light pass | dark pass | arrow aligned
-- magnifier | 16 px | light pass | dark pass | plus clear
+- magnifier | 16 px | light pass | dark pass | plus navy
 - magnifier | 20 px | light pass | dark pass | rim soft
 - magnifier | 24 px | light pass | dark pass | stem clear
-- magnifier | 32 px | light pass | dark pass | glint clear
-- magnifier | 48 px | light pass | dark pass | lens clear
-- magnifier | 64 px | light pass | dark pass | handle joins
-- magnifier | 72 px | light pass | dark pass | plus even
-- magnifier | 96 px | light pass | dark pass | rim smooth
-- magnifier | 128 px | light pass | dark pass | glint separate
-- magnifier | 256 px | light pass | dark pass | plus centered
+- magnifier | 32 px | light pass | dark pass | lens larger
+- magnifier | 48 px | light pass | dark pass | lens larger
+- magnifier | 64 px | light pass | dark pass | lens larger
+- magnifier | 72 px | light pass | dark pass | lens larger
+- magnifier | 96 px | light pass | dark pass | lens larger
+- magnifier | 128 px | light pass | dark pass | lens larger
+- magnifier | 256 px | light pass | dark pass | lens larger
 - mail | 16 px | light pass | dark pass | flap clear
 - mail | 20 px | light pass | dark pass | rim soft
 - mail | 24 px | light pass | dark pass | base level
@@ -302,7 +304,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - nibble | 96 px | light pass | dark pass | cells split
 - nibble | 128 px | light pass | dark pass | glint clear
 - nibble | 256 px | light pass | dark pass | panel level
-- notepad | 16 px | light pass | dark pass | rings clear
+- notepad | 16 px | light pass | dark pass | rings even
 - notepad | 20 px | light pass | dark pass | posts soft
 - notepad | 24 px | light pass | dark pass | lines clear
 - notepad | 32 px | light pass | dark pass | edge clear
@@ -322,9 +324,9 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - onscreenkeyboard | 96 px | light pass | dark pass | bar clear
 - onscreenkeyboard | 128 px | light pass | dark pass | stand centered
 - onscreenkeyboard | 256 px | light pass | dark pass | keys aligned
-- paint | 16 px | light pass | dark pass | hole open
+- paint | 16 px | light pass | dark pass | brush inside
 - paint | 20 px | light pass | dark pass | edge soft
-- paint | 24 px | light pass | dark pass | spots clear
+- paint | 24 px | light pass | dark pass | brush inside
 - paint | 32 px | light pass | dark pass | tip clear
 - paint | 48 px | light pass | dark pass | hole open
 - paint | 64 px | light pass | dark pass | dots apart
@@ -332,16 +334,16 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - paint | 96 px | light pass | dark pass | brim clear
 - paint | 128 px | light pass | dark pass | hole round
 - paint | 256 px | light pass | dark pass | brush clear
-- perihelion | 16 px | light pass | dark pass | ring thin
+- perihelion | 16 px | light pass | dark pass | probe clear
 - perihelion | 20 px | light pass | dark pass | tip soft
 - perihelion | 24 px | light pass | dark pass | ring clear
-- perihelion | 32 px | light pass | dark pass | marker clear
-- perihelion | 48 px | light pass | dark pass | orbit open
-- perihelion | 64 px | light pass | dark pass | rim smooth
-- perihelion | 72 px | light pass | dark pass | sun clear
-- perihelion | 96 px | light pass | dark pass | ring even
-- perihelion | 128 px | light pass | dark pass | marker clear
-- perihelion | 256 px | light pass | dark pass | marker on arc
+- perihelion | 32 px | light pass | dark pass | probe on navy
+- perihelion | 48 px | light pass | dark pass | probe on navy
+- perihelion | 64 px | light pass | dark pass | probe on navy
+- perihelion | 72 px | light pass | dark pass | probe on navy
+- perihelion | 96 px | light pass | dark pass | probe on navy
+- perihelion | 128 px | light pass | dark pass | probe on navy
+- perihelion | 256 px | light pass | dark pass | probe on navy
 - photos | 16 px | light pass | dark pass | hills clear
 - photos | 20 px | light pass | dark pass | rim soft
 - photos | 24 px | light pass | dark pass | sun clear
@@ -362,7 +364,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - remotedesktop | 96 px | light pass | dark pass | feet level
 - remotedesktop | 128 px | light pass | dark pass | stand centered
 - remotedesktop | 256 px | light pass | dark pass | screens aligned
-- rename | 16 px | light pass | dark pass | tip clear
+- rename | 16 px | light pass | dark pass | tag shorter
 - rename | 20 px | light pass | dark pass | bar soft
 - rename | 24 px | light pass | dark pass | hole clear
 - rename | 32 px | light pass | dark pass | stem clear
@@ -392,16 +394,16 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - solitaire | 96 px | light pass | dark pass | rank clear
 - solitaire | 128 px | light pass | dark pass | suit clear
 - solitaire | 256 px | light pass | dark pass | counter open
-- soundrecorder | 16 px | light pass | dark pass | dot clear
+- soundrecorder | 16 px | light pass | dark pass | dot inside
 - soundrecorder | 20 px | light pass | dark pass | stem soft
 - soundrecorder | 24 px | light pass | dark pass | base clear
-- soundrecorder | 32 px | light pass | dark pass | dot split
-- soundrecorder | 48 px | light pass | dark pass | stand level
-- soundrecorder | 64 px | light pass | dark pass | grille clear
-- soundrecorder | 72 px | light pass | dark pass | gap clear
-- soundrecorder | 96 px | light pass | dark pass | stem clear
-- soundrecorder | 128 px | light pass | dark pass | slots even
-- soundrecorder | 256 px | light pass | dark pass | foot centered
+- soundrecorder | 32 px | light pass | dark pass | stand joined
+- soundrecorder | 48 px | light pass | dark pass | stand joined
+- soundrecorder | 64 px | light pass | dark pass | stand joined
+- soundrecorder | 72 px | light pass | dark pass | stand joined
+- soundrecorder | 96 px | light pass | dark pass | stand joined
+- soundrecorder | 128 px | light pass | dark pass | stand joined
+- soundrecorder | 256 px | light pass | dark pass | stand joined
 - ssh | 16 px | light pass | dark pass | lock clear
 - ssh | 20 px | light pass | dark pass | rim soft
 - ssh | 24 px | light pass | dark pass | gold clear
@@ -432,9 +434,9 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - stillframe | 96 px | light pass | dark pass | image clear
 - stillframe | 128 px | light pass | dark pass | gap clear
 - stillframe | 256 px | light pass | dark pass | corners aligned
-- sudoku | 16 px | light pass | dark pass | dots fit
-- sudoku | 20 px | light pass | dark pass | grid soft
-- sudoku | 24 px | light pass | dark pass | dots split
+- sudoku | 16 px | light pass | dark pass | three digits
+- sudoku | 20 px | light pass | dark pass | digits soft
+- sudoku | 24 px | light pass | dark pass | five digits
 - sudoku | 32 px | light pass | dark pass | digits fit
 - sudoku | 48 px | light pass | dark pass | nine open
 - sudoku | 64 px | light pass | dark pass | rules even
@@ -442,9 +444,9 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - sudoku | 96 px | light pass | dark pass | grid even
 - sudoku | 128 px | light pass | dark pass | four open
 - sudoku | 256 px | light pass | dark pass | digits aligned
-- weather | 16 px | light pass | dark pass | rays whole pixels
+- weather | 16 px | light pass | dark pass | pale outline
 - weather | 20 px | light pass | dark pass | edge soft
-- weather | 24 px | light pass | dark pass | sun clear
+- weather | 24 px | light pass | dark pass | pale outline
 - weather | 32 px | light pass | dark pass | pale rim
 - weather | 48 px | light pass | dark pass | rays split
 - weather | 64 px | light pass | dark pass | arc clear

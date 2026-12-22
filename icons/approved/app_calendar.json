@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_notepad",
-    "light": "app_notepad"
+    "dark": "app_newsreader",
+    "light": "app_newsreader"
   },
   "judged": {
     "cohesion": {
@@ -13,8 +13,8 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "The last column loses its gap to the grey rim on both grounds at 16 px. White space separates it at 24 px.",
-      "status": "fail"
+      "reason": "Six day marks with one blue day stand clear of the rim at 16 px, and twelve at 24 px, on both grounds.",
+      "status": "pass"
     },
     "light": {
       "reason": "Light falls across the blue header and the page darkens slightly towards the lower lip.",
@@ -25,18 +25,18 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The two posts over a month grid distinguish Calendar from the spiral and writing lines of Notepad at both native sizes.",
+      "reason": "The two posts over a month grid distinguish Calendar from the picture and columns of News Reader at both native sizes.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "At 16 px the rightmost grey day marks touch the page rim, making a heavier edge than the spaced marks at left.",
-      "status": "fail"
+      "reason": "The day marks are two pixels square with gaps of one pixel at 16 px.",
+      "status": "pass"
     }
   },
   "name": "app_calendar",
-  "sheet_pixels": "cb0a4fa1e2f9d3ebba611483638eb9251ed334828ee3e7f3e40dc418b75ab67a",
+  "sheet_pixels": "2c3e2958d7a6ff93bec7b3db736257fc5bbffed5619c0c1437bc73745dbe8e41",
   "sources": {
-    "icons/apps/calendar.16.svg": "62635b281876a3965b089bd5c93b883039aa5c7d21fd5087b6bb7062ba58947f",
+    "icons/apps/calendar.16.svg": "cdcdb3d57940b96777780040e3b9973d5ae0809533588eebc7a4d66d6dc45ab3",
     "icons/apps/calendar.24.svg": "ed06203c53658b392bda09126db1d7b6e4db87080c666b5e6ba4d1c4536193df",
     "icons/apps/calendar.svg": "021b758aa921c1b28c2eeead0c82e93503dc7ef5a3eb6e4b55f17e77bb0cda56"
   }

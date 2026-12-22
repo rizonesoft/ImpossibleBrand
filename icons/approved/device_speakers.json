@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "app_calculator",
+    "dark": "device_camera",
     "light": "app_calculator"
   },
   "judged": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The pair of stacked cones distinguishes Speakers from Calculator at 16 and 24 px.",
+      "reason": "The stacked cones in a tall case are distinct from the keys of Calculator on light and the round lens of Camera device on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_speakers",
-  "sheet_pixels": "eeadeb5f0a16a34cb92b997c762e88fe7438a0484285ae1f9c9d4aadb8584faf",
+  "sheet_pixels": "2ebead2bc61bab7c2c9aad7d8d275fc0dc07d6592962a4b6a6a2546343067ce4",
   "sources": {
     "icons/src/device_speakers.16.svg": "3d895cfd79554bd26ae43e43f390a81cab3ae940576d515e3c550edb6540f9ec",
     "icons/src/device_speakers.24.svg": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",

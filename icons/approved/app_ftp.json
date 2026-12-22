@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "recycle_bin_empty",
-    "light": "recycle_bin_full"
+    "dark": "app_nibble",
+    "light": "app_weather"
   },
   "judged": {
     "cohesion": {
@@ -9,15 +9,15 @@
       "status": "pass"
     },
     "corners": {
-      "reason": "The main units share rounded corners while the up and down tips keep sharp points in the native drawings.",
+      "reason": "The main units have rounded corners. The small units are square blocks and the arrow tips stay sharp.",
       "status": "pass"
     },
     "legibility": {
-      "reason": "The lower server gap closes on both grounds at 16 px. At 24 px both gaps are clear and the arrows remain distinct.",
-      "status": "fail"
+      "reason": "Three servers with clear gaps and two arrows read at 16 and 24 px on both grounds.",
+      "status": "pass"
     },
     "light": {
-      "reason": "The main server rims catch light above the dark faces with shadows beneath each unit.",
+      "reason": "Each unit is lighter at the top than at the foot.",
       "status": "pass"
     },
     "optical_size": {
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "At both native sizes the server stack and arrows suggest transfer beside the full Recycle Bin on light and the empty bin on dark.",
+      "reason": "The server stack and arrows suggest transfer beside the sun and cloud of Weather on light and the byte grid of Hex Editor on dark.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "At 16 px the two lower rims join into a double grey band. The upper pair has a one pixel gap.",
-      "status": "fail"
+      "reason": "The three units have the same height at 16 px, with one pixel between them.",
+      "status": "pass"
     }
   },
   "name": "app_ftp",
-  "sheet_pixels": "70af6818c03451aacf9142a775ade01f3873d5af2a9eecfaf28e4e86b207d67a",
+  "sheet_pixels": "75b8f698f284bf38f201d527d3acb16b51360980962d9bd0c6010579bcd14c0a",
   "sources": {
-    "icons/apps/ftp.16.svg": "af1dfcabf08a5ccd7ff88ef830c643b44b01e45e2bcf2acbdf205682c637c3e7",
-    "icons/apps/ftp.24.svg": "acb8e5f70fdaa050c3c4118e94c76623dd3d918de91c1318ba56299d4aa2ad4a",
+    "icons/apps/ftp.16.svg": "70d534658f833611be3b8fd28f5cf92bc7dccf4a1b7376036658e155eb6b414e",
+    "icons/apps/ftp.24.svg": "6a03560f8eac4dc9df9e30448281739e5ae8fd031eb432b45f2a499a565f4916",
     "icons/apps/ftp.svg": "e45fafacafc10c56f1b5180c0d0a7ad6f8078eb9490b5f0f1d7dd6221d3b7f2b"
   }
 }

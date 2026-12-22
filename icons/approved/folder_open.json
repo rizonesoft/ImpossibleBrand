@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Sloping front exposes the paper and preserves the open silhouette. Pale sheet above angled flap on dark at 24 px.",
+      "reason": "The sloping front exposes the paper and keeps the open outline on both grounds at 16 and 24 px.",
       "status": "pass"
     },
     "light": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the sloping front with exposed paper fills 40 by 30 px.",
+      "reason": "At 48 px the sloping front with exposed paper fills 40 by 30 px. The flap now ends one clear pixel before the right edge at 16 and 24 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "folder_open",
-  "sheet_pixels": "d34646dc453a82921bae720d6054e9c593f0b897fa3ee82508b8de4a7f32ee20",
+  "sheet_pixels": "ebec0f0557f859250455d56d8782231eefba7d45007f48a360801b83e6409403",
   "sources": {
-    "icons/src/folder_open.16.svg": "4849df030fb5faccf87c469b8c80554c19877631d487f05fef50e6e2fc9eb738",
-    "icons/src/folder_open.24.svg": "0cc3ad256bc1e8fd5d096f2a36855a861a4edea37a184780c5d626853f604605",
+    "icons/src/folder_open.16.svg": "f4296b17671e98338766a20b942c61347cd1bc4195c9b65d9c3267b52233df66",
+    "icons/src/folder_open.24.svg": "b16dcf2c703697428e818d7f5529293134d75751c35c2c703ca175da918b1eb1",
     "icons/src/folder_open.svg": "19ccff9bc5f8d34708fb83178b531a5f8c33bd568ec1a96e65d932a3f3005de7"
   }
 }

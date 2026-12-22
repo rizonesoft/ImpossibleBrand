@@ -2,5 +2,5 @@
 <defs><linearGradient id="folder_open-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="folder_open-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient></defs>
 <path d="M2.0 10.0H20.0L22.0 12.0H38.0V40.0H2.0Z" fill="url(#folder_open-24-g1)"/>
 <path d="M6 14H36V28H6Z" fill="palette:manila.lip"/>
-<path d="M2 40L9 21Q9.5 20 12 20H44Q47 20 46 23L40 40Z" fill="url(#folder_open-24-g2)"/>
+<path d="M2 40L8.6 21.5Q9.2 20 11 20H43.4Q45.6 20 45 22L39.4 40Z" fill="url(#folder_open-24-g2)"/>
 </svg>

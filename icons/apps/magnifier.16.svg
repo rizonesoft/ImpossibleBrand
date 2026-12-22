@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="magnifier-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A98AA"/><stop offset="1" stop-color="#4A5768"/></linearGradient><linearGradient id="magnifier-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EBF1"/><stop offset="1" stop-color="#A9B7C7"/></linearGradient><linearGradient id="magnifier-16-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8"/><stop offset="1" stop-color="#22B4E8"/></linearGradient></defs>
-<path d="M26.4 26.4L42.0 42.0" stroke="url(#magnifier-16-g1)" stroke-width="6.6000000000000005" stroke-linecap="round"/>
-<path d="M3.0 18.0a15.0 15.0 0 1 0 30.0 0a15.0 15.0 0 1 0 -30.0 0Z" fill="url(#magnifier-16-g2)"/>
-<path d="M6.0 18.0a12.0 12.0 0 1 0 24.0 0a12.0 12.0 0 1 0 -24.0 0Z" fill="url(#magnifier-16-g3)"/>
-<path d="M15 12H18V18H24V21H18V27H15V21H9V18H15Z" fill="#174B79"/>
+<path d="M29.73 29.73L39 39" stroke="url(#magnifier-16-g1)" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M3 19.5a16.5 16.5 0 1 0 33 0a16.5 16.5 0 1 0 -33 0Z" fill="url(#magnifier-16-g2)"/>
+<path d="M6 19.5a13.5 13.5 0 1 0 27 0a13.5 13.5 0 1 0 -27 0Z" fill="url(#magnifier-16-g3)"/>
+<path d="M18 12H21V18H27V21H21V27H18V21H12V18H18Z" fill="#174B79"/>
 </svg>

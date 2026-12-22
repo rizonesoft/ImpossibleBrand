@@ -5,8 +5,8 @@
   },
   "judged": {
     "cohesion": {
-      "reason": "The corner faces forward and both side planes dominate the silhouette, breaking the front view rule.",
-      "status": "fail"
+      "reason": "The operator decided on 2026-12-22: \"Keep both\". The angled carton is an accepted exception to the front view rule, and its wood tones and green arrow match the set.",
+      "status": "pass"
     },
     "corners": {
       "reason": "The carton tips meet cleanly around a round badge.",
