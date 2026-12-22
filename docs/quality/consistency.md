@@ -38,7 +38,7 @@ Each limit sits between drawings that look right and drawings that look wrong on
 
 ## How is a drawing measured?
 
-On the light palette: the small drawings at 16 and 24 px, and the main one at 256 px. A pixel with an alpha of 64 or more counts for the bounds. For the outline, the alpha inside the bounds is laid on a grid of 32 by 32, and the shared part is divided by the whole. The mean colour weighs each pixel by its alpha. Values are compared unrounded, and a value on its limit passes. A small slack applies only to recorded exceptions, because another version of rsvg-convert may differ in the last digit.
+On the light palette: the small drawings at 16 and 24 px, and the main one at 256 px. A pixel with an alpha of 64 or more counts for the bounds. For the outline, the alpha inside the bounds is laid on a grid of 32 by 32, and the shared part is divided by the whole. The mean colour weighs each pixel by its alpha. Values are compared unrounded, and a value on its limit passes. An exception holds its value to three decimals, and no part may be worse by the last of them.
 
 The live area is 40 units for every icon. Start may fill 44, so it passes as well.
 
