@@ -390,6 +390,10 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 4. Run `python3 tools/pack.py build` after updating fingerprints. Run `python3 tools/check.py` to verify the local contract, the drawings and the assembled pack. Commit the SVG, regenerated PNGs, fingerprints and manifest together.
 5. A new name reaches the OS shell only when the OS wires it (its interface half says how); a program reaches it by moving its `brand.json` pin.
 
+### Bringing in an approved batch
+
+When the operator hands over approved drawings as an archive, run `python3 tools/import_drawings.py batch.zip --sha256 <digest>` to verify it and add `--copy` to replace the drawings. Its `items.json` names each drawing and its destination. The tool writes only bytes from the archive with that digest, only over the tracked drawing each id names, and refuses the whole batch when one of those drawings has another uncommitted edit. Rerun the same command after an interruption. Then follow the steps above: an approved picture shows the wanted look, and this page still decides whether a drawing passes.
+
 ### Building a generated system icon
 
 Keep the icon's row in The set and its entry in `icons/status.json`. The entry owns the lifecycle status, the list of requesters and a required `category` for review sheets. Use `app` for every `app_` key, `drive` for drives including drive utilities, `folder` for folder silhouettes including File Explorer, `file` for file types and `system` for other system objects. For a new generated main, set its status to `generated`, draw both native variants and add `icons/defs/<name>.json`. For example, a monitor with network detail and a check badge can use this definition.
