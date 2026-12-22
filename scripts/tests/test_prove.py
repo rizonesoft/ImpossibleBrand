@@ -21,8 +21,13 @@ a = sys.argv[1:]
 if a[:2] == ['run', 'view']:
     print(json.dumps({'jobs': [{'name': 'shard 3/12', 'conclusion': 'failure'}, {'name': 'shard 1/12', 'conclusion': 'success'}]}))
 else:
-    assert a[:2] == ['run', 'list'] and a[a.index('--event') + 1] == 'push'
-    print(json.dumps(state.get(a[a.index('--workflow') + 1], [])))
+    assert a[0] == 'api' and '/actions/runs?event=push&branch=proof/' in a[1]
+    looks = Path(os.environ['GH_STATE'] + '.looks')
+    n = int(looks.read_text()) if looks.exists() else 0
+    looks.write_text(str(n + 1))
+    if isinstance(state, list):  # one answer for each look, the last one for good
+        state = state[min(n, len(state) - 1)]
+    print(json.dumps({'workflow_runs': [row for rows in state.values() for row in rows]}))
 '''
 
 
@@ -66,9 +71,12 @@ def world(tmp_path, monkeypatch):
 def says(root, sha, tests='success', hooks='success', **changes):
     """What GitHub shows for a commit."""
     def row(conclusion, number, more=()):
-        return {'attempt': 1, 'conclusion': conclusion, 'databaseId': number, 'event': 'push', 'headBranch': f'proof/{sha}',
-                'headSha': sha, 'status': 'completed' if conclusion else 'in_progress', 'url': f'https://example.invalid/{number}'} | dict(more)
-    state = {'tests.yml': [row(tests, 10, changes)], 'pre-commit-commits.yml': [row(hooks, 11)]}
+        return {'run_attempt': 1, 'conclusion': conclusion, 'id': number, 'event': 'push', 'head_branch': f'proof/{sha}',
+                'head_sha': sha, 'status': 'completed' if conclusion else 'in_progress',
+                'html_url': f'https://example.invalid/{number}'} | dict(more)
+    folder = '.github/workflows/'
+    state = {'tests.yml': [row(tests, 10, {'path': folder + 'tests.yml', **changes})],
+             'pre-commit-commits.yml': [row(hooks, 11, {'path': folder + 'pre-commit-commits.yml'})]}
     (root.parent / 'gh.json').write_text(json.dumps(state))
     return state
 
@@ -103,7 +111,8 @@ def test_any_other_end_leaves_main_alone(world, capsys, conclusion):
 
 
 @pytest.mark.parametrize('changes', [
-    {'headSha': '0' * 40}, {'headBranch': 'main'}, {'event': 'pull_request'}, {'status': 'queued', 'conclusion': ''},
+    {'head_sha': '0' * 40}, {'head_branch': 'main'}, {'event': 'pull_request'}, {'status': 'queued', 'conclusion': ''},
+    {'path': '.github/workflows/pages.yml'},
 ])
 def test_a_green_run_of_something_else_does_not_count(world, capsys, changes):
     before = server(world)['refs/heads/main']
@@ -123,14 +132,55 @@ def test_every_workflow_must_have_run(world, capsys):
     assert code == 1 and 'tests.yml: not started' in said
 
 
+@pytest.mark.parametrize('newer', [{'id': 12}, {'run_attempt': 2}])
 @pytest.mark.parametrize('later, lands', [('failure', False), ('success', True)])
-def test_the_newest_run_decides(world, capsys, later, lands):
+def test_the_newest_run_and_attempt_decide(world, capsys, newer, later, lands):
     sha = commit(world, {'code.py': '2'})
     state = says(world, sha, tests='success' if later == 'failure' else 'failure')
-    state['tests.yml'].insert(1, state['tests.yml'][0] | {'databaseId': 12, 'conclusion': later})
+    state['tests.yml'].insert(1, state['tests.yml'][0] | newer | {'conclusion': later})
     (world.parent / 'gh.json').write_text(json.dumps(state))
     code, _ = attempt(world, capsys)
     assert (code == 0) == lands and (server(world)['refs/heads/main'] == sha) == lands
+
+
+def test_a_check_started_again_is_waited_for(world, capsys):
+    """Green in one look and running again in the next: the old attempt proves nothing."""
+    sha = commit(world, {'code.py': '2'})
+    green = says(world, sha)
+    again = json.loads(json.dumps(green))
+    again['pre-commit-commits.yml'][0].update(run_attempt=2, status='in_progress', conclusion=None)
+    red = json.loads(json.dumps(again))
+    red['pre-commit-commits.yml'][0].update(status='completed', conclusion='failure')
+    (world.parent / 'gh.json').write_text(json.dumps([green, again, red]))
+    code, said = attempt(world, capsys, wait=30)
+    assert code == 1 and 'pre-commit-commits.yml attempt 2 ended failure' in said
+    assert server(world)['refs/heads/main'] != sha
+
+
+def test_a_check_that_never_started_gets_a_new_push(world, capsys, monkeypatch):
+    sha = commit(world, {'code.py': '2'})
+    sh(world, 'push', '-q', 'origin', f'{sha}:refs/heads/proof/{sha}')
+    whole = says(world, sha)
+    (world.parent / 'gh.json').write_text(json.dumps([{'tests.yml': whole['tests.yml']}, whole]))
+    git, pushes = prove.git, []
+    monkeypatch.setattr(prove, 'git', lambda root, *a, **o: (a[0] == 'push' and pushes.append(a[-1]), git(root, *a, **o))[1])
+    assert attempt(world, capsys)[0] == 0
+    assert pushes[:2] == [f':refs/heads/proof/{sha}', f'{sha}:refs/heads/proof/{sha}']
+
+
+def test_a_branch_that_stays_does_not_hide_the_landing(world, capsys, monkeypatch):
+    sha = commit(world, {'code.py': '2'})
+    says(world, sha)
+    git = prove.git
+
+    def offline(root, *args, **options):
+        if args[0] == 'push' and args[-1].startswith(':'):
+            raise prove.Refused('git push: could not read from remote repository')
+        return git(root, *args, **options)
+    monkeypatch.setattr(prove, 'git', offline)
+    code, said = attempt(world, capsys)
+    assert code == 0 and f'main is {sha[:12]}' in said and 'is still there' in said
+    assert server(world)['refs/heads/main'] == sha
 
 
 def move_main(root):

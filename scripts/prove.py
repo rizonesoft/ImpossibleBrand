@@ -17,11 +17,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'rizonesoft/ImpossibleBrand'
-WORKFLOWS = ('pre-commit-commits.yml', 'tests.yml')
+WORKFLOWS = tuple(f'.github/workflows/{name}.yml' for name in ('pre-commit-commits', 'tests'))
 RECORDS = ('todo/', 'docs/reviews/', 'docs/phase-runs/')
 MAIN = 'refs/heads/main'
 WAIT, EVERY = 3 * 3600, 60  # seconds
-FIELDS = 'attempt,conclusion,databaseId,event,headBranch,headSha,status,url'
 
 
 class Refused(Exception):
@@ -56,32 +55,37 @@ def holds(root, ancestor, commit):
 
 
 def results(root, branch, commit):
-    """{workflow: its newest run for this very commit, branch and push, or None}"""
-    found = {}
-    for workflow in WORKFLOWS:
-        rows = json.loads(run('gh', 'run', 'list', '--repo', REPO, '--workflow', workflow, '--branch', branch, '--event',
-                              'push', '--limit', '20', '--json', FIELDS, root=root).stdout)
-        rows = [r for r in rows if r['headSha'] == commit and r['headBranch'] == branch and r['event'] == 'push']
-        found[workflow] = max(rows, key=lambda r: (r['databaseId'], r['attempt']), default=None)
-    return found
+    """{workflow: its newest run for this very commit, branch and push, or None}, all from one answer. The workflow is
+    known by its file, which GitHub names on the run itself, so one that main does not have yet counts too."""
+    query = f'repos/{REPO}/actions/runs?event=push&branch={branch}&head_sha={commit}&per_page=100'
+    rows = [r for r in json.loads(run('gh', 'api', query, root=root).stdout)['workflow_runs']
+            if (r['head_sha'], r['head_branch'], r['event']) == (commit, branch, 'push')]
+    return {workflow: max((r for r in rows if r['path'].partition('@')[0] == workflow),
+                          key=lambda r: (r['id'], r['run_attempt']), default=None) for workflow in WORKFLOWS}
 
 
 def failed_jobs(root, row):
-    jobs = json.loads(run('gh', 'run', 'view', str(row['databaseId']), '--repo', REPO, '--json', 'jobs', root=root).stdout)
+    jobs = json.loads(run('gh', 'run', 'view', str(row['id']), '--repo', REPO, '--json', 'jobs', root=root).stdout)
     return [j['name'] for j in jobs['jobs'] if j['conclusion'] not in ('success', 'skipped', '', None)]
 
 
 def wait(root, branch, commit, limit, every):
-    """Return when every workflow is green. Anything else is a refusal that says what happened."""
-    end, told = time.monotonic() + limit, None
+    """Return when two looks in a row show every workflow green in the same attempts, so one that is started again
+    meanwhile is waited for. Anything else is a refusal that says what happened."""
+    end, told, green = time.monotonic() + limit, None, None
     while True:
         rows = results(root, branch, commit)
         for workflow, row in rows.items():
             if row and row['status'] == 'completed' and row['conclusion'] != 'success':
                 names = ', '.join(failed_jobs(root, row)) or 'no job named'
-                raise Refused(f"{workflow} attempt {row['attempt']} ended {row['conclusion']} ({names}): {row['url']}")
-        if all(row and row['status'] == 'completed' for row in rows.values()):
+                raise Refused(f"{workflow} attempt {row['run_attempt']} ended {row['conclusion']} ({names}): {row['html_url']}")
+        done = all(row and row['status'] == 'completed' for row in rows.values())
+        attempts = [(row['id'], row['run_attempt']) for row in rows.values()] if done else None
+        if done and attempts == green:
             return rows
+        green = attempts
+        if done:
+            continue
         state = ', '.join(f"{w}: {row['status'] if row else 'not started'}" for w, row in rows.items())
         if state != told:
             print(state, flush=True)
@@ -102,9 +106,18 @@ def publish(root, commit, base):
         raise Refused(f'main was not moved: {done.stderr.strip()[-600:]}')
 
 
-def clean_up(root, ref, commit):
+def delete(root, ref, commit):
     if remote(root, ref)[ref] == commit:
         git(root, 'push', f'--force-with-lease={ref}:{commit}', 'origin', f':{ref}')
+
+
+def clean_up(root, ref, commit):
+    """main already holds the commit, so a branch that stays is only worth a word."""
+    try:
+        delete(root, ref, commit)
+        return ''
+    except (Refused, OSError, subprocess.TimeoutExpired) as error:
+        return f'\n{ref} is still there; run this again to remove it ({error})'
 
 
 def prove(root, name, limit=WAIT, every=EVERY):
@@ -116,22 +129,24 @@ def prove(root, name, limit=WAIT, every=EVERY):
     if not there[MAIN]:
         raise Refused('origin has no main')
     if there[MAIN] == commit or holds(root, commit, there[MAIN]):
-        clean_up(root, ref, commit)
-        return f'main already holds {commit[:12]}'
+        return f'main already holds {commit[:12]}' + clean_up(root, ref, commit)
     if not holds(root, there[MAIN], commit):
         publish(root, commit, there[MAIN])  # says what to merge
     changed = git(root, 'diff', '--name-only', '--no-renames', there[MAIN], commit).stdout.splitlines()
     if changed and all(path.startswith(RECORDS) for path in changed):
         publish(root, commit, there[MAIN])
         return f'main is {commit[:12]}: only plans and records changed'
+    if there[ref] == commit and None in results(root, branch, commit).values():
+        delete(root, ref, commit)  # GitHub never started one of them, and only a push does
+        there[ref] = None
     if there[ref] != commit:
         git(root, 'push', '-q', 'origin', f'{commit}:{ref}')
         print(f'{branch} pushed', flush=True)
     rows = wait(root, branch, commit, limit, every)
     git(root, 'fetch', '-q', 'origin', MAIN)
     publish(root, commit, remote(root, MAIN)[MAIN])
-    clean_up(root, ref, commit)
-    return f"main is {commit[:12]}, proved by " + ' and '.join(row['url'] for row in rows.values())
+    proof = ' and '.join(row['html_url'] for row in rows.values())
+    return f'main is {commit[:12]}, proved by {proof}' + clean_up(root, ref, commit)
 
 
 def main(argv=None, root=ROOT):

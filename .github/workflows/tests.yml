@@ -45,7 +45,7 @@ jobs:
       - name: Install the pinned Python packages and Chromium
         run: |
           python3 -m pip install --break-system-packages --quiet --disable-pip-version-check \
-            markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0 playwright==1.65.2 pytest==9.0.2 pyyaml uv
+            markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0 playwright==1.65.2 pytest==9.0.2 pyyaml==6.0.3 uv==0.11.31
           python3 -m playwright install-deps chromium
       - name: Build the Heliograph that tests/test_offer_pulls.py reads a helio.conf with
         env:
@@ -64,6 +64,8 @@ jobs:
           runuser -u tester -- git checkout -q -B main HEAD
           runuser -u tester -- sh -c 'id; python3 --version; rsvg-convert --version | head -1; git --version; tmux -V; convert -version | head -1; node --version; python3 -m pytest --version'
           runuser -u tester -- env HOME=/home/tester python3 -m playwright install chromium
+          python3 -m pip list --disable-pip-version-check | grep -iE '^(markdown-it-py|numpy|pillow|playwright|pytest|pyyaml|uv) '
+          runuser -u tester -- sh -c 'ls ~/.cache/ms-playwright; helio version'
           rsvg-convert --version | grep -q '^rsvg-convert version 2\.61\.3$'
           test "$(runuser -u tester -- id -u)" != 0
       - name: Run shard ${{ matrix.shard }}
@@ -106,11 +108,12 @@ jobs:
       - name: Install what collecting the tests imports
         run: >-
           python3 -m pip install --break-system-packages --quiet --disable-pip-version-check
-          markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0 playwright==1.65.2 pytest==9.0.2 pyyaml
+          markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0 playwright==1.65.2 pytest==9.0.2 pyyaml==6.0.3
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           path: build/reports
       - name: Judge the reports against a fresh collection
         run: |
-          git config --global --add safe.directory "$PWD"
-          python3 scripts/test_shards.py check build/reports
+          useradd --create-home tester
+          chown -R tester: .
+          runuser -u tester -- env HOME=/home/tester python3 scripts/test_shards.py check build/reports

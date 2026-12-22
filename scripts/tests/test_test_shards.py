@@ -91,7 +91,7 @@ def test_a_run_and_its_check(tmp_path, capsys):
 
 
 def test_the_workflow_runs_every_shard():
-    yaml = pytest.importorskip('yaml')
+    import yaml
     jobs = yaml.safe_load((ROOT / '.github/workflows/tests.yml').read_text())['jobs']
     named = jobs['shard']['strategy']['matrix']['shard']
     assert named == [f'{k}/{len(named)}' for k in range(1, len(named) + 1)]
