@@ -23,7 +23,7 @@ Sections: 29 | Checklist items: 177
 | [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
 | [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
 | [x]    | D01 T01 §11 | Checkout-relative policy through symlinks            | none        | 3     |
-| [ ]    | D02 T02 §2  | Test suite on GitHub runners                         | none        | 9     |
+| [x]    | D02 T02 §2  | Test suite on GitHub runners                         | none        | 9     |
 | [x]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
 | [x]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
 | [x]    | D06 T02 §3  | Application icons                                    | none        | 4     |
@@ -146,6 +146,6 @@ Sections: 15 | Checklist items: 145
 | [ ]    | D06 T03 §11 | Shield drawing                    | none                 | 10    |
 | [ ]    | D06 T03 §4  | Page drawing                      | none                 | 12    |
 
-Progress: 80/98 verified sections, 4 ready to run now.
+Progress: 81/98 verified sections, 3 ready to run now.
 
-Checklist: 561/721 items completed (includes Commit items).
+Checklist: 562/721 items completed (includes Commit items).

@@ -2,7 +2,7 @@
 schema_version: 1
 id: review-tools
 domain: 02-engine
-status: active
+status: done
 title: "TODO-02 -- Review Tools"
 ---
 
@@ -31,7 +31,7 @@ title: "TODO-02 -- Review Tools"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Review chains that go in circles stop | -- | [x] |
-| 2 | §2 | Test suite on GitHub runners | -- | [ ] |
+| 2 | §2 | Test suite on GitHub runners | -- | [x] |
 
 ## 1. Review chains that go in circles stop
 
@@ -101,9 +101,12 @@ The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review c
 - [x] Write `scripts/prove.py <commit>`: push the commit to `proof/<sha>`, wait for `tests.yml` and `pre-commit-commits.yml` on that branch and commit, fast-forward `main` to the same commit when a look directly before the push shows the newest attempt of both green, look once more after it, and delete the branch only while it still names that commit. Done when: tests with a local remote and a fake `gh` leave `main` alone for a red, cancelled, missing or timed out run, for green runs of another commit, branch or workflow, and for a green attempt followed by a red or a running one; exit 1 and name the runs when a check was restarted between the look and the push; name the failed jobs; and refuse a `main` that moved, also when it moves at the push, naming its commit and the merge to make. Cheaper substitute: pushing to `main` and reading the result later.
 - [x] Resume a stopped proof by reading both remote refs back. Done when: tests stop `scripts/prove.py` before and after the publication, lose the answer to a push that succeeded, fail the clean-up, and take away the right to write to `.git`, and a rerun ends each time with `main` right and no branch left; a stop between the publication and the look after it still owes that look, so a check restarted meanwhile exits 1 and keeps the branch. Cheaper substitute: asking for a manual clean-up.
 - [x] Send every push of code through it: `docs/codex-runner-prompt.md`, `docs/unattended-prompt.md`, `AGENTS.md` and `README.md` name `python3 scripts/prove.py HEAD` in place of `git push origin HEAD:main`, and say that a section runs its own tests here and the whole suite on GitHub. Done when: a test finds no other push of code to `main` in those files. Cheaper substitute: leaving the old sentence.
-- [ ] Commit: `ci: run the whole test suite on GitHub runners`
+- [x] Commit: `ci: run the whole test suite on GitHub runners`
 
 **Test checkpoint:** `python3 -m pytest -q scripts/tests/test_prove.py scripts/tests/test_test_shards.py` exits 0; `python3 scripts/prove.py HEAD` puts this section on `main` with every job green; and the findings file records the proof commit and attempt of a planted failure, its assertion from the downloaded log, the red last job, and `main` read back without that commit.
+
+> **Verified:** 2026-12-22 | §2 | 2feab71eca46dcdcbfbc32339ea3cae89c1d98bc
+> **Review:** `docs/reviews/d02-t02-s2.json`
 
 ## Verification
 
