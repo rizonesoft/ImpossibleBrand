@@ -32,3 +32,35 @@ OVERALL: needs-attention
 - Finding 2: the hook of test_commit_hook sets no limit of its own. brand_run bounds a consumer commit at 120 s, hooks included. That production bound is unchanged here.
 - Finding 3: the staged gallery check uses PACK_TIMEOUT.
 - Finding 4: the OS pack fixture uses PACK_TIMEOUT.
+
+## Round 2: astra (`gpt-6.2-astra` via `codex`)
+
+- Writer: claude
+- Writer model: claude-opus-5-6
+- Run: 2026-12-22T06:29:56Z
+- Candidate: 93ac4d27cb757a4c5b720991c65e8f91f8299fd0
+- Effort: medium
+- Lenses: adversarial, integration, source-defect, consistency, quality, optimization
+- Lines: 20
+- Digest: 1271a4243e7c0d17
+
+1. **P2.** Archived pack verification still has an 80-second limit. `tests/test_requests.py:510`  
+   Path: On a loaded host, `test_archived_family` can time out while verifying the current pack, even though verification is making progress.  
+   Evidence: traced. Both archive checks at `tests/test_requests.py:509` and `:510` inherit the 80-second default at `tests/test_requests.py:35`. The `HEAD` case reaches `verify_archive` at `tools/release.py:138`, which extracts the archive, checks the pack and inspects its cursor themes at `tools/release.py:110-125`. Pass `PACK_TIMEOUT` to both calls.
+
+2. **P2.** The commit-limit regression test passes with the original bug restored. `tests/test_sync.py:496`  
+   Path: A future edit can pass `120` to the commit supervisor again while leaving `COMMIT_LIMIT` at 3600. On an ordinarily loaded machine, the hook integration test can also finish inside 120 seconds.  
+   Evidence: ran an in-memory `python3 -B` mutation check against `93ac4d27`, restoring `120` at `tools/brand_run.py:60` and executing `test_commit_allows_a_whole_check`. Output was `PASS with commit timeout reverted to 120`. Exercise `brand_run.git` with the sync commit arguments and capture the timeout passed to `render.supervised`.
+
+3. **P3.** The outer sync timer can expire before a valid commit finishes. `tests/test_sync.py:22`  
+   Path: On a heavily loaded host, a sync that spends two minutes resolving and preparing the pack and 59 minutes in its hook is within the production commit allowance but exceeds the test allowance.  
+   Evidence: traced. The test starts its 3600-second timer before launching `brand_run.py`. Production resolves the pack at `tools/brand_run.py:530`, then starts a separate 3600-second timer only when sync reaches the commit at `tools/sync.py:460`. Give the outer sync test enough time for setup and cleanup around a full-length commit.
+
+LENS adversarial: clean  
+LENS integration: findings  
+LENS source-defect: clean  
+LENS consistency: findings  
+LENS quality: findings  
+LENS optimization: clean  
+HIGHEST: P2  
+OVERALL: needs-attention

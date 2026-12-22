@@ -73,27 +73,30 @@ The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review c
 
 ## 2. Test suite on GitHub runners
 
+> **Started:** 2026-12-22T06:32:00Z
+
 `README.md` says the suite runs in CI, and since accf5e3 the start check relies on that. Measured 2026-12-22: no workflow runs it. The three workflows cover the hook checks, the Windows cursors and the gallery. A full local run took 2 hours 58 minutes beside eight other runs, and time limits failed 11 sound tests because one pack check got 4 percent of a CPU. The repository is public, so standard GitHub runners cost nothing.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** GitHub `ubuntu-latest` with the pinned Python, Pillow and librsvg versions of `README.md`; read-only token, no secrets; pull requests from forks run the same read-only job; third-party actions pinned by full commit SHA; no Impossible OS or consumer checkout beside the repository.
+**Threat model:** GitHub `ubuntu-latest` running the `ubuntu:26.04` image pinned by digest, Python 3.14; a read-only token and no secrets; pull requests from forks run the same read-only job; actions pinned by full commit SHA and Python packages by version; no Impossible OS or consumer checkout beside the repository; several proofs at once on branches of their own; on this machine Linux and WSL, one writer, and `main` moving while a proof runs.
 
 **Build order:**
 
-1. Find what the suite needs on a clean runner. Done when: every test passes there or carries a skip whose reason names the missing host.
-2. Add the workflow and make its result count. Done when: `scripts/ci_status.py` reports a failing suite as red.
+1. Run the suite on a clean runner. Done when: every test passes there, or skips with a reason that names the missing host.
+2. Prove a commit before it reaches `main`. Done when: `scripts/prove.py` puts a green commit on `main` and leaves a red one off it.
 
-- [ ] Add `.github/workflows/tests.yml`, which runs `scripts/test.sh` on push, pull request and dispatch, split over parallel jobs that together cover every test file once. Done when: the jobs collect the same test count as a local collection. Cheaper substitute: running one batch.
-- [ ] Install the pinned `rsvg-convert`, Pillow, tmux and Playwright Chromium in the workflow, with a cache. Done when: a render matches the committed PNG bytes on the runner. Cheaper substitute: skipping the render tests.
-- [ ] Give each test that needs the OS or a consumer checkout a fixture, or a skip that names it. Done when: `pytest -rs` on the runner lists only named host reasons. Cheaper substitute: ignoring whole files.
-- [ ] Keep each job under 30 minutes with `timeout-minutes`, and upload its log when it fails. Done when: a planted failure shows its assertion in the job log. Cheaper substitute: one long job.
-- [ ] Add the workflow to a watched set in `.conclave/ci.json`, which does not exist yet. Done when: `python3 scripts/ci_status.py --since-last` exits 1 on the planted failure and 0 after its removal. Cheaper substitute: reading the web page.
-- [ ] Say in `README.md`, `AGENTS.md` and `docs/unattended-prompt.md` which gate is local (the section's own tests) and which is CI (the whole suite). Done when: the three texts agree with the workflow. Cheaper substitute: leaving the old sentence.
+- [ ] Add `.github/workflows/tests.yml` for pushes to `main` and `proof/**`, pull requests and dispatch, in the pinned `ubuntu:26.04` image, which carries the librsvg 2.61.3 the committed renders came from, as a user without root rights. Done when: `python3 tools/check.py` passes in the job, so the renders match byte for byte. Cheaper substitute: skipping the render tests.
+- [ ] Split the four batches of `scripts/test.sh` over parallel jobs with `--shard <k>/<n>`, by file and measured time. Done when: a test in `scripts/tests/` shows that the shards of any count hold every test file exactly once, and an unknown or empty shard is refused. Cheaper substitute: one long job.
+- [ ] Give each test that needs a program, a consumer or the OS beside the repository a fixture, or a skip that names that host. Done when: `pytest -rs` in the job log lists only such reasons. Cheaper substitute: ignoring whole files.
+- [ ] Bound each job with `timeout-minutes`, upload its log when it fails, and end with one job that needs all the others. Done when: a planted failure shows its assertion in the log and turns that last job red. Cheaper substitute: a job that is skipped when another fails.
+- [ ] Write `scripts/prove.py <commit>`: push the commit to `proof/<sha>`, wait for its runs, and on green fast-forward `main` to that same commit, then delete the branch. Done when: tests with a local remote and a fake `gh` show that a red, cancelled, missing or timed out run leaves `main` alone and names the failed jobs, that a moved `main` is refused with the merge to make, and that a stopped proof resumes. Cheaper substitute: pushing to `main` and reading the result later.
+- [ ] Watch the workflow through `.conclave/ci.json`. Done when: `python3 scripts/ci_status.py --since-last` exits 1 on a red suite on `main`. Cheaper substitute: reading the web page.
+- [ ] State in `README.md`, `AGENTS.md` and `docs/unattended-prompt.md` that a section runs its own tests here and the whole suite on GitHub through `scripts/prove.py`. Done when: the three texts agree with the workflow and none asks for a full local run. Cheaper substitute: leaving the old sentence.
 - [ ] Commit: `ci: run the whole test suite on GitHub runners`
 
-**Test checkpoint:** `gh run watch` on the pushed commit ends with every test job green, `python3 scripts/ci_status.py --since-last` exits 0, and the planted failure recorded in the findings file turned it red.
+**Test checkpoint:** `python3 scripts/prove.py HEAD` ends with every job of `tests.yml` green on this section's commit, `python3 -m pytest -q scripts/tests/test_prove.py scripts/tests/test_test_shards.py` exits 0, and the run of a planted failure, named in the findings file, is red.
 
 ## Verification
 
