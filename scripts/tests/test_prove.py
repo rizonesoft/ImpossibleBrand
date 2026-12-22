@@ -229,8 +229,8 @@ def test_a_stuck_call_leaves_no_child(world, capsys, monkeypatch):
     monkeypatch.setattr(prove, 'CALL', 5)
     code, said = attempt(world, capsys)
     assert code == 1 and 'gh api' in said and 'no answer within 5 s' in said
-    state = Path('/proc', pid.read_text().strip(), 'stat')
-    assert not state.exists() or state.read_text().rpartition(')')[2].split()[0] == 'Z'
+    with pytest.raises(ProcessLookupError):
+        os.kill(int(pid.read_text()), 0)
 
 
 def test_a_check_that_never_started_gets_a_new_push(world, capsys, monkeypatch):
