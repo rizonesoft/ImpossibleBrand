@@ -83,7 +83,8 @@ def test_a_run_and_its_check(tmp_path, capsys):
     """Two real shards of a small suite: a pass, a failure, a broken teardown and a skip."""
     (tmp_path / 'tests').mkdir()
     (tmp_path / 'scripts/tests').mkdir(parents=True)
-    (tmp_path / 'tests/test_one.py').write_text('def test_a():\n    pass\n')
+    one = 'import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        for n in range(3):\n            with self.subTest(n=n):\n                self.assertLess(n, LIMIT)\n'
+    (tmp_path / 'tests/test_one.py').write_text('LIMIT = 3\n' + one)
     two = tmp_path / 'scripts/tests/test_two.py'
     two.write_text('import pytest\n@pytest.mark.skip(reason="no tool")\ndef test_b():\n    pass\n')
     skips = tmp_path / shards.SKIPS
@@ -100,6 +101,12 @@ def test_a_run_and_its_check(tmp_path, capsys):
     assert sorted(shards.main(['run', f'{k}/2', '--out', str(out)], tmp_path) for k in (1, 2)) == [0, 1]
     assert shards.main(['check', str(out)], tmp_path) == 1
     assert 'failed: scripts/tests/test_two.py::test_b' in capsys.readouterr().out
+    (tmp_path / 'tests/test_one.py').write_text('LIMIT = 1\n' + one)
+    two.write_text('def test_b():\n    pass\n')
+    assert sorted(shards.main(['run', f'{k}/2', '--out', str(out)], tmp_path) for k in (1, 2)) == [0, 1]
+    assert shards.main(['check', str(out)], tmp_path) == 1
+    said = capsys.readouterr().out
+    assert 'failed: tests/test_one.py::T::test_a' in said and ' times: ' not in said
 
 
 def test_the_workflow_runs_every_shard():

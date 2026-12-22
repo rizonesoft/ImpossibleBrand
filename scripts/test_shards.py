@@ -34,8 +34,9 @@ def pytest_runtest_logreport(report):
     if path := os.environ.get(RECORD):
         if report.when == 'call' or report.outcome != 'passed':
             reason = str(report.longrepr[2]) if report.skipped and isinstance(report.longrepr, tuple) else ''
+            when = 'subtest' if hasattr(report, 'context') else report.when  # pytest reports each subtest as a call
             with open(path, 'a', encoding='utf-8') as out:
-                print(json.dumps([report.nodeid, report.outcome, reason, report.when]), file=out)
+                print(json.dumps([report.nodeid, report.outcome, reason, when]), file=out)
 
 
 def files(root):
@@ -123,7 +124,7 @@ def judge(reports, suite, allowed):
                 skipped[test] = reason
             elif outcome != 'passed':
                 bad.add(test)
-            ran[test] += when != 'teardown'  # one record decides a test: its call, or a set-up that skips or fails
+            ran[test] += when in ('call', 'setup')  # one of them decides a test: a set-up is kept only when it skips or fails
     problems += [f'failed: {test}' for test in sorted(bad)]
     problems += [f'never ran: {test}' for test in sorted(suite - ran.keys())]
     problems += [f'ran {n} times: {test}' for test, n in sorted(ran.items()) if n > 1]
