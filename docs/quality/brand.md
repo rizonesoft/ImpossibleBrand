@@ -54,3 +54,7 @@ The separate brand-inspection.json records the reviewed RGB digest and dispositi
 ## Pack icon refresh, 2026-12-17
 
 At d62305e the banners and social card still used earlier computer and image file icons. Regenerated all three with the current 96 and 64 px inputs. Pixel differences stay inside the icon row. At half width and in the light, dark and fallback README captures the monitor and image sheet remain distinct, with clear space below the tagline. The two desktop views still await OS reconciliation.
+
+## One font, 2026-12-23
+
+The tagline asked for Segoe UI and was drawn in whatever this computer has: Liberation Sans in the first record, DejaVu Sans on this machine now. It is now in Plus Jakarta Sans 400 from the same pinned file, and any other font stops the render. The two banners, the social card and the three README captures changed and nothing else did. At full size, at half size and at 640 px the tagline stands on one line, ends before the palette and reads on both grounds.

@@ -5,7 +5,7 @@ Looked at on 2026-12-22, the banners at 800 px on GitHub's white page (#FFFFFF) 
 | Picture | Verdict |
 | --- | --- |
 | Calculator, light | Pass. Name, line and six keys read at 800 px, and the orange key matches the icon |
-| Calculator, dark | Pass. The root sign is the smallest mark and still reads at 800 px |
+| Calculator, dark | Pass. The root sign is drawn, because the font has none, and still reads at 800 px |
 | Calculator, social | Pass. Icon, name, line and keys stand on one centre line |
 | Minesweeper, light | Pass. Squares and hexagons show both boards, and flags and numbers read |
 | Minesweeper, dark | Pass. Open cells stay apart from the ground at full size and at 800 px |
@@ -18,3 +18,5 @@ Looked at on 2026-12-22, the banners at 800 px on GitHub's white page (#FFFFFF) 
 | Screensavers, social | Pass. Clock is the smallest scene and its dial still reads |
 
 Every icon is the approved drawing of this repository, drawn from its source file by the tool.
+
+Looked at again on 2026-12-23 after all text moved to Plus Jakarta Sans: every line fits beside its icon, and no picture holds another font.

@@ -61,6 +61,8 @@ Three programs asked for README banners and the operator named a fourth. Each ba
 
 **Corrected 2026-12-22:** the pictures and their guide `docs/program-banners.md` went to main first, as 5c4bd87, because the operator asked for them at once (relayed by the watcher). The record moved from `identity/programs/` to `docs/quality/program-banners.json`: every file under `identity/` is an asset of the pack, and the record is evidence. The tool draws the same bytes as those pictures.
 
+**Corrected 2026-12-23:** the watcher found small text in a fallback font (Heliograph 1797978123842107-d3f412). The page asked for Segoe UI, which this machine does not have, so the lines and the root sign of Calculator were drawn in DejaVu Sans, in Impossible Brand's own banners too. All text is now in Plus Jakarta Sans, any other font stops the render, and all fifteen pictures are drawn again. The build at 58a297a had left the views of Impossible Brand as they were, as the first item asks; this repair changes them on purpose.
+
 **Build order:**
 
 1. Let `page`, `shoot` and `publish` of `tools/identity.py` take another name, line, icon and folder. Done when: `python3 tools/brand_quality.py --render` reports the same pictures of Impossible Brand as before.

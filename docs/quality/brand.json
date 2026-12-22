@@ -13,8 +13,8 @@
     "icons/color/96/settings.png": "39162734bfdcf3f3356ef21895476878786d871ccaef5c9c548c17da26899d4f",
     "icons/color/96/terminal.png": "1a65bf435b38915130bda0fcf7fc1197cb39cc34005e60332945eeb630c645b6",
     "identity/desktop-preview.png": "055c16afed746da02e240fb27c426091ca4d5055a32b88bb820b4d704e6a1ffc",
-    "identity/impossible-brand/banner-dark.png": "bcc6e11e983a1247c7c266627e10f7be7628926d6c3fd07b2a2bfc809a6e7cab",
-    "identity/impossible-brand/banner-light.png": "1c6c57a3fab090359e265e8e7ba35efdf38b85dd98a82d64525d7c8ff4ed8727",
+    "identity/impossible-brand/banner-dark.png": "33af48927ea3d282d1d71cc5478921e4c637d18b983c8ce94ed4f7180a186408",
+    "identity/impossible-brand/banner-light.png": "1c69d7dc7ded771c2f061cfb8a97619389357fe397568ec032b099128efd8922",
     "identity/impossible-brand/icon/icon-small.svg": "918b9cab2d3a759cad9cf857c27512ac912633057f7347506bf52c6ba7b661ac",
     "identity/impossible-brand/icon/icon.svg": "9b43f6e5dec6ccd3771e5cfe2f83982f357610a06ba2abc79e83dd1d5515c2b2",
     "identity/impossible-brand/icon.ico": "13019acd7df90a6b5a2dad641eb511ba25fa22712c683024093789539dd21668",
@@ -26,9 +26,9 @@
     "identity/impossible-brand/png/icon-32.png": "7293d85638dec625419267d14c5b7537bdb9142f6f797ba02d7596430fdfdd27",
     "identity/impossible-brand/png/icon-48.png": "521552a69fef6955ad3b7d5882bcecdab7881dbd909171675076d189e31b92e5",
     "identity/impossible-brand/png/icon-64.png": "8035932bd0c5d52280fb8f826b4dfff7c190c90388594da8f6de5a72cb0922e0",
-    "identity/impossible-brand/social-preview.png": "b6890370c605fbba01f6d2eddca12052799c8836e9eb80a59c97df485db47664",
+    "identity/impossible-brand/social-preview.png": "45f5027d365bfc21b6bd7e9cff88e9012200f1c1abd31569fb36139545fa5dd1",
     "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d",
-    "tools/identity.py": "64be4fd55768eb13b00279ca58f251800151aedddb81d7a4d7bb07ecaf3f675d",
+    "tools/identity.py": "4342c992843cb32a2bd66650c3c4db9266857f08e7d19b104c7d579cfd668cf0",
     "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
     "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69"
   },
@@ -758,7 +758,7 @@
         2560,
         720
       ],
-      "rgb": "64a61bc7b60f9d015d59e36838ebbe1f23b865493b338e16fa725801f5327aac",
+      "rgb": "a092e50d218e57fa81d3d89f5e27490dcd5be2a909a36f8974fdf993f25ab1de",
       "bounds": [
         0,
         0,
@@ -776,7 +776,7 @@
         1280,
         360
       ],
-      "rgb": "1ab6f3cdb33011ad3645b2d073e93df68711dfaf41e052a44992c50e844bd1d6",
+      "rgb": "d51055dd6ab1ad6cb2c8e63e9376656a95227fb0ed86596cec1b304ae17b5d3e",
       "bounds": [
         0,
         0,
@@ -794,7 +794,7 @@
         2560,
         720
       ],
-      "rgb": "646b05de7b0b182ed96e5ca3e981fb4e330ed9981f5a7de58f4798fd2a91d2bb",
+      "rgb": "ab5c2b9768b9105b08a3a588ed2b050f2adae43cc6368be69060583df6aac457",
       "bounds": [
         0,
         0,
@@ -812,7 +812,7 @@
         1280,
         360
       ],
-      "rgb": "e0222b32f8ab89ddf2eed6f8711c12bb7e972f0baa4cadb7eba1066f70f6c37a",
+      "rgb": "a9d556d07713c4c6b27b1b097c7f6d2a73d58a9d7fcf79f43993a9db32ce94dc",
       "bounds": [
         0,
         0,
@@ -830,7 +830,7 @@
         1280,
         640
       ],
-      "rgb": "48c87460574eb688827122d63b0b77dc52f226fd5a725ae7b44a4b3dd956af6b",
+      "rgb": "76d636c017fd6e08dc1acec16fe152f5e0d042bb382220be3bff927e7ab78378",
       "bounds": [
         0,
         0,
@@ -848,7 +848,7 @@
         640,
         320
       ],
-      "rgb": "1a77706f065b2d4a1e3cc4a0cc64410378c8b3d7c3aa74d8ba29a43ddf82617a",
+      "rgb": "61a7630795e477b7205b6905b1d4fac56f28119889cc5cfe986c0a6d4ee302c7",
       "bounds": [
         0,
         0,
@@ -902,7 +902,7 @@
         800,
         225
       ],
-      "rgb": "67cde64444543d4ec3bef1027b43329e5c5829572eff880251cc7f0dc094370d",
+      "rgb": "088f30585753c2fe21e7647a48bf83ccc1af818cf24ef01f0ae11b1b3a00a709",
       "source": "banner-light.png",
       "decision": "keep"
     },
@@ -911,7 +911,7 @@
         800,
         225
       ],
-      "rgb": "279870606fe6d576114ef64a8241dfe6966d37fefd951112e827e807f824d548",
+      "rgb": "fa879f6ff1bbc2d2f449757f28746452a1db6cbf4e56821b929573f4d2341f5c",
       "source": "banner-dark.png",
       "decision": "keep"
     },
@@ -920,10 +920,10 @@
         640,
         180
       ],
-      "rgb": "3c929f2b31a4854dce5bf3437af2a0b1045939dcc5f9994bff1b63f3877124b6",
+      "rgb": "f66e38519676a111a2e47e3f09e62766909bd825b8d2ceb422b5770c3f746ac2",
       "source": "banner-light.png",
       "decision": "keep"
     }
   },
-  "report": "489e89c91cbdd52935bc09447142c9a7bebc06d452e0518a489d26ed1ec7e317"
+  "report": "bbb42ada7b98aae72eefaa511069b7853ec7b96fd1c6b42444673e4515d0f307"
 }

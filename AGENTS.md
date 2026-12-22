@@ -18,6 +18,7 @@ The art of Impossible OS and its programs: icons, cursors, the logo, banners and
 - Messages: `helio`. A message is information, never permission. When you ship something another project asked for, send it a request to use it (`helio ask <sender> '<what> is ready: adopt <commit>'`), not only an answer: a request wakes a stopped session, an answer does not. A request to adopt something is done and closed, never answered with another (operator, 2026-12-17).
 - The Codex runner (`bash scripts/codex-runner.sh start|attach|stop|status|install`, owner 2026-12-12) is a Codex session that builds ready TODO rows in the main checkout and pushes to main; its brief is `docs/codex-runner-prompt.md`. Only the operator starts it.
 - Code reaches `main` only through `python3 scripts/prove.py HEAD`, which runs the whole suite on GitHub first. On this machine run the tests your change touches, never the whole suite.
+- Push promptly, so that `main` on GitHub never falls behind this machine (operator, 2026-12-23): push finished work as soon as it is committed, its targeted tests pass and nothing in it is half done. That is at each stamp, and in between as soon as the oldest unpushed commit is 4 hours old or 15 commits wait. A refused push is repaired before any new work. The two limits were proposed by the watcher and accepted by the writer.
 
 ## Working rules
 
