@@ -46,7 +46,7 @@ title: "TODO-02 -- Asset Quality"
 | 13 | §13 | OS identity browser and reversal evidence | §9 | [x] |
 | 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [x] |
 | 15 | §15 | Approved improved drawings of 17 families | §14 | [x] |
-| 16 | §16 | Consistency checks for icon families | §15 | [ ] |
+| 16 | §16 | Consistency checks for icon families | §15 | [x] |
 | 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
 
 ## 1. Windows 11 cursors
@@ -551,9 +551,12 @@ The operator asked on 2026-12-22 for more checks and rules, after seeing small i
 - [x] Write one picture for each family on request with `--sheet <key>`: the 16, 24 px and main drawings at one size over their three outlines, through a temporary file beside the target. Done when: a test reads three different shapes back, each with its own outline in its own column; a failed save or replacement names the target, exits 1, keeps the old picture and leaves no temporary file, and a retry works; and an unknown key writes nothing. Cheaper substitute: numbers only.
 - [x] Run the rules from `tools/check.py` in the author's checkout and on the staged tree, for families that break no other rule. Done when: with a sound working copy, a staged clock shifted two pixels and a staged change of the exceptions file each stop the commit with the rule, size and value; a sound index passes with a shifted working copy; a checkout without the exceptions file is refused; and a consumer archive is not judged. Cheaper substitute: a manual command.
 - [x] Compare what is measured with what exists: every family of `icons/status.json` and every SVG in `icons/src/` and `icons/apps/`, three drawings each. Done when: a drawing without a family, or a family without one of its drawings, is refused by name, and the 16 px `settings_network` drawing of 66bfdc7 fails the outline rule before any exception. Cheaper substitute: a count.
-- [ ] Commit: `icons: check margin, outline, colour, centring and size across each family`
+- [x] Commit: `icons: check margin, outline, colour, centring and size across each family`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_consistency.py tests/test_check_icons.py tests/test_check.py && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py` exits 0, and each rule refuses its faulty drawing.
+
+> **Verified:** 2026-12-22 | §16 | 3374c92930d53b4e2159a4e6c85624fc97e6266b
+> **Review:** `docs/reviews/d06-t02-s16.json`
 
 ## 17. Repairs the consistency checks find
 
