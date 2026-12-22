@@ -132,8 +132,10 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 
 **Timing, 2026-12-16.** The owner asked to plan the missing folder icon and defer drawing it. Keep this ordinary phase 7 section open. When the owner schedules the drawing, record the timing here and return Needs to `none`. No artwork or pack changes are needed to resume.
 
+**Timing, 2026-12-22, 19:25.** The hold is lifted. The watcher relayed this as the decision of the operator, given to it directly. Draw the folder in normal plan order, after the icon work already under way (D06 T02 §16, §17 and D06 T03).
+
 **Phase:** 7
-**Needs:** owner-decision
+**Needs:** none
 **Surface:** no
 **Threat model:** Work only on the approved Fonts folder family after the owner releases the hold. Check for collisions with existing Fonts names and reject stale or incomplete renders before publishing the archive.
 

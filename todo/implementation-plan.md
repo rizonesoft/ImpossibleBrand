@@ -133,7 +133,7 @@ Sections: 15 | Checklist items: 145
 | [x]    | D06 T01 §1  | Designed-ahead system icons wired | designs-system-icons | 5     |
 | [x]    | D06 T01 §2  | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
 | [x]    | D06 T01 §3  | Wallpaper default in the manifest | none                 | 4     |
-| [ ]    | D06 T01 §4  | Fonts folder icon                 | owner-decision       | 11    |
+| [ ]    | D06 T01 §4  | Fonts folder icon                 | none                 | 11    |
 | [ ]    | D06 T03 §1  | Folder drawing                    | none                 | 11    |
 | [ ]    | D06 T03 §2  | Monitor drawing                   | none                 | 12    |
 | [ ]    | D06 T03 §3  | Drive drawing                     | none                 | 12    |
@@ -146,6 +146,6 @@ Sections: 15 | Checklist items: 145
 | [ ]    | D06 T03 §11 | Shield drawing                    | none                 | 10    |
 | [ ]    | D06 T03 §4  | Page drawing                      | none                 | 12    |
 
-Progress: 81/98 verified sections, 3 ready to run now.
+Progress: 81/98 verified sections, 4 ready to run now.
 
 Checklist: 562/721 items completed (includes Commit items).
