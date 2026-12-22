@@ -80,7 +80,7 @@ The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review c
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** GitHub `ubuntu-latest` running the `ubuntu:26.04` image pinned by digest, Python 3.14; a read-only token and no secrets; pull requests from forks run the same read-only job; actions pinned by full commit SHA and Python packages by version; no Impossible OS or consumer checkout beside the repository; several proofs at once on branches of their own; on this machine Linux and WSL, one writer, and `main` moving while a proof runs; a lost connection, a full disk or a stop at any point of a proof, the moment of publication included.
+**Threat model:** GitHub `ubuntu-latest` running the `ubuntu:26.04` image pinned by digest, Python 3.14; a read-only token and no secrets; pull requests from forks run the same read-only job; actions pinned by full commit SHA and Python packages by version; no Impossible OS or consumer checkout beside the repository; several proofs at once on branches of their own; on this machine Linux and WSL, one writer, and `main` moving while a proof runs.
 
 **Corrected 2026-12-22 after plan review:** A green result now counts only for the expected workflows, the exact commit, its own proof branch and the latest attempt. The last job compares the tests that ran with an independent collection, so a shard left out or run twice is red, and it refuses a skip that is not on a short list. The watch list is dropped: `scripts/ci_status.py` already watches every workflow, and a list could only hide one. Pushes that change nothing but `todo/`, `docs/reviews/` and `docs/phase-runs/` go straight to `main`, which the hook checks cover.
 
