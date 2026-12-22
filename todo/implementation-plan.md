@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 29 | Checklist items: 176
+Sections: 29 | Checklist items: 177
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -39,7 +39,7 @@ Sections: 29 | Checklist items: 176
 | [x]    | D06 T02 §13 | OS identity browser and reversal evidence            | none        | 4     |
 | [x]    | D06 T02 §14 | Icon and cursor redraw release verification          | none        | 5     |
 | [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
-| [ ]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 10    |
+| [ ]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
 | [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 8     |
 
 ### Phase 3: Engine
@@ -148,4 +148,4 @@ Sections: 15 | Checklist items: 145
 
 Progress: 80/98 verified sections, 4 ready to run now.
 
-Checklist: 551/720 items completed (includes Commit items).
+Checklist: 551/721 items completed (includes Commit items).
