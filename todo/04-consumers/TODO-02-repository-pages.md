@@ -90,20 +90,26 @@ The site moved to its own address. The README has no badges and shows little of 
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command.
 
+**Corrected 2026-12-23:** before its plan review, against the repository of today. Only `README.md` still links the old address. The family links come from one list, `design/family.json`, in the shape that rizonesoft/Iodine uses, because Impossible SDK has not published its own list yet; section 7 moves to that one. The request of Iodine for its link (Heliograph 1797977977037845-a0efa2) belongs here. The website is changed through `tools/gallery.py`, which writes it, and `site/index.html` only forwards to the gallery, so the links stand in the header of `site/icons.html`. Status and licence were asked for in the build order and had no item.
+
 **Build order:**
 
-1. Move the links. Done when: no tracked page outside the records links the old address.
-2. Finish `README.md`. Done when: badges, showcase, family links, status and licence are there and every link answers.
-3. Set the About box. Done when: it is read back through the API.
+1. Write the lists `design/family.json` and `design/repository.json` and the tool `tools/repository.py` that reads them. Done when: a wrong entry stops the tool with the entry named.
+2. Draw the showcase and finish `README.md`. Done when: badges, showcase, family links, status and licence are there and `python3 tools/repository.py --links` reports that every address answers.
+3. Set the About box, publish and read both back. Done when: `python3 tools/repository.py --about` reports equality and the live `icons.html` has the bytes of `site/icons.html`.
 
-- [ ] Move the links in `README.md`, `tools/gallery.html` and `docs/icons.md` to https://brand.impossibleos.co. Done when: a search for the old address finds only records in `docs/reviews/` and `docs/phase-runs/`. Cheaper substitute: trusting the redirect.
-- [ ] Add badges for the tests, the pack version and the licence to `README.md`, each from a live source. Done when: each badge answers and agrees with GitHub. Cheaper substitute: typed numbers.
-- [ ] Add a showcase of icons, cursors and wallpapers to `README.md`, made from the pack by a tool, for light and dark pages. Done when: a changed icon makes the picture stale in a test. Cheaper substitute: a screenshot.
-- [ ] Link the family from `README.md` and `site/index.html`: OS, SDK, Fonts, Iodine and each program whose repository is public. Done when: every link answers and no private repository is named. Cheaper substitute: a list of all programs.
-- [ ] Set the description, address and topics of the About box with `gh repo edit` from `design/repository.json`. Done when: `gh repo view` reads back the same values. Cheaper substitute: a click that nothing records.
+- [ ] Link the gallery at https://brand.impossibleos.co in `README.md`. Done when: a test finds the old address in none of `README.md`, `docs/icons.md`, `tools/gallery.html`, `site/index.html` and `site/icons.html`. Cheaper substitute: trusting the redirect.
+- [ ] List the family in `design/family.json`: OS, SDK, Fonts, Iodine, and each program in `consumers.json` whose repository is public. Write the links between two marks of `README.md` with `python3 tools/repository.py`, and into `site/icons.html` with `tools/gallery.py`. Done when: a name with markup, an address that is not https and a repository outside rizonesoft are each refused, a list changed without a new README fails `--check`, and a README without its marks is refused and left as it was. Cheaper substitute: links typed twice.
+- [ ] Ask every https address of `README.md` and `design/family.json`, twice before a fault, with `python3 tools/repository.py --links`, and ask GitHub whether each listed repository is public. Done when: a dead address and a private repository each fail by name. It needs the network, so the suite tests it with stand-ins. Cheaper substitute: a click on each.
+- [ ] Add badges for the tests, the site, the pack version and the licence to `README.md`, each from GitHub or from a shields.io address that reads GitHub. Done when: a test refuses a typed badge, and the four are read back beside the values of GitHub. Cheaper substitute: typed numbers.
+- [ ] Draw `docs/images/showcase-light.webp` and `showcase-dark.webp` from the pack with `python3 tools/showcase.py`: every icon, twenty cursors and the five wallpaper pairs. Keep the hashes of the pictures and of all they were drawn from in `docs/quality/showcase.json`, written last. Done when: a changed icon, cursor or wallpaper fails `--check`, which the suite runs, a clipped or missing picture stops the run, and a failed run leaves the old pictures. Cheaper substitute: a screenshot.
+- [ ] Open `README.md` with what the art is, the gallery, the showcase, the status and how to use the art, with the licence named, before the reference for maintainers. Done when: the page is looked at as rendered on light and dark at 1280 and 390 px, and every statement is true of the repository today. Cheaper substitute: a paragraph on top.
+- [ ] Set the description, address and topics of the About box from `design/repository.json` with `python3 tools/repository.py --about`. Done when: the tool reads the same three back through the API, and a value that GitHub did not keep fails. Cheaper substitute: a click that nothing records.
+- [ ] Test the lists, the marks, the links, the badges, the showcase and the About box in `tests/test_repository.py`. Done when: each test fails without its rule. Cheaper substitute: a test that the files exist.
+- [ ] Once it is live, close the request of Iodine with `helio done`, naming the commit. Done when: `helio` shows it as done. Cheaper substitute: a note in the run file.
 - [ ] Commit: `docs: move to brand.impossibleos.co and finish the README`
 
-**Test checkpoint:** `python3 -m pytest -q tests/test_gallery.py` exits 0 and `curl -fsS https://brand.impossibleos.co/icons.html` returns the bytes of `site/icons.html`.
+**Test checkpoint:** `python3 -m pytest -q tests/test_repository.py tests/test_gallery.py` exits 0, `python3 tools/repository.py --links` exits 0, and `curl -fsS https://brand.impossibleos.co/icons.html` returns the bytes of `site/icons.html`.
 
 ## 3. Drift check and repair for every asset
 
