@@ -517,7 +517,17 @@ The operator approved 24 improved drawings on 2026-12-21: 22 native 16 and 24 px
 
 ## 16. Consistency checks for icon families
 
+> **Started:** 2026-12-22T14:55Z
+
 The operator asked on 2026-12-22 for more checks and rules, after seeing small inconsistencies and faults that every check had passed. A measurement of all 128 families that day found four kinds. Faint or clipped pixels on the canvas edge: 11 families at 16 px and 5 at 24 px. Small drawings whose silhouette departs from the main: the median overlap is 0.94 at 16 px, against 0.40 to 0.75 for the worst ten. Colour that shifts between sizes: the median is 12 levels at 16 px, against 38 to 47 for the worst five. Drawings more than one pixel off centre: 2 at 16 px and 7 at 24 px. Each becomes a rule in `docs/icons.md` and a check that names the icon, the size and the value.
+
+**Corrected 2026-12-22 before the build, from measurements of the whole set:**
+
+- The rules compare drawings of one family, so they live in a new `tools/consistency.py` with a command of its own. `tools/check_icons.py`, named before, judges one drawing at a time and stays as it is. `tools/check.py`, which the commit hook and GitHub run, calls the new rules for every family.
+- The square-legged controller of 1235ec3, named before as the drawing the outline rule refuses, scores 0.857 against 0.866 for the redrawn one, so no limit on overlap can tell them apart. The stairs rule of section 15 refuses it. The outline rule is proved on a ring against a disc, and it finds settings_network, whose 16 px drawing lost an arc and scores 0.395.
+- The size rule compares the main with the live area of 40 units. The median of every category fills it, so a median per category, named before, says the same thing with more parts.
+- The report is a picture of its own, `build/icons/<key>.shapes.png`. The review sheet and the score, named before, are bound by hash to the 128 recorded reviews, and a change to them would void every one.
+- The limits put 71 values of 36 families outside. Each gets an exception that names the section repairing it and is held to its measured value, so nothing gets worse while it waits.
 
 **Phase:** 2
 **Needs:** none
@@ -526,21 +536,22 @@ The operator asked on 2026-12-22 for more checks and rules, after seeing small i
 
 **Build order:**
 
-1. Write the rules, then the measurements in `tools/check_icons.py`. Done when: each check refuses its own broken fixture and passes its sound one.
-2. Run them over the set. Done when: every finding is repaired in section 17 or carries a written exception.
+1. Write the rules and the measurements in `tools/consistency.py`. Done when: each rule refuses its own faulty drawing and passes a sound one.
+2. Run them over the set and record what is outside. Done when: the whole set passes with every fault held by an exception that names its owner.
+3. Run them from `tools/check.py`. Done when: a staged faulty drawing stops the commit.
 
-- [ ] Add a clear-margin rule to `docs/icons.md` and a check to `tools/check_icons.py`: at 16 and 24 px no pixel with alpha above 0 lies on the canvas edge. Done when: a 14.7 px circle at 16 px is refused naming the icon, size and side, and a 14 px circle passes. Cheaper substitute: testing only the SVG geometry.
-- [ ] Add a silhouette rule and check: the outline of each small drawing, scaled to its bounding box, overlaps that of the main by a stated minimum, and its width to height ratio stays within a stated range. Done when: the square-legged 16 px controller from 1235ec3 is refused and the redrawn one passes. Cheaper substitute: comparing file names.
-- [ ] Add a colour rule and check: the mean painted colour of each small drawing stays within a stated distance of the main. Done when: the deep gold `file_archive.16.svg` from febaada is refused against its pale main and the approved one passes. Cheaper substitute: comparing palette names.
-- [ ] Add a centring rule and check: the painted bounds sit within one pixel of the canvas centre at 16 and 24 px, badges excepted by a listed reason. Done when: a drawing shifted two pixels is refused. Cheaper substitute: checking one axis.
-- [ ] Add a size rule and check: the painted height or width of each family stays within a stated range of its category at 48 px. Done when: a drawing scaled to 70 percent is refused. Cheaper substitute: the reviewer's eye alone.
-- [ ] Set each limit from the measured set, above the values of drawings the operator approved and below the faults named here, and record the figures in `docs/quality/consistency.md`. Done when: the record lists the limit, the nearest passing and the nearest failing family for each rule. Cheaper substitute: a round number.
-- [ ] Hold exceptions in one reviewed file, `icons/exceptions.json`, with key, rule, size and reason. Done when: an unknown key, an unused exception or an empty reason is refused. Cheaper substitute: a list in the code.
-- [ ] Report the new measurements in `tools/icon_engine.py score` and on the review sheet, with the 16 and 24 px drawings enlarged beside the main. Done when: a sheet shows the three silhouettes side by side, so a shape change is visible at a glance. Cheaper substitute: numbers only.
-- [ ] Run the checks in the commit hook and in `tools/check.py`, refusing only families that are neither repaired nor excepted. Done when: a staged faulty drawing stops the commit. Cheaper substitute: a manual command.
-- [ ] Commit: `icons: check margin, silhouette, colour, centring and size across each family`
+- [ ] Add a clear-margin rule to `docs/icons.md` and `tools/consistency.py`: at 16 and 24 px no pixel with alpha above 0 lies on the canvas edge. Done when: a 14.7 px disc at 16 px is refused naming the icon, size, side and alpha, and a 14 px disc passes. Cheaper substitute: testing only the SVG geometry.
+- [ ] Add an outline rule: the outline of each small drawing, laid on the same grid as that of the main, shares at least 0.75 of what the two cover, and its width to height stays within 0.8 to 1.25 of that of the main. Done when: a ring against a disc is refused, a square against a wide plate is refused, and a disc against a disc passes. Cheaper substitute: comparing file names.
+- [ ] Add a colour rule: the mean painted colour of each small drawing stays within 30 levels of the main in every channel. Done when: the deep gold `file_archive.16.svg` from febaada3 is refused against its pale main and the approved one passes. Cheaper substitute: comparing palette names.
+- [ ] Add a centring rule: the painted bounds sit within one pixel of the canvas centre at 16 and 24 px. Done when: a drawing shifted two pixels is refused on either axis. Cheaper substitute: checking one axis.
+- [ ] Add a size rule: the longer side of the main fills at least 0.88 of the live area. Done when: a drawing scaled to 70 percent is refused. Cheaper substitute: the reviewer's eye alone.
+- [ ] Record in `docs/quality/consistency.md`, for each rule and size, the limit, the nearest family that passes and the nearest that fails, with the command that prints them (`--table`). Done when: a test finds the limits of the code in the record. Cheaper substitute: a round number.
+- [ ] Hold exceptions in one reviewed file, `icons/exceptions.json`, with icon, rule, size, measured value and reason. Done when: an unknown icon, a record whose family keeps the rule now, a value worse than the recorded one, an empty reason and a malformed record are each refused by name. Cheaper substitute: a list in the code.
+- [ ] Write one picture for each family on request with `--sheet <key>`: the 16, 24 px and main drawings at one size over their three outlines. Done when: a test finds the paint and the outline of each of the three. Cheaper substitute: numbers only.
+- [ ] Run the rules from `tools/check.py` in the author's checkout and on the staged tree, for families that break no other rule. Done when: a staged clock shifted two pixels stops the commit with its rule, size and value, and a consumer archive, which has no reviews to repair, is not judged. Cheaper substitute: a manual command.
+- [ ] Commit: `icons: check margin, outline, colour, centring and size across each family`
 
-**Test checkpoint:** `python3 -m pytest -q tests/test_check_icons.py tests/test_check.py && python3 tools/check_icons.py && python3 tools/check.py` exits 0, and each new check fails on its named faulty drawing.
+**Test checkpoint:** `python3 -m pytest -q tests/test_consistency.py tests/test_check_icons.py tests/test_check.py && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py` exits 0, and each rule refuses its faulty drawing.
 
 ## 17. Repairs the consistency checks find
 
