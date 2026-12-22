@@ -2,6 +2,8 @@
 
 The files are in [`identity/programs/`](../identity/programs/). Each program has `banner-light.png` and `banner-dark.png` (2560 x 720) for its README and `social-preview.png` (1280 x 640) for GitHub.
 
+`python3 tools/program_banners.py` draws them from the facts in [`design/program-banners.json`](../design/program-banners.json) and records what each was drawn from. The test suite runs it with `--check`, which names a program whose pictures are out of date. What was looked at is in [`docs/quality/program-banners.md`](quality/program-banners.md).
+
 | Folder | Icon | Strip |
 | --- | --- | --- |
 | [`calculator/`](../identity/programs/calculator/) | `icons/apps/calculator.svg` | Six keys of the standard page |

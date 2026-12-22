@@ -57,6 +57,7 @@ The first command verifies the complete archive, including the selected wallpape
 | [`identity/`](identity/) | The logo, wordmarks and their sources, logo PNGs, boot shortcuts and the desktop preview |
 | [`wallpapers/`](wallpapers/) | Five 2560 x 1440 JPEG wallpaper pairs, with Silk Dark as the default |
 | [`identity/impossible-brand/`](identity/impossible-brand/) | This repository's own icon, banners and social preview; `python3 tools/identity.py` renders them |
+| [`identity/programs/`](identity/programs/) | The banners of five programs (see [their guide](docs/program-banners.md)) |
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
 

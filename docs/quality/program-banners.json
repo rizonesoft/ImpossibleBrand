@@ -1,0 +1,68 @@
+{
+ "calculator": {
+  "facts": "637ebfd5a1e51355c88c645da213c06fcae49297dec9656657cc44b6c235ba3a",
+  "sources": {
+   "tools/identity.py": "64be4fd55768eb13b00279ca58f251800151aedddb81d7a4d7bb07ecaf3f675d",
+   "tools/program_banners.py": "18b173a08e46a2bb1d848624aad7a59077ee7a0f435f01af05a0eb3add39488e",
+   "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de",
+   "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
+   "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77"
+  },
+  "pictures": {
+   "banner-light.png": "5404403046d31805e188a732975085e40b94b0d8ca780de5c0d3956f304cce4a",
+   "banner-dark.png": "bc3edb1ebefbd13bf9394a248b5fe99a46037f9a35567af5a1e9664e8a73d7c0",
+   "social-preview.png": "e5ac05e4ce4cd4dcf686500419fe09a31f4aa19e301fd133d79810a009441910"
+  }
+ },
+ "minesweeper": {
+  "facts": "10fa10add7df01b0044f2b9b9a54a7e4f31fea8049cc2618e20d0eebdbd82a0e",
+  "sources": {
+   "tools/identity.py": "64be4fd55768eb13b00279ca58f251800151aedddb81d7a4d7bb07ecaf3f675d",
+   "tools/program_banners.py": "18b173a08e46a2bb1d848624aad7a59077ee7a0f435f01af05a0eb3add39488e",
+   "icons/apps/minesweeper.svg": "5a6c43f0f7a998caa37d3edb0717be60d00360f2658db735f82f29d9ba0f0d2a",
+   "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
+   "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77"
+  },
+  "pictures": {
+   "banner-light.png": "dd1e9371601a143e0010b60975f710e758043611df503b68860abde7680674a6",
+   "banner-dark.png": "7d70e41015b43f2d6a91ecd69794c8d95c441ba85b17c405d232cf9680c790fb",
+   "social-preview.png": "3596ea158fdd149c3c1ccdb04e4c76cad69aef136ac2d4778c05812924d34535"
+  }
+ },
+ "sudoku": {
+  "facts": "8575652e12f8281a3dff9a5ff73e60c66c11d6655f7a3f86a95b8c36d7061071",
+  "sources": {
+   "tools/identity.py": "64be4fd55768eb13b00279ca58f251800151aedddb81d7a4d7bb07ecaf3f675d",
+   "tools/program_banners.py": "18b173a08e46a2bb1d848624aad7a59077ee7a0f435f01af05a0eb3add39488e",
+   "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de",
+   "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
+   "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77"
+  },
+  "pictures": {
+   "banner-light.png": "b1dddf61967035367ffb2a6878fc0cc89d6bede3666af2d1497dcbdc9bcd356c",
+   "banner-dark.png": "fd48149c0101e3c19b62322fca5727c373121f60118950f1b78af66c344075df",
+   "social-preview.png": "f22ec5d9bd0cbf39297b6595d69ddc97b64087e4be9ef6ca67313d77b2f749ba"
+  }
+ },
+ "screensavers": {
+  "facts": "f7d13588c3a800eccd45a0f8d668c17a5ea3faba6c116e23d21ef75a86594927",
+  "sources": {
+   "tools/identity.py": "64be4fd55768eb13b00279ca58f251800151aedddb81d7a4d7bb07ecaf3f675d",
+   "tools/program_banners.py": "18b173a08e46a2bb1d848624aad7a59077ee7a0f435f01af05a0eb3add39488e",
+   "icons/apps/screensavers.svg": "a4f11e368449ddb34fb0bf8136bc5cd1b63c3472aa03364363bcc4a28c347a7e",
+   "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
+   "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
+   "identity/programs/screensavers/scenes/silk.png": "2fc1a7f6c96afb0563032b1c1fc0a908a20c3f8bb459534747310dc0c8755409",
+   "identity/programs/screensavers/scenes/aurora.png": "d57d49e845115e3404f04a1023e877d3cbf71eefb5797d8eef8fc63407072cb5",
+   "identity/programs/screensavers/scenes/drift.png": "f121d2dc72e86b8d3a89b7bc938a2df368938070cf6bcdea5724880f64a6e702",
+   "identity/programs/screensavers/scenes/starfield.png": "006c7efb9c3d43479301f79cd7d096bdaca532dd31eda9c151c28c46113546db",
+   "identity/programs/screensavers/scenes/glyphfall.png": "93c57ade2508e8f0e9c748103dc2d05a9b6faeac91a6fa5215bf3de3103b2d37",
+   "identity/programs/screensavers/scenes/clock.png": "b20d47052906c2e7fae6c7a2de34d99ab9c9498c2a674398b10893dcee594c82"
+  },
+  "pictures": {
+   "banner-light.png": "9ae7d93716eacda8b03fc3d910a6bd75875afc61b70fd6096d5c57cffa08ba05",
+   "banner-dark.png": "16d8e45064ab0f7f7adb0079823e8f8c8da27c5772615792f0a1cda2eac0463d",
+   "social-preview.png": "f9e622994514ad8d6f7faaaa8f4fd3b5eff133bcbd18282059fe2ec0708eb241"
+  }
+ }
+}

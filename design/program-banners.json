@@ -1,0 +1,26 @@
+{
+ "calculator": {
+  "name": "Calculator",
+  "line": "Everyday sums, science, code, dates and conversions in one calculator.",
+  "icon": "calculator",
+  "strip": [["7", "key"], ["8", "key"], ["9", "key"], ["√x", "function"], ["÷", "operator"], ["=", "equals"]]
+ },
+ "minesweeper": {
+  "name": "Minesweeper",
+  "line": "A minefield that never makes you guess, on squares or hexagons.",
+  "icon": "minesweeper",
+  "strip": [["", "covered"], ["flag", "covered"], ["1", "open"], ["2", "open"], ["1", "hexagon open"], ["3", "hexagon open"], ["flag", "hexagon covered"], ["", "hexagon covered"]]
+ },
+ "sudoku": {
+  "name": "Sudoku",
+  "line": "Sudoku with a generator, a solver and hints that explain themselves.",
+  "icon": "sudoku",
+  "strip": [["5", "cell"], ["", "cell"], ["7", "cell"], ["", "cell"], ["6", "cell"], ["3", "cell chosen"], ["4", "cell"], ["2", "cell filled"], ["8", "cell"]]
+ },
+ "screensavers": {
+  "name": "Screensavers",
+  "line": "Six living scenes: Silk, Aurora, Drift, Starfield, Glyphfall and Clock.",
+  "icon": "screensavers",
+  "strip": [["silk", "scene"], ["aurora", "scene"], ["drift", "scene"], ["starfield", "scene"], ["glyphfall", "scene"], ["clock", "scene"]]
+ }
+}
