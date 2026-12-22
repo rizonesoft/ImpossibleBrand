@@ -5,6 +5,8 @@
 Pushes the commit to proof/<sha>, waits for its workflows there, and fast-forwards main to it when the latest attempt
 of each is green. A red, cancelled, missing or late result leaves main alone, names the failed jobs and keeps the
 branch for a rerun on GitHub. Stopped at any point, run it again: it reads both branches back and goes on from there.
+It counts only the newest attempt of each check, and looks directly before and after the push. GitHub has no push that
+depends on a check, so a check restarted in between is reported after the push; main runs the whole suite again anyway.
 A commit that changes only plans and review records goes straight to main, where the hook checks run on it."""
 import argparse
 import json
