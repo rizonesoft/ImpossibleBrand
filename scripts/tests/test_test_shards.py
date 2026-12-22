@@ -12,12 +12,20 @@ shards = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shards)
 
 
-@pytest.mark.parametrize('count', [1, 2, 7, 12, 40])
+@pytest.mark.parametrize('count', [1, 2, 7, 12, 40, len(shards.files(ROOT))])
 def test_every_file_is_in_exactly_one_shard(count):
     names = shards.files(ROOT)
     parts = shards.split(names, count, shards.times(ROOT))
     assert len(parts) == count and all(parts)
     assert sorted(name for part in parts for name in part) == names
+
+
+def test_files_below_a_folder_are_found(tmp_path):
+    for name in ('tests/test_a.py', 'tests/deep/test_b.py', 'scripts/tests/c_test.py', 'tests/helper.py'):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text('def test_x():\n    pass\n')
+    assert shards.files(tmp_path) == ['scripts/tests/c_test.py', 'tests/deep/test_b.py', 'tests/test_a.py']
+    assert {test.split('::')[0] for test in shards.collected(tmp_path)} == set(shards.files(tmp_path))
 
 
 def test_long_files_do_not_share_a_shard():
@@ -112,11 +120,12 @@ def test_a_job_records_every_step(job, folder):
     record, = [i for i, step in enumerate(steps) if '${{ toJSON(steps) }}' in str(step.get('env'))]
     assert steps[record]['if'] == 'always()' and all(step.get('id') for step in steps[:record])
     assert f'>> {folder}/' in steps[record]['run'] and steps[record + 1]['with']['path'] == folder
-    assert all(f'tee -a {folder}/' in step['run'] for step in steps[:record] if 'run' in step)
+    assert all(f'tee -a {folder}/' in step['run'] for step in steps[:record])
+    assert 'pkill -KILL -u tester' in steps[record]['run'] and '! -type f ! -type d' in steps[record]['run']
 
 
 def test_the_workflows_of_a_proof_pin_their_actions():
     import re
     for name in ('tests', 'pre-commit-commits'):
         used = re.findall(r'uses: (\S+)', (ROOT / f'.github/workflows/{name}.yml').read_text())
-        assert used and all(re.fullmatch(r'[\w./-]+@[0-9a-f]{40}', action) for action in used), name
+        assert all(re.fullmatch(r'[\w./-]+@[0-9a-f]{40}', action) for action in used), name

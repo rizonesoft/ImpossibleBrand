@@ -39,7 +39,9 @@ def pytest_runtest_logreport(report):
 
 
 def files(root):
-    return sorted(path.relative_to(root).as_posix() for folder in FOLDERS for path in (root / folder).glob('test_*.py'))
+    """What pytest collects by its default names, folders below included."""
+    return sorted({path.relative_to(root).as_posix() for folder in FOLDERS for name in ('test_*.py', '*_test.py')
+                   for path in (root / folder).rglob(name)})
 
 
 def times(root):
@@ -62,7 +64,7 @@ def split(names, count, seconds):
     shards = [[0, index, []] for index in range(count)]
     for name in sorted(names, key=lambda n: (-seconds.get(n, usual), n)):
         least = min(shards)
-        least[0] += seconds.get(name, usual)
+        least[0] += max(1, seconds.get(name, usual))  # so that no empty shard ties with a filled one
         least[2].append(name)
     return [sorted(chosen) for _, _, chosen in sorted(shards, key=lambda s: s[1])]
 

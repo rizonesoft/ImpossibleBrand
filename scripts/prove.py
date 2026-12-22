@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -22,7 +23,7 @@ REPO = 'rizonesoft/ImpossibleBrand'
 WORKFLOWS = tuple(f'.github/workflows/{name}.yml' for name in ('pre-commit-commits', 'tests'))
 RECORDS = ('todo/', 'docs/reviews/', 'docs/phase-runs/')
 MAIN = 'refs/heads/main'
-WAIT, EVERY = 3 * 3600, 60  # seconds
+WAIT, EVERY, CALL = 3 * 3600, 60, 600  # seconds: for GitHub's result, between two looks, for one git or gh
 
 
 class Refused(Exception):
@@ -31,11 +32,23 @@ class Refused(Exception):
 
 def run(*args, root, ok=(0,)):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_') or k.startswith('GIT_CONFIG_')}
-    done = subprocess.run(args, cwd=root, env={**env, 'GIT_TERMINAL_PROMPT': '0', 'GH_PROMPT_DISABLED': '1'},
-                          capture_output=True, text=True, timeout=600)
-    if done.returncode not in ok:
-        raise Refused(f"{' '.join(args[:3])}: {(done.stderr or done.stdout).strip()[-600:]}")
-    return done
+    child = subprocess.Popen(args, cwd=root, env={**env, 'GIT_TERMINAL_PROMPT': '0', 'GH_PROMPT_DISABLED': '1'},
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                             start_new_session=True)
+    try:
+        out, err = child.communicate(timeout=CALL)
+    except BaseException as error:  # git's own helpers end with it, whatever stopped the wait
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        child.communicate()
+        if isinstance(error, subprocess.TimeoutExpired):
+            raise Refused(f"{' '.join(args[:3])}: no answer within {CALL} s") from None
+        raise
+    if child.returncode not in ok:
+        raise Refused(f"{' '.join(args[:3])}: {(err or out).strip()[-600:]}")
+    return subprocess.CompletedProcess(args, child.returncode, out, err)
 
 
 def git(root, *args, ok=(0,)):
@@ -50,6 +63,17 @@ def remote(root, *refs):
         if ref in found:
             found[ref] = sha
     return found
+
+
+def current(root, *refs):
+    """remote(), with main's commit in this repository, however often main moves meanwhile."""
+    while True:
+        there = remote(root, MAIN, *refs)
+        if not there[MAIN]:
+            raise Refused('origin has no main')
+        if git(root, 'cat-file', '-e', there[MAIN] + '^{commit}', ok=(0, 1, 128)).returncode == 0:
+            return there
+        git(root, 'fetch', '-q', 'origin', MAIN)
 
 
 def holds(root, ancestor, commit):
@@ -71,10 +95,14 @@ def failed_jobs(root, row):
     return [j['name'] for j in jobs['jobs'] if j['conclusion'] not in ('success', 'skipped', '', None)]
 
 
+def attempt(row):
+    return [row['id'], row['run_attempt']]
+
+
 def same(before, now):
     """Whether the green attempts of `before` are still the newest and green."""
-    return all(row and (row['id'], row['run_attempt'], row['conclusion']) ==
-               (before[workflow]['id'], before[workflow]['run_attempt'], 'success') for workflow, row in now.items())
+    return all(row and row['conclusion'] == 'success' and attempt(row) == attempt(before[workflow])
+               for workflow, row in now.items())
 
 
 def wait(root, branch, commit, limit, every):
@@ -114,17 +142,27 @@ def publish(root, commit, base):
     if not holds(root, base, commit):
         raise Refused(moved(base))
     done = git(root, 'push', 'origin', f'{commit}:{MAIN}', ok=range(256))
-    if done.returncode and (tip := remote(root, MAIN)[MAIN]) != commit:
+    if done.returncode and (tip := current(root)[MAIN]) != commit:
         raise Refused(f'main was not moved: {done.stderr.strip()[-600:]}' if tip == base else moved(tip))
 
 
+def memory(root, commit):
+    return Path(root, git(root, 'rev-parse', '--git-path', f'prove-{commit}.json').stdout.strip())
+
+
 def after_push(root, branch, commit):
-    """main holds the commit now. Say so loudly when a check of it is not green any more; its branch then stays."""
-    again = [f"{workflow}: {row['html_url'] if row else 'its run is gone'}" for workflow, row in results(root, branch, commit).items()
-             if not row or row['conclusion'] != 'success']
+    """main holds the commit now. Say so loudly when one of its checks ran again since the look that allowed the push;
+    its branch then stays. The attempts of that look are kept in the repository, so a stopped proof still compares."""
+    kept, rows = memory(root, commit), results(root, branch, commit)
+    before = json.loads(kept.read_text(encoding='utf-8')) if kept.exists() else {}
+    again = [f"{workflow}: {row['html_url'] if row else 'its run is gone'}" for workflow, row in rows.items()
+             if not row or row['conclusion'] != 'success' or before.get(workflow, attempt(row)) != attempt(row)]
     if again:
+        if all(row and row['conclusion'] == 'success' for row in rows.values()):
+            kept.unlink(missing_ok=True)  # it is green again and now told, so the next run finishes
         raise Refused(f'main is {commit[:12]}, but a check was started again around the push. Repair main if it turns '
                       f"red, and run this again when it is green: {', '.join(again)}")
+    kept.unlink(missing_ok=True)
 
 
 def delete(root, ref, commit):
@@ -145,10 +183,7 @@ def prove(root, name, limit=WAIT, every=EVERY):
     commit = git(root, 'rev-parse', '--verify', '--end-of-options', f'{name}^{{commit}}').stdout.strip()
     branch = f'proof/{commit}'
     ref = 'refs/heads/' + branch
-    git(root, 'fetch', '-q', 'origin', MAIN)
-    there = remote(root, MAIN, ref)
-    if not there[MAIN]:
-        raise Refused('origin has no main')
+    there = current(root, ref)
     if there[MAIN] == commit or holds(root, commit, there[MAIN]):
         if there[ref] == commit:  # stopped after the push: the look that follows it is still owed
             after_push(root, branch, commit)
@@ -168,11 +203,11 @@ def prove(root, name, limit=WAIT, every=EVERY):
     end = time.monotonic() + limit
     while True:
         rows = wait(root, branch, commit, max(0, end - time.monotonic()), every)
-        git(root, 'fetch', '-q', 'origin', MAIN)
-        base = remote(root, MAIN)[MAIN]
+        base = current(root)[MAIN]
         # GitHub cannot tie the push to the checks, so the last look comes directly before it and one more after it.
         if same(rows, results(root, branch, commit)):
             break
+    memory(root, commit).write_text(json.dumps({name: attempt(row) for name, row in rows.items()}), encoding='utf-8')
     publish(root, commit, base)
     proof = ' and '.join(row['html_url'] for row in rows.values())
     after_push(root, branch, commit)

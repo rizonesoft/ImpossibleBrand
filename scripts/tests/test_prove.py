@@ -183,8 +183,11 @@ def test_a_stop_after_the_push_still_owes_the_last_look(world, capsys, monkeypat
     code, said = attempt(world, capsys)
     assert code == 1 and 'tests.yml: https://example.invalid/10' in said
     assert server(world)[f'refs/heads/proof/{sha}'] == sha
-    (world.parent / 'gh.json').write_text(json.dumps(green))
+    says(world, sha, run_attempt=2)  # green again, but it did run again, so that is said once
+    code, said = attempt(world, capsys)
+    assert code == 1 and 'started again around the push' in said
     assert attempt(world, capsys)[0] == 0 and server(world) == {'refs/heads/main': sha}
+    assert not list((world / '.git').glob('prove-*'))
 
 
 @pytest.mark.skipif(os.geteuid() == 0, reason='root writes to a read-only folder')
@@ -204,9 +207,29 @@ def test_a_git_that_cannot_write_is_told_and_resumed(world, capsys):
     finally:
         for folder in folders:
             folder.chmod(0o700)
-    assert code == 1 and 'not proved: git fetch' in said
+    assert code == 1 and 'not proved:' in said and 'denied' in said.lower()
     assert server(world)['refs/heads/main'] == before
     assert attempt(world, capsys)[0] == 0 and server(world)['refs/heads/main'] == sha
+
+
+def test_a_quick_green_rerun_around_the_push_is_told(world, capsys):
+    sha = commit(world, {'code.py': '2'})
+    green = says(world, sha)
+    again = says(world, sha, run_attempt=2)
+    (world.parent / 'gh.json').write_text(json.dumps([green] * 3 + [again]))
+    code, said = attempt(world, capsys)
+    assert code == 1 and 'started again around the push' in said and server(world)['refs/heads/main'] == sha
+
+
+def test_a_stuck_call_leaves_no_child(world, capsys, monkeypatch):
+    commit(world, {'code.py': '2'})
+    pid = world.parent / 'pid'
+    (world.parent / 'bin/gh').write_text(f'#!/bin/sh\nsleep 600 &\necho $! > {pid}\nwait\n')
+    monkeypatch.setattr(prove, 'CALL', 5)
+    code, said = attempt(world, capsys)
+    assert code == 1 and 'gh api' in said and 'no answer within 5 s' in said
+    state = Path('/proc', pid.read_text().strip(), 'stat')
+    assert not state.exists() or state.read_text().rpartition(')')[2].split()[0] == 'Z'
 
 
 def test_a_check_that_never_started_gets_a_new_push(world, capsys, monkeypatch):
@@ -253,13 +276,22 @@ def test_a_moved_main_asks_for_a_merge(world, capsys):
     assert server(world) == {'refs/heads/main': theirs}
 
 
-@pytest.mark.parametrize('moment', ['during the wait', 'at the push'])
+@pytest.mark.parametrize('moment', ['during the wait', 'between two reads', 'at the push'])
 def test_main_moving_meanwhile_is_kept(world, capsys, monkeypatch, moment):
     sha = commit(world, {'code.py': '2'})
     says(world, sha)
     if moment == 'during the wait':
         wait, theirs = prove.wait, []
         monkeypatch.setattr(prove, 'wait', lambda *a: (theirs.append(move_main(world)), wait(*a))[1])
+    elif moment == 'between two reads':
+        look, theirs, looks = prove.remote, [], []
+
+        def raced_read(root, *refs):
+            looks.append(refs)
+            if len(looks) == 2:  # the read after the wait
+                theirs.append(move_main(world))
+            return look(root, *refs)
+        monkeypatch.setattr(prove, 'remote', raced_read)
     else:
         git, theirs = prove.git, []
 
