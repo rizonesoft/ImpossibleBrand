@@ -2,7 +2,7 @@
 schema_version: 1
 id: review-tools
 domain: 02-engine
-status: done
+status: active
 title: "TODO-02 -- Review Tools"
 ---
 
@@ -31,6 +31,7 @@ title: "TODO-02 -- Review Tools"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Review chains that go in circles stop | -- | [x] |
+| 2 | §2 | Test suite on GitHub runners | -- | [ ] |
 
 ## 1. Review chains that go in circles stop
 
@@ -69,6 +70,30 @@ The operator decided on 2026-12-16 that SDK, Brand and Fonts all stop a review c
 
 > **Verified:** 2026-12-16 | §1 | fc0f99b772a6682f1956cfa5017a3ef46e981a67
 > **Review:** `docs/reviews/d02-t02-s1.json`
+
+## 2. Test suite on GitHub runners
+
+`README.md` says the suite runs in CI, and since accf5e3 the start check relies on that. Measured 2026-12-22: no workflow runs it. The three workflows cover the hook checks, the Windows cursors and the gallery. A full local run took 2 hours 58 minutes beside eight other runs, and time limits failed 11 sound tests because one pack check got 4 percent of a CPU. The repository is public, so standard GitHub runners cost nothing.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** GitHub `ubuntu-latest` with the pinned Python, Pillow and librsvg versions of `README.md`; read-only token, no secrets; pull requests from forks run the same read-only job; third-party actions pinned by full commit SHA; no Impossible OS or consumer checkout beside the repository.
+
+**Build order:**
+
+1. Find what the suite needs on a clean runner. Done when: every test passes there or carries a skip whose reason names the missing host.
+2. Add the workflow and make its result count. Done when: `scripts/ci_status.py` reports a failing suite as red.
+
+- [ ] Add `.github/workflows/tests.yml`, which runs `scripts/test.sh` on push, pull request and dispatch, split over parallel jobs that together cover every test file once. Done when: the jobs collect the same test count as a local collection. Cheaper substitute: running one batch.
+- [ ] Install the pinned `rsvg-convert`, Pillow, tmux and Playwright Chromium in the workflow, with a cache. Done when: a render matches the committed PNG bytes on the runner. Cheaper substitute: skipping the render tests.
+- [ ] Give each test that needs the OS or a consumer checkout a fixture, or a skip that names it. Done when: `pytest -rs` on the runner lists only named host reasons. Cheaper substitute: ignoring whole files.
+- [ ] Keep each job under 30 minutes with `timeout-minutes`, and upload its log when it fails. Done when: a planted failure shows its assertion in the job log. Cheaper substitute: one long job.
+- [ ] Add the workflow to a watched set in `.conclave/ci.json`, which does not exist yet. Done when: `python3 scripts/ci_status.py --since-last` exits 1 on the planted failure and 0 after its removal. Cheaper substitute: reading the web page.
+- [ ] Say in `README.md`, `AGENTS.md` and `docs/unattended-prompt.md` which gate is local (the section's own tests) and which is CI (the whole suite). Done when: the three texts agree with the workflow. Cheaper substitute: leaving the old sentence.
+- [ ] Commit: `ci: run the whole test suite on GitHub runners`
+
+**Test checkpoint:** `gh run watch` on the pushed commit ends with every test job green, `python3 scripts/ci_status.py --since-last` exits 0, and the planted failure recorded in the findings file turned it red.
 
 ## Verification
 
