@@ -31,28 +31,48 @@ def descendants(root):
     return found[1:]
 
 
+def reap():
+    """{pid: exit code} of every child that has ended; None when there is no child at all."""
+    gone = {}
+    try:
+        while (ended := os.waitpid(-1, os.WNOHANG))[0]:
+            gone[ended[0]] = os.waitstatus_to_exitcode(ended[1])
+    except ChildProcessError:
+        return gone or None
+    return gone
+
+
 def lead(caller, asked, result, args):
     """The leader: run the command until it ends or is no longer wanted, end all that is left, tell how it ended."""
     ctypes.CDLL(None).prctl(SUBREAPER, 1, 0, 0, 0)
+    woken, wake = os.pipe()
+    os.set_blocking(wake, False)
+    signal.signal(signal.SIGCHLD, lambda *_: None)
+    signal.set_wakeup_fd(wake, warn_on_full_buffer=False)
     try:
         child = subprocess.Popen(args)
     except OSError as error:
         os.write(result, json.dumps({'error': [error.errno, error.strerror, args[0]]}).encode())
         return
-    poll, ended = select.poll(), os.pidfd_open(child.pid)
-    for fd in (caller, asked, ended):
+    poll, wanted = select.poll(), True
+    for fd in (caller, asked, woken):
         poll.register(fd, select.POLLIN)
-    if ended in dict(poll.poll()):
-        os.write(result, json.dumps({'code': child.wait()}).encode())
+    while wanted:
+        ready = dict(poll.poll())
+        if woken in ready:
+            os.read(woken, 4096)
+            gone = reap() or {}  # adopted orphans too, at once, as init would
+            if child.pid in gone:
+                child.returncode = gone[child.pid]
+                os.write(result, json.dumps({'code': child.returncode}).encode())
+                wanted = False
+        wanted = wanted and not ready.keys() & {caller, asked}
     limit = time.monotonic() + GRACE
     while time.monotonic() < limit:
         for pid in descendants(os.getpid()):
             with contextlib.suppress(ProcessLookupError):
                 os.kill(pid, signal.SIGKILL)
-        try:
-            while os.waitpid(-1, os.WNOHANG)[0]:
-                pass
-        except ChildProcessError:
+        if reap() is None:
             return  # no child, so no descendant either: each one would have become a child
         time.sleep(.005)
 

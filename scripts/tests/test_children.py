@@ -95,6 +95,20 @@ def test_what_a_finished_command_left_behind_ends_too(apart, pid):
     assert not alive(pid.read_text().strip())
 
 
+def test_an_orphan_that_ends_during_the_run_is_gone_at_once(tmp_path):
+    # As under init: a program that looks whether its old helper is still there must not find a corpse.
+    look = ('import os, subprocess, sys, time\n'
+            'pid = int(subprocess.run(["sh", "-c", "sleep 0.2 >&2 & echo $!"], stdout=subprocess.PIPE).stdout)\n'
+            'end = time.monotonic() + 20\n'
+            'while time.monotonic() < end:\n'
+            '    try:\n        os.kill(pid, 0)\n'
+            '    except ProcessLookupError:\n        sys.exit(0)\n'
+            '    time.sleep(.05)\n'
+            'sys.exit("still there")\n')
+    done = children.run([sys.executable, '-c', look], timeout=60)
+    assert done.returncode == 0, done.stderr
+
+
 @pytest.mark.parametrize('capture', [True, False])
 def test_a_killed_leader_leaves_nothing_and_holds_up_nobody(capture, pid):
     began = time.monotonic()
