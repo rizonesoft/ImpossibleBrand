@@ -38,7 +38,7 @@ Sections: 29 | Checklist items: 176
 | [x]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
 | [x]    | D06 T02 §13 | OS identity browser and reversal evidence            | none        | 4     |
 | [x]    | D06 T02 §14 | Icon and cursor redraw release verification          | none        | 5     |
-| [ ]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
+| [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
 | [ ]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 10    |
 | [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 8     |
 
@@ -146,6 +146,6 @@ Sections: 15 | Checklist items: 145
 | [ ]    | D06 T03 §11 | Shield drawing                    | none                 | 10    |
 | [ ]    | D06 T03 §4  | Page drawing                      | none                 | 12    |
 
-Progress: 79/98 verified sections, 4 ready to run now.
+Progress: 80/98 verified sections, 4 ready to run now.
 
-Checklist: 550/720 items completed (includes Commit items).
+Checklist: 551/720 items completed (includes Commit items).

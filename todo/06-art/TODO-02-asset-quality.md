@@ -45,7 +45,7 @@ title: "TODO-02 -- Asset Quality"
 | 12 | §12 | Windows cursor correction evidence | §1 | [x] |
 | 13 | §13 | OS identity browser and reversal evidence | §9 | [x] |
 | 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [x] |
-| 15 | §15 | Approved improved drawings of 17 families | §14 | [ ] |
+| 15 | §15 | Approved improved drawings of 17 families | §14 | [x] |
 | 16 | §16 | Consistency checks for icon families | §15 | [ ] |
 | 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
 
@@ -508,9 +508,12 @@ The operator approved 24 improved drawings on 2026-12-21: 22 native 16 and 24 px
 - [x] Refresh `docs/quality/` with `tools/icon_quality.py` for apps, system-16, system-24 and system-main. Done when: each `--check --release` exits 0 with observations for the changed views. Cheaper substitute: deleting the evidence.
 - [x] Pin the frozen art baseline of `tests/test_seed_identity.py` and `tests/test_approved.py` to the commit that holds these drawings, through `APPROVED_ART` in `tests/gitfixtures.py`. Done when: both files pass, and a changed byte in any drawing still fails them. Cheaper substitute: dropping the byte comparison.
 - [x] Run `python3 tools/approved.py <candidate> clock weather` on the committed candidate. Done when: it exits 0. Cheaper substitute: skipping the app checkpoint.
-- [ ] Commit: `art: bring in 24 approved improved drawings of 17 families`
+- [x] Commit: `art: bring in 24 approved improved drawings of 17 families`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 tools/approved.py <candidate> clock weather && python3 -m pytest -q tests/test_check_icons.py tests/test_import_drawings.py tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py tests/test_pack.py tests/test_os_pack.py` exits 0 on the committed candidate, and no gallery card reads Pending.
+
+> **Verified:** 2026-12-22 | §15 | 468c4316c8e6c5a8b0c3774532c53991da0f5ba1
+> **Review:** `docs/reviews/d06-t02-s15.json`
 
 ## 16. Consistency checks for icon families
 
