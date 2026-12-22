@@ -109,6 +109,20 @@ def test_an_orphan_that_ends_during_the_run_is_gone_at_once(tmp_path):
     assert done.returncode == 0, done.stderr
 
 
+def test_a_result_that_nobody_reads_does_not_stop_the_clean_up(pid):
+    # The command ends in the moment the caller is killed: the leader sees the end, and its result pipe is broken.
+    caller, (asked, ask), (told, result) = os.pidfd_open(os.getpid()), os.pipe(), os.pipe()
+    os.close(told)
+    try:
+        subprocess.run([sys.executable, '-I', '-S', children.__file__, str(caller), str(asked), str(result), 'sh', '-c',
+                        'sleep 600 & echo $! > "$0"', str(pid)], pass_fds=(caller, asked, result), timeout=60,
+                       stderr=subprocess.DEVNULL, start_new_session=True)
+    finally:
+        for fd in (caller, asked, ask, result):
+            os.close(fd)
+    assert not alive(pid.read_text().strip())
+
+
 @pytest.mark.parametrize('capture', [True, False])
 def test_a_killed_leader_leaves_nothing_and_holds_up_nobody(capture, pid):
     began = time.monotonic()

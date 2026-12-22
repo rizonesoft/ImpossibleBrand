@@ -42,9 +42,8 @@ def reap():
     return gone
 
 
-def lead(caller, asked, result, args):
-    """The leader: run the command until it ends or is no longer wanted, end all that is left, tell how it ended."""
-    ctypes.CDLL(None).prctl(SUBREAPER, 1, 0, 0, 0)
+def follow(caller, asked, args):
+    """Run the command until it ends or is no longer wanted, and return how it ended, if it did."""
     woken, wake = os.pipe()
     os.set_blocking(wake, False)
     signal.signal(signal.SIGCHLD, lambda *_: None)
@@ -52,29 +51,43 @@ def lead(caller, asked, result, args):
     try:
         child = subprocess.Popen(args)
     except OSError as error:
-        os.write(result, json.dumps({'error': [error.errno, error.strerror, args[0]]}).encode())
-        return
-    poll, wanted = select.poll(), True
+        return {'error': [error.errno, error.strerror, args[0]]}
+    poll = select.poll()
     for fd in (caller, asked, woken):
         poll.register(fd, select.POLLIN)
-    while wanted:
+    while True:
         ready = dict(poll.poll())
         if woken in ready:
             os.read(woken, 4096)
             gone = reap() or {}  # adopted orphans too, at once, as init would
             if child.pid in gone:
                 child.returncode = gone[child.pid]
-                os.write(result, json.dumps({'code': child.returncode}).encode())
-                wanted = False
-        wanted = wanted and not ready.keys() & {caller, asked}
+                return {'code': child.returncode}
+        if ready.keys() & {caller, asked}:
+            return None
+
+
+def clear():
+    """End every descendant. When no child is left there is none: each one would have become a child."""
     limit = time.monotonic() + GRACE
-    while time.monotonic() < limit:
+    while reap() is not None and time.monotonic() < limit:
         for pid in descendants(os.getpid()):
             with contextlib.suppress(ProcessLookupError):
                 os.kill(pid, signal.SIGKILL)
-        if reap() is None:
-            return  # no child, so no descendant either: each one would have become a child
         time.sleep(.005)
+
+
+def lead(caller, asked, result, args):
+    """The leader. It cleans up whatever happened before, and speaks last, since nobody may be left to listen."""
+    ctypes.CDLL(None).prctl(SUBREAPER, 1, 0, 0, 0)
+    told = None
+    try:
+        told = follow(caller, asked, args)
+    finally:
+        clear()
+    if told:
+        with contextlib.suppress(BrokenPipeError):
+            os.write(result, json.dumps(told).encode())
 
 
 def end(leader, ask):
