@@ -23,4 +23,4 @@ The six scenes are parts of `design/frames/<name>-38.png` of [rizonesoft/Screens
 | glyphfall | left upper quarter | `2013094f0a29775aecd30dca996783a237ee8a87b1e4affabb50f7d38ea3962c` |
 | clock | 640 x 360 from 240, 20 | `eca16fa56098b04bc46cb34a4e018700c4d4234fe75040bef8e5de60d30c74d4` |
 
-The symbols in `identity/programs/iodine/symbols/` are copies of the 20 px drawings of [rizonesoft/Iodine](https://github.com/rizonesoft/Iodine) at commit 2229485: Filled for Home, Save, Heart and Cloud, Accent for Mail, Camera, Lock, Wifi, Microphone and Download, and Regular for the rest.
+The symbols in `identity/programs/iodine/symbols/` are copies of the 20 px drawings of [rizonesoft/Iodine](https://github.com/rizonesoft/Iodine) at commit 2229485, but Home, the house with a true point, comes from [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) at commit b0392d9d: Filled for Home, Save, Heart and Cloud, Accent for Mail, Camera, Lock, Wifi, Microphone and Download, and Regular for the rest.
