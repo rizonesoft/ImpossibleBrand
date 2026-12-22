@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 30 | Checklist items: 186
+Sections: 34 | Checklist items: 210
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -41,6 +41,10 @@ Sections: 30 | Checklist items: 186
 | [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
 | [x]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
 | [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 12    |
+| [ ]    | D04 T02 §1  | Banners for the first four programs                  | none        | 6     |
+| [ ]    | D04 T02 §4  | Icon and banners for Iodine                          | none        | 6     |
+| [ ]    | D04 T02 §2  | README, address, badges and About box                | none        | 6     |
+| [ ]    | D04 T02 §3  | Drift check and automatic repair                     | none        | 6     |
 | [-]    | D06 T02 §18 | Front view for Registry Editor and Installer         | none        | 5     |
 
 ### Phase 3: Engine
@@ -127,26 +131,27 @@ Sections: 11 | Checklist items: 59
 
 ### Phase 7: System icons and wallpapers
 
-Sections: 15 | Checklist items: 145
+Sections: 16 | Checklist items: 152
 
-| Status | Reference   | Deliverable                       | Needs                | Items |
-| ------ | ----------- | --------------------------------- | -------------------- | ----- |
-| [x]    | D06 T01 §1  | Designed-ahead system icons wired | designs-system-icons | 5     |
-| [x]    | D06 T01 §2  | Selected wallpaper pairs wired    | designs-wallpapers   | 3     |
-| [x]    | D06 T01 §3  | Wallpaper default in the manifest | none                 | 4     |
-| [ ]    | D06 T01 §4  | Fonts folder icon                 | none                 | 11    |
-| [ ]    | D06 T03 §1  | Folder drawing                    | none                 | 11    |
-| [ ]    | D06 T03 §2  | Monitor drawing                   | none                 | 12    |
-| [ ]    | D06 T03 §3  | Drive drawing                     | none                 | 12    |
-| [ ]    | D06 T03 §6  | USB stick drawing                 | none                 | 11    |
-| [ ]    | D06 T03 §5  | Window drawing                    | none                 | 13    |
-| [ ]    | D06 T03 §7  | Recycle bin drawing               | none                 | 10    |
-| [ ]    | D06 T03 §8  | Gear drawing                      | none                 | 10    |
-| [ ]    | D06 T03 §9  | Picture drawing                   | none                 | 13    |
-| [ ]    | D06 T03 §10 | Diagonal resize cursors           | none                 | 8     |
-| [ ]    | D06 T03 §11 | Shield drawing                    | none                 | 10    |
-| [ ]    | D06 T03 §4  | Page drawing                      | none                 | 12    |
+| Status | Reference   | Deliverable                                      | Needs                | Items |
+| ------ | ----------- | ------------------------------------------------ | -------------------- | ----- |
+| [x]    | D06 T01 §1  | Designed-ahead system icons wired                | designs-system-icons | 5     |
+| [x]    | D06 T01 §2  | Selected wallpaper pairs wired                   | designs-wallpapers   | 3     |
+| [x]    | D06 T01 §3  | Wallpaper default in the manifest                | none                 | 4     |
+| [ ]    | D06 T01 §4  | Fonts folder icon                                | none                 | 11    |
+| [ ]    | D06 T03 §1  | Folder drawing                                   | none                 | 11    |
+| [ ]    | D06 T03 §2  | Monitor drawing                                  | none                 | 12    |
+| [ ]    | D06 T03 §3  | Drive drawing                                    | none                 | 12    |
+| [ ]    | D06 T03 §6  | USB stick drawing                                | none                 | 11    |
+| [ ]    | D06 T03 §5  | Window drawing                                   | none                 | 13    |
+| [ ]    | D06 T03 §7  | Recycle bin drawing                              | none                 | 10    |
+| [ ]    | D06 T03 §8  | Gear drawing                                     | none                 | 10    |
+| [ ]    | D06 T03 §9  | Picture drawing                                  | none                 | 13    |
+| [ ]    | D06 T03 §10 | Diagonal resize cursors                          | none                 | 8     |
+| [ ]    | D06 T03 §11 | Shield drawing                                   | none                 | 10    |
+| [ ]    | D06 T03 §4  | Page drawing                                     | none                 | 12    |
+| [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 82/99 verified sections, 1 withdrawn, 4 ready to run now.
+Progress: 82/104 verified sections, 1 withdrawn, 4 ready to run now.
 
-Checklist: 572/730 items completed (includes Commit items).
+Checklist: 573/761 items completed (includes Commit items).

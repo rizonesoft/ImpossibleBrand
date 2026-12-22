@@ -49,6 +49,7 @@ title: "TODO-02 -- Asset Quality"
 | 16 | §16 | Consistency checks for icon families | §15 | [x] |
 | 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
 | 18 | §18 | Front view for Registry Editor and Installer | §17 | [-] |
+| 19 | §19 | Speed and size limits of the pack and its checks | §17, D06 T03 §4 | [ ] |
 
 ## 1. Windows 11 cursors
 
@@ -597,7 +598,7 @@ Repair every family that section 16 names, at its source. Families that `todo/06
 - [x] Review every changed family at true size and enlarged, on both grounds, and record it in `icons/approved/<key>.json` with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending and no failed point except those handed on above. Cheaper substitute: editing hashes alone.
 - [x] Refresh `docs/quality/` for the changed drawings. Done when: each `tools/icon_quality.py --check --release` exits 0. Cheaper substitute: new hashes over old notes.
 - [ ] Move `APPROVED_ART` in `tests/gitfixtures.py` to the art commit, and pin the missing arc test in `tests/test_consistency.py` to the old faulty revision. Done when: names, statuses and import paths equal those of db10449, `python3 tools/approved.py` passes for the changed apps in Chromium against the art commit, and the checkpoint exits 0. Cheaper substitute: a baseline that moves with an unrelated change.
-- [ ] Update the canvas "Impossible Brand" (artifact 87ccc2f8-059c-48e0-afb3-71d11f8c1b12) with the before pictures from db10449. Done when: the saved page is read back and holds a labelled before and after for each of the 24 families, and the run file records its version. Cheaper substitute: a text list.
+- [x] Update the canvas "Impossible Brand" (artifact 87ccc2f8-059c-48e0-afb3-71d11f8c1b12) with the before pictures from db10449. Done when: the saved page is read back and holds a labelled before and after for each of the 24 families, and the run file records its version. Cheaper substitute: a text list.
 - [ ] Commit: `art: repair the faults the consistency checks find`
 
 **Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_consistency.py tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0.
@@ -627,6 +628,31 @@ Both icons show two sides of a box at once, which breaks the front view rule in 
 **Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 -m pytest -q tests/test_approved.py tests/test_consistency.py` exits 0.
 
 > **Withdrawn:** 2026-12-22 | The operator decided "Keep both" (2026-12-22, relayed by the watcher): both keep their angled view, recorded in docs/icons.md and the approved records, so no drawing work is left.
+
+## 19. Speed and size limits of the pack and its checks
+
+The operator decided on 2026-12-22, 20:44 SAST: "Speed tests and low resource usage tests should be build into all Impossible repos." The watcher relayed it. The scope here is its proposal, which the writer accepted: the size of the pack and of each SVG, its render time, and the time of the checks. Measured that day on fec20d7 at a load average above 20: the largest drawings are recycle_bin_full (48,145 bytes) and registry_editor (14,156), the median is 1,409, and the largest small drawing has 4,020. `check_icons.py` used 21 s of processor time, `consistency.py` 9, `pack.py check` 9 and `check.py` 76, with at most 182 MB of memory. It comes after the one-drawing work, because that changes the sizes.
+
+**Phase:** 7
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command.
+
+**Build order:**
+
+1. Measure again and write the limits. Done when: each limit is the measured value plus a tenth, with its date and commit.
+2. Write the check and wire it. Done when: a value over its limit stops the hook or the proof.
+3. Prove it with a planted fault for each limit. Done when: each fault is named and the clean tree passes.
+
+- [ ] Write the limits to `contract/limits.json`: bytes of the whole pack, of each kind of asset, of a main and of a small drawing, with a named exception for a larger one. Done when: each has its measurement. Cheaper substitute: one round number.
+- [ ] Count work where a busy computer blurs time: paths, gradients and nodes of each SVG, the renders each check asks for, and processor time in place of clock time. Done when: two runs at different loads give the same verdict. Cheaper substitute: a longer time limit.
+- [ ] Add `tools/limits.py`, which measures and names each value over its limit, and call it from `tools/check.py`. Done when: it adds less than 5 s of processor time. Cheaper substitute: a report that stops nothing.
+- [ ] Measure render time, check time and peak memory in the tests on GitHub, where the computer is the same each time. Done when: `tests/test_limits.py` refuses a slower one. Cheaper substitute: a time measured once.
+- [ ] Refuse a limit that is raised without a reason in `contract/limits.json`. Done when: a raise with no reason and commit fails. Cheaper substitute: a comment.
+- [ ] Plant one fault for each limit in `tests/test_limits.py`: a heavy pack, a heavy SVG, a slow drawing, a check that renders twice and one that keeps too much memory. Done when: each fails by name and passes once removed. Cheaper substitute: a test of the comparison alone.
+- [ ] Commit: `checks: hold the pack and its checks to speed and size limits`
+
+**Test checkpoint:** `python3 tools/limits.py && python3 -m pytest -q tests/test_limits.py` exits 0.
 
 ## Verification
 
