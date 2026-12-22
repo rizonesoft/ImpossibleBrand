@@ -1,0 +1,108 @@
+# The whole test suite, split over machines, on every commit before it reaches main (scripts/prove.py pushes it to
+# proof/<sha>) and again on main. The image is the distribution whose librsvg drew the committed renders, so
+# tools/check.py compares them byte for byte.
+name: tests
+
+on:
+  push:
+    branches: [main, "proof/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  LANG: C.UTF-8
+  PIP_ROOT_USER_ACTION: ignore
+
+jobs:
+  shard:
+    name: shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+      options: --init  # reaps what a stopped test leaves, as init does on a real machine
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]
+    steps:
+      - name: Install git and the tools the tests run
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends \
+            ca-certificates curl file fonts-dejavu-core gh git imagemagick jq librsvg2-bin nodejs procps psmisc python3 python3-pip python3-venv tmux unzip util-linux xz-utils
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the pinned Python packages and Chromium
+        run: |
+          python3 -m pip install --break-system-packages --quiet --disable-pip-version-check \
+            markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0 playwright==1.65.2 pytest==9.0.2 pyyaml uv
+          python3 -m playwright install-deps chromium
+      - name: Give the checkout to a user without root rights
+        run: |
+          useradd --create-home tester
+          chown -R tester: .
+          runuser -u tester -- git config --global user.name tester
+          runuser -u tester -- git config --global user.email tester@example.invalid
+          runuser -u tester -- git checkout -q -B main HEAD
+          runuser -u tester -- sh -c 'id; python3 --version; rsvg-convert --version | head -1; git --version; tmux -V; convert -version | head -1; node --version; python3 -m pytest --version'
+          runuser -u tester -- env HOME=/home/tester python3 -m playwright install chromium
+          rsvg-convert --version | grep -q '^rsvg-convert version 2\.61\.3$'
+          test "$(runuser -u tester -- id -u)" != 0
+      - name: Run shard ${{ matrix.shard }}
+        run: >-
+          runuser -u tester -- env HOME=/home/tester
+          bash -o pipefail -c 'python3 scripts/test_shards.py run ${{ matrix.shard }} --out build/shards 2>&1 | tee build-shard.log'
+        shell: bash
+      - name: Keep the report and the log
+        if: always()
+        run: |
+          mkdir -p build/shards
+          mv build-shard.log build/shards/shard.log || true
+      - name: Name the report
+        if: always()
+        id: name
+        run: echo "name=shard-$(echo '${{ matrix.shard }}' | tr / -)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: build/shards
+          retention-days: 14
+
+  suite:
+    name: whole suite
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+    timeout-minutes: 15
+    steps:
+      - name: Install git and Python
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends ca-certificates git librsvg2-bin python3 python3-pip tmux
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install what collecting the tests imports
+        run: >-
+          python3 -m pip install --break-system-packages --quiet --disable-pip-version-check
+          markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0 playwright==1.65.2 pytest==9.0.2 pyyaml
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          path: build/reports
+      - name: Judge the reports against a fresh collection
+        run: |
+          git config --global --add safe.directory "$PWD"
+          python3 scripts/test_shards.py check build/reports

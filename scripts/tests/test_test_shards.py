@@ -1,0 +1,98 @@
+"""The shards hold the whole suite once, and a gap in what ran is refused."""
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location('test_shards_tool', ROOT / 'scripts/test_shards.py')
+shards = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(shards)
+
+
+@pytest.mark.parametrize('count', [1, 2, 7, 12, 40])
+def test_every_file_is_in_exactly_one_shard(count):
+    names = shards.files(ROOT)
+    parts = shards.split(names, count, shards.times(ROOT))
+    assert len(parts) == count and all(parts)
+    assert sorted(name for part in parts for name in part) == names
+
+
+def test_long_files_do_not_share_a_shard():
+    names = [f'tests/test_{letter}.py' for letter in 'abcdef']
+    parts = shards.split(names, 3, dict(zip(names, (90, 5, 4, 80, 3, 70))))
+    assert sorted(len({names[0], names[3], names[5]} & set(part)) for part in parts) == [1, 1, 1]
+
+
+@pytest.mark.parametrize('text', ['0/3', '4/3', '1/0', '1', 'a/b', '-1/3', '1/3/5', ''])
+def test_an_unknown_shard_is_refused(text, capsys):
+    assert shards.main(['files', text] if not text.startswith('-') else ['files', '--', text]) == 2
+    assert 'refused' in capsys.readouterr().err
+
+
+def test_more_shards_than_files_is_refused(capsys):
+    assert shards.main(['files', '1/9999']) == 2
+
+
+def report(number, count, *tests, codes=None):
+    return {'shard': [number, count], 'seconds': {}, 'codes': codes or {}, 'tests': [list(test) for test in tests]}
+
+
+A, B, C = ('tests/test_a.py::a', 'passed', ''), ('tests/test_b.py::b', 'passed', ''), ('tests/test_b.py::c', 'skipped', 'no tool')
+SUITE = {A[0], B[0], C[0]}
+ALLOWED = {C[0]: 'the tool'}
+
+
+def test_a_whole_suite_is_accepted():
+    assert shards.judge([report(1, 2, A), report(2, 2, B, C)], SUITE, ALLOWED) == []
+
+
+@pytest.mark.parametrize('reports, allowed, said', [
+    ([], ALLOWED, 'no shard reported'),
+    ([report(1, 2, A, B, C)], ALLOWED, 'shard 2 reported 0 times'),
+    ([report(1, 2, A), report(1, 2, A), report(2, 2, B, C)], ALLOWED, 'shard 1 reported 2 times'),
+    ([report(1, 2, A), report(2, 3, B, C)], ALLOWED, 'the shards disagree'),
+    ([report(1, 2, A), report(2, 2, B)], {}, f'never ran: {C[0]}'),
+    ([report(1, 2, A), report(2, 2, A, B, C)], ALLOWED, f'ran 2 times: {A[0]}'),
+    ([report(1, 1, A, B, C)], {}, f'skipped: {C[0]}: no tool'),
+    ([report(1, 1, A, B, (C[0], 'passed', ''))], ALLOWED, f'names a test that ran: {C[0]}'),
+    ([report(1, 1, (A[0], 'failed', ''), B, C)], ALLOWED, f'failed: {A[0]}'),
+    ([report(1, 1, A, (A[0], 'failed', ''), B, C)], ALLOWED, f'failed: {A[0]}'),
+    ([report(1, 1, A, B, C, codes={'tests/test_a.py': 2})], ALLOWED, 'tests/test_a.py: pytest ended with 2'),
+    ([report(1, 1, A, B, C, ('tests/x.py::y', 'passed', ''))], ALLOWED, 'not in the suite: tests/x.py::y'),
+])
+def test_a_gap_is_refused(reports, allowed, said):
+    assert any(said in line for line in shards.judge(reports, SUITE, allowed))
+
+
+def test_a_run_and_its_check(tmp_path, capsys):
+    """Two real shards of a small suite: a pass, a failure, a broken teardown and a skip."""
+    (tmp_path / 'tests').mkdir()
+    (tmp_path / 'scripts/tests').mkdir(parents=True)
+    (tmp_path / 'tests/test_one.py').write_text('def test_a():\n    pass\n')
+    two = tmp_path / 'scripts/tests/test_two.py'
+    two.write_text('import pytest\n@pytest.mark.skip(reason="no tool")\ndef test_b():\n    pass\n')
+    skips = tmp_path / shards.SKIPS
+    skips.write_text(json.dumps({'scripts/tests/test_two.py::test_b': 'the tool'}))
+    out = tmp_path / 'reports'
+    assert [shards.main(['run', f'{k}/2', '--out', str(out)], tmp_path) for k in (1, 2)] == [0, 0]
+    assert shards.main(['check', str(out)], tmp_path) == 0
+    assert '2 tests in 2 shards, 0 problems' in capsys.readouterr().out
+    skips.write_text(json.dumps({'scripts/tests/test_two.py::test_b': ' '}))
+    assert shards.main(['check', str(out)], tmp_path) == 2
+    two.write_text('import pytest\n@pytest.fixture\ndef broken():\n    yield\n    assert 0, "teardown"\ndef test_b(broken):\n    pass\n')
+    skips.write_text('{}')
+    shutil.rmtree(out)
+    assert sorted(shards.main(['run', f'{k}/2', '--out', str(out)], tmp_path) for k in (1, 2)) == [0, 1]
+    assert shards.main(['check', str(out)], tmp_path) == 1
+    assert 'failed: scripts/tests/test_two.py::test_b' in capsys.readouterr().out
+
+
+def test_the_workflow_runs_every_shard():
+    yaml = pytest.importorskip('yaml')
+    jobs = yaml.safe_load((ROOT / '.github/workflows/tests.yml').read_text())['jobs']
+    named = jobs['shard']['strategy']['matrix']['shard']
+    assert named == [f'{k}/{len(named)}' for k in range(1, len(named) + 1)]
+    assert jobs['suite']['needs'] == 'shard' and jobs['suite']['if'] == 'always()'

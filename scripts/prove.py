@@ -1,0 +1,154 @@
+"""Prove a commit on GitHub, then put that same commit on main.
+
+    python3 scripts/prove.py HEAD
+
+Pushes the commit to proof/<sha>, waits for its workflows there, and fast-forwards main to it when the latest attempt
+of each is green. A red, cancelled, missing or late result leaves main alone, names the failed jobs and keeps the
+branch for a rerun on GitHub. Stopped at any point, run it again: it reads both branches back and goes on from there.
+A commit that changes only plans and review records goes straight to main, where the hook checks run on it."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = 'rizonesoft/ImpossibleBrand'
+WORKFLOWS = ('pre-commit-commits.yml', 'tests.yml')
+RECORDS = ('todo/', 'docs/reviews/', 'docs/phase-runs/')
+MAIN = 'refs/heads/main'
+WAIT, EVERY = 3 * 3600, 60  # seconds
+FIELDS = 'attempt,conclusion,databaseId,event,headBranch,headSha,status,url'
+
+
+class Refused(Exception):
+    pass
+
+
+def run(*args, root, ok=(0,)):
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_') or k.startswith('GIT_CONFIG_')}
+    done = subprocess.run(args, cwd=root, env={**env, 'GIT_TERMINAL_PROMPT': '0', 'GH_PROMPT_DISABLED': '1'},
+                          capture_output=True, text=True, timeout=600)
+    if done.returncode not in ok:
+        raise Refused(f"{' '.join(args[:3])}: {(done.stderr or done.stdout).strip()[-600:]}")
+    return done
+
+
+def git(root, *args, ok=(0,)):
+    return run('git', *args, root=root, ok=ok)
+
+
+def remote(root, *refs):
+    """What the server holds now, never a local copy of it."""
+    found = dict.fromkeys(refs)
+    for line in git(root, 'ls-remote', 'origin', *refs).stdout.splitlines():
+        sha, _, ref = line.partition('\t')
+        if ref in found:
+            found[ref] = sha
+    return found
+
+
+def holds(root, ancestor, commit):
+    return git(root, 'merge-base', '--is-ancestor', ancestor, commit, ok=(0, 1)).returncode == 0
+
+
+def results(root, branch, commit):
+    """{workflow: its newest run for this very commit, branch and push, or None}"""
+    found = {}
+    for workflow in WORKFLOWS:
+        rows = json.loads(run('gh', 'run', 'list', '--repo', REPO, '--workflow', workflow, '--branch', branch, '--event',
+                              'push', '--limit', '20', '--json', FIELDS, root=root).stdout)
+        rows = [r for r in rows if r['headSha'] == commit and r['headBranch'] == branch and r['event'] == 'push']
+        found[workflow] = max(rows, key=lambda r: (r['databaseId'], r['attempt']), default=None)
+    return found
+
+
+def failed_jobs(root, row):
+    jobs = json.loads(run('gh', 'run', 'view', str(row['databaseId']), '--repo', REPO, '--json', 'jobs', root=root).stdout)
+    return [j['name'] for j in jobs['jobs'] if j['conclusion'] not in ('success', 'skipped', '', None)]
+
+
+def wait(root, branch, commit, limit, every):
+    """Return when every workflow is green. Anything else is a refusal that says what happened."""
+    end, told = time.monotonic() + limit, None
+    while True:
+        rows = results(root, branch, commit)
+        for workflow, row in rows.items():
+            if row and row['status'] == 'completed' and row['conclusion'] != 'success':
+                names = ', '.join(failed_jobs(root, row)) or 'no job named'
+                raise Refused(f"{workflow} attempt {row['attempt']} ended {row['conclusion']} ({names}): {row['url']}")
+        if all(row and row['status'] == 'completed' for row in rows.values()):
+            return rows
+        state = ', '.join(f"{w}: {row['status'] if row else 'not started'}" for w, row in rows.items())
+        if state != told:
+            print(state, flush=True)
+            told = state
+        if time.monotonic() >= end:
+            raise Refused(f'no result within {limit} s ({state}); run this again to go on waiting')
+        time.sleep(every)
+
+
+def publish(root, commit, base):
+    """Fast-forward main to the commit. The server takes no other push, so a main that moved is refused there, and a lost
+    answer is settled by reading main back."""
+    if not holds(root, base, commit):
+        raise Refused(f'main is at {base[:12]}, which this commit does not hold: git merge origin/main, run the '
+                      "section's gates, then prove the merge")
+    done = git(root, 'push', 'origin', f'{commit}:{MAIN}', ok=range(256))
+    if done.returncode and remote(root, MAIN)[MAIN] != commit:
+        raise Refused(f'main was not moved: {done.stderr.strip()[-600:]}')
+
+
+def clean_up(root, ref, commit):
+    if remote(root, ref)[ref] == commit:
+        git(root, 'push', f'--force-with-lease={ref}:{commit}', 'origin', f':{ref}')
+
+
+def prove(root, name, limit=WAIT, every=EVERY):
+    commit = git(root, 'rev-parse', '--verify', '--end-of-options', f'{name}^{{commit}}').stdout.strip()
+    branch = f'proof/{commit}'
+    ref = 'refs/heads/' + branch
+    git(root, 'fetch', '-q', 'origin', MAIN)
+    there = remote(root, MAIN, ref)
+    if not there[MAIN]:
+        raise Refused('origin has no main')
+    if there[MAIN] == commit or holds(root, commit, there[MAIN]):
+        clean_up(root, ref, commit)
+        return f'main already holds {commit[:12]}'
+    if not holds(root, there[MAIN], commit):
+        publish(root, commit, there[MAIN])  # says what to merge
+    changed = git(root, 'diff', '--name-only', '--no-renames', there[MAIN], commit).stdout.splitlines()
+    if changed and all(path.startswith(RECORDS) for path in changed):
+        publish(root, commit, there[MAIN])
+        return f'main is {commit[:12]}: only plans and records changed'
+    if there[ref] != commit:
+        git(root, 'push', '-q', 'origin', f'{commit}:{ref}')
+        print(f'{branch} pushed', flush=True)
+    rows = wait(root, branch, commit, limit, every)
+    git(root, 'fetch', '-q', 'origin', MAIN)
+    publish(root, commit, remote(root, MAIN)[MAIN])
+    clean_up(root, ref, commit)
+    return f"main is {commit[:12]}, proved by " + ' and '.join(row['url'] for row in rows.values())
+
+
+def main(argv=None, root=ROOT):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('commit')
+    parser.add_argument('--wait', type=int, default=WAIT, help='seconds to wait for GitHub')
+    parser.add_argument('--every', type=int, default=EVERY, help='seconds between two looks')
+    args = parser.parse_args(argv)
+    if not re.fullmatch(r'[^\s-]\S*', args.commit):
+        parser.error('name one commit')
+    try:
+        print(prove(root, args.commit, args.wait, args.every))
+        return 0
+    except (Refused, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
+        print(f'not on main: {error}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
