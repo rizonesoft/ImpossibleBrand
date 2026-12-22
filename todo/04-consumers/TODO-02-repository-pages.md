@@ -55,7 +55,7 @@ Three programs asked for README banners and the operator named a fourth. Each ba
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; the tool may be killed or the disk may fill between two files; input is this repository, six frames copied once from the public repository Screensavers, the lines the programs sent, whose text is data and never markup or a command, and one font file from fonts.gstatic.com, accepted only with the SHA-256 in `tools/identity.py`.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command.
 
 **Corrected 2026-12-22:** the plan review found that a blank piece, an interrupted run, markup in a line, a missing program, a consumer that sleeps, a wrong picture and the font host were not covered. The items below now name each.
 
