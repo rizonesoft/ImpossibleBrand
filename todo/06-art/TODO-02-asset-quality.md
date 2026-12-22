@@ -47,7 +47,7 @@ title: "TODO-02 -- Asset Quality"
 | 14 | §14 | Icon and cursor redraw release verification | §2, §6, §8, §12 | [x] |
 | 15 | §15 | Approved improved drawings of 17 families | §14 | [x] |
 | 16 | §16 | Consistency checks for icon families | §15 | [x] |
-| 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
+| 17 | §17 | Repairs the consistency checks find | §16 | [x] |
 | 18 | §18 | Front view for Registry Editor and Installer | §17 | [-] |
 | 19 | §19 | Speed and size limits of the pack and its checks | §17, D06 T03 §4 | [ ] |
 
@@ -599,9 +599,12 @@ Repair every family that section 16 names, at its source. Families that `todo/06
 - [x] Refresh `docs/quality/` for the changed drawings. Done when: each `tools/icon_quality.py --check --release` exits 0. Cheaper substitute: new hashes over old notes.
 - [x] Move `APPROVED_ART` in `tests/gitfixtures.py` to the art commit, and pin the missing arc test in `tests/test_consistency.py` to the old faulty revision. Done when: names, statuses and import paths equal those of db10449, `python3 tools/approved.py` passes for the changed apps in Chromium against the art commit, and the checkpoint exits 0. Cheaper substitute: a baseline that moves with an unrelated change.
 - [x] Update the canvas "Impossible Brand" (artifact 87ccc2f8-059c-48e0-afb3-71d11f8c1b12) with the before pictures from db10449. Done when: the saved page is read back and holds a labelled before and after for each of the 24 families, and the run file records its version. Cheaper substitute: a text list.
-- [ ] Commit: `art: repair the faults the consistency checks find`
+- [x] Commit: `art: repair the faults the consistency checks find`
 
 **Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_consistency.py tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0.
+
+> **Verified:** 2026-12-23 | §17 | dbd4fd6c7d6f8821c0e0b1235e5db7bf038f95d9
+> **Review:** `docs/reviews/d06-t02-s17.json`
 
 ## 18. Front view for Registry Editor and Installer
 
