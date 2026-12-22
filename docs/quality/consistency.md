@@ -2,19 +2,28 @@
 
 Measured on 2026-12-22 over all 128 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the three drawings look like one icon?". The command prints this table, and a test compares the two.
 
-| Rule | Limit | Outside | Farthest | Nearest outside | Nearest inside |
-| --- | --- | --- | --- | --- | --- |
-| margin at 16 px | alpha 0 | 12 | system_information, bottom 196 | app_magnifier, right 6 | windows_tools, top 0 |
-| margin at 24 px | alpha 0 | 5 | drive_optical, top 113 | folder_open, right 11 | windows_tools, top 0 |
-| outline at 16 px | at least 0.75 | 10 | settings_network, overlap 0.395 | drive_network, overlap 0.738 | app_magnifier, overlap 0.764 |
-| outline at 24 px | at least 0.75 | 8 | settings, overlap 0.567 | settings_devices, overlap 0.738 | settings_accounts, overlap 0.763 |
-| shape at 16 px | 0.8 to 1.25 | 5 | file_pdf, ratio 1.427 | network_computer, ratio 1.284 | drive_system, ratio 0.844 |
-| shape at 24 px | 0.8 to 1.25 | 7 | drive_fixed, ratio 1.474 | network, ratio 1.297 | resource_monitor, ratio 1.248 |
-| colour at 16 px | at most 30 | 8 | live_captions, red 47.439 | app_weather, red -30.975 | registry_editor, green 27.790 |
-| colour at 24 px | at most 30 | 2 | device_keyboard, red -43.938 | settings_gaming, blue 39.682 | app_colophon, red -29.721 |
-| centre at 16 px | at most 1 | 2 | file_recovery, down 1.500 | app_soundrecorder, across 1.500 | settings_personalization, down -1 |
-| centre at 24 px | at most 1 | 7 | settings_personalization, down -2 | app_soundrecorder, across 1.500 | windows_tools, down 1 |
-| size | at least 0.88 | 5 | app_chess, fill 0.844 | app_soundrecorder, fill 0.867 | settings_update, fill 0.891 |
+| Rule | Limit |
+| --- | --- |
+| margin | alpha 0 |
+| outline | at least 0.75 |
+| shape | 0.8 to 1.25 |
+| colour | at most 30 |
+| centre | at most 1 |
+| size | at least 0.88 |
+
+| Rule | Outside | Farthest | Nearest outside | Nearest inside |
+| --- | --- | --- | --- | --- |
+| margin at 16 px | 12 | system_information, bottom 196 | app_magnifier, right 6 | windows_tools, top 0 |
+| margin at 24 px | 5 | drive_optical, top 113 | folder_open, right 11 | windows_tools, top 0 |
+| outline at 16 px | 10 | settings_network, 0.395 | drive_network, 0.738 | app_magnifier, 0.764 |
+| outline at 24 px | 8 | settings, 0.567 | settings_devices, 0.738 | settings_accounts, 0.763 |
+| shape at 16 px | 5 | file_pdf, 1.427 | network_computer, 1.284 | drive_system, 0.844 |
+| shape at 24 px | 7 | drive_fixed, 1.474 | network, 1.297 | resource_monitor, 1.248 |
+| colour at 16 px | 8 | live_captions, red 47.439 | app_weather, red -30.975 | registry_editor, green 27.79 |
+| colour at 24 px | 2 | device_keyboard, red -43.938 | settings_gaming, blue 39.682 | app_colophon, red -29.721 |
+| centre at 16 px | 2 | file_recovery, down 1.5 | app_soundrecorder, across 1.5 | settings_personalization, down -1 |
+| centre at 24 px | 7 | settings_personalization, down -2 | app_soundrecorder, across 1.5 | windows_tools, down 1 |
+| size | 5 | app_chess, 0.844 | app_soundrecorder, 0.867 | settings_update, 0.891 |
 
 ## How were the limits set?
 
