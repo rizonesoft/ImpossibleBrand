@@ -69,6 +69,12 @@ def failed_jobs(root, row):
     return [j['name'] for j in jobs['jobs'] if j['conclusion'] not in ('success', 'skipped', '', None)]
 
 
+def same(before, now):
+    """Whether the green attempts of `before` are still the newest and green."""
+    return all(row and (row['id'], row['run_attempt'], row['conclusion']) ==
+               (before[workflow]['id'], before[workflow]['run_attempt'], 'success') for workflow, row in now.items())
+
+
 def wait(root, branch, commit, limit, every):
     """Return when two looks in a row show every workflow green in the same attempts, so one that is started again
     meanwhile is waited for. Anything else is a refusal that says what happened."""
@@ -142,10 +148,19 @@ def prove(root, name, limit=WAIT, every=EVERY):
     if there[ref] != commit:
         git(root, 'push', '-q', 'origin', f'{commit}:{ref}')
         print(f'{branch} pushed', flush=True)
-    rows = wait(root, branch, commit, limit, every)
-    git(root, 'fetch', '-q', 'origin', MAIN)
-    publish(root, commit, remote(root, MAIN)[MAIN])
+    end = time.monotonic() + limit
+    while True:
+        rows = wait(root, branch, commit, max(0, end - time.monotonic()), every)
+        git(root, 'fetch', '-q', 'origin', MAIN)
+        base = remote(root, MAIN)[MAIN]
+        # GitHub cannot tie the push to the checks, so the last look comes directly before it and one more after it.
+        if same(rows, results(root, branch, commit)):
+            break
+    publish(root, commit, base)
     proof = ' and '.join(row['html_url'] for row in rows.values())
+    if not same(rows, results(root, branch, commit)):
+        raise Refused(f'main is {commit[:12]}, but a check was started again while it was pushed: read '
+                      f'{proof} and repair main if it turns red')
     return f'main is {commit[:12]}, proved by {proof}' + clean_up(root, ref, commit)
 
 
@@ -161,7 +176,7 @@ def main(argv=None, root=ROOT):
         print(prove(root, args.commit, args.wait, args.every))
         return 0
     except (Refused, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
-        print(f'not on main: {error}', file=sys.stderr)
+        print(f'not proved: {error}', file=sys.stderr)
         return 1
 
 

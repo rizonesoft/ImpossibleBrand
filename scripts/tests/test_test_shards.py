@@ -96,3 +96,6 @@ def test_the_workflow_runs_every_shard():
     named = jobs['shard']['strategy']['matrix']['shard']
     assert named == [f'{k}/{len(named)}' for k in range(1, len(named) + 1)]
     assert jobs['suite']['needs'] == 'shard' and jobs['suite']['if'] == 'always()'
+    for job in jobs.values():
+        assert job['timeout-minutes'] and any('upload-artifact' in step.get('uses', '') and step['if'] == 'always()'
+                                              for step in job['steps'])

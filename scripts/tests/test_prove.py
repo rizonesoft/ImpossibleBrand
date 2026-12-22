@@ -157,6 +157,19 @@ def test_a_check_started_again_is_waited_for(world, capsys):
     assert server(world)['refs/heads/main'] != sha
 
 
+@pytest.mark.parametrize('looks, lands', [(3, False), (4, True)])
+def test_a_check_started_again_around_the_push(world, capsys, looks, lands):
+    """Two looks are green, the third comes directly before the push and the fourth directly after it."""
+    sha = commit(world, {'code.py': '2'})
+    green = says(world, sha)
+    again = json.loads(json.dumps(green))
+    again['tests.yml'][0].update(run_attempt=2, status='in_progress', conclusion=None)
+    (world.parent / 'gh.json').write_text(json.dumps([green] * (looks - 1) + [again]))
+    code, said = attempt(world, capsys)
+    assert code == 1 and (server(world)['refs/heads/main'] == sha) == lands
+    assert ('started again while it was pushed' in said) == lands
+
+
 def test_a_check_that_never_started_gets_a_new_push(world, capsys, monkeypatch):
     sha = commit(world, {'code.py': '2'})
     sh(world, 'push', '-q', 'origin', f'{sha}:refs/heads/proof/{sha}')

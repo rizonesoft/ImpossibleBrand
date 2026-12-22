@@ -116,4 +116,11 @@ jobs:
         run: |
           useradd --create-home tester
           chown -R tester: .
-          runuser -u tester -- env HOME=/home/tester python3 scripts/test_shards.py check build/reports
+          runuser -u tester -- env HOME=/home/tester bash -o pipefail -c 'python3 scripts/test_shards.py check build/reports 2>&1 | tee judge.log'
+        shell: bash
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: judge
+          path: judge.log
+          retention-days: 14
