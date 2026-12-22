@@ -231,3 +231,12 @@ def test_a_failing_gh_is_not_green(world, capsys, monkeypatch):
     (world.parent / 'bin/gh').write_text('#!/bin/sh\necho "HTTP 401" >&2\nexit 1\n')
     code, said = attempt(world, capsys)
     assert code == 1 and 'HTTP 401' in said and server(world)['refs/heads/main'] == before
+
+
+def test_no_guide_pushes_code_another_way():
+    import re
+    root = SCRIPT.parents[1]
+    for name in ('README.md', 'AGENTS.md', 'docs/unattended-prompt.md', 'docs/codex-runner-prompt.md'):
+        text = (root / name).read_text(encoding='utf-8')
+        assert 'python3 scripts/prove.py HEAD' in text, name
+        assert not re.search(r'git push[^`\n]*\bmain\b', text), name
