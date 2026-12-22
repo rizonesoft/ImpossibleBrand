@@ -12,13 +12,14 @@ import argparse
 import json
 import os
 import re
-import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import children  # noqa: E402
 REPO = 'rizonesoft/ImpossibleBrand'
 WORKFLOWS = tuple(f'.github/workflows/{name}.yml' for name in ('pre-commit-commits', 'tests'))
 RECORDS = ('todo/', 'docs/reviews/', 'docs/phase-runs/')
@@ -32,23 +33,14 @@ class Refused(Exception):
 
 def run(*args, root, ok=(0,)):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_') or k.startswith('GIT_CONFIG_')}
-    child = subprocess.Popen(args, cwd=root, env={**env, 'GIT_TERMINAL_PROMPT': '0', 'GH_PROMPT_DISABLED': '1'},
-                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                             start_new_session=True)
     try:
-        out, err = child.communicate(timeout=CALL)
-    except BaseException as error:  # git's own helpers end with it, whatever stopped the wait
-        try:
-            os.killpg(child.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        child.communicate()
-        if isinstance(error, subprocess.TimeoutExpired):
-            raise Refused(f"{' '.join(args[:3])}: no answer within {CALL} s") from None
-        raise
-    if child.returncode not in ok:
-        raise Refused(f"{' '.join(args[:3])}: {(err or out).strip()[-600:]}")
-    return subprocess.CompletedProcess(args, child.returncode, out, err)
+        done = children.run(args, timeout=CALL, cwd=root,
+                            env={**env, 'GIT_TERMINAL_PROMPT': '0', 'GH_PROMPT_DISABLED': '1'})
+    except subprocess.TimeoutExpired:
+        raise Refused(f"{' '.join(args[:3])}: no answer within {CALL} s") from None
+    if done.returncode not in ok:
+        raise Refused(f"{' '.join(args[:3])}: {(done.stderr or done.stdout).strip()[-600:]}")
+    return done
 
 
 def git(root, *args, ok=(0,)):
@@ -231,4 +223,5 @@ def main(argv=None, root=ROOT):
 
 
 if __name__ == '__main__':
+    children.stop_on_signals()
     sys.exit(main())

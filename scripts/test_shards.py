@@ -12,13 +12,14 @@ import json
 import os
 import re
 import statistics
-import subprocess
 import sys
 import time
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import children  # noqa: E402
 FOLDERS = ('tests', 'scripts/tests')
 TIMES = 'tests/test-times.json'
 SKIPS = 'tests/allowed-skips.json'
@@ -72,8 +73,8 @@ def split(names, count, seconds):
 
 def pytest(root, *args, env=None):
     path = os.pathsep.join([str(ROOT / 'scripts'), *filter(None, [os.environ.get('PYTHONPATH')])])
-    return subprocess.run([sys.executable, '-m', 'pytest', *args], cwd=root,
-                          env={**os.environ, 'PYTHONPATH': path, **(env or {})})
+    return children.run([sys.executable, '-m', 'pytest', *args], cwd=root, capture=False,
+                        env={**os.environ, 'PYTHONPATH': path, **(env or {})})
 
 
 def run(root, number, count, out):
@@ -95,8 +96,7 @@ def run(root, number, count, out):
 
 
 def collected(root):
-    done = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--collect-only', *FOLDERS], cwd=root,
-                          capture_output=True, text=True)
+    done = children.run([sys.executable, '-m', 'pytest', '-q', '--collect-only', *FOLDERS], cwd=root)
     if done.returncode:
         raise Refused('the suite cannot be collected:\n' + done.stdout[-2000:])
     return {line for line in done.stdout.splitlines() if '::' in line}
@@ -192,4 +192,5 @@ def main(argv=None, root=ROOT):
 
 
 if __name__ == '__main__':
+    children.stop_on_signals()
     sys.exit(main())

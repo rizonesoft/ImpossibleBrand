@@ -2,7 +2,6 @@
 import importlib.util
 import json
 import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -150,7 +149,9 @@ def test_a_proof_can_run_again_when_its_branch_is_gone(job, folder, tmp_path):
            'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.invalid'}
 
     def run(*args, cwd):
-        return subprocess.run(args, cwd=cwd, env=env, check=True, capture_output=True, text=True, timeout=60).stdout.strip()
+        done = shards.children.run(args, cwd=cwd, env=env, timeout=60)
+        assert done.returncode == 0, done.stderr
+        return done.stdout.strip()
     server, work, log = tmp_path / 'owner/repo', tmp_path / 'work', tmp_path / 'log'
     for path in (server, work, log):
         path.mkdir(parents=True)
