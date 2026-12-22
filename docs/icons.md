@@ -50,6 +50,19 @@ For decorated folders the face mark is the group of inset shapes below the tab (
 
 At each native size composite the light palette over each ground. At least 10 percent of pixels must differ by 32 or more in a colour channel, counting partial alpha. The approved set of 128 families had minimum counts of 44 and 70 on light and 60 and 96 on dark at 16 and 24 respectively. At least a quarter of the silhouette edge must darken the light background by 32 or more in one channel. The edge consists of pixels with alpha at least 128 touching a lower-alpha pixel or the canvas boundary along a side.
 
+### Do the three drawings look like one icon?
+
+Run `python3 tools/consistency.py` to compare the main, 24 px and 16 px drawing of every family. `python3 tools/check.py` and the commit hook run the same rules.
+
+- **Margin:** at 16 and 24 px every pixel on the edge of the canvas is empty, down to the faintest alpha. A disc is at most 14 px across at 16 px and 22 px at 24 px.
+- **Outline:** the outline of a small drawing, stretched to the same box as that of the main, shares at least 0.75 of what the two cover together. Leave out detail inside the shape, never a part of the shape.
+- **Shape:** the width to height of a small drawing is 0.8 to 1.25 times that of the main.
+- **Colour:** the mean colour of what a small drawing paints is within 30 of 255 levels of the main in every channel.
+- **Centre:** the middle of what a small drawing paints is at most 1 px from the middle of the canvas on both axes.
+- **Size:** the longer side of the main fills at least 0.88 of the live area, which is 35.2 of its 40 units.
+
+Run `python3 tools/consistency.py --sheet settings_network` to write `build/icons/settings_network.shapes.png`, with the three drawings at one size over their three outlines. A drawing that breaks a rule is redrawn. Only a drawing that must break one gets a record in `icons/exceptions.json`, with the measured value of each part outside the limit, the section that owns it and the reason. No part may get worse, and no other part may join it. The limits and the values behind them are in [quality/consistency.md](quality/consistency.md).
+
 ## How is an icon judged?
 
 Run `python3 tools/icon_engine.py score folder_documents` with any key from `icons/status.json`, including the `app_` prefix for applications. Read `build/icons/folder_documents.score.json` for the measurements and source hashes. Run it again after an edit. A failed mechanical point or missing measurement exits 1. An invalid paint, for example, leaves the affected pixel counts null with a reason. An operational failure such as a converter timeout keeps the previous report. Check the command result before using it.
