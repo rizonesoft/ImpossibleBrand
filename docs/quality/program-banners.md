@@ -20,3 +20,5 @@ Looked at on 2026-12-22, the banners at 800 px on GitHub's white page (#FFFFFF) 
 Every icon is the approved drawing of this repository, drawn from its source file by the tool.
 
 Looked at again on 2026-12-23 after all text moved to Plus Jakarta Sans: every line fits beside its icon, and no picture holds another font.
+
+Read back on 2026-12-23 at 01:38 SAST: the canvas "Impossible Brand" (version 1797982463-f4d9) and the progress page (version 1797982459-12c0) hold ten banners each, light and dark of Calculator, Minesweeper, Sudoku, Screensavers and Iodine. Each file there has the SHA-256 of the picture of commit 9ce2e10, scaled to 1440 x 405 by Pillow 13.0.0.
