@@ -8,7 +8,7 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 
 # TODO-02 -- Repository Pages and Program Banners
 
-> **Goal:** Impossible Brand answers at https://brand.impossibleos.co with correct links, a README like the rest of the family and an About box that agrees with it, each program that asks has a light and a dark README banner, and a check finds and repairs what drifts.
+> **Goal:** Impossible Brand answers at https://brand.impossibleos.co with every asset on show and correct links, a README like the rest of the family and an About box that agrees with it, each program that asks has a light and a dark README banner, and a check finds and repairs what drifts.
 
 > **Current state:** Measured 2026-12-22. `README.md` has a banner and three family links, and no badges or showcase. It links the gallery at its old GitHub address (`README.md:65`). The About box has a description and no website or topics. GitHub Pages has claimed brand.impossibleos.co and its DNS is set. `tools/identity.py` draws only this repository's own banners. Calculator, Minesweeper, Sudoku and Screensavers have an icon and no banner.
 
@@ -18,13 +18,17 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 - Heliograph requests 1797965924284612-d6438d (Calculator), 1797966073507079-a21dbb (Minesweeper) and 1797966173762541-8dfa0b (Sudoku).
 - The operator request of 2026-12-22, 21:00 SAST, which the watcher relayed: the glyphs get a public repository of their own, rizonesoft/Iodine, at iodine.impossibleos.co, with the same treatment.
 - `tools/identity.py` and `identity/impossible-brand/`, the style of the family's banners.
+- The operator request of 2026-12-22, 21:57 SAST, which the watcher relayed: "its GitHub pages should showcase all the assets in a clever way with drift detection and repair for all assets", for Brand, Fonts, Screensavers and Iodine. The brief is `.claude/overnight/watcher/operator-request-2026-12-22-asset-showcases.md` in the OS checkout. The desktop one can touch and the searchable list are proposals of the watcher, which the writer accepted for sections 5 and 6 and the wider section 3. The pages of the other three belong to their own repositories.
+- The operator request of 2026-12-22, 22:03 SAST, which the watcher relayed: "between the repos, like Fonts, Brand, SDK, Iodine, Apps, etc., everything should be kept in sync, and there should be no drift ... We also need to implement mechanisms for doc and GitHub pages drift." The brief is `.claude/overnight/watcher/operator-request-2026-12-22-family-sync.md` in the OS checkout. The map `family.json` and the tool `family_sync.py` belong to Impossible SDK, a proposal of the watcher which the writer accepted. The rows and guides of this repository are section 7.
 - The kit for program sites and the family list belong to Impossible SDK. This file never edits another repository.
 
 ## Outcome
 
 - Calculator, Minesweeper, Sudoku and Screensavers can each copy a light banner, a dark banner and a social preview from a named commit.
 - Every link of this repository to itself uses https://brand.impossibleos.co, and the README, the About box and the gallery link the family.
-- A changed fact, link, About box or live page is named by a check, and the generated parts are repaired without a person.
+- https://brand.impossibleos.co shows every asset of `pack/manifest.json` in use on a desktop one can touch and in a searchable list with an address for each.
+- Every copy that another repository takes from Brand has a row, a copy that falls behind is reported to its owner, and a guide whose sources changed is named.
+- A changed fact, link, About box, asset copy or live page is named by a check, and the generated parts are repaired without a person.
 
 **Adjacency:** all=not-applicable (repository pages and pictures, with no program settings or user data)
 
@@ -37,7 +41,10 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 1 | §1 | Banners for the first four programs | D06 T02 §17 | [ ] |
 | 2 | §4 | Icon and banners for Iodine | §1 | [ ] |
 | 3 | §2 | README, address, badges and About box | §1, §4 | [ ] |
-| 4 | §3 | Drift check and automatic repair | §2 | [ ] |
+| 4 | §5 | Searchable list of every asset | §2 | [ ] |
+| 5 | §6 | A desktop one can touch | §5 | [ ] |
+| 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [ ] |
+| 7 | §7 | Rows of the family map and stale guides | §3 | [ ] |
 
 ## 1. Banners for the first four programs
 
@@ -58,7 +65,7 @@ Three programs asked for README banners and the operator named a fourth. Each ba
 
 - [ ] Let `page`, `shoot` and `publish` in `tools/identity.py` take the name, the line, the icon, the strip, the number of pieces and the folder, with those of Impossible Brand as defaults, and record `docs/quality/brand.json` again. Done when: its `views` equal those of the commit before and `python3 tools/brand_quality.py --check` exits 0. The render needs the OS objects that `python3 tools/os_probe.py locate` finds and the pinned font. Without either it stops with a message and changes no file. Cheaper substitute: a copy of the renderer.
 - [ ] Add the facts of the four programs to `design/program-banners.json`: name, line, icon key and strip, with the line that Sudoku sent and the facts that Minesweeper sent. Done when: a missing or empty field, an unknown icon, an unknown piece and an unknown scene each stop `tools/program_banners.py` with the program and the fault named, and a line with `<`, `&` or quotes shows as those characters. Cheaper substitute: text in the code.
-- [ ] Add six scenes of 192 x 108 px to `identity/programs/screensavers/scenes/`, taken from `design/frames/` of rizonesoft/Screensavers, and name the commit and the files in `identity/programs/README.md`. Done when: each scene is named there with its source and hash, and no two scenes are equal. Cheaper substitute: invented scenes.
+- [ ] Add six scenes of 192 x 108 px to `identity/programs/screensavers/scenes/`, taken from `design/frames/` of rizonesoft/Screensavers, and name the commit and the files in `docs/program-banners.md`. Done when: each scene is named there with its source and hash, and no two scenes are equal. Cheaper substitute: invented scenes.
 - [ ] Draw `banner-light.png`, `banner-dark.png` (2560 x 720) and `social-preview.png` (1280 x 640) under `identity/programs/<name>/` with `tools/program_banners.py`. Done when: a second run gives the same bytes, any strip of six to nine pieces draws, a piece that is clipped or that changes no pixel of the ground stops the run, and a failed render leaves every old picture. Cheaper substitute: a hand-made picture.
 - [ ] Keep the hash of every picture and of all it was drawn from in `identity/programs/record.json`, and compare them with `python3 tools/program_banners.py --check`, which the test suite runs. Done when: a changed line, picture, record entry, missing picture or icon each fail with the program named, and a run that was killed between two files is found by the check and mended by the next run. Drawing one program keeps the records of the others. Cheaper substitute: a check of file dates.
 - [ ] Test the four expected programs, the facts, literal text, the sizes, the record, the killed run and the failed render in `tests/test_identity.py`. Done when: each test fails without its rule. Cheaper substitute: a test that the files exist.
@@ -92,9 +99,9 @@ The site moved to its own address. The README has no badges and shows little of 
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_gallery.py` exits 0 and `curl -fsS https://brand.impossibleos.co/icons.html` returns the bytes of `site/icons.html`.
 
-## 3. Drift check and automatic repair
+## 3. Drift check and repair for every asset
 
-The operator asked for drift detection and automatic repair. The model is the live check of Impossible SDK and `verify_live.py` of the OS.
+The operator asked for drift detection and automatic repair, on 2026-12-22 at 21:57 for all assets. The model is the live check of Impossible SDK and `verify_live.py` of the OS.
 
 **Phase:** 2
 **Needs:** none
@@ -108,8 +115,10 @@ The operator asked for drift detection and automatic repair. The model is the li
 3. Report what a machine cannot repair. Done when: a test run opens one issue and does not open a second.
 
 - [ ] Add `tools/repo_drift.py`, which compares the generated parts of `README.md`, the links, the About box and the live site with their sources. Done when: it names each difference and tells an unreachable server from a wrong page. Cheaper substitute: a check of status 200.
+- [ ] Compare every asset of `pack/manifest.json` in `tools/repo_drift.py`: its source, its built files, its copy in `site/`, its live copy and its part of the README picture, by digest for copied bytes and by pixels for what is drawn anew. Done when: a planted fault in one icon, cursor, wallpaper and identity file is each named with the place that differs. Cheaper substitute: the icons alone, or a comparison of counts.
+- [ ] Keep sources out of every repair in `tools/repo_drift.py`. Done when: a planted fault in a source changes no file and is reported as an issue that names the asset. Cheaper substitute: a repair that restores the source from its copy.
 - [ ] Read the family list of Impossible SDK when it is published, and keep the last good copy in `design/family.json`. Done when: a broken or unreachable list leaves the copy as it was and says so. Cheaper substitute: an empty list.
-- [ ] Add `.github/workflows/site-live.yml`, which runs the check on a schedule, regenerates generated parts only, publishes again and compares the live copy byte for byte. Done when: a planted fault is repaired by one run. Cheaper substitute: a red mark that waits for a person.
+- [ ] Add `.github/workflows/site-live.yml`, which runs the check on a schedule, regenerates generated parts only, publishes again and compares the live copy byte for byte. Done when: a planted fault in the copy of each kind of asset is repaired by one run, and the live copy is read back. Cheaper substitute: a red mark that waits for a person.
 - [ ] Open one GitHub issue from `tools/repo_drift.py` for each fault in prose. Done when: a second run updates that issue. Cheaper substitute: a new issue each day.
 - [ ] Test each fault in `tests/test_repo_drift.py`: a stale part, a dead link, a changed About box, an old live page and an unreachable server. Done when: each test fails without its rule. Cheaper substitute: a run against the live site only.
 - [ ] Commit: `site: find and repair drift of the README, About box and live site`
@@ -125,20 +134,108 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command.
 
+**Corrected 2026-12-22:** `identity/iodine/` became `identity/programs/iodine/`, beside the pictures of the other programs, so that one tool and one record cover them. The house of the icon is the Home symbol of Iodine, and the banner shows real symbols copied from its repository.
+
 **Build order:**
 
 1. Read the identity of Impossible Fonts in its public repository. Done when: the run file names the commit and what its icon and banners share.
 2. Draw the icon and render the set. Done when: it reads at 16 px and beside the icon of Fonts on both grounds.
 3. Hand it over. Done when: the owner of Iodine has the commit and the paths.
 
-- [ ] Draw `identity/iodine/icon/icon.svg` and a bolder `icon-small.svg` for 64 px and below, from an original glyph of Iodine. Done when: the outline stays clear at 16, 24 and 48 px on both grounds and differs from the icon of Fonts. Cheaper substitute: the Fonts icon in another colour.
-- [ ] Render `icon.ico`, the PNG sizes, `banner-light.png`, `banner-dark.png` and `social-preview.png` in `identity/iodine/` with `tools/program_banners.py`. Done when: a second run gives the same pictures and a failed render leaves the old ones. Cheaper substitute: a hand-made picture.
+- [ ] Draw `identity/programs/iodine/icon/icon.svg` and a bolder `icon-small.svg` for 64 px and below, from the Home symbol of Iodine. Done when: the outline stays clear at 16, 24 and 48 px on both grounds and differs from the icon of Fonts. Cheaper substitute: the Fonts icon in another colour.
+- [ ] Copy fifteen symbols of rizonesoft/Iodine to `identity/programs/iodine/symbols/`, and name the commit and their styles in `docs/program-banners.md`. Done when: each copy equals its source at that commit, and the banner shows all three styles. Cheaper substitute: invented symbols.
+- [ ] Render `icon.ico`, the PNG sizes, `banner-light.png`, `banner-dark.png` and `social-preview.png` in `identity/programs/iodine/` with `tools/program_banners.py`. Done when: a second run gives the same pictures and a failed render leaves the old ones. Cheaper substitute: a hand-made picture.
 - [ ] Extend `tests/test_identity.py` to the Iodine set. Done when: a changed source without a new render fails. Cheaper substitute: a test that the files exist.
 - [ ] Show the icon and both banners on the canvas and the progress page named in the run file. Done when: both pages are read back with them. Cheaper substitute: a list of paths.
-- [ ] Tell the owner of Iodine through Heliograph, with the commit and the paths in `identity/iodine/`. Done when: `helio` shows the message as sent. Cheaper substitute: a note in the run file.
+- [ ] Tell the owner of Iodine through Heliograph, with the commit and the paths in `identity/programs/iodine/`. Done when: `helio` shows the message as sent. Cheaper substitute: a note in the run file.
 - [ ] Commit: `identity: draw the icon and banners of Iodine`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_identity.py` exits 0 and `python3 tools/check.py` exits 0.
+
+## 5. Searchable list of every asset
+
+The gallery shows the icons alone. The site also has to show the cursors, wallpapers and identity files, and every asset has to be found by name and have an address. The list comes from `pack/manifest.json`, so no count is typed.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** yes
+**Fidelity:** the look of `site/icons.html`: the Windows 11 look of the OS docs site, local system fonts, light and dark.
+**Job:** find any asset, see it at its true size, and take it with its licence.
+**Treatment:** one card for each asset, grouped by kind, with a preview, its sizes, its licence and a download.
+**Chrome:** search, filter by kind, filter by cursor theme, light and dark, reset, count of results.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; visitors with a current Chromium, Firefox or Safari, on a phone, by keyboard, with a screen reader or with JavaScript off; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, and the page loads nothing from another host.
+
+**Build order:**
+
+1. Generate the list. Done when: each entry of the manifest has one card and one address.
+2. Add search, filters and downloads. Done when: each works by keyboard and touch.
+3. Prove it. Done when: a missing asset and an extra card each fail the check.
+
+- [ ] Write `tools/showcase.py`, which makes `site/assets.html` from `pack/manifest.json`. Done when: the set of cards equals the set of assets in both directions, and a planted asset without a card, or a card without an asset, stops it. Cheaper substitute: a typed list or count.
+- [ ] Give each card in `site/assets.html` an address of kind, theme and name. Done when: opening the address of one icon, cursor, wallpaper and identity file shows that card in view and focused. Cheaper substitute: one address for each kind.
+- [ ] Show previews from files in `site/pack/`, copied by `tools/showcase.py` with the digests of the manifest: icons at 16 to 256 px, cursors at their sizes with the hot spot, wallpapers as small copies. Done when: a changed copy fails `tools/check.py`, and the first view loads no full wallpaper. Cheaper substitute: every file in the page.
+- [ ] Add search, the two filters, reset and the count in `tools/showcase.js`. Done when: a browser test finds one asset of each kind by name, and an empty result offers to clear the filters. Cheaper substitute: the search of the browser.
+- [ ] Link the download and the licence of each asset in `site/assets.html`. Done when: each link answers in a local server with the bytes of the manifest digest, and each cursor theme names its own licence. Cheaper substitute: one link to the repository.
+- [ ] Keep `site/icons.html` at its address, link it from the list, and name the list in `site/index.html`. Done when: both addresses answer and each links the other. Cheaper substitute: a page that replaces the gallery.
+- [ ] Test the page in `tests/test_showcase.py`: light, dark, 320 px wide, keyboard alone, labels for a screen reader, no JavaScript, reduced motion, and no request to another host. Done when: each test fails without its rule. Cheaper substitute: a test that the file exists.
+- [ ] Commit: `site: list every asset of the pack`
+
+**Test checkpoint:** `python3 tools/showcase.py --check` exits 0, `python3 -m pytest -q tests/test_showcase.py tests/test_gallery.py` exits 0 and `python3 tools/check.py` exits 0.
+
+## 6. A desktop one can touch
+
+The first page of https://brand.impossibleos.co shows the art at work: an Impossible OS desktop with the real wallpapers, cursors and icons. The list of section 5 follows below it.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** yes
+**Fidelity:** `identity/desktop-preview.png` for the desktop, and `site/assets.html` for everything around it.
+**Job:** try the art before taking it: change the ground, move the cursors, open the folders, compare the sizes.
+**Treatment:** one desktop with taskbar and windows, light and dark, and the list of assets below it.
+**Chrome:** wallpaper choice, light and dark, cursor theme, folder windows, icon size.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; visitors with a current Chromium, Firefox or Safari, on a phone, by keyboard, with a screen reader or with JavaScript off; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, and the page loads nothing from another host.
+
+**Build order:**
+
+1. Build the desktop from the files of section 5. Done when: it shows a wallpaper, icons and a taskbar in light and dark.
+2. Add the cursors, folders and sizes. Done when: each control works by mouse, touch and keyboard.
+3. Prove it. Done when: every asset that the desktop shows is one of the manifest.
+
+- [ ] Draw the desktop in `site/index.html` with `tools/showcase.py`: wallpaper, desktop icons, taskbar and window frames. Done when: light and dark both read, and the first view loads one wallpaper at the size of the screen. Cheaper substitute: a screenshot.
+- [ ] Let the visitor choose each wallpaper of the manifest and light or dark in `tools/desktop.js`. Done when: each choice shows the right file of its pair, and a reload keeps the choice. Cheaper substitute: the two pictures of Silk.
+- [ ] Use the real cursors in `tools/desktop.js`, each role of the chosen theme on a thing that calls for it. Done when: every role in the manifest has a place where it shows with its own hot spot, animated roles stand still under reduced motion, and a touch screen shows the same roles as pictures. Cheaper substitute: three common cursors.
+- [ ] Open folders on the desktop that hold every icon of the manifest, by category. Done when: the icons in the folders equal the icons of the manifest, and each leads to its address in the list. Cheaper substitute: a few chosen icons.
+- [ ] Compare one icon from 16 to 256 px in a window of the desktop. Done when: each size shows its own file at true device pixels, also at a screen scale of 1.5 and 2. Cheaper substitute: one file stretched.
+- [ ] Test the desktop in `tests/test_showcase.py`: each control by mouse, touch and keyboard, focus in opened windows, 320 px wide, no JavaScript, and a slow line. Done when: each test fails without its rule. Cheaper substitute: a test in one wide window.
+- [ ] Tell `impossible/watcher` through Heliograph when the page is live, with its address. Done when: `helio` shows the message as sent, after the live bytes equal `site/`. Cheaper substitute: a note in the run file.
+- [ ] Commit: `site: show the art on a desktop one can touch`
+
+**Test checkpoint:** `python3 tools/showcase.py --check` exits 0, `python3 -m pytest -q tests/test_showcase.py` exits 0 and `python3 tools/check.py` exits 0.
+
+## 7. Rows of the family map and stale guides
+
+38 programs hold a copy of their icon in `identity/`, and `consumers.json` has no row for those copies. Measured on 2026-12-22 at 22:10 SAST: all 38 equal `origin/main` of this repository. Chess, Magnifier, Perihelion and Sound Recorder fall behind with fec20d7, which changed those four main drawings, and nothing would tell them. The guides of this repository name commands, paths and numbers that nothing compares with their sources.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux and WSL with Python 3.12 or newer and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the committed `origin/main` of the sibling repositories and the family map of Impossible SDK, whose text is data and never a command. No other repository is written.
+
+**Build order:**
+
+1. Write the rows. Done when: each copy that another repository holds has one row.
+2. Report what is behind. Done when: a copy that is one art commit behind is named with its owner.
+3. Watch the guides. Done when: a changed source names each guide that depends on it.
+
+- [ ] Add a row to `consumers.json` for each copy of this repository's art: owner path, consumer, path there and kind, in the form of `family.json` once Impossible SDK has it. Done when: the program icons, the banners, the OS import and the SDK identity each have a row, and a copied file without a row fails `python3 tools/consumers.py`. Cheaper substitute: a list of repositories without paths.
+- [ ] Compare each row with the digest at `origin/main` of the consumer in `tools/consumers.py --behind`. Done when: it separates in step, behind, changed there and unreachable, and names the Brand commit that a copy that is behind comes from. Cheaper substitute: a comparison with the working tree of this repository, which names art that is not on main yet.
+- [ ] Send one Heliograph request to each program whose copy fell behind, from the release step in `README.md`. Done when: a second run for the same art sends nothing. Cheaper substitute: a line in the release notes.
+- [ ] Name the sources of each guide in `docs/` and `README.md` in `design/guides.json`, with their digest at the last review. Done when: `tools/repo_drift.py` names a guide whose source changed, a command that no longer exists, a missing path and a dead link. Cheaper substitute: the date of the guide.
+- [ ] Generate the counts and lists in `README.md` and `docs/icons.md` from their sources, and report prose to its owner. Done when: a run changes generated parts only. Cheaper substitute: rewritten prose.
+- [ ] Test each case in `tests/test_repo_drift.py` and `tests/test_consumers.py`: behind, changed there, missing row, unreachable, stale guide. Done when: each test fails without its rule. Cheaper substitute: a run against today's repositories only.
+- [ ] Commit: `sync: report copies of the art and guides that fall behind`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_repo_drift.py tests/test_consumers.py` exits 0 and `python3 tools/consumers.py --behind` exits 0.
 
 ## Verification
 

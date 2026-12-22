@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 34 | Checklist items: 213
+Sections: 37 | Checklist items: 239
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -42,9 +42,12 @@ Sections: 34 | Checklist items: 213
 | [x]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
 | [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 12    |
 | [ ]    | D04 T02 §1  | Banners for the first four programs                  | none        | 9     |
-| [ ]    | D04 T02 §4  | Icon and banners for Iodine                          | none        | 6     |
+| [ ]    | D04 T02 §4  | Icon and banners for Iodine                          | none        | 7     |
 | [ ]    | D04 T02 §2  | README, address, badges and About box                | none        | 6     |
-| [ ]    | D04 T02 §3  | Drift check and automatic repair                     | none        | 6     |
+| [ ]    | D04 T02 §5  | Searchable list of every asset                       | none        | 8     |
+| [ ]    | D04 T02 §6  | A desktop one can touch                              | none        | 8     |
+| [ ]    | D04 T02 §3  | Drift check and repair for every asset               | none        | 8     |
+| [ ]    | D04 T02 §7  | Rows of the family map and stale guides              | none        | 7     |
 | [-]    | D06 T02 §18 | Front view for Registry Editor and Installer         | none        | 5     |
 
 ### Phase 3: Engine
@@ -152,6 +155,6 @@ Sections: 16 | Checklist items: 152
 | [ ]    | D06 T03 §4  | Page drawing                                     | none                 | 12    |
 | [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 82/104 verified sections, 1 withdrawn, 4 ready to run now.
+Progress: 82/107 verified sections, 1 withdrawn, 4 ready to run now.
 
-Checklist: 574/764 items completed (includes Commit items).
+Checklist: 573/790 items completed (includes Commit items).
