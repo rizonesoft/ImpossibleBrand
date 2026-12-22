@@ -99,3 +99,11 @@ def test_the_workflow_runs_every_shard():
     for job in jobs.values():
         assert job['timeout-minutes'] and any('upload-artifact' in step.get('uses', '') and step['if'] == 'always()'
                                               for step in job['steps'])
+
+
+def test_the_last_job_records_every_step():
+    import yaml
+    steps = yaml.safe_load((ROOT / '.github/workflows/tests.yml').read_text())['jobs']['suite']['steps']
+    record, = [i for i, step in enumerate(steps) if '${{ toJSON(steps) }}' in str(step.get('env'))]
+    assert steps[record]['if'] == 'always()' and all(step.get('id') for step in steps[:record])
+    assert 'judge.log' in steps[record]['run'] and steps[record + 1]['with']['path'] == '/tmp/judge'
