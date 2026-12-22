@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 34 | Checklist items: 210
+Sections: 34 | Checklist items: 213
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -41,7 +41,7 @@ Sections: 34 | Checklist items: 210
 | [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
 | [x]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
 | [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 12    |
-| [ ]    | D04 T02 §1  | Banners for the first four programs                  | none        | 6     |
+| [ ]    | D04 T02 §1  | Banners for the first four programs                  | none        | 9     |
 | [ ]    | D04 T02 §4  | Icon and banners for Iodine                          | none        | 6     |
 | [ ]    | D04 T02 §2  | README, address, badges and About box                | none        | 6     |
 | [ ]    | D04 T02 §3  | Drift check and automatic repair                     | none        | 6     |
@@ -154,4 +154,4 @@ Sections: 16 | Checklist items: 152
 
 Progress: 82/104 verified sections, 1 withdrawn, 4 ready to run now.
 
-Checklist: 573/761 items completed (includes Commit items).
+Checklist: 573/764 items completed (includes Commit items).

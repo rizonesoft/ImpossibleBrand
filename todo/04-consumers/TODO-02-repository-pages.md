@@ -41,7 +41,7 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 
 ## 1. Banners for the first four programs
 
-Three programs asked for README banners and the operator named a fourth. Each banner has the style of `identity/impossible-brand/`: the wallpaper, the name with its badge, one line on what the program does, and its own approved icon.
+Three programs asked for README banners and the operator named a fourth. Each banner has the style of `identity/impossible-brand/`: the wallpaper, the name with its badge, one line on what the program does, its own approved icon, and a strip of six to nine pieces of the program: keys, tiles, cells or scenes. A new `tools/program_banners.py` holds the facts, the pieces and the record; the page, the browser and the replacement of files stay in `tools/identity.py`. The program's name stands in the badge after "Impossible", as Brand, SDK and Fonts do.
 
 **Phase:** 2
 **Needs:** none
@@ -50,18 +50,21 @@ Three programs asked for README banners and the operator named a fourth. Each ba
 
 **Build order:**
 
-1. Give `tools/identity.py` a program mode that reads `design/program-banners.json`. Done when: `python3 tools/identity.py calculator` writes three pictures.
-2. Draw the four sets and look at each at full size and at README width. Done when: every one reads on both page colours of GitHub.
-3. Answer the requests. Done when: each names the commit and the paths.
+1. Let `page`, `shoot` and `publish` of `tools/identity.py` take another name, line, icon and folder. Done when: `python3 tools/brand_quality.py --render` reports the same pictures of Impossible Brand as before.
+2. Write `tools/program_banners.py` and draw the four sets. Done when: `python3 tools/program_banners.py calculator` writes three pictures and every one reads on both page colours of GitHub at full size and at 800 px.
+3. Hand them over. Done when: each request names the commit and the paths.
 
-- [ ] Add the facts of the four programs to `design/program-banners.json`: name, line and icon key, with the line that Sudoku and Minesweeper sent. Done when: a missing field or an unknown icon stops the tool with its name. Cheaper substitute: text in the code.
-- [ ] Draw `banner-light.png`, `banner-dark.png` (2560 x 720) and `social-preview.png` (1280 x 640) under `identity/programs/<name>/` with `tools/identity.py`. Done when: a second run gives the same pictures and a failed render leaves the old ones. Cheaper substitute: a hand-made picture.
-- [ ] Test the facts, the sizes and the freshness of the pictures in `tests/test_identity.py`. Done when: a changed line without a new render fails. Cheaper substitute: a test that the files exist.
-- [ ] Inspect the twelve pictures and show them on the canvas and the progress page named in the run file. Done when: both pages are read back with the pictures. Cheaper substitute: a list of paths.
-- [ ] Answer the three Heliograph requests and tell Screensavers, with the commit, the paths in `identity/programs/` and the source of the art. Done when: `helio` shows the three as answered. Cheaper substitute: a note in the run file.
+- [ ] Let `page`, `shoot` and `publish` in `tools/identity.py` take the name, the line, the icon, the strip and the folder, with those of Impossible Brand as defaults, and record `docs/quality/brand.json` again. Done when: its `views` equal those of the commit before and `python3 tools/brand_quality.py --check` exits 0. Cheaper substitute: a copy of the renderer.
+- [ ] Add the facts of the four programs to `design/program-banners.json`: name, line, icon key and strip, with the line that Sudoku sent and the facts that Minesweeper sent. Done when: a missing or empty field, an unknown icon, an unknown piece and an unknown scene each stop `tools/program_banners.py` with the program and the fault named. Cheaper substitute: text in the code.
+- [ ] Add six scenes of 192 x 108 px to `identity/programs/screensavers/scenes/`, taken from `design/frames/` of rizonesoft/Screensavers, and name the commit and the files in `identity/programs/README.md`. Done when: each scene is named there with its source. Cheaper substitute: invented scenes.
+- [ ] Draw `banner-light.png`, `banner-dark.png` (2560 x 720) and `social-preview.png` (1280 x 640) under `identity/programs/<name>/` with `tools/program_banners.py`. Done when: a second run gives the same bytes, an element that is clipped or left blank stops the run, and a failed render leaves every old picture. Cheaper substitute: a hand-made picture.
+- [ ] Keep the hash of every picture and of all it was drawn from in `identity/programs/record.json`, and compare them with `python3 tools/program_banners.py --check`, which the test suite runs. Done when: a changed line, picture, record or icon each fail with the program named. Cheaper substitute: a check of file dates.
+- [ ] Test the facts, the sizes, the record and the failed render in `tests/test_identity.py`. Done when: each test fails without its rule. Cheaper substitute: a test that the files exist.
+- [ ] Inspect the twelve pictures at full size and at 800 px, and show them on the canvas and the progress page named in the run file. Done when: both pages are read back with the pictures. Cheaper substitute: a list of paths.
+- [ ] Answer the three Heliograph requests and tell Screensavers, with the commit, the paths in `identity/programs/` and the source of the art. Done when: `helio` shows the three as done. Cheaper substitute: a note in the run file.
 - [ ] Commit: `identity: draw README banners for the first four programs`
 
-**Test checkpoint:** `python3 -m pytest -q tests/test_identity.py` exits 0 and `python3 tools/check.py` exits 0.
+**Test checkpoint:** `python3 -m pytest -q tests/test_identity.py tests/test_brand_quality.py` exits 0 and `python3 tools/check.py` exits 0.
 
 ## 2. README, address, badges and About box
 
@@ -127,7 +130,7 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 3. Hand it over. Done when: the owner of Iodine has the commit and the paths.
 
 - [ ] Draw `identity/iodine/icon/icon.svg` and a bolder `icon-small.svg` for 64 px and below, from an original glyph of Iodine. Done when: the outline stays clear at 16, 24 and 48 px on both grounds and differs from the icon of Fonts. Cheaper substitute: the Fonts icon in another colour.
-- [ ] Render `icon.ico`, the PNG sizes, `banner-light.png`, `banner-dark.png` and `social-preview.png` in `identity/iodine/` with `tools/identity.py`. Done when: a second run gives the same pictures and a failed render leaves the old ones. Cheaper substitute: a hand-made picture.
+- [ ] Render `icon.ico`, the PNG sizes, `banner-light.png`, `banner-dark.png` and `social-preview.png` in `identity/iodine/` with `tools/program_banners.py`. Done when: a second run gives the same pictures and a failed render leaves the old ones. Cheaper substitute: a hand-made picture.
 - [ ] Extend `tests/test_identity.py` to the Iodine set. Done when: a changed source without a new render fails. Cheaper substitute: a test that the files exist.
 - [ ] Show the icon and both banners on the canvas and the progress page named in the run file. Done when: both pages are read back with them. Cheaper substitute: a list of paths.
 - [ ] Tell the owner of Iodine through Heliograph, with the commit and the paths in `identity/iodine/`. Done when: `helio` shows the message as sent. Cheaper substitute: a note in the run file.
