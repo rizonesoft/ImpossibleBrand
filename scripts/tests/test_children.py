@@ -31,7 +31,19 @@ def test_a_timeout_ends_the_whole_tree(tmp_path):
     pid = tmp_path / 'pid'
     with pytest.raises(subprocess.TimeoutExpired):
         children.run(['sh', '-c', TREE, str(pid)], timeout=2)
-    assert until(lambda: not alive(pid.read_text().strip()))
+    assert not alive(pid.read_text().strip())  # at once: run() returns after the tree is gone
+
+
+def test_the_end_waits_for_a_process_that_goes_late(monkeypatch):
+    looks, child = [], type('Child', (), {'pid': 1 << 22, 'wait': lambda self: 0})()
+
+    def killpg(pid, number):
+        looks.append(number)
+        if len(looks) == 4:
+            raise ProcessLookupError
+    monkeypatch.setattr(children.os, 'killpg', killpg)
+    children.end(child)
+    assert looks == [signal.SIGKILL, 0, 0, 0]
 
 
 @pytest.mark.parametrize('number', [signal.SIGTERM, signal.SIGHUP, signal.SIGINT])
@@ -50,6 +62,25 @@ def test_a_stopped_script_ends_the_whole_tree(number, tmp_path):
     finally:
         caller.kill()
         caller.wait()
+
+
+def test_a_stop_while_the_command_starts_ends_it_too(tmp_path, monkeypatch):
+    pid, start = tmp_path / 'pid', subprocess.Popen
+
+    def slow(*args, **options):
+        child = start(*args, **options)
+        assert until(pid.exists)
+        signal.raise_signal(signal.SIGINT)  # the command runs, and the caller does not know it yet
+        return child
+    monkeypatch.setattr(children.subprocess, 'Popen', slow)
+    with pytest.raises(KeyboardInterrupt):
+        children.run(['sh', '-c', TREE, str(pid)])
+    assert not alive(pid.read_text().strip())
+
+
+def test_a_command_gets_no_held_signals():
+    shown = children.run(['sh', '-c', 'grep SigBlk /proc/self/status'], timeout=60).stdout
+    assert int(shown.split()[1], 16) == 0
 
 
 def test_a_killed_script_takes_its_command_with_it(tmp_path):
