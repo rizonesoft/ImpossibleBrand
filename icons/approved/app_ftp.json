@@ -9,7 +9,7 @@
       "status": "pass"
     },
     "corners": {
-      "reason": "The main units have rounded corners. The small units are square blocks and the arrow tips stay sharp.",
+      "reason": "The server units have softly rounded corners at every size, and the arrow tips stay sharp.",
       "status": "pass"
     },
     "legibility": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_ftp",
-  "sheet_pixels": "75b8f698f284bf38f201d527d3acb16b51360980962d9bd0c6010579bcd14c0a",
+  "sheet_pixels": "b2354dfe9e359f7f97b3fe5834b98d75ea55cc521e29e69fc858dd8d9292c055",
   "sources": {
     "icons/apps/ftp.16.svg": "70d534658f833611be3b8fd28f5cf92bc7dccf4a1b7376036658e155eb6b414e",
     "icons/apps/ftp.24.svg": "6a03560f8eac4dc9df9e30448281739e5ae8fd031eb432b45f2a499a565f4916",

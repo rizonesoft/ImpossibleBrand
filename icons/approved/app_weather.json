@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "At 16 px the rays are whole pixels round a 5 px sun and no longer smudge brown on dark.",
+      "reason": "The cloud outline is one pixel wide at 16 and 24 px and lies on the cloud, so it does not break on its curves.",
       "status": "pass"
     }
   },
   "name": "app_weather",
-  "sheet_pixels": "4cdce9975bf535927e268eb4002b3348616ed8e01d29c70f94b98d0ad3949bd0",
+  "sheet_pixels": "b03b8019a785a1f6e6c45e7ed0c81b89daadccc0f435b2292a2d48cf39fd3cd7",
   "sources": {
-    "icons/apps/weather.16.svg": "23e509e66ecf6ecb429c22dd067c5d77b149b08926269507c98a27cfff8ba10f",
-    "icons/apps/weather.24.svg": "6bbec5b73b4da256acf8a053ccff0783dc5e4bb2c54a2f34faf5560e30bbabe1",
+    "icons/apps/weather.16.svg": "57a41159dba3010d82c108bcc956b1a9e44c89f03f281db41b220fbc71c2a221",
+    "icons/apps/weather.24.svg": "2b8a711ee41618df78c9eb3b47fa92b68794b0f8b45a005e8c493596154feef0",
     "icons/apps/weather.svg": "347893863c2939ebfdad591dd4a668e5d4ee63012a50ec92fb5725e7df885674"
   }
 }

@@ -7,7 +7,7 @@ The colour icons are original artwork that reads instantly as Windows 11 while e
 | Rule | Value |
 | --- | --- |
 | Grid | 48 x 48 viewBox, 2 px outer padding, so live art sits inside 4..44 |
-| View | Front-facing with gentle depth, never isometric. Registry Editor and Installer are the two accepted exceptions |
+| View | Front-facing with gentle depth, never isometric. Registry Editor and Installer are accepted exceptions |
 | Light | One key light from straight above |
 | Fills | Soft vertical gradients, lighter at the top |
 | Highlight | A 1 px lighter edge along top surfaces |

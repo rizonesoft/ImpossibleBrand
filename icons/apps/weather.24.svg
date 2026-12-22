@@ -2,5 +2,6 @@
 <defs><linearGradient id="weather-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F5A623"/></linearGradient><linearGradient id="weather-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3DEEA"/></linearGradient></defs>
 <path d="M9 19H6 M12 12L9 9 M19 9V6 M24 12L27 9 M12 24L9 27" fill="none" stroke="#F0B429" stroke-width="2" stroke-linecap="round"/>
 <path d="M12 18a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="url(#weather-24-g1)"/>
-<path d="M16 39C11 39 8 36 8 32S11 25 16 25H19C20 20 23 17 28 17C34 17 38 21 38 26C42 26 45 29 45 33S42 39 38 39Z" fill="url(#weather-24-g2)" stroke="#A9B7C7" stroke-width="2" stroke-linejoin="round"/>
+<path d="M16 39C11 39 8 36 8 32S11 25 16 25H19C20 20 23 17 28 17C34 17 38 21 38 26C42 26 45 29 45 33S42 39 38 39Z" fill="url(#weather-24-g2)" stroke="url(#weather-24-g2)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M16 39C11 39 8 36 8 32S11 25 16 25H19C20 20 23 17 28 17C34 17 38 21 38 26C42 26 45 29 45 33S42 39 38 39Z" fill="none" stroke="#A9B7C7" stroke-width="2" stroke-linejoin="round"/>
 </svg>

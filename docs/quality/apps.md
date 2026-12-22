@@ -8,7 +8,7 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 22 December 2026 inspection (D06 T02 §17). 24 families were repaired so that their three drawings look like one icon. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. The changed families are listed in docs/quality/consistency.md.
 
-Measurement SHA-256 `a4a510ba7a96fe281723ad7145c69011563aef31257a66a4499ff2ed045e3b47`
+Measurement SHA-256 `78486d6123efc8774219d99a76dc770059fc54b98e3ab520b19c3fc0ab675a10`
 
 ## Replay
 

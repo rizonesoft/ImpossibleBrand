@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "settings_network",
-    "light": "registry_editor"
+    "light": "settings_network"
   },
   "judged": {
     "cohesion": {
@@ -25,19 +25,19 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The gold planet in a tilted ring is distinct from the cubes of Registry Editor on light and the arcs of Network on dark.",
+      "reason": "The gold planet in a closed, tilted ring is distinct from the open arcs of Network on both grounds.",
       "status": "pass"
     },
     "stroke": {
-      "reason": "The ring is continuous and has an even weight at 16, 24 and 48 px.",
+      "reason": "The ring lies on the navy field at every size, so it is one even, unbroken band.",
       "status": "pass"
     }
   },
   "name": "app_perihelion",
-  "sheet_pixels": "8e30095efa2edfe102ede5b32253fd116d888a4f3f72c6b7851aff47660e69f8",
+  "sheet_pixels": "46022f9e3649adcbe946421af98dda3cb0b5948e889d4a866476896634de6162",
   "sources": {
-    "icons/apps/perihelion.16.svg": "1599a656516b5c89182a320f67ab3788e985a0aab0bd911781f5a0cf2d4105d6",
-    "icons/apps/perihelion.24.svg": "0f8a3e2a8fe9ba6de9ed2ec20507a1c26f398a9509c7a4e8af220b101c868e54",
+    "icons/apps/perihelion.16.svg": "d63a5e3aa121ab727ad45ca89611a8eb2d8aebb25955bdc9c828d55e2a28f637",
+    "icons/apps/perihelion.24.svg": "3ffebf8b192d90a327ecc056af0287f094fc726aadbfb3142284692d4d56ce20",
     "icons/apps/perihelion.svg": "df025b1e1340f6f13072e0494449ce15e015c57ba3a00096b0877622816b30ba"
   }
 }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="perihelion-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8"/><stop offset="1" stop-color="#22B4E8"/></linearGradient><linearGradient id="perihelion-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDE73"/><stop offset="1" stop-color="#F0B429"/></linearGradient><linearGradient id="perihelion-16-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174B79"/><stop offset="1" stop-color="#08245F"/></linearGradient></defs>
-<path d="M6.15 32.33A19.7 14.2 -25 1 1 41.85 15.67A19.7 14.2 -25 1 1 6.15 32.33Z" fill="url(#perihelion-16-g3)"/>
+<path d="M4.61 33.04A21.4 15.9 -25 1 1 43.39 14.96A21.4 15.9 -25 1 1 4.61 33.04Z" fill="url(#perihelion-16-g3)"/>
 <path d="M6.15 32.33A19.7 14.2 -25 1 1 41.85 15.67A19.7 14.2 -25 1 1 6.15 32.33Z" fill="none" stroke="url(#perihelion-16-g1)" stroke-width="3.4"/>
 <path d="M16.5 24a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z" fill="url(#perihelion-16-g2)"/>
 <path d="M36 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" fill="#FFFFFF"/>
