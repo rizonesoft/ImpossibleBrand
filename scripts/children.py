@@ -2,8 +2,8 @@
 
 A leader stands between the two. The kernel hands it every descendant whose parent is gone, also one in a session of
 its own (it is a child subreaper), and it watches the caller. So it can end the whole tree when the command is done,
-when the caller asks, and when the caller dies in any way, a kill included. Its one limit: when someone kills the
-leader itself, the caller still ends the process group, but not a descendant that has left that group."""
+when the caller asks, and when the caller dies in any way, a kill included. While it waits, the caller is next in line
+to be handed them, so it cleans up when the leader itself is killed. Only a kill of both leaves something behind."""
 import contextlib
 import ctypes
 import json
@@ -15,7 +15,7 @@ import sys
 import time
 
 STOPS = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)
-SUBREAPER = 36  # PR_SET_CHILD_SUBREAPER
+SUBREAPER, IS_SUBREAPER = 36, 37  # prctl: PR_SET_CHILD_SUBREAPER, PR_GET_CHILD_SUBREAPER
 GRACE = 10  # seconds for a killed process to go; only one stuck in the kernel needs more
 
 
@@ -90,18 +90,35 @@ def lead(caller, asked, result, args):
             os.write(result, json.dumps(told).encode())
 
 
-def end(leader, ask):
+@contextlib.contextmanager
+def next_in_line():
+    """The kernel hands this process the descendants of a leader that is killed, for as long as it waits for one."""
+    prctl, was = ctypes.CDLL(None).prctl, ctypes.c_int()
+    prctl(IS_SUBREAPER, ctypes.byref(was), 0, 0, 0)
+    prctl(SUBREAPER, 1, 0, 0, 0)
+    try:
+        yield
+    finally:
+        prctl(SUBREAPER, was.value, 0, 0, 0)
+
+
+def end(leader, ask, others):
     """Return when the whole tree is gone, not merely when it was told to go."""
-    with contextlib.suppress(BrokenPipeError):
-        os.write(ask, b'.')
+    os.write(ask, b'.')
     with contextlib.suppress(subprocess.TimeoutExpired):
         leader.wait(GRACE + 5)
-    limit = time.monotonic() + GRACE
-    with contextlib.suppress(ProcessLookupError):  # as usual; otherwise the leader itself was killed
-        while time.monotonic() < limit:
-            os.killpg(leader.pid, signal.SIGKILL)
-            leader.poll()
-            time.sleep(.01)
+    if leader.returncode == 0:
+        return  # it has cleared up
+    limit, clean = time.monotonic() + GRACE, 0
+    while clean < 2 and time.monotonic() < limit:  # twice: a process that starts another during a look can hide it
+        left = set(descendants(os.getpid())) - others
+        clean = 0 if left else clean + 1
+        for pid in left:
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGKILL)
+            with contextlib.suppress(ChildProcessError):  # not handed over yet
+                os.waitpid(pid, os.WNOHANG)
+        time.sleep(.01)
 
 
 @contextlib.contextmanager
@@ -120,8 +137,8 @@ def run(args, *, timeout=None, capture=True, **options):
 
     def file():  # not a pipe: one that a descendant holds would keep the caller waiting for it
         return tempfile.TemporaryFile('w+', encoding='utf-8', errors='replace') if capture else contextlib.nullcontext()
-    with file() as out, file() as err, channel() as (asked, ask), channel() as (told, result):
-        caller = os.pidfd_open(os.getpid())
+    with file() as out, file() as err, channel() as (asked, ask), channel() as (told, result), next_in_line():
+        caller, others = os.pidfd_open(os.getpid()), set(descendants(os.getpid()))
         before = signal.pthread_sigmask(signal.SIG_BLOCK, STOPS)  # held until the clean-up below can see the leader
         try:
             leader = subprocess.Popen(
@@ -133,7 +150,7 @@ def run(args, *, timeout=None, capture=True, **options):
                 signal.pthread_sigmask(signal.SIG_SETMASK, before)
                 leader.wait(timeout)
             finally:
-                end(leader, ask)
+                end(leader, ask, others)
         finally:
             os.close(caller)
             signal.pthread_sigmask(signal.SIG_SETMASK, before)

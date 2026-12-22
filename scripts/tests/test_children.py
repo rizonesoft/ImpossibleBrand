@@ -1,6 +1,7 @@
 """Nothing a script starts goes on after the script, however the script ends."""
 import ast
 import contextlib
+import ctypes
 import os
 import signal
 import subprocess
@@ -109,6 +110,23 @@ def test_an_orphan_that_ends_during_the_run_is_gone_at_once(tmp_path):
     assert done.returncode == 0, done.stderr
 
 
+def test_the_clean_up_after_a_killed_leader_spares_the_callers_other_children(pid):
+    other = subprocess.Popen(['sleep', '600'])
+    try:
+        children.run(['sh', '-c', 'setsid sleep 600 & echo $! > "$0"; kill -9 $PPID; wait', str(pid)], timeout=60)
+        assert other.poll() is None and not alive(pid.read_text().strip())
+    finally:
+        other.kill()
+        other.wait()
+
+
+def test_the_caller_adopts_only_while_it_waits():
+    flag = ctypes.c_int(-1)
+    children.run(['true'])
+    ctypes.CDLL(None).prctl(37, ctypes.byref(flag), 0, 0, 0)  # PR_GET_CHILD_SUBREAPER
+    assert flag.value == 0
+
+
 def test_a_result_that_nobody_reads_does_not_stop_the_clean_up(pid):
     # The command ends in the moment the caller is killed: the leader sees the end, and its result pipe is broken.
     caller, (asked, ask), (told, result) = os.pidfd_open(os.getpid()), os.pipe(), os.pipe()
@@ -123,10 +141,11 @@ def test_a_result_that_nobody_reads_does_not_stop_the_clean_up(pid):
     assert not alive(pid.read_text().strip())
 
 
+@pytest.mark.parametrize('apart', ['', 'setsid '])
 @pytest.mark.parametrize('capture', [True, False])
-def test_a_killed_leader_leaves_nothing_and_holds_up_nobody(capture, pid):
+def test_a_killed_leader_leaves_nothing_and_holds_up_nobody(capture, apart, pid):
     began = time.monotonic()
-    done = children.run(['sh', '-c', 'sleep 600 & echo $! > "$0"; kill -9 $PPID; wait', str(pid)], timeout=60, capture=capture)
+    done = children.run(['sh', '-c', apart + 'sleep 600 & echo $! > "$0"; kill -9 $PPID; wait', str(pid)], timeout=60, capture=capture)
     assert done.returncode == -signal.SIGKILL and not alive(pid.read_text().strip())
     assert time.monotonic() - began < 30
 
