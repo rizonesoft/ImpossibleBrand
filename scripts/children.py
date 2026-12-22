@@ -3,7 +3,10 @@
 A leader stands between the two. The kernel hands it every descendant whose parent is gone, also one in a session of
 its own (it is a child subreaper), and it watches the caller. So it can end the whole tree when the command is done,
 when the caller asks, and when the caller dies in any way, a kill included. While it waits, the caller is next in line
-to be handed them, so it cleans up when the leader itself is killed. Only a kill of both leaves something behind."""
+to be handed them, so it cleans up when the leader itself is killed.
+
+The promise: nothing survives the end or the death of the command, of the leader or of the caller, one of them at a
+time. Out of scope: two of them killed together, a process stuck in the kernel, and code that sets out to escape."""
 import contextlib
 import ctypes
 import json
