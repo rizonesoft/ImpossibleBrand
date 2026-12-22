@@ -38,7 +38,7 @@ Each limit sits between drawings that look right and drawings that look wrong on
 
 ## How is a drawing measured?
 
-On the light palette: the small drawings at 16 and 24 px, and the main one at 256 px. A pixel with an alpha of 64 or more counts for the bounds. For the outline, the alpha inside the bounds is laid on a grid of 32 by 32, and the shared part is divided by the whole. The mean colour weighs each pixel by its alpha. Values are compared unrounded, and a value on its limit passes. An exception holds its value to three decimals, and no part may be worse by the last of them.
+On the light palette: the small drawings at 16 and 24 px, and the main one at 256 px. A pixel with an alpha of 64 or more counts for the bounds. For the outline, the alpha inside the bounds is laid on a grid of 32 by 32, and the shared part is divided by the whole. The mean colour weighs each pixel by its alpha. Values are compared unrounded, and a value on its limit passes. An exception holds its value to three decimals, and no part may be worse by the last of them. Only when `rsvg-convert` is not version 2.61.3, which drew the shipped files, does `tools/consistency.py` allow a recorded part a little more, 4 levels of alpha for example. `tools/check.py` still refuses such a renderer, because the shipped files must match byte for byte.
 
 The live area is 40 units for every icon. Start may fill 44, so it passes as well.
 
