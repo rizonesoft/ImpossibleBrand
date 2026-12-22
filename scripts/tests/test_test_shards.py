@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,7 @@ shards = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shards)
 
 
-@pytest.mark.parametrize('count', [1, 2, 7, 12, 40, len(shards.files(ROOT))])
+@pytest.mark.parametrize('count', range(1, len(shards.files(ROOT)) + 1))
 def test_every_file_is_in_exactly_one_shard(count):
     names = shards.files(ROOT)
     parts = shards.split(names, count, shards.times(ROOT))
@@ -136,3 +137,28 @@ def test_the_workflows_of_a_proof_pin_their_actions():
     for name in ('tests', 'pre-commit-commits'):
         used = re.findall(r'uses: (\S+)', (ROOT / f'.github/workflows/{name}.yml').read_text())
         assert all(re.fullmatch(r'[\w./-]+@[0-9a-f]{40}', action) for action in used), name
+
+
+@pytest.mark.parametrize('job, folder', [('shard', '/tmp/shard'), ('suite', '/tmp/judge')])
+def test_a_proof_can_run_again_when_its_branch_is_gone(job, folder, tmp_path):
+    import os
+    import yaml
+    steps = yaml.safe_load((ROOT / '.github/workflows/tests.yml').read_text())['jobs'][job]['steps']
+    script, = [step['run'] for step in steps if step.get('id') == 'checkout']
+    env = {**{k: v for k, v in os.environ.items() if not k.startswith('GIT_')}, 'HOME': str(tmp_path),
+           'GIT_CONFIG_NOSYSTEM': '1', 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.invalid',
+           'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.invalid'}
+
+    def run(*args, cwd):
+        return subprocess.run(args, cwd=cwd, env=env, check=True, capture_output=True, text=True, timeout=60).stdout.strip()
+    server, work, log = tmp_path / 'owner/repo', tmp_path / 'work', tmp_path / 'log'
+    for path in (server, work, log):
+        path.mkdir(parents=True)
+    run('git', 'init', '-q', '-b', 'main', cwd=server)
+    run('git', 'commit', '-q', '--allow-empty', '-m', 'the proved commit', cwd=server)
+    sha = run('git', 'rev-parse', 'HEAD', cwd=server)
+    run('git', 'commit', '-q', '--allow-empty', '-m', 'main went on', cwd=server)
+    env |= {'GITHUB_REPOSITORY': 'owner/repo', 'GITHUB_SHA': sha, 'GITHUB_REF': f'refs/heads/proof/{sha}',
+            'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': f'url.{tmp_path}/.insteadOf', 'GIT_CONFIG_VALUE_0': 'https://github.com/'}
+    run('bash', '-eo', 'pipefail', '-c', script.replace(folder, str(log)), cwd=work)
+    assert run('git', 'rev-parse', 'HEAD', cwd=work) == sha

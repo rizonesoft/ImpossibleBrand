@@ -51,7 +51,7 @@ jobs:
           exec > >(tee -a /tmp/shard/shard.log) 2>&1
           git config --global --add safe.directory "$PWD"
           git clone --quiet --no-checkout "https://github.com/$GITHUB_REPOSITORY" .
-          git fetch --quiet origin "+$GITHUB_REF:refs/remotes/origin/this-run"
+          git fetch --quiet origin "$GITHUB_SHA"  # by its id: a proof can run again after its branch is gone
           git checkout --quiet --detach "$GITHUB_SHA"
           git log --oneline -1
       - name: Install the pinned Python packages and Chromium
@@ -134,7 +134,7 @@ jobs:
           exec > >(tee -a /tmp/judge/judge.log) 2>&1
           git config --global --add safe.directory "$PWD"
           git clone --quiet --no-checkout "https://github.com/$GITHUB_REPOSITORY" .
-          git fetch --quiet origin "+$GITHUB_REF:refs/remotes/origin/this-run"
+          git fetch --quiet origin "$GITHUB_SHA"  # by its id: a proof can run again after its branch is gone
           git checkout --quiet --detach "$GITHUB_SHA"
           git log --oneline -1
       - name: Install what collecting the tests imports
