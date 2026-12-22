@@ -8,39 +8,40 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 29 | Checklist items: 177
+Sections: 30 | Checklist items: 183
 
-| Status | Reference   | Deliverable                                          | Needs       | Items |
-| ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
-| [x]    | D01 T01 §1  | OS locator and Need probes                           | none        | 12    |
-| [x]    | D01 T01 §2  | Contract pull at a pinned OS commit                  | none        | 9     |
-| [x]    | D01 T01 §3  | Art palette file                                     | none        | 6     |
-| [x]    | D01 T01 §4  | Named colours in every seeded source                 | none        | 6     |
-| [x]    | D01 T01 §8  | First contract pull                                  | os-contract | 4     |
-| [x]    | D01 T01 §5  | Pack manifest generator                              | none        | 10    |
-| [x]    | D01 T01 §6  | Brand check                                          | none        | 13    |
-| [x]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 7     |
-| [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
-| [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
-| [x]    | D01 T01 §11 | Checkout-relative policy through symlinks            | none        | 3     |
-| [x]    | D02 T02 §2  | Test suite on GitHub runners                         | none        | 9     |
-| [x]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
-| [x]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
-| [x]    | D06 T02 §3  | Application icons                                    | none        | 4     |
-| [x]    | D06 T02 §4  | System icons at 16 px                                | none        | 4     |
-| [x]    | D06 T02 §5  | System icons at 24 px                                | none        | 5     |
-| [x]    | D06 T02 §6  | System icons from 32 to 256 px                       | none        | 4     |
-| [x]    | D06 T02 §7  | Wallpaper pairs                                      | none        | 4     |
-| [x]    | D06 T02 §8  | Adwaita cursors                                      | none        | 4     |
-| [x]    | D06 T02 §9  | OS logo and wordmarks                                | none        | 4     |
-| [x]    | D06 T02 §10 | Boot shortcuts                                       | none        | 4     |
-| [x]    | D06 T02 §11 | Brand mark and promotional artwork                   | none        | 4     |
-| [x]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
-| [x]    | D06 T02 §13 | OS identity browser and reversal evidence            | none        | 4     |
-| [x]    | D06 T02 §14 | Icon and cursor redraw release verification          | none        | 5     |
-| [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
-| [x]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
-| [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 8     |
+| Status | Reference   | Deliverable                                          | Needs          | Items |
+| ------ | ----------- | ---------------------------------------------------- | -------------- | ----- |
+| [x]    | D01 T01 §1  | OS locator and Need probes                           | none           | 12    |
+| [x]    | D01 T01 §2  | Contract pull at a pinned OS commit                  | none           | 9     |
+| [x]    | D01 T01 §3  | Art palette file                                     | none           | 6     |
+| [x]    | D01 T01 §4  | Named colours in every seeded source                 | none           | 6     |
+| [x]    | D01 T01 §8  | First contract pull                                  | os-contract    | 4     |
+| [x]    | D01 T01 §5  | Pack manifest generator                              | none           | 10    |
+| [x]    | D01 T01 §6  | Brand check                                          | none           | 13    |
+| [x]    | D01 T01 §7  | Check wired into commits and runs                    | none           | 7     |
+| [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none           | 2     |
+| [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none           | 6     |
+| [x]    | D01 T01 §11 | Checkout-relative policy through symlinks            | none           | 3     |
+| [x]    | D02 T02 §2  | Test suite on GitHub runners                         | none           | 9     |
+| [x]    | D06 T02 §1  | Windows 11 cursors                                   | none           | 4     |
+| [x]    | D06 T02 §2  | Mac cursors                                          | none           | 4     |
+| [x]    | D06 T02 §3  | Application icons                                    | none           | 4     |
+| [x]    | D06 T02 §4  | System icons at 16 px                                | none           | 4     |
+| [x]    | D06 T02 §5  | System icons at 24 px                                | none           | 5     |
+| [x]    | D06 T02 §6  | System icons from 32 to 256 px                       | none           | 4     |
+| [x]    | D06 T02 §7  | Wallpaper pairs                                      | none           | 4     |
+| [x]    | D06 T02 §8  | Adwaita cursors                                      | none           | 4     |
+| [x]    | D06 T02 §9  | OS logo and wordmarks                                | none           | 4     |
+| [x]    | D06 T02 §10 | Boot shortcuts                                       | none           | 4     |
+| [x]    | D06 T02 §11 | Brand mark and promotional artwork                   | none           | 4     |
+| [x]    | D06 T02 §12 | Windows cursor correction evidence                   | none           | 4     |
+| [x]    | D06 T02 §13 | OS identity browser and reversal evidence            | none           | 4     |
+| [x]    | D06 T02 §14 | Icon and cursor redraw release verification          | none           | 5     |
+| [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none           | 13    |
+| [x]    | D06 T02 §16 | Consistency checks for icon families                 | none           | 11    |
+| [ ]    | D06 T02 §17 | Repairs the consistency checks find                  | none           | 9     |
+| [ ]    | D06 T02 §18 | Front view for Registry Editor and Installer         | owner-decision | 5     |
 
 ### Phase 3: Engine
 
@@ -146,6 +147,6 @@ Sections: 15 | Checklist items: 145
 | [ ]    | D06 T03 §11 | Shield drawing                    | none                 | 10    |
 | [ ]    | D06 T03 §4  | Page drawing                      | none                 | 12    |
 
-Progress: 82/98 verified sections, 4 ready to run now.
+Progress: 82/99 verified sections, 4 ready to run now.
 
-Checklist: 563/721 items completed (includes Commit items).
+Checklist: 563/727 items completed (includes Commit items).

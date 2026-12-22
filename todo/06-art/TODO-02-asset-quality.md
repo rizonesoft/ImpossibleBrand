@@ -48,6 +48,7 @@ title: "TODO-02 -- Asset Quality"
 | 15 | §15 | Approved improved drawings of 17 families | §14 | [x] |
 | 16 | §16 | Consistency checks for icon families | §15 | [x] |
 | 17 | §17 | Repairs the consistency checks find | §16 | [ ] |
+| 18 | §18 | Front view for Registry Editor and Installer | §17 | [ ] |
 
 ## 1. Windows 11 cursors
 
@@ -560,12 +561,18 @@ The operator asked on 2026-12-22 for more checks and rules, after seeing small i
 
 ## 17. Repairs the consistency checks find
 
+> **Started:** 2026-12-22T17:38:06Z
+
 Repair every family that section 16 names, at its source. Families that `todo/06-art/TODO-03-one-drawing-per-object.md` redraws anyway (the drives, the monitors and the page icons) are repaired there, so no drawing is made twice.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; every input is a drawing or a render of this repository.
+
+**Corrected 2026-12-22:** the item on recorded visual fails also named registry_editor (cohesion) and the file icons. The file icons fail on light contrast of the page itself, which D06 T03 §4 redraws. The view of Registry Editor is part of a drawing that the operator approved on 2026-11-25 and again on 2026-12-21, so turning it is the operator's decision and has its own section 18, with Installer, which has the same fault. Its small drawings are still repaired here.
+
+**Corrected 2026-12-22:** some mains change too. A main whose thin lines cannot be shown at 16 px (settings_network, settings_update, perihelion, soundrecorder) is drawn bolder, and a main that is too small, or that differs in colour or shape from its small drawings, is brought in line. Names, meanings and file names stay.
 
 **Build order:**
 
@@ -575,13 +582,36 @@ Repair every family that section 16 names, at its source. Families that `todo/06
 - [ ] Take the finding list from `icons/exceptions.json`, which `tools/consistency.py` holds to the drawings, and refresh the table in `docs/quality/consistency.md` with `--table` after the repairs. Done when: no record names this section any more. Cheaper substitute: a count.
 - [ ] Repair the edge pixels at 16 and 24 px in `icons/src/` and `icons/apps/`. Done when: every listed drawing keeps one clear pixel on each side. Cheaper substitute: clipping the render.
 - [ ] Repair the silhouettes that change between sizes. Done when: each small drawing passes the silhouette rule and still reads at its size. Cheaper substitute: shrinking the main drawing.
-- [ ] Repair the recorded visual fails that predate the 2026-12-21 batch, which was told to change no other drawing: perihelion (legibility), chat, calculator, calendar and ftp (stroke and legibility), registry_editor (cohesion) and the file icons whose gallery card reads Needs review. The Sudoku tile, reported faint at 16 px on a light window in Heliograph message 1797899502463563-491be7, belongs here too. Done when: each card reads Finished, or the operator has accepted the fault in writing. Cheaper substitute: rewriting the verdict.
+- [ ] Repair the recorded visual fails in `icons/apps/` that predate the 2026-12-21 batch, which was told to change no other drawing: perihelion (legibility), chat, calculator, calendar and ftp (stroke and legibility). The Sudoku tile, reported faint at 16 px on a light window in Heliograph message 1797899502463563-491be7, belongs here too. Done when: the cards of those six read Finished. Cheaper substitute: rewriting the verdict.
+- [ ] Hand on the other cards that read Needs review, with an owner for each in `docs/quality/consistency.md`. Done when: `dll_default`, `file_audio`, `file_code`, `file_default`, `file_disk_image`, `file_email`, `file_font` and `text_file` (light contrast) name D06 T03 §4, and `registry_editor` and `installer` (cohesion) name section 18. Cheaper substitute: leaving them out of the list.
 - [ ] Repair the colour shifts and the off-centre drawings. Done when: both rules pass. Cheaper substitute: raising the limit.
 - [ ] Review every changed family at true size and enlarged, on both grounds, and record it in `icons/approved/<key>.json` with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/`, move the shared art baseline in `tests/gitfixtures.py` and update the showcase canvas with before and after pictures. Done when: each `tools/icon_quality.py --check --release` exits 0 and the canvas shows each repair. Cheaper substitute: a text list.
 - [ ] Commit: `art: repair the faults the consistency checks find`
 
 **Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0.
+
+## 18. Front view for Registry Editor and Installer
+
+Both icons show two sides of a box at once, which breaks the front view rule in `docs/icons.md`. The operator approved both drawings, so the operator decides: draw them from the front, or accept the view in writing.
+
+**Phase:** 2
+**Needs:** owner-decision
+**Surface:** no
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; every input is a drawing or a render of this repository.
+
+**Build order:**
+
+1. Record the decision of the operator for each icon. Done when: `docs/icons.md` quotes it with its date.
+2. Carry it out. Done when: the gallery shows both cards as the decision says.
+
+- [ ] Record the decision in `docs/icons.md`, where it now says that both keep a cohesion failure. Done when: the text quotes the operator and gives the date. Cheaper substitute: a decision of the writer.
+- [ ] Redraw the mains and the `.16.svg` and `.24.svg` drawings of the icons that the operator wants from the front, in `icons/src/`. Done when: `python3 tools/check_icons.py` and `python3 tools/consistency.py` pass and the recorded cohesion verdict is a pass. Cheaper substitute: tilting the old drawing.
+- [ ] Record an accepted view in `icons/approved/registry_editor.json` or `icons/approved/installer.json`, with the words of the operator as the reason. Done when: `tools/gallery.py` shows the card as Finished. Cheaper substitute: a changed verdict without the words.
+- [ ] Refresh `docs/quality/` and the showcase canvas for each changed drawing. Done when: each `tools/icon_quality.py --check --release` exits 0. Cheaper substitute: a text list.
+- [ ] Commit: `art: settle the view of Registry Editor and Installer`
+
+**Test checkpoint:** `python3 tools/check_icons.py && python3 tools/check.py && python3 -m pytest -q tests/test_approved.py tests/test_consistency.py` exits 0.
 
 ## Verification
 
