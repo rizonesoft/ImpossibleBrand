@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 37 | Checklist items: 239
+Sections: 37 | Checklist items: 242
 
 | Status | Reference   | Deliverable                                          | Needs       | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
@@ -46,7 +46,7 @@ Sections: 37 | Checklist items: 239
 | [ ]    | D04 T02 §2  | README, address, badges and About box                | none        | 6     |
 | [ ]    | D04 T02 §5  | Searchable list of every asset                       | none        | 8     |
 | [ ]    | D04 T02 §6  | A desktop one can touch                              | none        | 8     |
-| [ ]    | D04 T02 §3  | Drift check and repair for every asset               | none        | 8     |
+| [ ]    | D04 T02 §3  | Drift check and repair for every asset               | none        | 11    |
 | [ ]    | D04 T02 §7  | Rows of the family map and stale guides              | none        | 7     |
 | [-]    | D06 T02 §18 | Front view for Registry Editor and Installer         | none        | 5     |
 
@@ -157,4 +157,4 @@ Sections: 16 | Checklist items: 152
 
 Progress: 82/107 verified sections, 1 withdrawn, 4 ready to run now.
 
-Checklist: 574/790 items completed (includes Commit items).
+Checklist: 574/793 items completed (includes Commit items).
