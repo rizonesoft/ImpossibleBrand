@@ -1,8 +1,11 @@
-"""Run a command whose whole process group ends with it and with its caller. Linux and WSL.
+"""Run a command, and let nothing it started go on after it or after its caller. Linux and WSL.
 
-A leader stands between the two. It starts the command in a session of its own and watches the caller, so the group
-ends whatever ends the caller: a timeout, a signal, or a kill that no code of the caller can catch."""
+A leader stands between the two. The kernel hands it every descendant whose parent is gone, also one in a session of
+its own (it is a child subreaper), and it watches the caller. So it can end the whole tree when the command is done,
+when the caller asks, and when the caller dies in any way, a kill included. Its one limit: when someone kills the
+leader itself, the caller still ends the process group, but not a descendant that has left that group."""
 import contextlib
+import ctypes
 import json
 import os
 import select
@@ -12,72 +15,112 @@ import sys
 import time
 
 STOPS = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)
+SUBREAPER = 36  # PR_SET_CHILD_SUBREAPER
+GRACE = 10  # seconds for a killed process to go; only one stuck in the kernel needs more
 
 
-def lead(caller, result, args):
-    """The leader: run the command, tell how it ended, and take the group along, itself included."""
+def descendants(root):
+    """Every process below root, from the parent that the kernel names for each."""
+    below = {}
+    for name in filter(str.isdigit, os.listdir('/proc')):
+        with contextlib.suppress(OSError), open(f'/proc/{name}/stat', errors='replace') as stat:
+            below.setdefault(int(stat.read().rpartition(')')[2].split()[1]), []).append(int(name))
+    found = [root]
+    for pid in found:
+        found += below.get(pid, ())
+    return found[1:]
+
+
+def lead(caller, asked, result, args):
+    """The leader: run the command until it ends or is no longer wanted, end all that is left, tell how it ended."""
+    ctypes.CDLL(None).prctl(SUBREAPER, 1, 0, 0, 0)
     try:
         child = subprocess.Popen(args)
     except OSError as error:
-        told = {'error': [error.errno, error.strerror, args[0]]}
-    else:
-        poll, ended = select.poll(), os.pidfd_open(child.pid)
-        poll.register(caller, select.POLLIN)
-        poll.register(ended, select.POLLIN)
-        if ended not in dict(poll.poll()):
-            os.killpg(0, signal.SIGKILL)  # the caller is gone
-        told = {'code': child.wait()}
-    os.write(result, json.dumps(told).encode())
-    os.killpg(0, signal.SIGKILL)
+        os.write(result, json.dumps({'error': [error.errno, error.strerror, args[0]]}).encode())
+        return
+    poll, ended = select.poll(), os.pidfd_open(child.pid)
+    for fd in (caller, asked, ended):
+        poll.register(fd, select.POLLIN)
+    if ended in dict(poll.poll()):
+        os.write(result, json.dumps({'code': child.wait()}).encode())
+    limit = time.monotonic() + GRACE
+    while time.monotonic() < limit:
+        for pid in descendants(os.getpid()):
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGKILL)
+        try:
+            while os.waitpid(-1, os.WNOHANG)[0]:
+                pass
+        except ChildProcessError:
+            return  # no child, so no descendant either: each one would have become a child
+        time.sleep(.005)
 
 
-def end(leader, grace=10):
-    """Kill the group and return when nothing of it is left, not merely when it was told to go."""
-    limit = time.monotonic() + grace
-    with contextlib.suppress(ProcessLookupError):
-        os.killpg(leader.pid, signal.SIGKILL)
-        leader.wait()
-        while time.monotonic() < limit:  # a killed process under load, or one that init has yet to collect
-            os.killpg(leader.pid, 0)
+def end(leader, ask):
+    """Return when the whole tree is gone, not merely when it was told to go."""
+    with contextlib.suppress(BrokenPipeError):
+        os.write(ask, b'.')
+    with contextlib.suppress(subprocess.TimeoutExpired):
+        leader.wait(GRACE + 5)
+    limit = time.monotonic() + GRACE
+    with contextlib.suppress(ProcessLookupError):  # as usual; otherwise the leader itself was killed
+        while time.monotonic() < limit:
+            os.killpg(leader.pid, signal.SIGKILL)
+            leader.poll()
             time.sleep(.01)
-    leader.wait()
+
+
+@contextlib.contextmanager
+def channel():
+    ends = os.pipe()
+    try:
+        yield ends
+    finally:
+        for fd in ends:
+            os.close(fd)
 
 
 def run(args, *, timeout=None, capture=True, **options):
-    """subprocess.run with text pipes, except that nothing the command started goes on after it or after the caller."""
-    pipe = subprocess.PIPE if capture else None
-    caller, (told, result) = os.pidfd_open(os.getpid()), os.pipe()
-    before = signal.pthread_sigmask(signal.SIG_BLOCK, STOPS)  # held until the clean-up below can see the leader
+    """subprocess.run with text output, except for what this module is about."""
+    import tempfile  # here, because the leader starts faster without it
 
-    try:
+    def file():  # not a pipe: one that a descendant holds would keep the caller waiting for it
+        return tempfile.TemporaryFile('w+', encoding='utf-8', errors='replace') if capture else contextlib.nullcontext()
+    with file() as out, file() as err, channel() as (asked, ask), channel() as (told, result):
+        caller = os.pidfd_open(os.getpid())
+        before = signal.pthread_sigmask(signal.SIG_BLOCK, STOPS)  # held until the clean-up below can see the leader
         try:
             leader = subprocess.Popen(
-                [sys.executable, '-I', '-S', os.path.abspath(__file__), str(caller), str(result), *args],
-                stdin=subprocess.DEVNULL, stdout=pipe, stderr=pipe, text=True, start_new_session=True,
-                pass_fds=(caller, result), preexec_fn=lambda: signal.pthread_sigmask(signal.SIG_SETMASK, before),
-                **options)
+                [sys.executable, '-I', '-S', os.path.abspath(__file__), str(caller), str(asked), str(result), *args],
+                stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True,
+                pass_fds=(caller, asked, result),
+                preexec_fn=lambda: signal.pthread_sigmask(signal.SIG_SETMASK, before), **options)
+            try:
+                signal.pthread_sigmask(signal.SIG_SETMASK, before)
+                leader.wait(timeout)
+            finally:
+                end(leader, ask)
         finally:
             os.close(caller)
-            os.close(result)
-        try:
             signal.pthread_sigmask(signal.SIG_SETMASK, before)
-            out, err = leader.communicate(timeout=timeout)
-        finally:
-            end(leader)
-            for stream in filter(None, (leader.stdout, leader.stderr)):
-                stream.close()
-        said = os.read(told, 65536)
-    finally:
-        os.close(told)
-        signal.pthread_sigmask(signal.SIG_SETMASK, before)
-    said = json.loads(said) if said else {'code': -signal.SIGKILL}  # someone killed the leader
-    if 'error' in said:
-        raise OSError(*said['error'])
-    return subprocess.CompletedProcess(args, said['code'], out, err)
+        os.set_blocking(told, False)
+        try:
+            said = json.loads(os.read(told, 65536))
+        except BlockingIOError:
+            said = {'code': -signal.SIGKILL}  # the leader was killed
+        if 'error' in said:
+            raise OSError(*said['error'])
+        texts = []
+        for stream in (out, err):
+            if stream:
+                stream.seek(0)
+            texts.append(stream.read() if stream else None)
+        return subprocess.CompletedProcess(args, said['code'], *texts)
 
 
 def stop_on_signals():
-    """Turn a request to end into an exception, so that the group is gone before the caller is. A signal that nohup
+    """Turn a request to end into an exception, so that the tree is gone before the caller is. A signal that nohup
     ignores stays ignored."""
     def stopped(number, _):
         raise SystemExit(128 + number)
@@ -87,4 +130,4 @@ def stop_on_signals():
 
 
 if __name__ == '__main__':
-    lead(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3:])
+    lead(*map(int, sys.argv[1:4]), sys.argv[4:])

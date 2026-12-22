@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import children  # noqa: E402
 
 TREE = 'sleep 600 & echo $! > "$0.part"; mv "$0.part" "$0"; wait'  # a command with a child of its own
+APART = TREE.replace('sleep', 'setsid sleep', 1)  # and one whose child is in a session of its own
 
 
 def alive(pid):
@@ -41,32 +42,22 @@ def pid(tmp_path):
             os.killpg(os.getpgid(int(file.read_text())), signal.SIGKILL)
 
 
-def test_a_timeout_ends_the_whole_tree(pid):
+@pytest.mark.parametrize('tree', [TREE, APART])
+def test_a_timeout_ends_the_whole_tree(tree, pid):
     with pytest.raises(subprocess.TimeoutExpired):
-        children.run(['sh', '-c', TREE, str(pid)], timeout=2)
+        children.run(['sh', '-c', tree, str(pid)], timeout=2)
     assert not alive(pid.read_text().strip())  # at once: run() returns after the tree is gone
 
 
-def test_the_end_waits_for_a_process_that_goes_late(monkeypatch):
-    looks, child = [], type('Child', (), {'pid': 1 << 22, 'wait': lambda self: 0})()
-
-    def killpg(pid, number):
-        looks.append(number)
-        if len(looks) == 4:
-            raise ProcessLookupError
-    monkeypatch.setattr(children.os, 'killpg', killpg)
-    children.end(child)
-    assert looks == [signal.SIGKILL, 0, 0, 0]
-
-
+@pytest.mark.parametrize('tree', [TREE, APART])
 @pytest.mark.parametrize('handlers', ['children.stop_on_signals()', 'None'])
 @pytest.mark.parametrize('number', [signal.SIGTERM, signal.SIGHUP, signal.SIGINT, signal.SIGKILL])
-def test_a_stopped_script_ends_the_whole_tree(number, handlers, pid):
+def test_a_stopped_script_ends_the_whole_tree(number, handlers, tree, pid):
     # The defaults are set first: a test run under nohup hands an ignored SIGHUP on.
     script = ('import signal, sys; sys.path.insert(0, sys.argv[1]); import children; '
               'signal.signal(1, signal.SIG_DFL); signal.signal(2, signal.default_int_handler); '
               f'{handlers}; children.run(["sh", "-c", sys.argv[2], sys.argv[3]], capture=False)')
-    caller = subprocess.Popen([sys.executable, '-c', script, str(ROOT / 'scripts'), TREE, str(pid)], stderr=subprocess.DEVNULL)
+    caller = subprocess.Popen([sys.executable, '-c', script, str(ROOT / 'scripts'), tree, str(pid)], stderr=subprocess.DEVNULL)
     try:
         assert until(pid.exists)
         caller.send_signal(number)
@@ -96,15 +87,20 @@ def test_a_command_gets_no_held_signals():
     assert int(shown.split()[1], 16) == 0
 
 
-def test_what_a_finished_command_left_behind_ends_too(pid):
-    done = children.run(['sh', '-c', 'sleep 600 >&2 & echo $! > "$0"; echo out; echo err >&2; exit 7', str(pid)], timeout=60)
+@pytest.mark.parametrize('apart', ['', 'setsid '])
+def test_what_a_finished_command_left_behind_ends_too(apart, pid):
+    script = apart + 'sleep 600 & echo $! > "$0"; echo out; echo err >&2; exit 7'
+    done = children.run(['sh', '-c', script, str(pid)], timeout=60)
     assert (done.returncode, done.stdout, done.stderr) == (7, 'out\n', 'err\n')
     assert not alive(pid.read_text().strip())
 
 
-def test_a_killed_leader_leaves_nothing(pid):
-    done = children.run(['sh', '-c', 'sleep 600 & echo $! > "$0"; kill -9 $PPID; wait', str(pid)], timeout=60, capture=False)
+@pytest.mark.parametrize('capture', [True, False])
+def test_a_killed_leader_leaves_nothing_and_holds_up_nobody(capture, pid):
+    began = time.monotonic()
+    done = children.run(['sh', '-c', 'sleep 600 & echo $! > "$0"; kill -9 $PPID; wait', str(pid)], timeout=60, capture=capture)
     assert done.returncode == -signal.SIGKILL and not alive(pid.read_text().strip())
+    assert time.monotonic() - began < 30
 
 
 def test_the_ends_of_a_command_are_told_as_subprocess_tells_them(tmp_path):

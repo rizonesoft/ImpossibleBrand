@@ -31,10 +31,10 @@ class Refused(Exception):
     pass
 
 
-def run(*args, root, ok=(0,)):
+def run(*args, root, ok=(0,), first=()):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_') or k.startswith('GIT_CONFIG_')}
     try:
-        done = children.run(args, timeout=CALL, cwd=root,
+        done = children.run([args[0], *first, *args[1:]], timeout=CALL, cwd=root,
                             env={**env, 'GIT_TERMINAL_PROMPT': '0', 'GH_PROMPT_DISABLED': '1'})
     except subprocess.TimeoutExpired:
         raise Refused(f"{' '.join(args[:3])}: no answer within {CALL} s") from None
@@ -44,7 +44,8 @@ def run(*args, root, ok=(0,)):
 
 
 def git(root, *args, ok=(0,)):
-    return run('git', *args, root=root, ok=ok)
+    # Housekeeping that git would leave running behind its command stays in the foreground.
+    return run('git', *args, root=root, ok=ok, first=('-c', 'gc.autoDetach=false', '-c', 'maintenance.autoDetach=false'))
 
 
 def remote(root, *refs):
