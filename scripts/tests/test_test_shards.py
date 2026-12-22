@@ -162,3 +162,24 @@ def test_a_proof_can_run_again_when_its_branch_is_gone(job, folder, tmp_path):
             'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': f'url.{tmp_path}/.insteadOf', 'GIT_CONFIG_VALUE_0': 'https://github.com/'}
     run('bash', '-eo', 'pipefail', '-c', script.replace(folder, str(log)), cwd=work)
     assert run('git', 'rev-parse', 'HEAD', cwd=work) == sha
+
+
+GOOD = {'host': 'the tool', 'reason': 'Skipped: no tool'}
+
+
+@pytest.mark.parametrize('text, said', [
+    ('{', 'not readable as JSON'), ('[]', 'holds one object'), ('null', 'holds one object'),
+    *((json.dumps({'t.py::a': entry}), f't.py::a: "{field}"') for entry, field in (
+        ('the tool', 'host'), (None, 'host'), ({**GOOD, 'host': None}, 'host'), ({**GOOD, 'host': ' '}, 'host'),
+        ({**GOOD, 'reason': None}, 'reason'), ({**GOOD, 'reason': 3}, 'reason'), ({'host': 'the tool'}, 'reason')))])
+def test_a_malformed_skip_list_is_refused_in_words(text, said, tmp_path, capsys):
+    (tmp_path / shards.SKIPS).parent.mkdir()
+    (tmp_path / shards.SKIPS).write_text(text)
+    assert shards.main(['check', str(tmp_path / 'reports')], tmp_path) == 2
+    assert said in capsys.readouterr().err
+
+
+def test_a_report_that_was_cut_short_is_refused_in_words(tmp_path, capsys):
+    (tmp_path / 'shard-1-of-1.json').write_text('{"shard": [1,')
+    assert shards.main(['check', str(tmp_path)], tmp_path) == 2
+    assert 'shard-1-of-1.json: not readable as JSON' in capsys.readouterr().err

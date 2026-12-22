@@ -135,12 +135,29 @@ def judge(reports, suite, allowed):
     return problems
 
 
+def load(path):
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except ValueError as error:  # cut short, or not UTF-8
+        raise Refused(f'{path}: not readable as JSON: {error}') from None
+
+
+def allowed_skips(root):
+    allowed = load(root / SKIPS) if (root / SKIPS).exists() else {}
+    if not isinstance(allowed, dict):
+        raise Refused(f'{SKIPS}: holds one object, from the id of a test to its host and reason')
+    for test, entry in allowed.items():
+        for field in ('host', 'reason'):
+            value = entry.get(field) if isinstance(entry, dict) else None
+            if not isinstance(value, str) or not value.strip():
+                raise Refused(f'{SKIPS}: {test}: "{field}" is missing or no text; every entry names the host its test '
+                              'needs and the reason pytest gives')
+    return allowed
+
+
 def check(root, folder):
-    reports = [json.loads(path.read_text(encoding='utf-8')) for path in sorted(folder.rglob('shard-*-of-*.json'))]
-    allowed = json.loads((root / SKIPS).read_text(encoding='utf-8')) if (root / SKIPS).exists() else {}
-    if not all(isinstance(entry, dict) and entry.get('host', '').strip() and entry.get('reason', '').strip()
-               for entry in allowed.values()):
-        raise Refused(f'{SKIPS}: every entry names the host its test needs and the reason pytest gives')
+    reports = [load(path) for path in sorted(folder.rglob('shard-*-of-*.json'))]
+    allowed = allowed_skips(root)
     suite = collected(root)
     problems = judge(reports, suite, allowed)
     for line in problems[:200]:
