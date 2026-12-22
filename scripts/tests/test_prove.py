@@ -167,7 +167,46 @@ def test_a_check_started_again_around_the_push(world, capsys, looks, lands):
     (world.parent / 'gh.json').write_text(json.dumps([green] * (looks - 1) + [again]))
     code, said = attempt(world, capsys)
     assert code == 1 and (server(world)['refs/heads/main'] == sha) == lands
-    assert ('started again while it was pushed' in said) == lands
+    assert ('started again around the push' in said) == lands
+
+
+def test_a_stop_after_the_push_still_owes_the_last_look(world, capsys, monkeypatch):
+    sha = commit(world, {'code.py': '2'})
+    green = says(world, sha)
+    after_push = prove.after_push
+    monkeypatch.setattr(prove, 'after_push', lambda *a: (_ for _ in ()).throw(KeyboardInterrupt))
+    with pytest.raises(KeyboardInterrupt):
+        attempt(world, capsys)
+    monkeypatch.setattr(prove, 'after_push', after_push)
+    assert server(world)['refs/heads/main'] == sha
+    says(world, sha, run_attempt=2, status='in_progress', conclusion=None)
+    code, said = attempt(world, capsys)
+    assert code == 1 and 'tests.yml: https://example.invalid/10' in said
+    assert server(world)[f'refs/heads/proof/{sha}'] == sha
+    (world.parent / 'gh.json').write_text(json.dumps(green))
+    assert attempt(world, capsys)[0] == 0 and server(world) == {'refs/heads/main': sha}
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason='root writes to a read-only folder')
+def test_a_git_that_cannot_write_is_told_and_resumed(world, capsys):
+    before = server(world)['refs/heads/main']
+    sha = commit(world, {'code.py': '2'})
+    says(world, sha)
+    move = world.parent / 'mover'
+    sh(world.parent, 'clone', '-q', 'server', 'mover')
+    commit(move, {'side.py': '1'})
+    sh(move, 'push', '-q', 'origin', 'HEAD:refs/heads/side')
+    folders = [world / '.git', *(p for p in (world / '.git').rglob('*') if p.is_dir())]
+    for folder in folders:
+        folder.chmod(0o500)
+    try:
+        code, said = attempt(world, capsys)
+    finally:
+        for folder in folders:
+            folder.chmod(0o700)
+    assert code == 1 and 'not proved: git fetch' in said
+    assert server(world)['refs/heads/main'] == before
+    assert attempt(world, capsys)[0] == 0 and server(world)['refs/heads/main'] == sha
 
 
 def test_a_check_that_never_started_gets_a_new_push(world, capsys, monkeypatch):
@@ -231,6 +270,7 @@ def test_main_moving_meanwhile_is_kept(world, capsys, monkeypatch, moment):
         monkeypatch.setattr(prove, 'git', raced)
     code, said = attempt(world, capsys)
     assert code == 1 and server(world)['refs/heads/main'] == theirs[0], said
+    assert f'main is at {theirs[0][:12]}' in said and 'git merge origin/main' in said
 
 
 @pytest.mark.parametrize('stop', ['before the push', 'after the push', 'at the clean-up'])

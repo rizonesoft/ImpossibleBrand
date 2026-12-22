@@ -40,12 +40,14 @@ def report(number, count, *tests, codes=None):
     return {'shard': [number, count], 'seconds': {}, 'codes': codes or {}, 'tests': [list(test) for test in tests]}
 
 
-A, B, C = ('tests/test_a.py::a', 'passed', ''), ('tests/test_b.py::b', 'passed', ''), ('tests/test_b.py::c', 'skipped', 'no tool')
+A, B = ('tests/test_a.py::a', 'passed', '', 'call'), ('tests/test_b.py::b', 'passed', '', 'call')
+C = ('tests/test_b.py::c', 'skipped', 'no tool', 'setup')
 SUITE = {A[0], B[0], C[0]}
-ALLOWED = {C[0]: 'the tool'}
+ALLOWED = {C[0]: {'host': 'the tool', 'reason': 'no tool'}}
 
 
 def test_a_whole_suite_is_accepted():
+    assert shards.judge([report(1, 1, A, B, C)], SUITE, ALLOWED) == []
     assert shards.judge([report(1, 2, A), report(2, 2, B, C)], SUITE, ALLOWED) == []
 
 
@@ -56,12 +58,14 @@ def test_a_whole_suite_is_accepted():
     ([report(1, 2, A), report(2, 3, B, C)], ALLOWED, 'the shards disagree'),
     ([report(1, 2, A), report(2, 2, B)], {}, f'never ran: {C[0]}'),
     ([report(1, 2, A), report(2, 2, A, B, C)], ALLOWED, f'ran 2 times: {A[0]}'),
+    ([report(1, 1, A, A, B, C)], ALLOWED, f'ran 2 times: {A[0]}'),
     ([report(1, 1, A, B, C)], {}, f'skipped: {C[0]}: no tool'),
-    ([report(1, 1, A, B, (C[0], 'passed', ''))], ALLOWED, f'names a test that ran: {C[0]}'),
-    ([report(1, 1, (A[0], 'failed', ''), B, C)], ALLOWED, f'failed: {A[0]}'),
-    ([report(1, 1, A, (A[0], 'failed', ''), B, C)], ALLOWED, f'failed: {A[0]}'),
+    ([report(1, 1, A, B, (C[0], 'skipped', 'a broken fixture', 'setup'))], ALLOWED, f'skipped: {C[0]}: a broken fixture'),
+    ([report(1, 1, A, B, (C[0], 'passed', '', 'call'))], ALLOWED, f'names a test that ran: {C[0]}'),
+    ([report(1, 1, (A[0], 'failed', '', 'call'), B, C)], ALLOWED, f'failed: {A[0]}'),
+    ([report(1, 1, A, (A[0], 'failed', '', 'teardown'), B, C)], ALLOWED, f'failed: {A[0]}'),
     ([report(1, 1, A, B, C, codes={'tests/test_a.py': 2})], ALLOWED, 'tests/test_a.py: pytest ended with 2'),
-    ([report(1, 1, A, B, C, ('tests/x.py::y', 'passed', ''))], ALLOWED, 'not in the suite: tests/x.py::y'),
+    ([report(1, 1, A, B, C, ('tests/x.py::y', 'passed', '', 'call'))], ALLOWED, 'not in the suite: tests/x.py::y'),
 ])
 def test_a_gap_is_refused(reports, allowed, said):
     assert any(said in line for line in shards.judge(reports, SUITE, allowed))
@@ -75,12 +79,12 @@ def test_a_run_and_its_check(tmp_path, capsys):
     two = tmp_path / 'scripts/tests/test_two.py'
     two.write_text('import pytest\n@pytest.mark.skip(reason="no tool")\ndef test_b():\n    pass\n')
     skips = tmp_path / shards.SKIPS
-    skips.write_text(json.dumps({'scripts/tests/test_two.py::test_b': 'the tool'}))
+    skips.write_text(json.dumps({'scripts/tests/test_two.py::test_b': {'host': 'the tool', 'reason': 'Skipped: no tool'}}))
     out = tmp_path / 'reports'
     assert [shards.main(['run', f'{k}/2', '--out', str(out)], tmp_path) for k in (1, 2)] == [0, 0]
     assert shards.main(['check', str(out)], tmp_path) == 0
     assert '2 tests in 2 shards, 0 problems' in capsys.readouterr().out
-    skips.write_text(json.dumps({'scripts/tests/test_two.py::test_b': ' '}))
+    skips.write_text(json.dumps({'scripts/tests/test_two.py::test_b': {'host': ' ', 'reason': 'Skipped: no tool'}}))
     assert shards.main(['check', str(out)], tmp_path) == 2
     two.write_text('import pytest\n@pytest.fixture\ndef broken():\n    yield\n    assert 0, "teardown"\ndef test_b(broken):\n    pass\n')
     skips.write_text('{}')
@@ -101,9 +105,18 @@ def test_the_workflow_runs_every_shard():
                                               for step in job['steps'])
 
 
-def test_the_last_job_records_every_step():
+@pytest.mark.parametrize('job, folder', [('shard', '/tmp/shard'), ('suite', '/tmp/judge')])
+def test_a_job_records_every_step(job, folder):
     import yaml
-    steps = yaml.safe_load((ROOT / '.github/workflows/tests.yml').read_text())['jobs']['suite']['steps']
+    steps = yaml.safe_load((ROOT / '.github/workflows/tests.yml').read_text())['jobs'][job]['steps']
     record, = [i for i, step in enumerate(steps) if '${{ toJSON(steps) }}' in str(step.get('env'))]
     assert steps[record]['if'] == 'always()' and all(step.get('id') for step in steps[:record])
-    assert 'judge.log' in steps[record]['run'] and steps[record + 1]['with']['path'] == '/tmp/judge'
+    assert f'>> {folder}/' in steps[record]['run'] and steps[record + 1]['with']['path'] == folder
+    assert all(f'tee -a {folder}/' in step['run'] for step in steps[:record] if 'run' in step)
+
+
+def test_the_workflows_of_a_proof_pin_their_actions():
+    import re
+    for name in ('tests', 'pre-commit-commits'):
+        used = re.findall(r'uses: (\S+)', (ROOT / f'.github/workflows/{name}.yml').read_text())
+        assert used and all(re.fullmatch(r'[\w./-]+@[0-9a-f]{40}', action) for action in used), name

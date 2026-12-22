@@ -5,8 +5,8 @@
     python3 scripts/test_shards.py check reports           collect the suite afresh and judge every report
 
 A file goes whole to one shard, by the seconds in tests/test-times.json. `check` refuses a shard that is missing or
-present twice, a test that no report holds, a failure, and a skip that tests/allowed-skips.json does not name; an
-entry there that no longer skips is refused too. `run` also serves pytest as a plugin, which records each test id."""
+present twice, a test that no report holds or that ran twice, a failure, and a skip that tests/allowed-skips.json does
+not name with the same reason; an entry there that no longer skips is refused too. `run` also serves pytest as a plugin, which records each test id."""
 import argparse
 import json
 import os
@@ -35,7 +35,7 @@ def pytest_runtest_logreport(report):
         if report.when == 'call' or report.outcome != 'passed':
             reason = str(report.longrepr[2]) if report.skipped and isinstance(report.longrepr, tuple) else ''
             with open(path, 'a', encoding='utf-8') as out:
-                print(json.dumps([report.nodeid, report.outcome, reason]), file=out)
+                print(json.dumps([report.nodeid, report.outcome, reason, report.when]), file=out)
 
 
 def files(root):
@@ -116,17 +116,18 @@ def judge(reports, suite, allowed):
         for name, code in report['codes'].items():
             if code:
                 problems.append(f'{name}: pytest ended with {code}')
-        for test, outcome, reason in report['tests']:
+        for test, outcome, reason, when in report['tests']:
             if outcome == 'skipped':
                 skipped[test] = reason
             elif outcome != 'passed':
                 bad.add(test)
-        ran.update({test for test, _, _ in report['tests']})
+            ran[test] += when != 'teardown'  # one record decides a test: its call, or a set-up that skips or fails
     problems += [f'failed: {test}' for test in sorted(bad)]
     problems += [f'never ran: {test}' for test in sorted(suite - ran.keys())]
     problems += [f'ran {n} times: {test}' for test, n in sorted(ran.items()) if n > 1]
     problems += [f'not in the suite: {test}' for test in sorted(ran.keys() - suite)]
-    problems += [f'skipped: {test}: {reason}' for test, reason in sorted(skipped.items()) if test not in allowed]
+    problems += [f'skipped: {test}: {reason}' for test, reason in sorted(skipped.items())
+                 if test not in allowed or allowed[test]['reason'] != reason]
     problems += [f'{SKIPS} names a test that ran: {test}' for test in sorted(allowed.keys() - skipped.keys())]
     return problems
 
@@ -134,8 +135,9 @@ def judge(reports, suite, allowed):
 def check(root, folder):
     reports = [json.loads(path.read_text(encoding='utf-8')) for path in sorted(folder.rglob('shard-*-of-*.json'))]
     allowed = json.loads((root / SKIPS).read_text(encoding='utf-8')) if (root / SKIPS).exists() else {}
-    if not all(isinstance(why, str) and why.strip() for why in allowed.values()):
-        raise Refused(f'{SKIPS}: every entry names the host its test needs')
+    if not all(isinstance(entry, dict) and entry.get('host', '').strip() and entry.get('reason', '').strip()
+               for entry in allowed.values()):
+        raise Refused(f'{SKIPS}: every entry names the host its test needs and the reason pytest gives')
     suite = collected(root)
     problems = judge(reports, suite, allowed)
     for line in problems[:200]:

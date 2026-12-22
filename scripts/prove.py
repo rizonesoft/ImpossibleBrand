@@ -103,15 +103,28 @@ def wait(root, branch, commit, limit, every):
         time.sleep(every)
 
 
+def moved(tip):
+    return (f'main is at {tip[:12]}, which this commit does not hold: git fetch origin main && git merge origin/main, '
+            "run the section's own tests, then prove the merge")
+
+
 def publish(root, commit, base):
     """Fast-forward main to the commit. The server takes no other push, so a main that moved is refused there, and a lost
     answer is settled by reading main back."""
     if not holds(root, base, commit):
-        raise Refused(f'main is at {base[:12]}, which this commit does not hold: git merge origin/main, run the '
-                      "section's gates, then prove the merge")
+        raise Refused(moved(base))
     done = git(root, 'push', 'origin', f'{commit}:{MAIN}', ok=range(256))
-    if done.returncode and remote(root, MAIN)[MAIN] != commit:
-        raise Refused(f'main was not moved: {done.stderr.strip()[-600:]}')
+    if done.returncode and (tip := remote(root, MAIN)[MAIN]) != commit:
+        raise Refused(f'main was not moved: {done.stderr.strip()[-600:]}' if tip == base else moved(tip))
+
+
+def after_push(root, branch, commit):
+    """main holds the commit now. Say so loudly when a check of it is not green any more; its branch then stays."""
+    again = [f"{workflow}: {row['html_url'] if row else 'its run is gone'}" for workflow, row in results(root, branch, commit).items()
+             if not row or row['conclusion'] != 'success']
+    if again:
+        raise Refused(f'main is {commit[:12]}, but a check was started again around the push. Repair main if it turns '
+                      f"red, and run this again when it is green: {', '.join(again)}")
 
 
 def delete(root, ref, commit):
@@ -137,6 +150,8 @@ def prove(root, name, limit=WAIT, every=EVERY):
     if not there[MAIN]:
         raise Refused('origin has no main')
     if there[MAIN] == commit or holds(root, commit, there[MAIN]):
+        if there[ref] == commit:  # stopped after the push: the look that follows it is still owed
+            after_push(root, branch, commit)
         return f'main already holds {commit[:12]}' + clean_up(root, ref, commit)
     if not holds(root, there[MAIN], commit):
         publish(root, commit, there[MAIN])  # says what to merge
@@ -160,9 +175,7 @@ def prove(root, name, limit=WAIT, every=EVERY):
             break
     publish(root, commit, base)
     proof = ' and '.join(row['html_url'] for row in rows.values())
-    if not same(rows, results(root, branch, commit)):
-        raise Refused(f'main is {commit[:12]}, but a check was started again while it was pushed: read '
-                      f'{proof} and repair main if it turns red')
+    after_push(root, branch, commit)
     return f'main is {commit[:12]}, proved by {proof}' + clean_up(root, ref, commit)
 
 
