@@ -109,12 +109,15 @@ def programs():
                 symbol(drawing)
                 if sha256(drawing.read_bytes()).hexdigest() != fact.get("symbols", {}).get(drawing.stem):
                     raise ValueError(f"{key}: {drawing.name} is not the drawing whose digest the facts name")
-            if look == "scene" and not (PROGRAMS / key / "scenes" / f"{text}.png").is_file():
+            if look in PICTURES and not (PROGRAMS / key / "scenes" / f"{text}.png").is_file():
                 raise ValueError(f"{key}: unknown scene {text}")
     return facts
 
 
-LOOKS = {"key", "function", "operator", "equals", "covered", "open", "hexagon", "cell", "chosen", "filled", "scene", "card"}
+LOOKS = {"key", "function", "operator", "equals", "covered", "open", "hexagon", "cell", "chosen", "filled", "scene", "art", "card"}
+
+# A scene fills its frame like a small screen; a piece of art stands free on the ground, whole.
+PICTURES = ("scene", "art")
 
 
 def pieces(light):
@@ -141,6 +144,7 @@ text-align:left;background:{pick('rgba(255,255,255,.72)', 'rgba(18,32,70,.72)')}
 .card *{{position:absolute}}.card svg{{left:12px;top:12px}}.card svg *{{position:static}}.card i{{right:11px;top:10px;font-size:11px;font-style:normal;opacity:.7}}
 .card u{{left:12px;bottom:9px;text-decoration:none;opacity:.86}}.accent{{color:{pick('#0067C0', '#60CDFF')}}}
 .card.chosen{{background:linear-gradient(#A66BF2,#5A22B8);color:#FFFFFF!important;box-shadow:none}}.card.chosen *{{opacity:1}}
+.p img.art{{width:52px;height:52px;object-fit:contain}}
 .p img.scene{{width:78px;height:44px;border-radius:6px;box-shadow:{shade},0 0 0 1px {pick('rgba(20,40,80,.18)', 'rgba(255,255,255,.22)')}}}"""
 
 
@@ -162,8 +166,8 @@ def strip(key, fact, light, social=False):
             drawing = symbol(PROGRAMS / key / "symbols" / f"{name}.svg")
             out.append(f'<b class="{look}">{drawing}<i>{escape(code)}</i><u>{escape(name)}</u></b>')
             continue
-        if look == "scene":
-            out.append(f'<img class="scene" src="{art.uri(PROGRAMS / key / "scenes" / (text + ".png"))}">')
+        if look in PICTURES:
+            out.append(f'<img class="{look}" src="{art.uri(PROGRAMS / key / "scenes" / (text + ".png"))}">')
             continue
         ink = f' style="color:{NUMBER[text][0 if light else 1]}!important"' if "open" in look and text in NUMBER else ""
         out.append(f'<b class="{look}"{ink}>{FLAG if text == "flag" else escape(text).replace('√', ROOT)}</b>')
@@ -173,7 +177,7 @@ def strip(key, fact, light, social=False):
 
 def sources(key, fact):
     """Every file the pictures of one program are drawn from."""
-    scenes = [PROGRAMS / key / "scenes" / f"{text}.png" for text, look in fact["strip"] if look == "scene"]
+    scenes = [PROGRAMS / key / "scenes" / f"{text}.png" for text, look in fact["strip"] if look in PICTURES]
     scenes += [PROGRAMS / key / "symbols" / f"{text.split()[0]}.svg" for text, look in fact["strip"] if look.startswith("card")]
     if own_icon(fact):
         scenes += [picture(fact).with_name("icon-small.svg"), art.ROOT / "scripts/campaign-icon.py"]
