@@ -141,7 +141,7 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T01 §1  | Designed-ahead system icons wired                | designs-system-icons | 5     |
 | [x]    | D06 T01 §2  | Selected wallpaper pairs wired                   | designs-wallpapers   | 3     |
 | [x]    | D06 T01 §3  | Wallpaper default in the manifest                | none                 | 4     |
-| [ ]    | D06 T01 §4  | Fonts folder icon                                | none                 | 14    |
+| [x]    | D06 T01 §4  | Fonts folder icon                                | none                 | 14    |
 | [x]    | D06 T03 §1  | Folder drawing                                   | none                 | 11    |
 | [x]    | D06 T03 §2  | Monitor drawing                                  | none                 | 12    |
 | [x]    | D06 T03 §3  | Drive drawing                                    | none                 | 13    |
@@ -153,8 +153,8 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §10 | Diagonal resize cursors                          | none                 | 8     |
 | [x]    | D06 T03 §11 | Shield drawing                                   | none                 | 10    |
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
-| [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
+| [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 97/107 verified sections, 1 withdrawn, 5 ready to run now.
+Progress: 99/107 verified sections, 1 withdrawn, 3 ready to run now.
 
-Checklist: 776/804 items completed (includes Commit items).
+Checklist: 778/804 items completed (includes Commit items).

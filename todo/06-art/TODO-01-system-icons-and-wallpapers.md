@@ -2,7 +2,7 @@
 schema_version: 1
 id: system-icons-and-wallpapers
 domain: 06-art
-status: active
+status: done
 title: "TODO-01 -- System Icons and Wallpapers"
 depends_on: ["icon-engine", "contract-and-pack"]
 ---
@@ -37,7 +37,7 @@ depends_on: ["icon-engine", "contract-and-pack"]
 | 1 | §1 | Designed-ahead system icons wired | -- | [x] |
 | 2 | §2 | Selected wallpaper pairs wired | -- | [x] |
 | 3 | §3 | Wallpaper default in the manifest | §2 | [x] |
-| 4 | §4 | Fonts folder icon | -- | [ ] |
+| 4 | §4 | Fonts folder icon | -- | [x] |
 
 ## 1. Designed-ahead system icons wired
 
@@ -163,9 +163,12 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 - [x] Update the paragraph on `app_fonts` in `docs/icons.md`. Done when: it names `folder_fonts` as the key of the Fonts folder and `app_fonts` as the fallback of an older pin. Cheaper substitute: two pages that disagree.
 - [x] Add a test to `tests/test_promote.py` for a stop between the promotion and the rebuild. Done when: the checks refuse the half-built tree, and the repeated builds bring status, manifest, renders and gallery into agreement with the accepted history unchanged. Cheaper substitute: a note that git can undo it.
 - [x] After the artwork commit, run `python3 tools/release.py --verify-asset icon folder_fonts <full SHA of that commit>`. Done when: the family resolves from the archive of that commit, before a tag is announced; the tag that ships it resolves to a commit that contains it, and the OS gets an adoption request through Heliograph. Cheaper substitute: inspecting the checkout alone.
-- [ ] Commit: `icons: add the Fonts folder family`
+- [x] Commit: `icons: add the Fonts folder family`
 
 **Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && bosun run -- python3 -m pytest -q tests/test_icon_quality.py tests/test_seed_identity.py tests/test_pack.py tests/test_promote.py tests/test_gallery.py::test_published_artifact tests/test_gallery.py::test_no_card_of_the_gallery_is_pending && python3 tools/check_icons.py && python3 tools/consistency.py && for g in apps system-16 system-24 system-main later; do python3 tools/icon_quality.py $g --check --release || exit 1; done && python3 tools/check.py && python3 tools/pack.py check` exits 0.
+
+> **Verified:** 2026-12-23 | §4 | 27d8acdabf4fe34ffa976bcfb56d2d1d320d8ee6
+> **Review:** `docs/reviews/d06-t01-s4.json`
 
 ## Verification
 

@@ -1,0 +1,115 @@
+{
+  "ref": "D06 T01 \u00a74",
+  "title": "Fonts folder icon",
+  "implementation_sha": "27d8acdabf4fe34ffa976bcfb56d2d1d320d8ee6",
+  "date": "2026-12-23",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/06-art/D06-T01-s4.md",
+      "verdict": "fixed",
+      "writer_model": "claude-opus-5-6"
+    }
+  ],
+  "checks": [
+    "python3 tools/icon_engine.py validate, score and sheet folder_fonts -> exit 0",
+    "python3 -m pytest -q of the five files of the checkpoint, in https://github.com/rizonesoft/ImpossibleBrand/actions/runs/51388085176 -> 128, 27, 29, 16 and 12 passed",
+    "python3 tools/check.py and python3 tools/pack.py check -> exit 0",
+    "python3 tools/icon_quality.py for the five groups --check --release -> exit 0"
+  ],
+  "completion": {
+    "report": "docs/reviews/06-art/D06-T01-s4.md",
+    "verdict": "reconciled",
+    "candidate": "27d8acdabf4fe34ffa976bcfb56d2d1d320d8ee6",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [],
+    "writer_model": "claude-opus-5-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/06-art/D06-T01-s4.md",
+    "candidate": "0a863044ce29c4bfa157c4bb9a517562bab678e9",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "claude-opus-5-6"
+  },
+  "schedule_sha": "0a863044ce29c4bfa157c4bb9a517562bab678e9",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33,
+  "writer_model": "claude-opus-5-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-23T15:52:08Z",
+      "candidate": "ac5c2dbc497338b9a282ec2fbca90a3b8fd0e92b",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-23T17:03:38Z",
+      "candidate": "1204be15bae3d5e7ea1528ef71b223b0315a2796",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-23T17:19:20Z",
+      "candidate": "27d8acdabf4fe34ffa976bcfb56d2d1d320d8ee6",
+      "writer_model": "claude-opus-5-6"
+    }
+  ]
+}

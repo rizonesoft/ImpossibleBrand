@@ -2,7 +2,7 @@
 schema_version: 1
 id: asset-quality
 domain: 06-art
-status: active
+status: done
 title: "TODO-02 -- Asset Quality"
 ---
 
@@ -49,7 +49,7 @@ title: "TODO-02 -- Asset Quality"
 | 16 | §16 | Consistency checks for icon families | §15 | [x] |
 | 17 | §17 | Repairs the consistency checks find | §16 | [x] |
 | 18 | §18 | Front view for Registry Editor and Installer | §17 | [-] |
-| 19 | §19 | Speed and size limits of the pack and its checks | §17, D06 T03 §4 | [ ] |
+| 19 | §19 | Speed and size limits of the pack and its checks | §17, D06 T03 §4 | [x] |
 
 ## 1. Windows 11 cursors
 
@@ -665,9 +665,12 @@ The operator decided on 2026-12-22, 20:44 SAST: "Speed tests and low resource us
 - [x] Measure render time, check time and peak memory in the tests on GitHub, where the computer is the same each time. Done when: `tests/test_limits.py` runs `tools/check.py`, `tools/check_icons.py`, `tools/consistency.py` and `tools/pack.py check`, counts their calls of `rsvg-convert` on every computer, and on GitHub also refuses more processor time or peak memory than the limit; a check that hangs is stopped with its children after its time. Cheaper substitute: a time measured once.
 - [x] Refuse a limit that is raised without a reason in `contract/limits.json`. Done when: `tools/check.py --staged` compares the staged file with the one at `HEAD`, and a higher limit, a new exception or a dropped limit without its own line in `raised` (limit, old value, new value, reason, commit that was measured) fails and names it, also when the reason stands only in the working tree; lowering one needs no line. Cheaper substitute: a comment.
 - [x] Plant one fault for each limit in `tests/test_limits.py`, alone: a large file outside `pack/`, a heavy drawing, one with too many elements, paths or gradients, a slow one that is small, a small drawing of an excepted family, a check that renders twice, a child that uses the time or the memory, a check with a child that hangs, and each broken form of the limits file. Done when: each fails by the name of its own limit and no other, passes once removed, and no child of the hanging check is left. Cheaper substitute: a test of the comparison alone.
-- [ ] Commit: `checks: hold the pack and its checks to speed and size limits`
+- [x] Commit: `checks: hold the pack and its checks to speed and size limits`
 
 **Test checkpoint:** `python3 tools/limits.py && python3 -m pytest -q tests/test_limits.py` exits 0.
+
+> **Verified:** 2026-12-23 | §19 | 3be73ca6345a6fc72af8c12b60ea3a12766ef57e
+> **Review:** `docs/reviews/d06-t02-s19.json`
 
 ## Verification
 
