@@ -116,7 +116,7 @@ def check_requests(entries, filename, *, committed=False):
     for item in entries:
         if (not isinstance(item, dict)
                 or not all(isinstance(item.get(k), str) and item[k].strip() for k in fields)
-                or item['kind'] not in ('icon', 'cursor', 'identity', 'wallpaper')
+                or item['kind'] not in ('icon', 'cursor', 'identity', 'wallpaper', 'sound')
                 or (item['kind'] == 'icon' and ('.' in item['name'] or
                     not render.NAME.fullmatch(item['name'] + '.svg')))
                 or not re.fullmatch('[0-9a-f]{64}', item['draft_sha256'])

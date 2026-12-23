@@ -250,26 +250,57 @@ def test_a_try_whose_parent_is_killed_ends_by_itself(server, path):
 HOME = 'https://brand.impossibleos.co/'
 
 
-@pytest.mark.parametrize('old', [None, HOME, HOME + 'assets.html', HOME + 'icons.html', HOME + 'pack/CURSOR'])
-def test_an_old_website_is_named(monkeypatch, old):
+@pytest.fixture
+def published(monkeypatch):
+    """The website as it is published from this commit. A test changes an answer in the returned dict."""
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    changed = {HOME: website.pages(commit=commit)['index.html'].encode(), HOME + 'site.json': json.dumps(dict(commit=commit)).encode()}
+
     def fetch(address):
-        if address == (old and old.replace('CURSOR', cursor)):
-            return b'old'
+        if address in changed:
+            return changed[address]
         path = address.removeprefix(HOME)
-        data = (repository.ROOT / (path.removeprefix('pack/') if path.startswith('pack/') else 'site/' + (path or 'index.html'))).read_bytes()
-        return data if path else first
-    cursor = [a for a in json.loads((repository.ROOT / 'pack/manifest.json').read_bytes())['assets'] if a['kind'] == 'cursor'][-1]['source']
-    commit = '0123456789abcdef0123456789abcdef01234567'
-    first = website.pages(commit=commit)['index.html'].encode()
+        return (repository.ROOT / (path.removeprefix('pack/') if path.startswith('pack/') else 'site/' + path)).read_bytes()
     monkeypatch.setattr(repository, 'fetch', fetch)
-    if not old:
+    return changed, commit
+
+
+@pytest.mark.parametrize('old', [None, '', 'assets.html', 'icons.html', 'pack/CURSOR'])
+def test_an_old_website_is_named(published, old):
+    if old is None:
+        return repository.main(['--live'])
+    cursor = [a for a in json.loads((repository.ROOT / 'pack/manifest.json').read_bytes())['assets'] if a['kind'] == 'cursor'][-1]['source']
+    address = HOME + old.replace('CURSOR', cursor)
+    published[0][address] = b'old'
+    with pytest.raises(SystemExit, match=re.escape(address) + ' is not '):
         repository.main(['--live'])
-        first = first.replace(b'<p class="commit">', b'<p>')
-        with pytest.raises(SystemExit, match='does not name its commit'):
-            repository.main(['--live'])
-        first = b'old' + website.pages(commit=commit)['index.html'].encode()
-    with pytest.raises(SystemExit, match=re.escape((old or HOME).replace('CURSOR', cursor)) + (' is not ' if old != HOME else ' does not name its commit')):
+
+
+@pytest.mark.parametrize('change', [lambda page, line: line.replace('ImpossibleBrand', 'ImpossibleFonts') + page.replace(line, ''), lambda page, line: page.replace(line, ''),
+                                    lambda page, line: page.replace(line, line.replace('ImpossibleBrand', 'ImpossibleFonts')), lambda page, line: line + page])
+def test_the_first_page_names_the_commit_in_its_footer(published, change):
+    changed, commit = published
+    changed[HOME] = change(changed[HOME].decode(), repository.commit_line(commit)).encode()
+    with pytest.raises(SystemExit, match='is not site/index.html'):
         repository.main(['--live'])
+
+
+@pytest.mark.parametrize('record', [b'{"commit": "' + b'f' * 40 + b'"}', b'{"commit": "HEAD"}', b'{}', b'[]', b'<html>'])
+def test_a_record_without_a_commit_of_this_branch_is_named(published, record):
+    published[0][HOME + 'site.json'] = record
+    with pytest.raises(SystemExit, match='names no commit of this branch'):
+        repository.main(['--live'])
+
+
+@pytest.mark.parametrize('short', [None, 3, '', '../x', '<b>'])
+def test_a_wrong_short_name_leaves_the_last_good_list(taken, short):
+    path, go = taken
+    before = path.read_bytes()
+    listed = json.loads(json.dumps(SDK))
+    listed['members'][-1]['short'] = short
+    with pytest.raises(ValueError, match='wrong entry'):
+        go(listed)
+    assert path.read_bytes() == before
 
 
 @pytest.mark.parametrize('kept', [True, False])

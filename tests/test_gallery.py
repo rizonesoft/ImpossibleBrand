@@ -145,7 +145,7 @@ def fixtures(root):
     records = json.loads((root / 'icons/status.json').read_bytes())
     assets = []
     for key, row in records.items():
-        assets.append(dict(kind='icon', name=key, source=f'icons/src/{key}.svg', sizes=gallery.SIZES, **row))
+        assets.append(dict(kind='icon', name=key, source=f'icons/src/{key}.svg', sizes=gallery.SIZES, variants={}, **row))
         for size in gallery.SIZES:
             png = root / f'icons/color/{size}/{key}.png'
             png.parent.mkdir(parents=True, exist_ok=True)
@@ -156,6 +156,8 @@ def fixtures(root):
     rows = ''.join(f'| {key.title()} | `{key}.svg` | Test |\n' for key in records)
     guide.write_text(guide.read_text().split('\n## The set\n')[0] + f'\n## The set\n\n| Icon | File | Used for |\n| --- | --- | --- |\n{rows}')
     shutil.copy2(REPO / 'defaults.json', root / 'defaults.json')
+    for name in ('family', 'repository', 'program-banners'):
+        shutil.copy2(REPO / f'design/{name}.json', root / 'design')
     mark = 'identity/png/os_logo_32.png'
     (root / mark).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(REPO / mark, root / mark)

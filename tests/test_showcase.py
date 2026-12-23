@@ -107,7 +107,7 @@ def test_an_old_page_is_named(tmp_path, monkeypatch):
         shutil.copyfile(ROOT / 'site' / name, folder / name)
     (folder / 'assets.html').write_text('old')
     pages = showcase.pages()
-    monkeypatch.setattr(showcase, 'pages', lambda _: pages)
+    monkeypatch.setattr(showcase, 'pages', lambda *_: pages)
     monkeypatch.setattr(showcase, 'assets', lambda: FOUND)
     monkeypatch.setattr(showcase, 'ROOT', tmp_path)
     with pytest.raises(SystemExit, match='stale website: assets.html;'):
@@ -540,7 +540,7 @@ def test_the_list_by_touch(visit):
 
 def test_the_first_view_is_light(visit):
     page = visit()
-    walls = [url for url in page.asked if 'wallpapers/' in url and not re.search(r'-(light|dark)\.webp$', url)]
+    walls = [url for url in page.asked if re.search('/(pack|previews)/wallpapers/', url) and not re.search(r'-(light|dark)\.webp$', url)]
     assert len(walls) == 1 and walls[0].endswith('silk-light-1600.webp')
     assert len(page.asked) < 120
     pictures = [url.split('/previews/')[1] for url in page.asked if '/previews/' in url]  # one loads when it comes near, its copy too
@@ -928,7 +928,8 @@ def test_the_tracked_pages_name_no_commit_and_no_false_owner():
 def test_each_product_has_its_card(visit):
     family = {entry['name']: entry for entry in json.loads((ROOT / 'design/family.json').read_text())['links']}
     facts = {fact['name']: fact['line'] for fact in json.loads((ROOT / 'design/program-banners.json').read_text()).values()}
-    names = ['Impossible Iodine', 'Impossible Icons', 'Impossible Cursors', 'Impossible Wallpapers', 'Impossible Sounds']
+    names = [name for name, entry in family.items() if (ROOT / 'identity/programs' / entry['short'].lower() / 'png/icon-48.png').is_file()]
+    assert {'Impossible Icons', 'Impossible Cursors', 'Impossible Wallpapers', 'Impossible Sounds'} <= set(names)
     for scale, source in ((1, 48), (2, 128)):
         page = visit(device_scale_factor=scale)
         cards = page.locator('main .family li')

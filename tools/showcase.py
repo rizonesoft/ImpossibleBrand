@@ -193,7 +193,7 @@ def pages(found=None, commit=None):
     return {
         "assets.html": Template(read("assets.html")).substitute(common),
         "index.html": Template(read("index.html")).substitute(common, desktop_css=read("desktop.css"), desktop_js=read("desktop.js"), data=data, products=product_cards(),
-            commit=f'<p class="commit">This page: <a href="{home}/commit/{commit}">commit {commit[:7]}</a></p>' if commit else "",
+            commit=repository.commit_line(commit) if commit else "",
             counts="".join(f'<li><a href="assets.html?kind={k}"><b>{counts[k]}</b> {"logos and banners" if k == "identity" else v.lower()}</a></li>' for k, v in KINDS.items())),
     }
 

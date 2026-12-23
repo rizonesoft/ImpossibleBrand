@@ -40,7 +40,8 @@ def brand(tmp_path):
     # The tools of today need the parts of today, so the generated drawings are made again from both.
     shutil.copytree(REPO / 'parts', root / 'parts', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
     command(root, ENGINE, 'build')
-    shutil.copy2(REPO / 'design/family.json', root / 'design')  # today's gallery links the family
+    for name in ('family', 'repository', 'program-banners'):  # what the website of today is made from
+        shutil.copy2(REPO / f'design/{name}.json', root / 'design')
     command(root, 'tools/pack.py', 'build')
     accept(root)
     return root

@@ -55,6 +55,9 @@ def entries(listed):
         rules = dict(name=r"[A-Za-z][A-Za-z0-9 ]*", address=r"https://(([a-z0-9-]+\.)*impossibleos\.co|github\.com/rizonesoft)/[\w./-]*", repository=r"rizonesoft/[\w.-]+")
         if not isinstance(entry, dict) or not all(isinstance(entry.get(key), str) and re.fullmatch(rule, entry[key]) for key, rule in rules.items()):
             raise ValueError(f"design/family.json: wrong entry {entry}")
+    for entry in listed["links"]:
+        if not isinstance(entry.get("short"), str) or not re.fullmatch("[A-Za-z][A-Za-z0-9]*", entry["short"]):
+            raise ValueError(f"design/family.json: wrong entry {entry}")
     names = [entry["repository"].lower() for entry in [*listed["links"], *listed["programs"]]]
     if twice := {name for name in names if names.count(name) > 1}:
         raise ValueError(f"design/family.json: {', '.join(sorted(twice))} stands there twice")
@@ -277,18 +280,29 @@ def links():
     print(f"{len(asked)} addresses answer")
 
 
+def commit_line(commit):
+    """The last line of the published first page. The page of site/ has none, as it cannot name the commit that holds it."""
+    name = json.loads((ROOT / "design/repository.json").read_bytes())["repository"]
+    return f'<p class="commit">This page: <a href="https://github.com/{name}/commit/{commit}">commit {commit[:7]}</a></p>'
+
+
 def live():
-    """The published pages hold the bytes of site/, the first one with the line of its commit beside them, the root leads to the others, and one file of each kind has its digest."""
+    """The published pages hold the bytes of site/, the first one with the line of its commit in the footer, the root leads to the others, and one file of each kind has its digest."""
     home = json.loads((ROOT / "design/repository.json").read_bytes())["homepage"]
     root = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    try:
+        commit = json.loads(fetch(f"{home}site.json"))["commit"]
+        known = re.fullmatch("[0-9a-f]{40}", commit) and not subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT, capture_output=True).returncode
+    except (KeyError, TypeError, json.JSONDecodeError):
+        known = False
+    if not known:
+        raise SystemExit(f"error: {home}site.json names no commit of this branch")
     for page in sorted((ROOT / "site").glob("*.html")):
         address = home if page.name == "index.html" else home + page.name
-        there = fetch(address)
+        wanted = page.read_bytes()
         if address == home:
-            there, commits = re.subn(rb'<p class="commit">This page: <a href="https://github\.com/[\w./-]+/commit/([0-9a-f]{7})[0-9a-f]{33}">commit \1</a></p>', b"", there)
-            if commits != 1:
-                raise SystemExit(f"error: {address} does not name its commit")
-        if there != page.read_bytes():
+            wanted = wanted.replace(b"</footer>", commit_line(commit).encode() + b"</footer>")
+        if fetch(address) != wanted:
             raise SystemExit(f"error: {address} is not site/{page.name}")
         if address != home and f'href="{page.name}"' not in root:
             raise SystemExit(f"error: site/index.html does not lead to {page.name}")
