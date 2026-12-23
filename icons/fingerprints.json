@@ -27,23 +27,23 @@
     "output": "60b1251d8a1617abefdce269eb9e3d3524da6408c5d6f71dad20a2a1b2e30bba"
   },
   "drive_removable": {
-    "colors": "7825eb47dd39171da97a390270223e9ac36982fd1460439edc8b7b1b23b6c803",
+    "colors": "13c5f6a77c792f801ac447c7ebcc09647ec632a3fe2aa39cb939633d4a21905b",
     "inputs": {
       "code": {
-        "parts/drive.py": "53c20030949529f4bf21c7d617229b4d15cb156c8f292c6067b4269177fc4e98",
+        "parts/drive.py": "0507d663fb1b0c5dbadedaadfece2db290d61a5669abae04559ac851015b4e53",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
       "definition": "a721f0734fe0e3bfcd363d97096afb7c6cedffa954b9929f6001a94ee189faa3",
       "version": 1
     },
-    "output": "cc3fd9a933c3efbbd3073a422c0c5c9887ccf79e9b8c1d35c0c3b7d522dd57e1"
+    "output": "739d8c089e324d7674d7198cc5a86d67ca3159482ec27af2320ba6ea5462717d"
   },
   "drive_system": {
     "colors": "c1385a14241807748374002cb6298987aed3c389a8cfd56e3a52f799a0ceb0ca",
     "inputs": {
       "code": {
-        "parts/drive.py": "53c20030949529f4bf21c7d617229b4d15cb156c8f292c6067b4269177fc4e98",
+        "parts/drive.py": "0507d663fb1b0c5dbadedaadfece2db290d61a5669abae04559ac851015b4e53",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },

@@ -13,15 +13,15 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Horizontal blue stick keeps the silver connector on the right. Fine line along plug visible on dark at 24 px.",
+      "reason": "Horizontal blue stick keeps the silver connector on the right. Two contacts read on the plug on dark at 24 px.",
       "status": "pass"
     },
     "light": {
-      "reason": "The blue body darkens below the indicator.",
+      "reason": "The blue body has a white upper edge and darkens to its foot, with a soft shadow under it.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the horizontal USB plug fills 40 by 20 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the horizontal USB plug fills 40 by 23 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_removable",
-  "sheet_pixels": "bba113ab927edf18e424d8ce10da8c3ebfe4da9cf08143f3aeca20ca32ee1f97",
+  "sheet_pixels": "6895997be8139d496de647795a337073d083c9e925091effd7fad057c68be283",
   "sources": {
-    "icons/src/drive_removable.16.svg": "d1c16d7d138a799814d3df0c7ebba9f73d4385f8c7b5c18ed03db5ceb31f03d4",
-    "icons/src/drive_removable.24.svg": "1c5d06bce09d62e64ba3a6529990d7de56ea85da21096f51dbe7c42e32b507eb",
-    "icons/src/drive_removable.svg": "cc3fd9a933c3efbbd3073a422c0c5c9887ccf79e9b8c1d35c0c3b7d522dd57e1"
+    "icons/src/drive_removable.16.svg": "95429bbbd19959aeb26c3bb5f646ded06176d17d438f1f96aae979d90df9c43c",
+    "icons/src/drive_removable.24.svg": "f677deb82f714c83ecde4294846b3d3ccfe4d9cd225b61d576b613b13682ed29",
+    "icons/src/drive_removable.svg": "739d8c089e324d7674d7198cc5a86d67ca3159482ec27af2320ba6ea5462717d"
   }
 }

@@ -13,12 +13,13 @@ def raised(shape, fill, top):
 
 def draw(p, *, kind='system'):
     if kind == 'removable':
-        return (f'''<linearGradient id="{p}-body" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:folder.glyph.top"/><stop offset="1" stop-color="palette:folder.glyph.bottom"/></linearGradient><linearGradient id="{p}-metal" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.484"/></linearGradient>''',
-                f'''<path d="M32 17.5h10c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H32z" fill="url(#{p}-metal)"/>
-<rect x="4" y="14" width="30" height="20" rx="3" fill="url(#{p}-body)"/>
-<rect x="4.5" y="14.5" width="29" height="19" rx="2.5" fill="none" stroke="palette:paper.white" stroke-opacity=".35"/>
-<rect x="37" y="20.8" width="3" height="2.4" fill="palette:neutral.772"/><rect x="37" y="25" width="3" height="2.4" fill="palette:neutral.772"/>
-<circle cx="9.5" cy="24" r="1.8" fill="palette:blue.050"/>''')
+        plug = 'M30 17.5H42.5a1.5 1.5 0 0 1 1.5 1.5V29a1.5 1.5 0 0 1-1.5 1.5H30Z'
+        body = 'M8 13H29a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z'
+        return (f'''<linearGradient id="{p}-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.600"/></linearGradient><linearGradient id="{p}-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.040"/><stop offset="1" stop-color="palette:neutral.412"/></linearGradient>''',
+                f'''{raised(plug, f"{p}-metal", "M34 18.1H42.5")}
+<rect x="37" y="20" width="3" height="3" rx=".5" fill="palette:neutral.724"/><rect x="37" y="25" width="3" height="3" rx=".5" fill="palette:neutral.724"/>
+{raised(body, f"{p}-body", "M8 13.6H29")}
+<path d="M18.5 18V30" stroke="palette:paper.white" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>''')
     return (f'''<linearGradient id="{p}-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.532"/></linearGradient><linearGradient id="{p}-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.green.pale"/><stop offset="1" stop-color="palette:accent.green.dark"/></linearGradient><linearGradient id="{p}-bt" x1="0" y1="0" x2="0" y2="240" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="palette:logo.top.start"/><stop offset="1" stop-color="palette:logo.top.end"/></linearGradient><linearGradient id="{p}-br" x1="0" y1="64" x2="0" y2="362" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="palette:logo.right.start"/><stop offset="1" stop-color="palette:logo.right.end"/></linearGradient><linearGradient id="{p}-bb" x1="304" y1="0" x2="5" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="palette:logo.bottom.start"/><stop offset="1" stop-color="palette:logo.bottom.end"/></linearGradient><linearGradient id="{p}-bl" x1="0" y1="304" x2="0" y2="5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="palette:logo.left.start"/><stop offset="1" stop-color="palette:logo.left.end"/></linearGradient>''',
             f'''{raised(BOX, f"{p}-body", "M7.5 14.6H40.5")}
 <path d="M9.2 32.2H26.8" stroke="palette:neutral.724" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>

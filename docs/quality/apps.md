@@ -14,6 +14,8 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 23 December 2026 inspection (D06 T03 §3). One drawing of the drive for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: diskmap.
 
+23 December 2026 inspection (D06 T03 §6). One drawing of the USB stick for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. No view of this group changed.
+
 Measurement SHA-256 `e25977b6e9f8ff3ee925c8170f02e52e9c33e8ef999de2089809c962e76f6f47`
 
 ## Replay

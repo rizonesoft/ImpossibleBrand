@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="drive_removable-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350"/><stop offset="1" stop-color="palette:blue.700"/></linearGradient><linearGradient id="drive_removable-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.460"/></linearGradient></defs>
-<path d="M32 18H45.0a1.0 1.0 0 0 1 1.0 1.0V29.0a1.0 1.0 0 0 1-1.0 1.0H32Z" fill="url(#drive_removable-24-g2)"/>
-<path d="M4.0 16.0H34.0a2.0 2.0 0 0 1 2.0 2.0V30.0a2.0 2.0 0 0 1-2.0 2.0H4.0a2.0 2.0 0 0 1-2.0-2.0V18.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#drive_removable-24-g1)"/>
-<path d="M38.0 20.0H40.0V22.0H38.0Z" fill="palette:neutral.724" fill-opacity="1.0"/>
-<path d="M6.0 22.0H8.0V24.0H6.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
+<path d="M34 16H46V32H34Z" fill="url(#drive_removable-24-g2)"/>
+<path d="M34 17H45V31H34" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2"/>
+<path d="M6 12H30a4 4 0 0 1 4 4V32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="url(#drive_removable-24-g1)"/>
+<path d="M38 20H42V22H38Z" fill="palette:neutral.724"/>
+<path d="M38 26H42V28H38Z" fill="palette:neutral.724"/>
+<path d="M18 18H20V30H18Z" fill="palette:paper.white" fill-opacity=".5"/>
 </svg>

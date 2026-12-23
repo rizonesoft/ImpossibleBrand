@@ -1,6 +1,5 @@
 [
  {"icon": "app_stillframe", "rule": "outline", "size": 24, "value": {"overlap": 0.728}, "owner": "D06 T03 §9", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "drive_removable", "rule": "shape", "size": 24, "value": {"ratio": 1.388}, "owner": "D06 T03 §6", "reason": "Found on 2026-12-22, when the rule was written."},
  {"icon": "event_viewer", "rule": "margin", "size": 16, "value": {"right": 28}, "owner": "D06 T03 §4", "reason": "Found on 2026-12-22, when the rule was written."},
  {"icon": "event_viewer", "rule": "margin", "size": 24, "value": {"right": 60}, "owner": "D06 T03 §4", "reason": "Found on 2026-12-22, when the rule was written."},
  {"icon": "event_viewer", "rule": "centre", "size": 24, "value": {"across": 1.5}, "owner": "D06 T03 §4", "reason": "Found on 2026-12-22, when the rule was written."},
