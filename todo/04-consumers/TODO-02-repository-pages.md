@@ -149,9 +149,11 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command. A run may stop at any point, and a disk may be full.
 
 **Corrected 2026-12-22:** `identity/iodine/` became `identity/programs/iodine/`, beside the pictures of the other programs, so that one tool and one record cover them. The house of the icon is the Home symbol of Iodine, and the banner shows real symbols copied from its repository.
+
+**Corrected 2026-12-23:** the pictures are on main since 5c4bd87 and 56f9265, because the operator wanted them everywhere first. Home comes from Impossible SDK at b0392d9d, the house with a true point. What is left is the tool that draws them, its facts, its record and its tests.
 
 **Build order:**
 
@@ -159,12 +161,12 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 2. Draw the icon and render the set. Done when: it reads at 16 px and beside the icon of Fonts on both grounds.
 3. Hand it over. Done when: the owner of Iodine has the commit and the paths.
 
-- [ ] Draw `identity/programs/iodine/icon/icon.svg` and a bolder `icon-small.svg` for 64 px and below, from the Home symbol of Iodine. Done when: the outline stays clear at 16, 24 and 48 px on both grounds and differs from the icon of Fonts. Cheaper substitute: the Fonts icon in another colour.
-- [ ] Copy fifteen symbols of rizonesoft/Iodine to `identity/programs/iodine/symbols/`, and name the commit and their styles in `docs/program-banners.md`. Done when: each copy equals its source at that commit, and the banner shows all three styles. Cheaper substitute: invented symbols.
-- [ ] Render `icon.ico`, the PNG sizes, `banner-light.png`, `banner-dark.png` and `social-preview.png` in `identity/programs/iodine/` with `tools/program_banners.py`. Done when: a second run gives the same pictures and a failed render leaves the old ones. Cheaper substitute: a hand-made picture.
-- [ ] Extend `tests/test_identity.py` to the Iodine set. Done when: a changed source without a new render fails. Cheaper substitute: a test that the files exist.
-- [ ] Show the icon and both banners on the canvas and the progress page named in the run file. Done when: both pages are read back with them. Cheaper substitute: a list of paths.
-- [ ] Tell the owner of Iodine through Heliograph, with the commit and the paths in `identity/programs/iodine/`. Done when: `helio` shows the message as sent. Cheaper substitute: a note in the run file.
+- [ ] Draw `identity/programs/iodine/icon/icon.svg` and a bolder `icon-small.svg` for 64 px and below, from the Home symbol in `symbols/Home.svg`. Done when: the outline stays clear at 16, 24 and 48 px on both grounds and differs from the icon of Fonts. Cheaper substitute: the Fonts icon in another colour.
+- [ ] Copy fifteen symbols to `identity/programs/iodine/symbols/`: Home from Impossible SDK at b0392d9d and the others from rizonesoft/Iodine at 2229485, and name both commits and the style of each in `docs/program-banners.md`. Done when: each copy equals its source at that commit by its bytes, and the banner shows all three styles. Cheaper substitute: invented symbols.
+- [ ] Render `icon.ico`, the PNG sizes, `banner-light.png`, `banner-dark.png` and `social-preview.png` in `identity/programs/iodine/` with `tools/program_banners.py` from facts in `design/program-banners.json`. Done when: a second run gives the same pictures, a failed render leaves the old ones, and `--check` names Iodine after a run that stopped half way, which the next run mends. Cheaper substitute: a hand-made picture.
+- [ ] Extend `tests/test_identity.py` to the Iodine set. Done when: a changed icon source, symbol or fact without a new render fails by name, a banner without its fifteen cards fails, and the icon differs from the one of Fonts. Cheaper substitute: a test that the files exist.
+- [ ] Show the icon and both banners on the canvas and the progress page named in the run file. Done when: the files of both pages are read back and equal the pictures by digest. Cheaper substitute: a list of paths.
+- [ ] Tell the owner of Iodine through Heliograph, with the commit and the paths in `identity/programs/iodine/`. Done when: `helio` shows the message as sent, naming the commit that holds the present pictures. Cheaper substitute: a note in the run file.
 - [ ] Commit: `identity: draw the icon and banners of Iodine`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_identity.py` exits 0 and `python3 tools/check.py` exits 0.
