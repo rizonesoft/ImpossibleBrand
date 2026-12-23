@@ -1,4 +1,11 @@
-try { const { look } = JSON.parse(localStorage.getItem("impossible-brand")); if (look === "light" || look === "dark") document.documentElement.dataset.look = look } catch {}
+// What the visitor chose, for the desktop too. A saved text that is no choice counts as none, and the next choice replaces it.
+function saved() {
+  try { const all = JSON.parse(localStorage.getItem("impossible-brand")); return all && typeof all === "object" ? all : {} } catch { return {} }
+}
+function save(change) {
+  try { localStorage.setItem("impossible-brand", JSON.stringify({ ...saved(), ...change })) } catch {}
+}
+if (["light", "dark"].includes(saved().look)) document.documentElement.dataset.look = saved().look
 addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement, button = document.querySelector("#look"), system = matchMedia("(prefers-color-scheme: dark)")
   const dark = () => root.dataset.look ? root.dataset.look === "dark" : system.matches
@@ -7,7 +14,7 @@ addEventListener("DOMContentLoaded", () => {
   button.addEventListener("click", () => {
     const wanted = dark() ? "light" : "dark"
     root.dataset.look = wanted === (system.matches ? "dark" : "light") ? "" : wanted  // back at the system, it follows the system again
-    try { localStorage.setItem("impossible-brand", JSON.stringify({ ...JSON.parse(localStorage.getItem("impossible-brand")), look: root.dataset.look })) } catch {}
+    save({ look: root.dataset.look })
     show()
   })
   system.addEventListener("change", show)

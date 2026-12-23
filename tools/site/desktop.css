@@ -88,4 +88,4 @@ fieldset input { position: absolute; opacity: 0 }
   .split nav button { width: auto; flex: none; padding: 0 12px }
   .split nav [aria-current]::before { inset: auto 12px 2px; width: auto; height: 3px }
 }
-@media (max-width:360px) { .taskbar time { display: none } }
+@media (max-width:360px) { .taskbar time { padding-right: 6px; font-size: 11px } }

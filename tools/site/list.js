@@ -31,15 +31,19 @@ function open() {
   if (card.hidden) { q.value = kind.value = theme.value = ""; filter(true) }
   card.focus({ preventScroll: true })
   // The cards on the way get their real height only when they come near, and not every browser holds the place then.
-  let turns = 30
-  const settle = () => { if (!turns || location.hash.slice(1) !== card.id) return; turns--; card.scrollIntoView({ block: "center", behavior: "instant" }); requestAnimationFrame(settle) }
+  let turns = 30, last
+  const settle = () => {
+    if (!turns || location.hash.slice(1) !== card.id) return
+    turns--
+    if (card.getBoundingClientRect().top !== last) { card.scrollIntoView({ block: "center", behavior: "instant" }); last = card.getBoundingClientRect().top }
+    requestAnimationFrame(settle)
+  }
   for (const event of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(event, () => { turns = 0 }, { once: true, passive: true })
   settle()
 }
 const asked = new URLSearchParams(location.search)
 for (const field of [q, kind, theme]) field.value = asked.get(field.name) || ""
-if (kind.selectedIndex < 0) kind.value = ""
-if (theme.selectedIndex < 0) theme.value = ""
+if (kind.selectedIndex < 0 || theme.selectedIndex < 0) kind.value = theme.value = ""  // a wrong value shows the whole list
 kind.addEventListener("input", () => { if (kind.value !== "cursor") theme.value = "" })
 form.addEventListener("input", () => filter(true))
 form.addEventListener("reset", () => requestAnimationFrame(() => { filter(true); q.focus() }))

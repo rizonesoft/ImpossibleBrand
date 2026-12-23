@@ -1,12 +1,11 @@
 const data = JSON.parse(document.querySelector("#data").textContent), desk = document.querySelector("#desk")
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 760px)")
-let look = "light", ground = "", state = {}, top = 10, folder = "folder", icon = data.icons.folder.find(i => i[0] === "folder_closed") || data.icons.folder[0]
-try { state = { ...JSON.parse(localStorage.getItem("impossible-brand")) } } catch {}
+let look = "light", ground = "", state = saved(), top = 10, folder = "folder", icon = data.icons.folder.find(i => i[0] === "folder_closed") || data.icons.folder[0]
 if (!data.wallpapers.includes(state.wallpaper)) state.wallpaper = data.wallpapers[0]
-if (!Object.hasOwn(data.themes, state.cursors)) state.cursors = Object.keys(data.themes)[0]
+if (!Object.keys(data.themes).includes(state.cursors)) state.cursors = Object.keys(data.themes)[0]
 function keep(change) {
   Object.assign(state, change)
-  try { localStorage.setItem("impossible-brand", JSON.stringify({ ...JSON.parse(localStorage.getItem("impossible-brand")), ...change })) } catch {}
+  save(change)
 }
 function el(tag, attributes, ...children) {
   const made = document.createElement(tag)
@@ -80,25 +79,37 @@ function close(name) {
   ;(from?.isConnected ? from : desk.querySelector(`.taskbar [data-view="${name}"]`)).focus({ preventScroll: true })
 }
 function show(name, focus = true) {
-  const view = views[name]
+  const view = views[name], held = document.activeElement
+  // What the start menu opens goes back to its button, for the menu itself is gone by then.
+  const from = start?.contains(held) ? desk.querySelector("[data-start]") : desk.contains(held) ? held : null
   menu(false)
   if (!open[name]) {
-    const from = desk.contains(document.activeElement) ? document.activeElement : null, count = Object.keys(open).length
-    const win = el("section", { class: view.wide ? "window wide" : "window", role: "dialog", "aria-label": view.title, tabindex: "-1", pointerdown: () => raise(win), keydown: event => { if (event.key === "Escape") { event.stopPropagation(); close(name) } } })
+    const count = Object.keys(open).length
+    const win = el("section", { class: view.wide ? "window wide" : "window", role: "dialog", "aria-label": view.title, tabindex: "-1", "aria-description": "The arrow keys move the window, and with Shift they size it.", pointerdown: () => raise(win), focusin: () => raise(win) })
+    const boxed = () => ({ left: win.offsetLeft, top: win.offsetTop, width: win.offsetWidth, height: win.offsetHeight })
+    const place = (box, x, y) => {
+      win.style.left = Math.min(desk.clientWidth - 90, Math.max(90 - box.width, box.left + x)) + "px"
+      win.style.top = Math.min(desk.clientHeight - 94, Math.max(0, box.top + y)) + "px"
+    }
+    const grow = (box, x, y) => {
+      win.style.width = Math.max(320, Math.min(desk.clientWidth - box.left, box.width + x)) + "px"
+      win.style.height = Math.max(260, Math.min(desk.clientHeight - 50 - box.top, box.height + y)) + "px"
+    }
+    win.addEventListener("keydown", event => {
+      if (event.key === "Escape") { event.stopPropagation(); return close(name) }
+      const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key]
+      if (!way || event.ctrlKey || event.altKey || event.metaKey || fixed(win) || !(event.target === win || event.target.closest(".title"))) return
+      event.preventDefault()
+      ;(event.shiftKey ? grow : place)(boxed(), way[0] * 24, way[1] * 24)
+    })
     const full = () => win.classList.toggle("full")
     const title = el("div", { class: "title", dblclick: event => { if (!event.target.closest("button")) full() } }, picture(view.icon, 16), el("h2", null, view.title),
       el("button", { type: "button", "data-act": "full", "aria-label": "Fill the desktop", click: full }, glyph("M1.5 1.5h9v9h-9z")),
       el("button", { type: "button", "aria-label": `Close ${view.title}`, click: () => close(name) }, glyph("M1.5 1.5l9 9M10.5 1.5l-9 9")))
     win.append(title)
     win.append(view.fill(win), el("div", { class: "corner", "aria-hidden": "true" }))
-    drag(win, title, (box, x, y) => {
-      win.style.left = Math.min(desk.clientWidth - 90, Math.max(90 - box.width, box.left + x)) + "px"
-      win.style.top = Math.min(desk.clientHeight - 94, Math.max(0, box.top + y)) + "px"
-    })
-    drag(win, win.lastChild, (box, x, y) => {
-      win.style.width = Math.max(320, Math.min(desk.clientWidth - box.left, box.width + x)) + "px"
-      win.style.height = Math.max(260, Math.min(desk.clientHeight - 50 - box.top, box.height + y)) + "px"
-    })
+    drag(win, title, boxed, place)
+    drag(win, win.lastChild, boxed, grow)
     desk.append(win)
     win.style.left = Math.max(12, Math.min(desk.clientWidth - win.offsetWidth - 12, (desk.clientWidth - win.offsetWidth) / 2 + count * 34)) + "px"
     win.style.top = Math.max(6, Math.min(desk.clientHeight - win.offsetHeight - 56, (desk.clientHeight - win.offsetHeight) / 2 - 24 + count * 30)) + "px"
@@ -119,10 +130,11 @@ function refill(name) {
   if (held) win.querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true })
   reveal(win)
 }
-function drag(win, handle, move) {
+const fixed = win => phone.matches || win.classList.contains("full")
+function drag(win, handle, boxed, move) {
   handle.addEventListener("pointerdown", event => {
-    if (event.target.closest("button") || event.button || phone.matches || win.classList.contains("full")) return
-    const box = { left: win.offsetLeft, top: win.offsetTop, width: win.offsetWidth, height: win.offsetHeight }, x = event.clientX, y = event.clientY
+    if (event.target.closest("button") || event.button || fixed(win)) return
+    const box = boxed(), x = event.clientX, y = event.clientY
     // Firefox does not tell of a button that goes up outside the page, so the next move without a button ends it.
     const step = e => e.buttons ? move(box, e.clientX - x, e.clientY - y) : handle.releasePointerCapture(event.pointerId)
     handle.setPointerCapture(event.pointerId)
@@ -155,15 +167,16 @@ function sizes() {
 }
 const radios = (name, legend, options, chosen, change, extra) => el("fieldset", { class: extra }, el("legend", { class: legend ? null : "hush" }, legend || "Ground"), ...options.map(([value, label, image]) =>
   el("label", null, image, el("input", { type: "radio", name, value, "data-key": name + value, checked: value === chosen, change: () => change(value) }), label)))
-const themes = () => radios("cursors", "Cursor theme", Object.entries(data.themes), state.cursors, value => { keep({ cursors: value }); cursors(); refill("cursors"); refill("look") })
+// Radio buttons of one name are one group in the whole page, so each window has a name of its own.
+const themes = place => radios(`cursors-${place}`, "Cursor theme", Object.entries(data.themes), state.cursors, value => { keep({ cursors: value }); cursors(); refill("cursors"); refill("look") })
 function pads() {
-  return el("div", { class: "body" }, themes(), el("div", { class: "pads" }, ...Object.entries(data.cursors[state.cursors]).map(([role, [, , moves]]) =>
+  return el("div", { class: "body" }, themes("pads"), el("div", { class: "pads" }, ...Object.entries(data.cursors[state.cursors]).map(([role, [, , moves]]) =>
     el("div", { "data-role": role, "data-moves": moves || false }, el("img", { loading: "lazy", src: `pack/previews/${state.cursors}/${role}.${moves && !calm.matches ? "webp" : "png"}`, width: 32, height: 32, alt: "", draggable: "false" }), role))))
 }
 function personalise() {
   const papers = data.wallpapers.map(name => [name, name[0].toUpperCase() + name.slice(1), el("img", { src: `pack/previews/wallpapers/${name}-${look}.webp`, alt: "" })])
   return el("div", { class: "body" }, radios("wallpaper", "Wallpaper", papers, state.wallpaper, value => { keep({ wallpaper: value }); paint() }, "papers"),
-    radios("look", "Look", [["light", "Light"], ["dark", "Dark"]], look, value => { if (value !== look) document.querySelector("#look").click() }), themes())
+    radios("look", "Look", [["light", "Light"], ["dark", "Dark"]], look, value => { if (value !== look) document.querySelector("#look").click() }), themes("look"))
 }
 
 // The start menu and its search
@@ -196,6 +209,7 @@ desk.replaceChildren(wall,
     shortcut("device_mouse", "Cursors", () => show("cursors")), shortcut("settings_personalization", "Personalise", () => show("look"))),
   el("div", { class: "taskbar" }, el("div", null, el("button", { type: "button", "data-start": true, "aria-expanded": "false", "aria-label": "Start", click: () => menu(!start) }, el("img", { src: "pack/identity/png/os_logo_24.png", srcset: "pack/identity/png/os_logo_48.png 2x", width: 24, height: 24, alt: "" })),
     ...Object.entries(views).map(([key, view]) => task(key, view.icon))), clock), moving)
+calm.addEventListener("change", () => { moving.hidden = true; refill("cursors") })
 document.addEventListener("look", event => { look = event.detail; paint(); refill("look"); refill("sizes") })
 let scale = devicePixelRatio
 addEventListener("resize", () => {
