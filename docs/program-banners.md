@@ -23,7 +23,7 @@ The six scenes are parts of `design/frames/<name>-38.png` of [rizonesoft/Screens
 | glyphfall | left upper quarter | `2013094f0a29775aecd30dca996783a237ee8a87b1e4affabb50f7d38ea3962c` |
 | clock | 640 x 360 from 240, 20 | `eca16fa56098b04bc46cb34a4e018700c4d4234fe75040bef8e5de60d30c74d4` |
 
-The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [rizonesoft/Iodine](https://github.com/rizonesoft/Iodine) at commit 2229485. Home, the house with a true point, comes from [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) at commit b0392d9d. The code points are the ones of `icons/index.json` there. The social preview shows the first five.
+The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) at commit 1756caaa, which Iodine shows. The code points are the ones of `icons/index.json` there. The social preview shows the first five.
 
 | Symbol | Style | Code point | SHA-256 of the drawing |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [ri
 | Camera | Accent | U+E722 | `a72f07214d619b6b85cede5ba92db9c1cd73e3fa22b6e0ad922f4210764eb2de` |
 | Settings | Regular | U+E713 | `c0047dcc41f8159ade8693c71a89b729a458b2e29e21fe788377d4324c868fe6` |
 | Folder | Regular | U+E8B7 | `31b32497555b62f22cad33b2329a936f769cda5c5f9ed998016f4e19117a5f6b` |
-| Save | Filled | U+E74E | `cc26a609e468a0b04ea0ed9ecf25205dbba71f08672f1f751ef8c1af32986b11` |
+| Save | Filled | U+E74E | `0a3c203527c8cf741e0c3c4b569aaa5314ceadd520492f509152d830c8d558bb` |
 | Lock | Accent | U+E72E | `bd6fcbc7cdb5444b8989c256bbd3badb8ce0fd20a21dddc284495a0a39d0a3ff` |
 | Calendar | Regular | U+E787 | `05b469ce15a56febaacdb65b6b47beee4fbde7ed58153975e3e0be3bb8024f58` |
 | Heart | Filled | U+EB51 | `87b8cbccc1d894d13ab8a17db7112f3b72ab3423ecea5bd97411d9869aab175c` |

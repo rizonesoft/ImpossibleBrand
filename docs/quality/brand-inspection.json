@@ -17,75 +17,75 @@
       "decision": "keep"
     },
     "ico/16/light": {
-      "rgb": "5d5d0bb6bded518689f865e08278e83d61a02a224a90f2c0c0429a0a90a92059",
+      "rgb": "c5028314d16b5ec207c61996cfc74e961429324b6a476e2e257c5f232895198c",
       "decision": "keep"
     },
     "ico/16/dark": {
-      "rgb": "36214fbd3090c67dcafd8c67c01ecb69718a93ef5dd2dc3c4982757bdbbcf8e3",
+      "rgb": "b10cc949cb913caa4c4a111947ede92cb8150d4a41b880063b15b566073aca4a",
       "decision": "keep"
     },
     "ico/20/light": {
-      "rgb": "bdb6ba114b01d3ba79cd4e49aac1ab3200530b938a1300772062f1f7392570d8",
+      "rgb": "c07e1bbe933145b3e37d065fcdcf58101ee6bdfe3472eff712471d7537b29d78",
       "decision": "keep"
     },
     "ico/20/dark": {
-      "rgb": "a339197e2f3d64f336452429999aa06c43065ebd707965f12656db5391118f88",
+      "rgb": "b83e6995bc959a420e4595af60216ef705648677834a14794bb7566e1d96b9d6",
       "decision": "keep"
     },
     "ico/24/light": {
-      "rgb": "6632954e56b5d928dd6d0d56ed2dcb21515c813ecf10477b55a2d5329bd663ae",
+      "rgb": "92f72842b86d30a3cc31f0960f5ce1baa6eeb83293eb5ee0fe4b950cf7a49b19",
       "decision": "keep"
     },
     "ico/24/dark": {
-      "rgb": "7e8dcab828c78672d996ccbd6def08a3c2065ae3521c2afd9840e66dbdc9fc18",
+      "rgb": "6550b234a64246bfeeb02c3d2c68046b1cd7d5c0ad4e1605be2d837c4afa9ccd",
       "decision": "keep"
     },
     "ico/32/light": {
-      "rgb": "7c30a2cb84b1b7e91f4be81f586b313b2531d094b0dafcab522b482ba3aafc48",
+      "rgb": "e706fbd80fc6da030144597fe9c7db6a949d3b0747b1ccccf5302caf52766393",
       "decision": "keep"
     },
     "ico/32/dark": {
-      "rgb": "ab74b44e9edaf40a03f0f8e643468b59bd067867730dcfa522bcf4eee2750510",
+      "rgb": "64e26979a0e3ee12e4aa50dc0ee65087cfc9e7d3dc45ac40a22035b50937eeca",
       "decision": "keep"
     },
     "ico/40/light": {
-      "rgb": "23bb6bdeda5677ae949932ec6db05932c295421095b9807c54796be69db0d6d7",
+      "rgb": "adf5389a448769ac995d7b8cdb3e0cf6a15ff1ee420581877ec356042088a0e7",
       "decision": "keep"
     },
     "ico/40/dark": {
-      "rgb": "f21554d28d7014c653443f022740fd22128e7e09422d557f35419aab3fc04781",
+      "rgb": "62f2d3b95fb89db06005555ff42533e2b26a6539cc045cf19cc1bccde8d7f803",
       "decision": "keep"
     },
     "ico/48/light": {
-      "rgb": "f696589fec09bd1895a33193586192faa74b343652fa257dfd6c26f56e28229c",
+      "rgb": "ee5f14e7d6950ec8ae70a6506c84934936e7ee1844bc166392887e02bbced04e",
       "decision": "keep"
     },
     "ico/48/dark": {
-      "rgb": "22c9f6731d37adfb8459df3036a93a92eb5848e6a46a1b7481402dcdd46d53a0",
+      "rgb": "c450dbac89a571d9811d9e05c0b1ddd1f87e3b86ead9b1241b34e8a1cace5fd3",
       "decision": "keep"
     },
     "ico/64/light": {
-      "rgb": "3e6434b4ca79a97d71534b789174511b1fe4287be6acda151759f6c386cc0458",
+      "rgb": "9aa0dae5b3408f71a22745a19e2092768228b6a998dd480785189dca85b7288f",
       "decision": "keep"
     },
     "ico/64/dark": {
-      "rgb": "29718da5614c6e9cb263a83316a00e6e968d2bac545155ea18217f1871ce57f2",
+      "rgb": "1d3242cf0a1b6c3794641077d5fb6affddb9da68903310a50d1c8444760996f5",
       "decision": "keep"
     },
     "ico/96/light": {
-      "rgb": "1482c500cdfd3855ea9c055505d18af8d00e0fccf3842def3b62a001d39de5f4",
+      "rgb": "08c0975f7aae5a748c81ef817b4daea630ced329ca0a18333a16ae086df75bc7",
       "decision": "keep"
     },
     "ico/96/dark": {
-      "rgb": "279618120d7853c4b1535ad11b288b98449d1e0e067c6db9726d1a7be78939e1",
+      "rgb": "680ce9a21170de37b1625b5fd573fe366e6a8ddf45751b34c6538fe323350e8e",
       "decision": "keep"
     },
     "ico/128/light": {
-      "rgb": "6b72bae2ebee92e9fe6348045074b59cd98670f4d8ad44fcb39f6b0623b78cd9",
+      "rgb": "41c1e82f2cf9d608b26aaf6e35095ce0f7133766050c3dc0002f9784880db243",
       "decision": "keep"
     },
     "ico/128/dark": {
-      "rgb": "e3584a32587b39cb7dbbce2be5c9c742f31d9edbe4ac25aa43e1c93fd02c1d20",
+      "rgb": "553b09ed8fe67ba767e5ab293c85dc84c1692a18dcb960895d7e404f566415c3",
       "decision": "keep"
     },
     "ico/256/light": {

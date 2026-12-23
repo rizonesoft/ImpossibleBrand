@@ -27,6 +27,23 @@
   "name": "Iodine",
   "line": "The interface symbols of Impossible OS, drawn pixel by pixel in three styles.",
   "icon": "identity/programs/iodine/icon/icon.svg",
+  "symbols": {
+   "Search": "74809a84be905ccf415eef6123809420ba388020f0e9e6b10fd9bfd2cefcecc3",
+   "Mail": "695894af4071ecd4b5177f6e11f853132195dce2846620f31b34abcb5b49b951",
+   "Home": "5465fe6cccda88ac3f2abacdcd32e4ab0cd825bc015ee2828dcd611899a3642c",
+   "Camera": "a72f07214d619b6b85cede5ba92db9c1cd73e3fa22b6e0ad922f4210764eb2de",
+   "Settings": "c0047dcc41f8159ade8693c71a89b729a458b2e29e21fe788377d4324c868fe6",
+   "Folder": "31b32497555b62f22cad33b2329a936f769cda5c5f9ed998016f4e19117a5f6b",
+   "Save": "0a3c203527c8cf741e0c3c4b569aaa5314ceadd520492f509152d830c8d558bb",
+   "Lock": "bd6fcbc7cdb5444b8989c256bbd3badb8ce0fd20a21dddc284495a0a39d0a3ff",
+   "Calendar": "05b469ce15a56febaacdb65b6b47beee4fbde7ed58153975e3e0be3bb8024f58",
+   "Heart": "87b8cbccc1d894d13ab8a17db7112f3b72ab3423ecea5bd97411d9869aab175c",
+   "Wifi": "75ca40666c46c8fca0eb4c40ed045f4e74cfbd75316717d884b8cb2e51273925",
+   "Microphone": "9c0c79a27feb451d79e72119fba3d5739212bdc1a701b4dd32101c2f77ff152b",
+   "Cloud": "ed271c39836b8ab91b6482eeaf73c4a2e1ba1767881de7740e3f47e79ea8fda8",
+   "Game": "53d3c3742a65f7f05667b4e574e8a357afd4a4c2a26100606c9ce37b6b63396c",
+   "Download": "6ce0debaa51e8e1875b340234d88d76e9f7fddbe4fd443f3bdb1c80414a28d4e"
+  },
   "strip": [["Search E721", "card"], ["Mail E715", "card"], ["Home E80F", "card chosen"], ["Camera E722", "card"], ["Settings E713", "card"],
    ["Folder E8B7", "card"], ["Save E74E", "card"], ["Lock E72E", "card"], ["Calendar E787", "card"], ["Heart EB51", "card"],
    ["Wifi E701", "card"], ["Microphone E720", "card"], ["Cloud E753", "card"], ["Game E7FC", "card"], ["Download E896", "card"]]
