@@ -123,6 +123,8 @@ The site moved to its own address. The README has no badges and shows little of 
 
 ## 3. Drift check and repair for every asset
 
+> **Started:** 2026-12-23T06:23:25Z
+
 The operator asked for drift detection and automatic repair, on 2026-12-22 at 21:57 for all assets. The model is the live check of Impossible SDK (`.github/workflows/site-live.yml`, `tools/site/live.py` there) and `verify_live.py` of the OS.
 
 **Phase:** 2
@@ -261,6 +263,8 @@ The first page of https://brand.impossibleos.co shows the art at work: an Imposs
 **Test checkpoint:** `python3 tools/showcase.py --check` exits 0, `python3 -m pytest -q tests/test_showcase.py` exits 0 and `python3 tools/check.py` exits 0.
 
 ## 7. Rows of the family map and stale guides
+
+> **Started:** 2026-12-23T06:23:25Z
 
 38 programs hold a copy of their icon in `identity/`. Measured on 2026-12-22 at 22:10 SAST: all 38 equal `origin/main` of this repository. The next release of the icons changes many of them, and nothing would tell the programs. The guides of this repository name commands, paths and numbers that nothing compares with their sources.
 

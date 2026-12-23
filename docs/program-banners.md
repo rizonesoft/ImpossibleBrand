@@ -1,3 +1,4 @@
+<!-- page: sources=design/program-banners.json,tools/program_banners.py reviewed=2026-12-23 seen=54d854c58c50 -->
 # Banners of the programs
 
 The files are in [`identity/programs/`](../identity/programs/). Each program has `banner-light.png` and `banner-dark.png` (2560 x 720) for its README and `social-preview.png` (1280 x 640) for GitHub.

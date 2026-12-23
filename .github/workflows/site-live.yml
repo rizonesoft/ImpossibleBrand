@@ -1,0 +1,54 @@
+name: Live site
+
+# Every six hours the published website is compared with a fresh one, byte for byte. An old or lost copy is published
+# again and read back. What a machine cannot repair becomes one issue for each fault.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: site-live
+
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Install what the tools need
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends ca-certificates gh git librsvg2-bin python3 python3-pip
+          python3 -m pip install --break-system-packages --quiet --disable-pip-version-check markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0
+          git config --global --add safe.directory "$PWD"
+      - name: Wait for a publication that is under way
+        run: |
+          for n in $(seq 40); do
+            [ "$(gh run list --workflow pages.yml --json status --jq '[.[] | select(.status != "completed")] | length')" = 0 ] && exit 0
+            sleep 30
+          done
+          echo "a publication has been under way for 20 minutes"; exit 1
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare the live website, and publish it again where it differs
+        run: python3 tools/repo_drift.py --repair || [ $? = 3 ]  # 3: a server does not answer, which proves nothing
+      - name: Compare the rest, and keep one issue for each fault
+        if: always()
+        run: python3 tools/repo_drift.py --check --report

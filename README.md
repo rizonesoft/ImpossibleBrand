@@ -1,3 +1,4 @@
+<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/repository.py,scripts/prove.py reviewed=2026-12-23 seen=2fe7e9198362 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-brand/banner-light.png">
@@ -75,6 +76,8 @@ python3 tools/release.py "$tag" "$changes"
 
 The first command verifies the complete archive, including the selected wallpaper default, and checks that Silk Dark remains available. The final command checks the remote tag, main ancestry and archived pack, then tells impossible/main once per tag. If delivery fails after push, rerun only the last command with the same tag and description. Verify the notice with `helio log`. Keep the previous verified tag and commit from the last successful import. To roll back, pin that commit again. On the first import retain the existing OS assets until validation succeeds. Never move a published tag.
 
+Then run `python3 tools/consumers.py behind --ask`. It compares the icons and banners in `identity/` of every program with the art here, both at `origin/main`, and sends one Heliograph request to each program whose copy is older. It names each repository that needs a `git fetch` first.
+
 ## What is here?
 
 | Path | Holds |
@@ -93,15 +96,19 @@ The first command verifies the complete archive, including the selected wallpape
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
 
-## Where can I browse every icon?
+## Where can I see and take every asset?
+
+[brand.impossibleos.co](https://brand.impossibleos.co/) shows the art on a desktop one can touch, and [the list](https://brand.impossibleos.co/assets.html) gives every icon, cursor, wallpaper and identity file an address, a download and its licence. `python3 tools/showcase.py --out FOLDER` makes the same website in a new folder, with the files of the pack beside the pages.
 
 [Open the icon gallery](https://brand.impossibleos.co/icons.html) or open `site/icons.html` locally. Filter by state (including Needs review and Pending) and category, or search by name. The paired backgrounds use the same committed PNG at its native pixel size. On narrow screens, scroll the 256 px pair sideways to compare both tiles. Unpublished drafts use previews. Scores measure both theme variants. Open Score for individual thresholds, pending judgements and visual review notes.
 
-After changing artwork, status, requests or review evidence, refresh the pack and run `python3 tools/gallery.py`, then `python3 tools/check.py`. Commit the generated `site/` with its inputs. The generator refreshes ignored score reports, while verification recomputes them without requiring a populated build directory. Gallery tests use Playwright for Python with Chromium installed. GitHub Pages publishes the two static files on pushes to main.
+After changing artwork, status, requests or review evidence, refresh the pack and run `python3 tools/gallery.py`, then `python3 tools/check.py`. Commit the generated `site/` with its inputs. The generator refreshes ignored score reports, while verification recomputes them without requiring a populated build directory. Gallery tests use Playwright for Python with Chromium installed. GitHub Pages publishes the website on pushes to main.
+
+Every six hours [a workflow](.github/workflows/site-live.yml) compares the published website with a fresh one and publishes it again where it differs. It opens one issue for each fault that needs a person. Run `python3 tools/repo_drift.py --check` for the same look at the pack, the copies, the links and the guides, and `python3 tools/repo_drift.py --live` for the website. A guide whose sources changed is read again, then marked with `python3 tools/repo_drift.py --reviewed README.md`.
 
 ### How do I replay a Pages retry offline?
 
-From the repository root on Linux or WSL with Bash, Python 3.12 or newer, pytest and PyYAML installed, run `python3 -m pytest tests/test_pages.py -q`. All five cases should pass. The first verifies the Git blob of `tests/fixtures/pages/55406e9.yml` and expects the old workflow to fail because both attempts use `github-pages`. No Git history is needed.
+From the repository root on Linux or WSL with Bash, Python 3.12 or newer, pytest and PyYAML installed, run `python3 -m pytest tests/test_pages.py -q`. All six cases should pass. The first verifies the Git blob of `tests/fixtures/pages/55406e9.yml` and expects the old workflow to fail because both attempts use `github-pages`. No Git history is needed.
 
 The other cases read the current workflow and run its wait script with local stand-ins for `gh` and `sleep`. Attempt one stays visible during the retry. Only a single matching upload may proceed. A missing or duplicate upload exhausts the wait and an API refusal fails immediately. The replay checks the workflow wiring without contacting GitHub, using credentials or publishing a site.
 
