@@ -10,6 +10,7 @@ pack/ hold the bytes that the manifest names, checked while they are copied; sma
 """
 import argparse
 import ctypes
+import glob
 from hashlib import sha256
 from html import escape
 import json
@@ -92,12 +93,17 @@ def card(asset):
     # loading stands before src: a copy of the picture takes its attributes in order, and would load at once otherwise.
     picture = f'<img loading="lazy" src="pack/{shown[0]}" width="{shown[1]}" height="{shown[2]}" alt="" decoding="async">'
     art = f"<div {ground}>{picture}</div>"
-    if asset["kind"] in ("wallpaper", "identity"):  # a small copy opens its original
-        art = f'<a {ground} href="pack/{asset["source"]}" aria-label="Open {escape(asset["title"])}">{picture}</a>'
+    if asset["kind"] in ("wallpaper", "identity"):  # a small copy opens its original, and an HTML source its picture, for that source asks another host for its font
+        whole = shown[0] if asset["source"].endswith(".html") else asset["source"]
+        art = f'<a {ground} href="pack/{whole}" aria-label="Open {escape(asset["title"])}">{picture}</a>'
     if asset["kind"] == "icon":
         stem = asset["name"].removeprefix("app_")
         links = [(f"icons/color/{n}/{stem}.png", str(n)) for n in asset["sizes"]]
-        sizes = f'<p class="sizes links"><span>PNG</span> {" ".join(f"""<a href="pack/{path}" download aria-label="{escape(asset["title"])}, PNG of {n} pixels">{n}</a>""" for path, n in links)}</p>'
+        # A picture opens in the browser, which shows it at its true size. A drawing is a file to take.
+        sizes = f'<p class="sizes links"><span>PNG</span> {" ".join(f"""<a href="pack/{path}" aria-label="{escape(asset["title"])}, PNG of {n} pixels">{n}</a>""" for path, n in links)}</p>'
+        drawn = [f"""<a href="pack/{variant["source"]}" download aria-label="{escape(asset["title"])}, SVG drawn for {n} pixels">{n}</a>""" for n, variant in asset["variants"].items()]
+        if drawn:
+            sizes += f'<p class="sizes links"><span>SVG</span> {" ".join(drawn)}</p>'
         kind = "SVG"
     elif asset["kind"] == "cursor":
         spot = frames(asset)
@@ -260,7 +266,10 @@ def main(arguments=None):
         if options.out.exists():
             raise SystemExit(f"error: {options.out} exists")
         options.out.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix=f"{options.out.name}.", dir=options.out.parent) as draft:
+        unfinished = f".{options.out.name}.unfinished-"
+        for left in options.out.parent.glob(f"{glob.escape(unfinished)}*"):  # by a run that was killed
+            shutil.rmtree(left)
+        with tempfile.TemporaryDirectory(prefix=unfinished, dir=options.out.parent) as draft:
             whole = Path(draft) / "site"
             copy(whole / "pack", found)
             for page in site.glob("*.html"):

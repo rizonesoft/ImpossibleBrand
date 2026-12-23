@@ -22,7 +22,9 @@ function filter(save) {
   form.querySelector("[type=reset]").disabled = !q.value && !kind.value && !theme.value
   if (save) {
     const search = new URLSearchParams([...new FormData(form)].filter(([, value]) => value))
-    history.replaceState(null, "", (search.size ? "?" + search : location.pathname) + location.hash)
+    // A card that this choice hides leaves the address, for a reload would clear the choice to show it.
+    const hash = document.getElementById(location.hash.slice(1))?.hidden ? "" : location.hash
+    history.replaceState(null, "", (search.size ? "?" + search : location.pathname) + hash)
   }
 }
 function open() {
@@ -43,7 +45,7 @@ function open() {
 }
 const asked = new URLSearchParams(location.search)
 for (const field of [q, kind, theme]) field.value = asked.get(field.name) || ""
-if (kind.selectedIndex < 0 || theme.selectedIndex < 0) kind.value = theme.value = ""  // a wrong value shows the whole list
+if (kind.selectedIndex < 0 || theme.selectedIndex < 0) q.value = kind.value = theme.value = ""  // a wrong value shows the whole list
 kind.addEventListener("input", () => { if (kind.value !== "cursor") theme.value = "" })
 form.addEventListener("input", () => filter(true))
 form.addEventListener("reset", () => requestAnimationFrame(() => { filter(true); q.focus() }))

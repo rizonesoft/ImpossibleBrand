@@ -7,6 +7,7 @@ h2 { font-size: 22px; margin: 32px 0 14px; letter-spacing: -.01em }
 h2 span { font-size: 15px; font-weight: 400; color: var(--quiet); margin-left: 6px }
 main ul { display: grid; grid-template-columns: repeat(auto-fill,minmax(172px,1fr)); gap: 12px }
 li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0 14px 12px; overflow-wrap: anywhere; content-visibility: auto; contain-intrinsic-size: auto 236px; overflow: clip }
+li.icon { contain-intrinsic-size: auto 283px }
 li:target,li:focus { outline: 3px solid var(--accent); outline-offset: 2px }
 .art { margin: 0 -14px 12px; height: 96px; display: grid; place-items: center; background: linear-gradient(90deg,#f3f3f3 50%,#202020 50%); position: relative }
 .icon .art,.cursor .art { place-items: center; grid-template-columns: 1fr 1fr }
@@ -27,5 +28,5 @@ code { display: block; font: 12.5px/1.5 ui-monospace,monospace; color: var(--qui
 .take a { min-height: 32px; display: inline-flex; align-items: center }
 #empty { text-align: center; padding: 64px 0 }
 #empty button { margin-top: 14px }
-@media (max-width:560px) { main ul { grid-template-columns: repeat(2,minmax(0,1fr)) } form label:not(.search) { flex: 1 1 130px } select { width: 100% } output { width: 100%; min-height: 0 } .links a { min-height: 36px } .bar nav { order: 3; flex-basis: 100% } .bar nav a { margin: 0 20px 0 0; font-size: 14px } }
+@media (max-width:560px) { li.icon { contain-intrinsic-size: auto 307px } main ul { grid-template-columns: repeat(2,minmax(0,1fr)) } form label:not(.search) { flex: 1 1 130px } select { width: 100% } output { width: 100%; min-height: 0 } .links a { min-height: 36px } .bar nav { order: 3; flex-basis: 100% } .bar nav a { margin: 0 20px 0 0; font-size: 14px } }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }

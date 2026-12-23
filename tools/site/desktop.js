@@ -85,7 +85,7 @@ function show(name, focus = true) {
   menu(false)
   if (!open[name]) {
     const count = Object.keys(open).length
-    const win = el("section", { class: view.wide ? "window wide" : "window", role: "dialog", "aria-label": view.title, tabindex: "-1", "aria-description": "The arrow keys move the window, and with Shift they size it.", pointerdown: () => raise(win), focusin: () => raise(win) })
+    const win = el("section", { class: view.wide ? "window wide" : "window", role: "dialog", "aria-label": view.title, tabindex: "-1", pointerdown: () => raise(win), focusin: () => raise(win) })
     const boxed = () => ({ left: win.offsetLeft, top: win.offsetTop, width: win.offsetWidth, height: win.offsetHeight })
     const place = (box, x, y) => {
       win.style.left = Math.min(desk.clientWidth - 90, Math.max(90 - box.width, box.left + x)) + "px"
@@ -102,7 +102,7 @@ function show(name, focus = true) {
       event.preventDefault()
       ;(event.shiftKey ? grow : place)(boxed(), way[0] * 24, way[1] * 24)
     })
-    const full = () => win.classList.toggle("full")
+    const full = () => { win.classList.toggle("full"); tell(win) }
     const title = el("div", { class: "title", dblclick: event => { if (!event.target.closest("button")) full() } }, picture(view.icon, 16), el("h2", null, view.title),
       el("button", { type: "button", "data-act": "full", "aria-label": "Fill the desktop", click: full }, glyph("M1.5 1.5h9v9h-9z")),
       el("button", { type: "button", "aria-label": `Close ${view.title}`, click: () => close(name) }, glyph("M1.5 1.5l9 9M10.5 1.5l-9 9")))
@@ -114,7 +114,11 @@ function show(name, focus = true) {
     win.style.left = Math.max(12, Math.min(desk.clientWidth - win.offsetWidth - 12, (desk.clientWidth - win.offsetWidth) / 2 + count * 34)) + "px"
     win.style.top = Math.max(6, Math.min(desk.clientHeight - win.offsetHeight - 56, (desk.clientHeight - win.offsetHeight) / 2 - 24 + count * 30)) + "px"
     open[name] = { win, from }
-  } else refill(name)
+    tell(win)
+  } else {
+    if (from && !open[name].win.contains(from)) open[name].from = from  // it goes back to what asked for it last
+    refill(name)
+  }
   raise(open[name].win); marks(); reveal(open[name].win)
   if (focus) open[name].win.focus({ preventScroll: true })
 }
@@ -131,6 +135,13 @@ function refill(name) {
   reveal(win)
 }
 const fixed = win => phone.matches || win.classList.contains("full")
+// What a screen reader hears of a window: its button by what it does next, and the keys only while they move it.
+function tell(win) {
+  win.querySelector("[data-act=full]").setAttribute("aria-label", win.classList.contains("full") ? "Restore the window" : "Fill the desktop")
+  if (fixed(win)) win.removeAttribute("aria-description")
+  else win.setAttribute("aria-description", "The arrow keys move the window, and with Shift they size it.")
+}
+phone.addEventListener("change", () => { for (const { win } of Object.values(open)) tell(win) })
 function drag(win, handle, boxed, move) {
   handle.addEventListener("pointerdown", event => {
     if (event.target.closest("button") || event.button || fixed(win)) return

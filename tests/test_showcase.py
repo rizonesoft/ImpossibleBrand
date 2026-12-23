@@ -1,8 +1,12 @@
-"""The website: every asset has one card, and the desktop works by mouse, touch and keyboard."""
+"""The website: every asset has one card, and the desktop works by mouse, touch and keyboard.
+
+SHOWCASE_BROWSER=firefox or webkit runs the same tests there, once `python3 -m playwright install firefox webkit` has
+fetched them."""
 import functools
 from hashlib import sha256
 import http.server
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -43,7 +47,7 @@ def site(tmp_path_factory):
 @pytest.fixture(scope='module')
 def chromium():
     with sync_playwright() as api:
-        browser = api.chromium.launch()
+        browser = getattr(api, os.environ.get('SHOWCASE_BROWSER', 'chromium')).launch()
         yield browser
         browser.close()
 
@@ -121,6 +125,27 @@ def test_a_stopped_copy_leaves_no_website(tmp_path, monkeypatch):
         showcase.main(['--out', str(tmp_path / 'out')])
 
 
+def test_a_killed_copy_is_taken_away_by_the_next(tmp_path, monkeypatch):
+    others = [tmp_path / name for name in ('out.old', '.out', '.other.unfinished-1')]
+    for other in others:
+        other.mkdir()
+    code = f"""import os, sys
+from pathlib import Path
+sys.path.insert(0, {str(ROOT / 'tools')!r})
+import showcase
+def copy(folder, _):
+    folder.mkdir(parents=True)
+    (folder / 'half').write_bytes(b'x' * 9999)
+    os._exit(9)
+showcase.copy = copy
+showcase.main(['--out', {str(tmp_path / 'out')!r}])"""
+    assert subprocess.run([sys.executable, '-c', code]).returncode == 9
+    assert len(list(tmp_path.iterdir())) == 4 and not (tmp_path / 'out').exists()
+    monkeypatch.setattr(showcase, 'copy', lambda folder, _: folder.mkdir(parents=True))
+    showcase.main(['--out', str(tmp_path / 'out')])
+    assert sorted(tmp_path.iterdir()) == sorted([*others, tmp_path / 'out'])
+
+
 @pytest.fixture
 def old_site(tmp_path, monkeypatch):
     """A website with old pages, and a tool that makes new ones."""
@@ -184,7 +209,27 @@ def test_an_icon_has_the_name_of_the_catalogue():
 def test_a_small_picture_opens_its_original():
     for asset in FOUND:
         if asset['kind'] in ('wallpaper', 'identity'):
-            assert re.search(rf'<a class="art[^>]*href="pack/{re.escape(asset["source"])}"[^>]*><img', showcase.card(asset)), asset['name']
+            whole = asset['source'].replace('/src/', '/').replace('.html', '.png') if asset['source'].endswith('.html') else asset['source']
+            assert re.search(rf'<a class="art[^>]*href="pack/{re.escape(whole)}"[^>]*><img', showcase.card(asset)), asset['name']
+
+
+def test_what_a_preview_opens_asks_no_other_host(visit, site):
+    page = visit('assets.html')  # and the fixture reads what every page asked for
+    opened = page.locator('.identity a.art').evaluate_all('all => all.map(a => a.getAttribute("href"))')
+    assert len(opened) == sum(a['kind'] == 'identity' for a in MANIFEST)
+    for path in {path for path in opened if 'wordmark' in path}:
+        page.goto(site[1] + path)
+        page.wait_for_load_state('networkidle')
+
+
+def test_each_size_of_a_card_opens_at_true_pixels(visit, site):
+    page = visit('assets.html?q=folder+music')
+    sizes = {int(a.text_content()): a.get_attribute('href') for a in page.locator('#icon-folder_music .links').first.locator('a').all()}
+    assert list(sizes) == [16, 24, 32, 48, 64, 72, 96, 128, 256]
+    for size, path in sizes.items():
+        page.goto(site[1] + path)
+        assert path.endswith(f'/{size}/folder_music.png')
+        assert page.locator('img').evaluate('i => [i.naturalWidth, i.getBoundingClientRect().width]') == [size, size]
 
 
 def test_every_link_of_a_card_gives_the_file_of_the_manifest(site):
@@ -194,6 +239,9 @@ def test_every_link_of_a_card_gives_the_file_of_the_manifest(site):
     for asset in FOUND:
         links = re.findall(r'href="(pack/[^"]+)"', cards[asset['address']])
         assert f'pack/{asset["source"]}' in links
+        for size, variant in asset.get('variants', {}).items():
+            assert re.search(rf'href="pack/{re.escape(variant["source"])}" download aria-label="[^"]+, SVG drawn for {size} pixels"', cards[asset['address']])
+            assert sha256((site[0] / 'pack' / variant['source']).read_bytes()).hexdigest() == variant['sha256']
         assert links[-1] == 'pack/' + licences.get(asset.get('theme'), 'LICENSE')
         assert sha256((site[0] / 'pack' / asset['source']).read_bytes()).hexdigest() == asset['sha256']
         for link in links:
@@ -227,10 +275,25 @@ def test_an_address_behind_a_filter_opens_too(visit):
     page.wait_for_function('document.activeElement.id === "icon-folder_music"')
 
 
+def test_a_choice_that_hides_the_card_of_the_address_is_kept(visit):
+    page = visit('assets.html#icon-folder_music')
+    page.wait_for_function('document.activeElement.id === "icon-folder_music"')
+    page.locator('#q').fill('folder')
+    assert page.evaluate('location.search + location.hash') == '?q=folder#icon-folder_music'
+    page.locator('#q').fill('silk')
+    assert page.evaluate('location.search + location.hash') == '?q=silk'
+    seen = lambda: (page.locator('li[data-kind]:visible').evaluate_all('all => all.map(e => e.id)'), page.locator('output').text_content(), page.locator('#q').input_value())
+    before = seen()
+    assert 'wallpaper-silk-dark' in before[0] and len(before[0]) < 9 and before[2] == 'silk'
+    page.reload()
+    page.wait_for_load_state('networkidle')
+    assert seen() == before
+
+
 @pytest.mark.parametrize('path', ['', 'assets.html'])
 def test_what_a_visitor_brings_stays_text(visit, path):
     text = '<img src=x onerror=document.title=1>'
-    page = visit(f'{path}?q={quote(text)}&kind={quote(text)}&theme=constructor#%E0%A4%A')
+    page = visit(f'{path}?q={quote(text)}#%E0%A4%A')
     assert page.locator('#empty p').text_content().startswith(f'"{text}"') and page.locator('#kind').input_value() == ''
     for saved in (dict(look=text, wallpaper=text, cursors='constructor'), 5, None, [text]):
         page.evaluate('saved => localStorage.setItem("impossible-brand", JSON.stringify(saved))', saved)
@@ -258,9 +321,11 @@ def test_a_choice_replaces_a_saved_text_that_is_none(visit, saved):
     assert page.evaluate('getComputedStyle(document.querySelector("#desk")).cursor').count('/mac/') == 2
 
 
-@pytest.mark.parametrize('query', ['kind=wallpaper&theme=unknown', 'kind=unknown&theme=mac', 'kind=unknown', 'theme=unknown'])
+@pytest.mark.parametrize('query', ['kind=wallpaper&theme=unknown', 'kind=unknown&theme=mac', 'kind=unknown', 'theme=unknown', 'q=silk&kind=unknown', 'q=silk&theme=constructor'])
 def test_a_wrong_value_in_the_address_shows_the_whole_list(visit, query):
-    assert visit(f'assets.html?{query}').locator('li[data-kind]:visible').count() == len(MANIFEST)
+    page = visit(f'assets.html?{query}')
+    assert page.locator('li[data-kind]:visible').count() == len(MANIFEST)
+    assert page.locator('output').text_content() == f'{len(MANIFEST):,} assets' and page.locator('#q').input_value() == ''
 
 
 @pytest.mark.parametrize('path', ['', 'assets.html'])
@@ -355,14 +420,13 @@ def test_the_list_works_without_javascript(visit, path):
     page = visit(path, java_script_enabled=False)
     assert page.locator('li[data-kind]').count() == len(MANIFEST) and not page.locator('#filters').is_visible()
     # The visitor scrolls down. Each card that comes into view has its size and both of its links theirs, inside the card.
-    lost, bottom = {asset['address'] for asset in FOUND}, page.evaluate('document.documentElement.scrollHeight')
-    step = page.viewport_size['height'] // 2
-    for top in range(0, 10 * bottom, step):
-        page.evaluate('top => scrollTo({top, behavior: "instant"})', top)
+    lost, step = {asset['address'] for asset in FOUND}, page.viewport_size['height'] // 2
+    for _ in range(200):
         page.screenshot()  # draws what came into view, as the visitor's browser does
         lost -= set(page.evaluate(SEEN))
-        if top >= page.evaluate('document.documentElement.scrollHeight'):  # it grows while cards get their true size
+        if page.evaluate('scrollY + innerHeight >= document.documentElement.scrollHeight - 1'):
             break
+        page.evaluate('step => scrollBy({top: step, behavior: "instant"})', step)  # from where the page is now: it grows while cards get their true size
     assert not lost
     if not path:
         assert page.locator('.wall').is_visible() and page.locator('#desk p').is_visible()
@@ -475,8 +539,18 @@ def test_each_cursor_role_has_a_pad_with_its_own_click_point(visit, site, theme)
     wait.scroll_into_view_if_needed()
     wait.hover()
     assert page.locator('#moving').get_attribute('src').endswith(f'{theme}/wait.webp') and page.locator('#moving').is_visible()
-    with Image.open(site[0] / f'pack/previews/{theme}/wait.webp') as moving:
-        assert moving.n_frames == len(roles['wait']) > 1
+    for role in (role for role in roles if len(roles[role]) > 1):
+        assert pads.locator(f'[data-role="{role}"] img').get_attribute('src').endswith(f'{theme}/{role}.webp')
+        with Image.open(site[0] / f'pack/previews/{theme}/{role}.webp') as moving:
+            assert moving.n_frames == len(roles[role])
+
+
+def test_the_controls_of_the_desktop_wear_the_role_that_they_call_for(visit):
+    page = visit()
+    for place, role in (('#desk', 'default'), ('.shortcuts button', 'pointer'), ('.window .title', 'move'), ('.window .title button', 'pointer'), ('.window .corner', 'se-resize')):
+        assert f'/{role}.png' in page.locator(place).first.evaluate('e => getComputedStyle(e).cursor'), place
+    page.locator('[data-start]').click()
+    assert '/text.png' in window(page, 'Start').locator('input').evaluate('e => getComputedStyle(e).cursor')
 
 
 def test_nothing_moves_when_less_motion_is_asked(visit):
@@ -485,7 +559,9 @@ def test_nothing_moves_when_less_motion_is_asked(visit):
     pad = window(page, 'Cursors').locator('[data-role=wait]')
     pad.scroll_into_view_if_needed()
     pad.hover()
-    assert pad.locator('img').get_attribute('src').endswith('wait.png')
+    moves = window(page, 'Cursors').locator('[data-moves]')
+    assert moves.count() == sum(len(showcase.frames(a)) > 1 for a in FOUND if a.get('theme') == 'windows-11') > 1
+    assert moves.locator('img').evaluate_all('all => all.every(i => i.src.endsWith(`/${i.parentNode.dataset.role}.png`))')
     assert not page.locator('#moving').is_visible()
 
 
@@ -503,6 +579,7 @@ def test_the_identity_files_lead_to_their_cards(visit):
     page.locator('.shortcuts').get_by_role('button', name='Identity', exact=True).click()
     links = window(page, 'File Explorer').locator('.files a')
     assert sorted(links.evaluate_all('all => all.map(a => a.textContent)')) == sorted(a['name'] for a in MANIFEST if a['kind'] == 'identity')
+    assert dict(links.evaluate_all('all => all.map(a => [a.textContent, a.getAttribute("href")])')) == {a['name']: '#' + a['address'] for a in FOUND if a['kind'] == 'identity'}
     links.filter(has_text='logo.svg').first.click()
     page.wait_for_function('document.activeElement.id === "identity-logo-svg"')
 
@@ -514,6 +591,15 @@ def test_the_folders_hold_every_icon(visit):
         page.locator('.shortcuts').get_by_role('button', name=name, exact=True).click()
         names += window(page, 'File Explorer').locator('[data-icon]').evaluate_all('all => all.map(e => e.dataset.icon)')
     assert sorted(names) == sorted(a['name'].removeprefix('app_') for a in MANIFEST if a['kind'] == 'icon')
+    # Each entry opens the sizes of its own icon, and the link there goes to its own card.
+    ways = page.evaluate('''folders => folders.flatMap(name => {
+        [...document.querySelectorAll(".shortcuts button")].find(b => b.dataset.shortcut === name).click()
+        return [...document.querySelectorAll(".files [data-icon]")].map(entry => {
+            entry.click()
+            const sizes = document.querySelector('[aria-label="Icon sizes"].window')
+            return [entry.dataset.icon, entry.textContent, sizes.querySelector("select").value, sizes.querySelector(".choose a").getAttribute("href")] }) })''', list(showcase.FOLDERS.values()))
+    assert sorted(ways) == sorted([a['name'].removeprefix('app_'), a['title'], a['name'].removeprefix('app_'), '#' + a['address']] for a in FOUND if a['kind'] == 'icon')
+    window(page, 'Icon sizes').get_by_role('button', name='Close Icon sizes').click()
     window(page, 'File Explorer').locator('[data-icon=sudoku]').click()
     window(page, 'Icon sizes').get_by_role('link', name='Show it in the list').click()
     page.wait_for_function('document.activeElement.id === "icon-app_sudoku"')
@@ -527,6 +613,34 @@ def test_each_size_is_its_own_picture_at_true_pixels(visit, scale):
     found = window(page, 'Icon sizes').locator('figure img').evaluate_all('''images => Promise.all(images.map(async i => {
         await i.decode(); return [i.src.split('/').slice(-2).join('/'), i.naturalWidth, i.getBoundingClientRect().width * devicePixelRatio]}))''')
     assert [(name, wide, round(shown, 1)) for name, wide, shown in found] == [(f'{n}/clock.png', n, n) for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
+
+
+def test_the_sizes_on_each_ground_and_their_files(visit):
+    page = visit()
+    page.locator('.taskbar').get_by_role('button', name='Icon sizes').click()
+    sizes = window(page, 'Icon sizes')
+    sizes.locator('select').select_option('clock')
+    row = lambda: sizes.locator('.sizes-row').evaluate('e => getComputedStyle(e).backgroundColor')
+    for ground, colour in (('On dark', 'rgb(32, 32, 32)'), ('On light', 'rgb(243, 243, 243)')):
+        sizes.get_by_text(ground, exact=True).click()
+        assert row() == colour
+    for size in showcase.gallery.SIZES:
+        with page.expect_download() as taken:
+            sizes.get_by_role('link', name=f'PNG of {size} pixels', exact=True).click()
+        assert Path(taken.value.path()).read_bytes() == (ROOT / f'icons/color/{size}/clock.png').read_bytes()
+
+
+def test_the_focus_goes_back_to_what_asked_last(visit):
+    page = visit()
+    window(page, 'File Explorer').locator('[data-icon]').first.press('Enter')
+    start = page.locator('[data-start]')
+    start.press('Enter')
+    page.keyboard.type('sudoku')
+    page.keyboard.press('Tab')
+    page.keyboard.press('Enter')
+    assert window(page, 'Icon sizes').locator('select').input_value() == 'sudoku'
+    page.keyboard.press('Escape')
+    assert start.evaluate('e => e === document.activeElement')
 
 
 def test_the_desktop_by_keyboard(visit):
@@ -560,7 +674,8 @@ def test_a_window_moves_grows_and_stays_in_reach(visit):
     page.mouse.down()
     page.mouse.move(moved['x'] + moved['width'] + 45, moved['y'] + moved['height'] + 15)
     page.mouse.up()
-    assert round(win.bounding_box()['width'] - moved['width']) == 50
+    grown = win.bounding_box()
+    assert (round(grown['width'] - moved['width']), round(grown['height'] - moved['height'])) == (50, 20)
     page.mouse.move(moved['x'] + 300, moved['y'] + 20)
     page.mouse.down()
     page.mouse.move(5000, 5000)
@@ -570,12 +685,15 @@ def test_a_window_moves_grows_and_stays_in_reach(visit):
     page.set_viewport_size(dict(width=900, height=620))
     page.wait_for_function('(e => e.offsetLeft + e.offsetWidth <= 900)(document.querySelector(".window"))')
     assert reach()
-    fill = win.get_by_role('button', name='Fill the desktop')
-    small = win.evaluate('e => [e.offsetWidth, e.offsetHeight]')
-    fill.click()
-    assert win.evaluate('e => e.offsetWidth === e.parentElement.clientWidth')
-    fill.click()
-    assert win.evaluate('e => [e.offsetWidth, e.offsetHeight]') == small
+    small = win.bounding_box()
+    assert 'arrow keys' in win.get_attribute('aria-description')
+    win.get_by_role('button', name='Fill the desktop').click()
+    desk, bar, full = page.locator('#desk').bounding_box(), page.locator('.taskbar').bounding_box(), win.bounding_box()
+    assert [round(full[k] - desk[k]) for k in ('x', 'y', 'width')] == [0, 0, 0] and round(full['y'] + full['height']) == round(bar['y'])
+    assert win.get_attribute('aria-description') is None
+    win.get_by_role('button', name='Restore the window').click()
+    assert win.bounding_box() == small and 'arrow keys' in win.get_attribute('aria-description')
+    assert win.get_by_role('button', name='Fill the desktop').count() == 1
     win.focus()
     page.keyboard.press('Escape')
     assert win.count() == 0
@@ -651,6 +769,9 @@ def test_the_desktop_by_touch(visit, width):
     window(page, 'File Explorer').locator('[data-icon=clock]').tap()
     sizes = window(page, 'Icon sizes')
     assert sizes.locator('select').input_value() == 'clock'
+    desk, taskbar, filled = page.locator('#desk').bounding_box(), page.locator('.taskbar').bounding_box(), sizes.bounding_box()
+    assert [round(filled[k] - desk[k]) for k in ('x', 'y', 'width')] == [0, 0, 0] and round(filled['y'] + filled['height']) == round(taskbar['y'])
+    assert sizes.get_attribute('aria-description') is None
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     clock, bar = page.locator('.taskbar time').bounding_box(), page.locator('.taskbar > div').bounding_box()
     assert bar['x'] + bar['width'] <= clock['x'] and clock['x'] + clock['width'] <= width
