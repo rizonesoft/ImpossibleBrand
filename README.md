@@ -38,7 +38,7 @@ The art of [Impossible OS](https://github.com/rizonesoft/impossible-os) and its 
 
 ## What is in the pack?
 
-[pack/manifest.json](pack/manifest.json) lists every icon, identity file, wallpaper and cursor theme with its hash. Impossible OS, Impossible SDK and the programs import it by commit, so no program depends on the OS to look like it.
+[pack/manifest.json](pack/manifest.json) lists every icon, identity file, wallpaper and cursor theme with its hash. Impossible SDK and the programs import it by commit, and Impossible OS will do the same once its importer is finished, so no program depends on the OS to look like it.
 
 ## How does the OS pick its defaults?
 
