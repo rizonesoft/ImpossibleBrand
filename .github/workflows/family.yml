@@ -1,0 +1,19 @@
+name: Family
+
+# Once a day the list of what the repositories of the family take from each other, site/family.json of Impossible SDK, is
+# compared with this one. No proof is named, so nothing is changed here: one issue says what is behind. A change reaches
+# main only through scripts/prove.py.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    permissions:
+      contents: write  # the shared workflow asks for it in every repository; without a proof it writes no commit
+      issues: write
+    uses: rizonesoft/ImpossibleSDK/.github/workflows/program-repair.yml@main
