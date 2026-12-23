@@ -32,6 +32,8 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 23 December 2026 inspection (D06 T03 §7, repair after the completion review). The green badge of File Recovery is back in its own place at 16 px, and its white ring now separates it from the bin only. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. No view of this group changed.
 
+23 December 2026 inspection (D06 T03 §7, second repair after the completion review). The green badge of File Recovery and its white ring are the old ones again at 16 px, cut only where the canvas ends. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. No view of this group changed.
+
 Measurement SHA-256 `3496fb0dd59f6c1915eb6bd93e6d4fc002b61da051d320cf527db4a73c49c532`
 
 ## Replay

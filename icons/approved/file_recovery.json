@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The green arrow badge distinguishes File Recovery from Recycle Bin (full) at 16 and 24 px.",
+      "reason": "The green arrow badge tells File Recovery from both Recycle Bins at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "file_recovery",
-  "sheet_pixels": "ead09d4f127965600d67549e8943de786ddb62d33e99e3f21ec71049456ef0a1",
+  "sheet_pixels": "5beaee1fad22b4a0ed6042f148df95b55d18d0a01d5f4185845684319109910a",
   "sources": {
-    "icons/src/file_recovery.16.svg": "0ea7b47e30659de3d88333c8c82407f92a5c65c11fb030fe0cb24c4cca99dec5",
+    "icons/src/file_recovery.16.svg": "77385790b38694aacbbb761ed3584a091084e61c3d06d793487d00dd39e09b84",
     "icons/src/file_recovery.24.svg": "296304e816cc9457caddb2aeb08bdb2c4f810c0d0f82643e120656ea72fcd601",
     "icons/src/file_recovery.svg": "fbb9be34814b0788c47fd8255cd799720263f3a6417b718e9d80c85f51df49c7"
   }
