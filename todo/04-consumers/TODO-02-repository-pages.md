@@ -193,7 +193,9 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 
 ## 5. Searchable list of every asset
 
-> **Started:** 2026-12-23T04:13:45Z
+> **Started:** 2026-12-23T20:14Z
+
+**Corrected 2026-12-23:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-23T04:13:45Z; its review chain is kept as `docs/reviews/04-consumers/D04-T02-s5-chain1.md`.
 
 The gallery shows the icons alone. The site also has to show the cursors, wallpapers and identity files, and every asset has to be found by name and have an address. The list comes from `pack/manifest.json`, so no count is typed.
 
@@ -229,7 +231,9 @@ The gallery shows the icons alone. The site also has to show the cursors, wallpa
 
 ## 6. A desktop one can touch
 
-> **Started:** 2026-12-23T04:13:45Z
+> **Started:** 2026-12-23T20:14Z
+
+**Corrected 2026-12-23:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-23T04:13:45Z; its review chain is kept as `docs/reviews/04-consumers/D04-T02-s6-chain1.md`.
 
 The first page of https://brand.impossibleos.co shows the art at work: an Impossible OS desktop with the real wallpapers, cursors and icons. The list of section 5 follows below it.
 

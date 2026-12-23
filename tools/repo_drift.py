@@ -18,6 +18,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import functools
+import itertools
 from datetime import date, datetime, UTC
 from hashlib import sha256
 import http.client
@@ -217,9 +218,10 @@ def refused(tool, written):
         return None
     written = re.sub(r"<[^<>]*>", "x", written)  # what the reader fills in is one word
     try:
-        words = shlex.split(written, comments=True)
+        words = shlex.split(written)
     except ValueError:  # a quote that the end of the command cut off
         words = written.split()
+    words = list(itertools.takewhile(lambda word: not word.startswith("#"), words))  # for a shell only a # at the start of a word opens a comment
     if not words:
         return None
     said = subprocess.run([sys.executable, "-B", tool, "--no-such-option", *words], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60).stderr

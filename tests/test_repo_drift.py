@@ -451,7 +451,7 @@ root = argparse.ArgumentParser(); two = root.add_subparsers(); two.add_parser('r
         page.write_text(right)
     # The help of behind would come all the same for each of these.
     for wrong, said in (('behind typo --ask', 'typo'), ('behind typo', 'typo'), ('behind --ask typo', 'typo'), ('behind --ask  typo  # why', 'typo'),
-                        ('behind --ask --ASK', '--ASK'), ('behind --ASK', '--ASK'), ('behind --ask -a', '-a'), ('behind --ask=yes', "ignored explicit argument 'yes'")):
+                        ('behind --ask --ASK', '--ASK'), ('behind --ASK', '--ASK'), ('behind --ask -a', '-a'), ('behind --ask#why', '--ask#why'), ('behind --ask=yes', "ignored explicit argument 'yes'")):
         right = page.read_text()
         page.write_text(right.replace('behind --ask', wrong))
         (fault,) = drift.guides()
