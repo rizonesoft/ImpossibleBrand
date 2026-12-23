@@ -41,11 +41,11 @@ One number at a time, in the operator's order: 1, 2, 3, 6, 5, 7, 8, 9, 10, 11, t
 | 4 | §4 | Page drawing | §11 | [ ] |
 | 5 | §5 | Window drawing | §6 | [x] |
 | 6 | §6 | USB stick drawing | §3 | [x] |
-| 7 | §7 | Recycle bin drawing | §5 | [ ] |
-| 8 | §8 | Gear drawing | §7 | [ ] |
-| 9 | §9 | Picture drawing | §8 | [ ] |
-| 10 | §10 | Diagonal resize cursors | §9 | [ ] |
-| 11 | §11 | Shield drawing | §10 | [ ] |
+| 7 | §7 | Recycle bin drawing | §5 | [x] |
+| 8 | §8 | Gear drawing | §7 | [x] |
+| 9 | §9 | Picture drawing | §8 | [x] |
+| 10 | §10 | Diagonal resize cursors | §9 | [x] |
+| 11 | §11 | Shield drawing | §10 | [x] |
 
 ## 1. Folder drawing
 
@@ -307,9 +307,12 @@ Operator number S7. PICK: the glass bin. Reference: recycle_bin_empty, recycle_b
 - [x] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `file_recovery`. Cheaper substitute: rendering by hand.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one recycle bin drawing (S7)`
+- [x] Commit: `art: one recycle bin drawing (S7)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §7 | a5f491ad28fe96732556a6295d2028156b2bf9d2
+> **Review:** `docs/reviews/d06-t03-s7.json`
 
 ## 8. Gear drawing
 
@@ -340,9 +343,12 @@ Operator number S8. PICK: the upright gear with flared teeth. Reference: setting
 - [x] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `services`, `computer_management` and `windows_tools`. Cheaper substitute: rendering by hand.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one gear drawing (S8)`
+- [x] Commit: `art: one gear drawing (S8)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §8 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s8.json`
 
 ## 9. Picture drawing
 
@@ -377,9 +383,12 @@ Operator number S9. PICK: the picture with rolling hills and a sun. Reference: a
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `file_image`, `app_wordpad` and `app_stillframe`. Cheaper substitute: rendering by hand.
 - [x] Run `python3 tools/approved.py <art commit> wordpad stillframe`, and list with `git diff <parent> <art commit>` each path that changed in `icons/apps/wordpad*.svg` and `icons/apps/stillframe*.svg`. Done when: the first exits 0, so the exports, the catalogue and the gallery agree with the sources, and the second shows no change outside the object. Cheaper substitute: skipping the app checkpoint.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one picture drawing (S9)`
+- [x] Commit: `art: one picture drawing (S9)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §9 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s9.json`
 
 ## 10. Diagonal resize cursors
 
@@ -408,9 +417,12 @@ Operator number S10. PICK: the slim shaft of `ew-resize`, `ns-resize` and `move`
 - [x] Run `python3 tools/cursors.py build --theme windows-11`, the same for `mac`, then `python3 tools/pack.py build` and `python3 tools/check.py`. Done when: all exit 0 and only the four cursors, their aliases and generated evidence changed. Cheaper substitute: building one theme.
 - [x] Refresh the cursor records in `docs/quality/` with `tools/cursor_quality.py`. Done when: `windows-11 --check` and `mac --check` exit 0 with observations for the redrawn cursors on both greys and on pure white and black (`--extremes`). Cheaper substitute: deleting the evidence.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one resize cursor shaft (S10)`
+- [x] Commit: `art: one resize cursor shaft (S10)`
 
 **Test checkpoint:** `python3 tools/check.py && python3 tools/pack.py check && python3 tools/cursor_quality.py windows-11 --check && python3 tools/cursor_quality.py mac --check && python3 -m pytest -q tests/test_cursor_render.py tests/test_cursor_names.py tests/test_pack.py` exits 0, the before sheet shows the thick shaft, and the after sheet the slim one beside `ew-resize` on four grounds.
+
+> **Verified:** 2026-12-23 | §10 | e1a8a2d6ac13c886abac78ed148933b2d8ccf327
+> **Review:** `docs/reviews/d06-t03-s10.json`
 
 ## 11. Shield drawing
 
@@ -441,9 +453,12 @@ Operator number S11. PICK: the shield with the centre fold. Reference: security.
 - [x] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `settings_privacy_security` and `security`. Cheaper substitute: rendering by hand.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one shield drawing (S11)`
+- [x] Commit: `art: one shield drawing (S11)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §11 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s11.json`
 
 ## Verification
 

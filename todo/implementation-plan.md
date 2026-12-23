@@ -147,14 +147,14 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §3  | Drive drawing                                    | none                 | 13    |
 | [x]    | D06 T03 §6  | USB stick drawing                                | none                 | 11    |
 | [x]    | D06 T03 §5  | Window drawing                                   | none                 | 13    |
-| [ ]    | D06 T03 §7  | Recycle bin drawing                              | none                 | 10    |
-| [ ]    | D06 T03 §8  | Gear drawing                                     | none                 | 10    |
-| [ ]    | D06 T03 §9  | Picture drawing                                  | none                 | 13    |
-| [ ]    | D06 T03 §10 | Diagonal resize cursors                          | none                 | 8     |
-| [ ]    | D06 T03 §11 | Shield drawing                                   | none                 | 10    |
+| [x]    | D06 T03 §7  | Recycle bin drawing                              | none                 | 10    |
+| [x]    | D06 T03 §8  | Gear drawing                                     | none                 | 10    |
+| [x]    | D06 T03 §9  | Picture drawing                                  | none                 | 13    |
+| [x]    | D06 T03 §10 | Diagonal resize cursors                          | none                 | 8     |
+| [x]    | D06 T03 §11 | Shield drawing                                   | none                 | 10    |
 | [ ]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 91/107 verified sections, 1 withdrawn, 5 ready to run now.
+Progress: 96/107 verified sections, 1 withdrawn, 5 ready to run now.
 
-Checklist: 764/804 items completed (includes Commit items).
+Checklist: 769/804 items completed (includes Commit items).
