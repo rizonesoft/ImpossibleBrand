@@ -56,6 +56,8 @@ Operator number S1. PICK: the shared folder that `parts/folder.py` draws. Refere
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
 
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. `obbrowse` and `windows_tools` already have the shared folder since D06 T02 §15, so only `app_zip` changes. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
+
 **Build order:**
 
 1. Bring `app_zip`, `obbrowse`, `windows_tools` to the PICK at every size. Done when: each main, 24 px and 16 px drawing passes `tools/check_icons.py` and scores with no failed mechanical point.
@@ -65,15 +67,16 @@ Operator number S1. PICK: the shared folder that `parts/folder.py` draws. Refere
 - [ ] Redraw the mains of `app_zip`, `obbrowse`, `windows_tools` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
 - [ ] Redraw the `.24.svg` and `.16.svg` drawings of `app_zip`, `obbrowse`, `windows_tools` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §1. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Run `python3 tools/approved.py <candidate> zip` on the committed candidate. Done when: it exits 0. Cheaper substitute: skipping the app checkpoint.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one folder drawing (S1)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 2. Monitor drawing
 
@@ -83,6 +86,8 @@ Operator number S2. PICK: the dark monitor with the chrome stand. Reference: set
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The consistency rules of D06 T02 §16 found faults of the same object outside the list, so this section also repairs the 24 px drawings of `resource_monitor`, `settings_personalization` and `system_information` and the 16 px drawings of the last two, where the monitor sat 2 px too high or the badge touched the edge of the canvas. The 24 and 16 px drawings of `computer` already have the dark bezel of the PICK, so they stay byte for byte. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -94,16 +99,17 @@ Operator number S2. PICK: the dark monitor with the chrome stand. Reference: set
 - [ ] In `parts/monitor.py`, redraw it as the dark monitor with the chrome stand. Done when: the composed drawing matches the reference shape for shape, except the detail this section keeps, and every other user of the part is listed and unchanged or in this section. Cheaper substitute: copying the shape into each icon.
 - [ ] Rebuild `computer`, `network` from `icons/defs/` with `tools/icon_engine.py build`. Done when: each generated main is composed from the part. Cheaper substitute: editing a generated SVG.
 - [ ] Redraw the mains of `network_computer` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
-- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `computer`, `network`, `network_computer` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
+- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `computer`, `network`, `network_computer` on whole pixels, and repair the 24 px drawings of `resource_monitor`, `settings_personalization` and `system_information` and the 16 px drawings of the last two. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §2. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one monitor drawing (S2)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 3. Drive drawing
 
@@ -113,6 +119,8 @@ Operator number S3. PICK: the light silver drive with the top highlight and the 
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The consistency rules of D06 T02 §16 found faults of the same object outside the list, so this section also repairs the 24 and 16 px drawings of `app_diskmap`, whose outline lay partly outside the edge of the drive. The kinds `system` and `removable` share `parts/drive.py`. This section keeps the removable branch, so `drive_removable` stays byte for byte until §6. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -124,16 +132,17 @@ Operator number S3. PICK: the light silver drive with the top highlight and the 
 - [ ] In `parts/drive.py`, redraw the box of kind `system`. Done when: the composed drawing matches the reference shape for shape, except the detail this section keeps, and every other user of the part is listed and unchanged or in this section. Cheaper substitute: copying the shape into each icon.
 - [ ] Rebuild `drive_system` from `icons/defs/` with `tools/icon_engine.py build`. Done when: each generated main is composed from the part. Cheaper substitute: editing a generated SVG.
 - [ ] Redraw the mains of `drive_fixed`, `drive_network`, `drive_optical` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
-- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `drive_system`, `drive_fixed`, `drive_network`, `drive_optical` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
+- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `drive_system`, `drive_fixed`, `drive_network`, `drive_optical` on whole pixels, and repair the 24 and 16 px drawings of `app_diskmap`. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §3. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one drive drawing (S3)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 4. Page drawing
 
@@ -143,6 +152,8 @@ Operator number S4. PICK: the page with the small fold, the fine edge and the sh
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The consistency rules of D06 T02 §16 found faults of the same object outside the list, so this section also repairs the 24 and 16 px drawings of `event_viewer`, whose badge touched the edge of the canvas. `file_pdf` keeps one exception, the colour of its 16 px drawing, because the red band fills most of so small a page. `file_default` is a white page on a light ground: at 32 and 48 px too few of its pixels stand out for the contrast rule, its card says "Needs review", and a greyer page would leave the PICK. That is the one thing in this section that cannot match both rules. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -154,16 +165,17 @@ Operator number S4. PICK: the page with the small fold, the fine edge and the sh
 - [ ] In `parts/document.py`, redraw the page, its fold, edge and shadow. Done when: the composed drawing matches the reference shape for shape, except the detail this section keeps, and every other user of the part is listed and unchanged or in this section. Cheaper substitute: copying the shape into each icon.
 - [ ] Rebuild `file_default`, `file_archive`, `file_image`, `text_file`, `dll_default` from `icons/defs/` with `tools/icon_engine.py build`. Done when: each generated main is composed from the part. Cheaper substitute: editing a generated SVG.
 - [ ] Redraw the mains of `file_audio`, `file_calendar`, `file_code`, `file_disk_image`, `file_document`, `file_email`, `file_font`, `file_package`, `file_pdf`, `file_video` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
-- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `file_default`, `file_archive`, `file_image`, `text_file`, `dll_default`, `file_audio`, `file_calendar`, `file_code`, `file_disk_image`, `file_document`, `file_email`, `file_font`, `file_package`, `file_pdf`, `file_video` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
+- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `file_default`, `file_archive`, `file_image`, `text_file`, `dll_default`, `file_audio`, `file_calendar`, `file_code`, `file_disk_image`, `file_document`, `file_email`, `file_font`, `file_package`, `file_pdf`, `file_video` on whole pixels, and repair the 24 and 16 px drawings of `event_viewer`. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §4, except the colour of `file_pdf` at 16 px, whose reason says why it stays. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one page drawing (S4)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 5. Window drawing
 
@@ -173,6 +185,8 @@ Operator number S5. PICK: the window with the fine edge and the shadow under it.
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. `exe_default` keeps its three dots, and `app_ssh` takes the window of `terminal`. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -186,15 +200,16 @@ Operator number S5. PICK: the window with the fine edge and the shadow under it.
 - [ ] Redraw the mains of `terminal`, `control_panel`, `app_ssh` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
 - [ ] Redraw the `.24.svg` and `.16.svg` drawings of `exe_default`, `terminal`, `control_panel`, `app_ssh` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §5. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Run `python3 tools/approved.py <candidate> ssh` on the committed candidate. Done when: it exits 0. Cheaper substitute: skipping the app checkpoint.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one window drawing (S5)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 6. USB stick drawing
 
@@ -204,6 +219,8 @@ Operator number S6. PICK: the stick with the metal plug, the highlight and the s
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The stick keeps lying on its side with the plug at the right. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -216,14 +233,15 @@ Operator number S6. PICK: the stick with the metal plug, the highlight and the s
 - [ ] Rebuild `drive_removable` from `icons/defs/` with `tools/icon_engine.py build`. Done when: each generated main is composed from the part. Cheaper substitute: editing a generated SVG.
 - [ ] Redraw the `.24.svg` and `.16.svg` drawings of `drive_removable` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §6. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one usb stick drawing (S6)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 7. Recycle bin drawing
 
@@ -234,6 +252,8 @@ Operator number S7. PICK: the glass bin. Reference: recycle_bin_empty, recycle_b
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
 
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The badge, its arrow and its place stay. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
+
 **Build order:**
 
 1. Bring `file_recovery` to the PICK at every size. Done when: each main, 24 px and 16 px drawing passes `tools/check_icons.py` and scores with no failed mechanical point.
@@ -243,14 +263,15 @@ Operator number S7. PICK: the glass bin. Reference: recycle_bin_empty, recycle_b
 - [ ] Redraw the mains of `file_recovery` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
 - [ ] Redraw the `.24.svg` and `.16.svg` drawings of `file_recovery` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §7. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one recycle bin drawing (S7)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 8. Gear drawing
 
@@ -261,6 +282,8 @@ Operator number S8. PICK: the upright gear with flared teeth. Reference: setting
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
 
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. Only the badge gear changes. The window, the monitor and the folder behind it stay. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
+
 **Build order:**
 
 1. Bring `services`, `computer_management`, `windows_tools` to the PICK at every size. Done when: each main, 24 px and 16 px drawing passes `tools/check_icons.py` and scores with no failed mechanical point.
@@ -270,14 +293,15 @@ Operator number S8. PICK: the upright gear with flared teeth. Reference: setting
 - [ ] Redraw the mains of `services`, `computer_management`, `windows_tools` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
 - [ ] Redraw the `.24.svg` and `.16.svg` drawings of `services`, `computer_management`, `windows_tools` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §8. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one gear drawing (S8)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 9. Picture drawing
 
@@ -287,6 +311,8 @@ Operator number S9. PICK: the picture with rolling hills and a sun. Reference: a
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The consistency rules of D06 T02 §16 found faults of the same object outside the list, so this section also repairs the 24 px drawing of `app_stillframe`, whose corner marks lay outside the live area. The page and the frame around the picture stay as they are. §4 changes the page later. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -298,17 +324,18 @@ Operator number S9. PICK: the picture with rolling hills and a sun. Reference: a
 - [ ] In `parts/mark.py`, redraw kind `image` with rolling hills. Done when: the composed drawing matches the reference shape for shape, except the detail this section keeps, and every other user of the part is listed and unchanged or in this section. Cheaper substitute: copying the shape into each icon.
 - [ ] Rebuild `file_image` from `icons/defs/` with `tools/icon_engine.py build`. Done when: each generated main is composed from the part. Cheaper substitute: editing a generated SVG.
 - [ ] Redraw the mains of `app_wordpad` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
-- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `file_image`, `app_wordpad` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
+- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `file_image`, `app_wordpad` on whole pixels, and repair the 24 px drawing of `app_stillframe`. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §9. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Run `python3 tools/approved.py <candidate> wordpad` on the committed candidate. Done when: it exits 0. Cheaper substitute: skipping the app checkpoint.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one picture drawing (S9)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 10. Diagonal resize cursors
 
@@ -318,6 +345,8 @@ Operator number S10. PICK: the slim shaft of `ew-resize`, `ns-resize` and `move`
 **Needs:** none
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
+
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
 
 **Build order:**
 
@@ -344,6 +373,8 @@ Operator number S11. PICK: the shield with the centre fold. Reference: security.
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow and rsvg-convert; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; drawings are made here from the operator brief, with no outside art.
 
+**Corrected 2026-12-23:** the drawings of all eleven numbers were made as one draft first, so that they could be compared side by side. The consistency rules of D06 T02 §16 found faults of the same object outside the list, so this section also repairs the 16 px drawing of `security`, whose badge touched the edge of the canvas. The white check stays. Each record of `icons/exceptions.json` that names this section goes with the fault it stood for. The art baseline moves once, after the last number (S4), to the commit that holds all eleven, because a baseline that moves with each number never sees the whole set. The sheets are kept in the folder that the run file names, and the pre-build commit is the parent of the art commit.
+
 **Build order:**
 
 1. Bring `settings_privacy_security` to the PICK at every size. Done when: each main, 24 px and 16 px drawing passes `tools/check_icons.py` and scores with no failed mechanical point.
@@ -351,16 +382,17 @@ Operator number S11. PICK: the shield with the centre fold. Reference: security.
 
 - [ ] Record the pre-build commit and a before sheet of `settings_privacy_security` from `tools/icon_engine.py sheet`. Done when: the sheets are saved outside the repository with the commit SHA. Cheaper substitute: describing the old drawings.
 - [ ] Redraw the mains of `settings_privacy_security` in `icons/src/` or `icons/apps/` to match the PICK. Done when: the shared object matches shape for shape and the glyph, badge, meaning and name are unchanged; a drawing becomes generated only where composing gives the same picture. Cheaper substitute: recolouring the old shape.
-- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `settings_privacy_security` on whole pixels. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
+- [ ] Redraw the `.24.svg` and `.16.svg` drawings of `settings_privacy_security` on whole pixels, and repair the 16 px drawing of `security`. Done when: each shows the PICK at 16, 20 and 24 px on both grounds and passes `tools/check_icons.py`. Cheaper substitute: shrinking the main drawing.
 - [ ] Use `palette:<role>` paints in system drawings, adding a role to `palette.json` only where the PICK uses a colour the palette lacks. Done when: `python3 tools/palette.py lint` exits 0. Cheaper substitute: a literal colour.
-- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export outside this section differs from the pre-build commit. Cheaper substitute: rendering by hand.
-- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending. Cheaper substitute: editing hashes alone.
+- [ ] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and no source or export of an icon that this section does not name differs from the pre-build commit, by `git diff --name-only`. Cheaper substitute: rendering by hand.
+- [ ] Score and sheet each changed family, inspect it at true size on #F3F3F3 and #202020, and record it in `icons/approved/<key>.json`, with every neighbour whose sheet changed. Done when: `tools/gallery.py` leaves no card Pending, and no key and mechanical point that passed at the pre-build commit fails now. Cheaper substitute: editing hashes alone.
 - [ ] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
-- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds these drawings. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
+- [ ] Drop every record of `icons/exceptions.json` that names D06 T03 §11. Done when: `python3 tools/consistency.py` exits 0 and reports no problem and no unused record. Cheaper substitute: a new reason for the old fault.
+- [ ] Move the shared art baseline in `tests/gitfixtures.py` to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [ ] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
 - [ ] Commit: `art: one shield drawing (S11)`
 
-**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
+**Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_approved.py tests/test_seed_identity.py` exits 0, and the before and after sheets show the PICK at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## Verification
 
