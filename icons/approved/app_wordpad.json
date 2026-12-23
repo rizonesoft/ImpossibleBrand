@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The cyan block at 16 px and green landscape at 24 px distinguish the illustrated document from the blank folded sheet.",
+      "reason": "The small landscape at 16 and 24 px distinguishes the illustrated document from the blank folded sheet.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "app_wordpad",
-  "sheet_pixels": "f791b413059da32669a8c67d60e9e622455c8fd13ab5adafc6fbcfd6b596a53a",
+  "sheet_pixels": "e184425edf49bc1fe2d1b4fecfb08501ce6ccb40620059e1220a7e53d6cee530",
   "sources": {
-    "icons/apps/wordpad.16.svg": "f3c827e784fb82579792862eda80db320b7fc6d4fde97d57503773f1ad666ed7",
-    "icons/apps/wordpad.24.svg": "f2c61a0f3e191a1a904d8566a6ba7afd4306e69569baf15cef5727f66f4cabe1",
-    "icons/apps/wordpad.svg": "cb67d712896a77ac256f7499910d685f2212d6236cdc4fb1c1bb8108a1a655be"
+    "icons/apps/wordpad.16.svg": "11b67fb70fec26b6cda8191cff03ebdc31a2787029f503691a85a0ee566213c9",
+    "icons/apps/wordpad.24.svg": "1ea75e3bcbb54203e28bb779c7b268e074f5eda11f2124db2472ddf4d104d31b",
+    "icons/apps/wordpad.svg": "57294603b658a80df4c0f67ed95d999532a67cf56e20acb937dc6d88e0da4855"
   }
 }

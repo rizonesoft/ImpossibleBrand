@@ -22,7 +22,9 @@ December 2026 inspection after `11cf232`. I inspected all 88 strips at seven siz
 
 23 December 2026 inspection (D06 T03 §8). One drawing of the gear for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: computer_management, services, windows_tools.
 
-Measurement SHA-256 `ac59cc519abb6f25a00884e9b3b92387da18606976dafac5dfc65cf6529307b7`
+23 December 2026 inspection (D06 T03 §9). One drawing of the picture for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: file_image.
+
+Measurement SHA-256 `ff3bbd8dd9538c387f3b4ad74ccdad43574f8a0c0bbed714ca7ef4bbd187c620`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
@@ -137,8 +139,8 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - file_explorer | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue strip spans the foot below the yellow face
 - file_font | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Blue A keeps an open triangle above the bar
 - file_font | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two level feet separate below the crossbar
-- file_image | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Yellow sun clears both green peaks
-- file_image | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Pale ridge picks out the left slope against blue
+- file_image | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Yellow sun clears both green hills
+- file_image | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Darker hill stands before the paler one against blue
 - file_package | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Arrow tip aligns with the carton centre
 - file_package | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark central edge separates the two brown faces
 - file_pdf | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | White PDF letters sit centrally in the red band

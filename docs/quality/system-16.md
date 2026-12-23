@@ -26,7 +26,9 @@ December 2026 inspection after `11cf232`. I compared all 88 small drawings again
 
 23 December 2026 inspection (D06 T03 §8). One drawing of the gear for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: computer_management, services, windows_tools.
 
-Measurement SHA-256 `fb41e333fa5cc48979a94544660b11461879b11a29fe8824145c5a496622b392`
+23 December 2026 inspection (D06 T03 §9). One drawing of the picture for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: file_image.
+
+Measurement SHA-256 `c516a2de12894a10146759dd003b90ec841a9955aa39d0e85f34886e477ae0d5`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
@@ -78,7 +80,7 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - file_email | 16 px | light pass | dark pass | Blue envelope flap points down inside a pale frame.
 - file_explorer | 16 px | light pass | dark pass | Blue foot runs the full width below the gold folder.
 - file_font | 16 px | light pass | dark pass | Blue A keeps an open counter between diagonal legs.
-- file_image | 16 px | light pass | dark pass | Green peak and blue sky stay inside the lower part of the page.
+- file_image | 16 px | light pass | dark pass | Green hills and blue sky stay inside the lower part of the page.
 - file_package | 16 px | light pass | dark pass | Green arrow points down onto the tan box with its two faces distinct.
 - file_pdf | 16 px | light pass | dark pass | White P and D retain counters on the red band across the page.
 - file_recovery | 16 px | light pass | dark pass | Green circular badge sits clear of the pale bin mouth.

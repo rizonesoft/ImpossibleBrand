@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "0e2baddc9016d13451097ee634331d5d3f823efd357491f5e1eae8653d69af46",
-  "showcase-dark.webp": "ec61e42ace3aa0eab8e624bbdc02d73915bedd49c433c7b56ad60380fcfdc6bf"
+  "showcase-light.webp": "64d3a5dc3bba9bdf1f836018b937db6fadb4f63f334849712486415e4356f1ea",
+  "showcase-dark.webp": "a5e59505acef3c30046d0ae15183b89695039701e6a8b848f2fc831c7de5d1f6"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -37,7 +37,7 @@
   "icons/color/96/file_email.png": "d8113b36cf57ab40c1bb59bf2c8d27c1f271ee35ed92425ed6179bf76f9ea0bb",
   "icons/color/96/file_explorer.png": "71a87a1e8942d028449b367f10ec8b5bbbb157a026a38d58829acdf94bd59ece",
   "icons/color/96/file_font.png": "fcaa35951c8f5bbdcf727e9513eda85f6209fe163b5f107b95a45967d37f9c4b",
-  "icons/color/96/file_image.png": "9369f5a0defaf498e62cbe10fef5b93ed718e7c9bc8355100f71e9a61f1035fb",
+  "icons/color/96/file_image.png": "588b6767444ec557f2ca9692d49534473a10677a8a3af9ef1f0a07928c2d2173",
   "icons/color/96/file_package.png": "0f3bf80c061b6673b9f5623b1b6ebd36a5889eec21cffd9b04b73fe20d215506",
   "icons/color/96/file_pdf.png": "6924fe7777b6d891e3b880c6c238cec7b18b2f8d204722f5a5844fd2b874c13f",
   "icons/color/96/file_recovery.png": "b6284d50b1f67c60f22ea9615f6e06facce6e74831bb303d4df09d06cbdc0394",
@@ -131,7 +131,7 @@
   "icons/color/96/stillframe.png": "c18c7fd4ef23707fc58a2ef1ad0c0ccedf4dde986e028c8d3885a6fe58cca392",
   "icons/color/96/sudoku.png": "65fefc32fd2e3b997129c5d01fd8aebda4ea703ec937d2cf77611b1a3d1f876c",
   "icons/color/96/weather.png": "a8e7acf59a9c029e18827e42c97465117db4dd38c8319fd512584c63a5940888",
-  "icons/color/96/wordpad.png": "b0a98ce594d791e4bdf3fb640b44ae981c7a61e5be1c2dc96a1ec521027bd09b",
+  "icons/color/96/wordpad.png": "73bd5a20a0f6e18df18b69df1889361d2a54491be5b0f3d627e6f7b009de56d7",
   "icons/color/96/zip.png": "4b5449ddf8d7eeee6edad26b1d972db6b93daf20cd62688ebb00d0d1fcdcfbc1",
   "cursors/windows-11/src/arrow.svg": "266bfd60365f04754126334a1e9745cbdd48b340226366a351b97a2fc52f9d88",
   "cursors/windows-11/src/help.svg": "7c4d0701e07fcb08b94330398db67039055b15673c331c5875d677c0c202f340",

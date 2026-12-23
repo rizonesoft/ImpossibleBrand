@@ -13,7 +13,7 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Green peak and blue sky stay inside the lower part of the page. Blue sky clear below fold on dark at 24 px.",
+      "reason": "Green hills and blue sky stay inside the lower part of the page. Blue sky clear below fold on dark at 24 px.",
       "status": "pass"
     },
     "light": {
@@ -29,15 +29,15 @@
       "status": "pass"
     },
     "stroke": {
-      "reason": "Green peaks on cyan field at 20 px on light. Two peaks at different heights at 24 px.",
+      "reason": "Green hills on cyan field at 20 px on light. Sun stands above the far hill at 24 px.",
       "status": "pass"
     }
   },
   "name": "file_image",
-  "sheet_pixels": "18f907a20d57b2101236590c5426d16b5c614295418545d4e8f6de1b68ff3b5d",
+  "sheet_pixels": "967d5b9716cc626d75b506a1bb9d47be031ed7cf04842a1b8260360160c66784",
   "sources": {
-    "icons/src/file_image.16.svg": "24a1f5da47c8481b1069cd2217b254037f6e32f9d28af340563e4126f6458dc7",
-    "icons/src/file_image.24.svg": "ce9477f2eb32dea5d7b6eb53c1b080d1b542eb597cfd72ac0bb9b823083a497f",
-    "icons/src/file_image.svg": "f6ced879dfad68470b2ec4e27ab5ef791d97b7206087c86b0d9023ad101a2815"
+    "icons/src/file_image.16.svg": "9a256d58f0cc9e18b181ea0e245da6ca231c238475e19cec5eeb481eb62fd3d5",
+    "icons/src/file_image.24.svg": "de2e5ba8785bd64826be9e31d9a5530caf5179dd13c227d7973f8ff91da44525",
+    "icons/src/file_image.svg": "a3ef4948a788cc92a84e1a3421e976519a05bb6ac57f13ff2678c2dc246d70ab"
   }
 }

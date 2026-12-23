@@ -4,5 +4,7 @@
 <path d="M13.0 3.0H29.6L37.0 10.4V43.0a2.0 2.0 0 0 1-2.0 2.0H13.0a2.0 2.0 0 0 1-2.0-2.0V5.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.0" stroke-linejoin="round"/>
 <path d="M30.0 2.0V10.0H38.0Z" fill="palette:neutral.364"/>
 <path d="M15.0 18.0H33.0a1.0 1.0 0 0 1 1.0 1.0V41.0a1.0 1.0 0 0 1-1.0 1.0H15.0a1.0 1.0 0 0 1-1.0-1.0V19.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#file_image-24-g2)"/>
-<path d="M14.0 42.0L22.0 27.6L26.4 34.8L29.6 31.200000000000003L34.0 42.0Z" fill="palette:accent.green.dark" fill-opacity="1.0"/>
+<path d="M14 34C17 29 21 29 26 34V42H14Z" fill="palette:accent.green.dark"/>
+<path d="M20 42C24 34 29 33 34 36V42Z" fill="palette:gallery.hill"/>
+<path d="M28 22H32V26H28Z" fill="palette:accent.gold"/>
 </svg>

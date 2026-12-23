@@ -12,8 +12,8 @@ def draw(p, *, kind='text'):
     if kind == 'image':
         return (f'''<linearGradient id="{p}-sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:image.sky.top"/><stop offset="1" stop-color="palette:image.sky.bottom"/></linearGradient>''',
                 f'''<rect x="14" y="19" width="20" height="18" rx="2" fill="url(#{p}-sky)"/>
-<path d="M14 33l5.4-5.6 4 3.9 3.1-2.9 7.5 6.6c0 1.1-.9 2-2 2H16c-1.1 0-2-.9-2-2z" fill="palette:image.hill.dark"/>
-<path d="M14 32.28L19.39 26.69L23.77 30.96L23.04 31.65L19.41 28.11L14 33.72Z" fill="palette:image.hill.light"/>
+<path d="M14 33.4C17.08 27.1 20.92 26.2 24.77 31.6V37H16A2 2 0 0 1 14 35Z" fill="palette:accent.green.dark"/>
+<path d="M20.15 37C24 28.9 28.62 28.9 34 33.4V35A2 2 0 0 1 32 37Z" fill="palette:gallery.hill"/>
 <circle cx="28.5" cy="24" r="2.3" fill="palette:manila.front.top"/>''')
     if kind == 'archive':
         return (f'''<linearGradient id="{p}-pull" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:neutral.556"/><stop offset="1" stop-color="palette:archive.zipper"/></linearGradient>''',

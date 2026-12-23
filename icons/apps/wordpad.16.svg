@@ -5,6 +5,7 @@
 <path d="M30 3V12H39Z" fill="#C3CEDA"/>
 <path d="M15 10.5L27 10.5" stroke="#1450C8" stroke-opacity="1.0" stroke-width="3" stroke-linecap="round"/>
 <path d="M16.5 18H22.5a1.5 1.5 0 0 1 1.5 1.5V25.5a1.5 1.5 0 0 1-1.5 1.5H16.5a1.5 1.5 0 0 1-1.5-1.5V19.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#wordpad-16-g2)"/>
+<path d="M15 24H24V25.5A1.5 1.5 0 0 1 22.5 27H16.5A1.5 1.5 0 0 1 15 25.5Z" fill="#1E9E50"/>
 <path d="M28.5 19.5L33 19.5" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="3" stroke-linecap="round"/>
 <path d="M15 34.5L33 34.5" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="3" stroke-linecap="round"/>
 <path d="M15 40.5L27 40.5" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="3" stroke-linecap="round"/>
