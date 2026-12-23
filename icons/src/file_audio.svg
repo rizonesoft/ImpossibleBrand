@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="file_audio-file_default-page" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.080"/></linearGradient><linearGradient id="file_audio-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light"/><stop offset="1" stop-color="palette:accent.purple.dark"/></linearGradient></defs>
-<path d="M12 4h16.2L38 13.8V42c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="url(#file_audio-file_default-page)"/>
-<path d="M12 4.5h16L37.5 14V42c0 .8-.7 1.5-1.5 1.5H12c-.8 0-1.5-.7-1.5-1.5V6c0-.8.7-1.5 1.5-1.5z" fill="none" stroke="palette:neutral.748" stroke-opacity=".35"/>
-<path d="M28.2 4v8c0 1 .8 1.8 1.8 1.8h8z" fill="palette:neutral.268"/>
+<defs><linearGradient id="file_audio-file_default-page" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_audio-file_default-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.220"/><stop offset="1" stop-color="palette:neutral.388"/></linearGradient><linearGradient id="file_audio-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light"/><stop offset="1" stop-color="palette:accent.purple.dark"/></linearGradient></defs>
+<path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#file_audio-file_default-page)"/>
+<path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M12.5 4.6H30.5" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
+<path d="M31 4V9.5a1.5 1.5 0 0 0 1.5 1.5H38Z" fill="url(#file_audio-file_default-fold)"/>
 <path d="M19 21L33 17.5V32C33 36.5 25 38 25 33.2C25 30.5 28.2 29.1 30.5 29.7V21.5L21.5 23.8V35C21.5 39.6 13 41 13 36.1C13 33.5 16.4 32.1 19 32.8Z" fill="url(#file_audio-g1)"/>
 </svg>

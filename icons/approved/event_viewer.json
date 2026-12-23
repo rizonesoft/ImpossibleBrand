@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the warning triangle over the list fills 39 by 43 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the warning triangle over the list fills 37 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "event_viewer",
-  "sheet_pixels": "08bc36bb9e43638666fe9a5969f1859e441c70be5fc2c675092a055a7ae92f20",
+  "sheet_pixels": "9b5aa61babcca5e4690e006e649288f03aef70317cb8fafcc05379f746b0fb1e",
   "sources": {
-    "icons/src/event_viewer.16.svg": "8791b33f1ca7c4ba29bf3041328480f0c4ac2eefd4663f2672672de3740a955d",
-    "icons/src/event_viewer.24.svg": "d322df12701fd09ca4e265bfc54a587477494d2822f41444f8b8c534853d50f3",
+    "icons/src/event_viewer.16.svg": "79960d0d7dc9cac3af5253fd1c46656bf5112e2977c86654a4723954ba3cad9f",
+    "icons/src/event_viewer.24.svg": "5c625fcc7e5e43df616bc16867ef0c642aafdd54121a043e5853f02765d228b7",
     "icons/src/event_viewer.svg": "c8b59b35da1f45110311e939a4b7fa7e3e5527e7dce841d74b48c2a211c9e7ff"
   }
 }

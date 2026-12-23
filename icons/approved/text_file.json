@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the set of grey rules fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the set of grey rules fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "text_file",
-  "sheet_pixels": "88e74185f4038b32bb8c3f9765d74762d46c027da2f541c6f11a8b31cf517265",
+  "sheet_pixels": "e0a0ec122b91163a7c4a6aaf199c11ce8490fbd1636a6fdd965f334b168b68d2",
   "sources": {
     "icons/src/text_file.16.svg": "13b45f2905366b0a9b25cb0ac405ddc686f707715cb450d1ca849f667cb49694",
     "icons/src/text_file.24.svg": "5fd8bb3026dc98deef29c8b71216d40b340bee5055f4e63ca1e565a0710acda2",
-    "icons/src/text_file.svg": "bda1c4c967a30cf169797b08f2f4b0edc14c4a0beda2f35878a2252c0bd1fd44"
+    "icons/src/text_file.svg": "6b0825b23eab1485a3f537b71f0d9567e074186a15615c2c6bc5338fe9798e82"
   }
 }

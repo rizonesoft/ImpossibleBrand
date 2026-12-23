@@ -30,7 +30,9 @@ December 2026 inspection after `11cf232`. I compared all 88 small drawings again
 
 23 December 2026 inspection (D06 T03 §11). One drawing of the shield for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: security, settings_privacy_security.
 
-Measurement SHA-256 `8fc8d6accd67da33dd28b929b7bd39862e858fa86485f667b0b103aa2e4b3d50`
+23 December 2026 inspection (D06 T03 §4). One drawing of the page for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: dll_default, event_viewer, file_archive, file_audio, file_calendar, file_code, file_default, file_disk_image, file_document, file_email, file_font, file_image, file_package, file_pdf, file_video, text_file.
+
+Measurement SHA-256 `227339b81f02f64041418c0672e7e2e776c743609bf4f3a8c4986e9319bcb62b`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 

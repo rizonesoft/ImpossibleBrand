@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the blue A on paper fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the blue A on paper fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_font",
-  "sheet_pixels": "4a02fd46e852eb3c7f89f1345f78f0eee8ba944eb4bf4f247e45cb3d33c85599",
+  "sheet_pixels": "cc02982c523a16dc6a1042ecc47f0a69af10bf9db3ea5130ae429798e6bc8048",
   "sources": {
     "icons/src/file_font.16.svg": "7c6a2acba2e99da630e36f695abc6ac27e23dfb41b8f25df67aa520639a0ee0b",
     "icons/src/file_font.24.svg": "c60279c8089fae02c4f5fd4fe9d986c581b8272e6878fda63de060af3180cb28",
-    "icons/src/file_font.svg": "684a1737ea195eb5405ce5405ad570fdaf0c137b594433cea7e1cf228202d49c"
+    "icons/src/file_font.svg": "56ded85f5a41965bbd4ccea71bd2f3d1b1c9f8ef2cbb739e861653fe5bbd5c4b"
   }
 }

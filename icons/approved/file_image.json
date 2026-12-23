@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the landscape on paper fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the landscape on paper fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_image",
-  "sheet_pixels": "967d5b9716cc626d75b506a1bb9d47be031ed7cf04842a1b8260360160c66784",
+  "sheet_pixels": "e2905a802d9ccc577f98f59bdb6eaf29d9cb0cfcc5b9e9811b4eadec017cc55b",
   "sources": {
     "icons/src/file_image.16.svg": "9a256d58f0cc9e18b181ea0e245da6ca231c238475e19cec5eeb481eb62fd3d5",
     "icons/src/file_image.24.svg": "de2e5ba8785bd64826be9e31d9a5530caf5179dd13c227d7973f8ff91da44525",
-    "icons/src/file_image.svg": "a3ef4948a788cc92a84e1a3421e976519a05bb6ac57f13ff2678c2dc246d70ab"
+    "icons/src/file_image.svg": "989e2fdf8d048ba23fbaf9f4f37d4d79ad29cee94c7d34501328944f5f7f7956"
   }
 }

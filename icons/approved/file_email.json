@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the envelope on paper fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the envelope on paper fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_email",
-  "sheet_pixels": "0c63db1c41c5bc93141562df0653019dcfa1cdea2706ac73ef8e043fc283ef40",
+  "sheet_pixels": "b1ffd599bf43f527be3818fa9e72b2b530b9c161e6f4306262e5567b1ef6b6ed",
   "sources": {
     "icons/src/file_email.16.svg": "c894e12cd9d27351dd401ae240100ffdebda2969da93b3f96168bad00e3cfd50",
     "icons/src/file_email.24.svg": "66fcc87924c25e822f9deec861ba912f844974d54944187e97d6387f2a3fed18",
-    "icons/src/file_email.svg": "e9ec26ad36d3242bb1c8fe1717e3f3278f2dcb71a2bc367c84b0e742504718ed"
+    "icons/src/file_email.svg": "33eacbcb22a3ff1269af9eaa028c7e0ec1127765bef48905030a77214b13994d"
   }
 }

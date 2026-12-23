@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the date grid under the blue bar fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the date grid under the blue bar fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_calendar",
-  "sheet_pixels": "b1fd98e0948b10b76176955514a9258cdff92aa0ba37ead2eb20c70682229ceb",
+  "sheet_pixels": "2d80df48a7d861ed5549b8ff356333ca91fa296d4be979a731f9e93ec65f8588",
   "sources": {
     "icons/src/file_calendar.16.svg": "ea5e6e501bca44f38a61a5e5820b9b58d009b149e3a2da8dd824aff61c4aed5e",
     "icons/src/file_calendar.24.svg": "165b9a771644325bc5da23d7a659dfc9faab22b6f96ba447e6f401752fa49cea",
-    "icons/src/file_calendar.svg": "d0503d31522b5014fc80fea9d37e56aba9b2f8dafc8e2d027cb6790dddfb779f"
+    "icons/src/file_calendar.svg": "e102a38816d124bc9f1600839f453dd826ccd7d89b71285859a699940eca2dcc"
   }
 }

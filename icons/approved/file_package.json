@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the download carton on paper fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the download carton on paper fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_package",
-  "sheet_pixels": "0eea7973ceceb054481ccd8a2053b937502b712adb542ad8fdf8b39a60f8ba72",
+  "sheet_pixels": "28fc8aa6b0cae6d22aff6c8a51657dc872c25304107da71d6335286abb73aab7",
   "sources": {
     "icons/src/file_package.16.svg": "309c5a5c3c9bb40a676f7246d6798eb55b97eef73b72fef2ebf0781d4317d929",
     "icons/src/file_package.24.svg": "66dc46d6946d5189bee885d54fb6c4ffdc895cb7efad2dd08e57a56dbadb4180",
-    "icons/src/file_package.svg": "ddb491ed8385e44c17089ff54e3ec9a75e2f0996f8f352c402fad6811d69c2da"
+    "icons/src/file_package.svg": "35a192c9cb965f4f7fb872062adbf15237a2cee7e9f4dc8095eba7dfea2f0f95"
   }
 }

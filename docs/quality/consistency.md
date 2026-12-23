@@ -13,16 +13,16 @@ Measured on 2026-12-22 over all 128 families with `python3 tools/consistency.py 
 
 | Rule | Outside | Farthest | Nearest outside | Nearest inside |
 | --- | --- | --- | --- | --- |
-| margin at 16 px | 1 | event_viewer, right 28 | event_viewer, right 28 | windows_tools, top 0 |
-| margin at 24 px | 1 | event_viewer, right 60 | event_viewer, right 60 | windows_tools, top 0 |
+| margin at 16 px | 0 | none | none | windows_tools, top 0 |
+| margin at 24 px | 0 | none | none | windows_tools, top 0 |
 | outline at 16 px | 0 | none | none | settings_network, 0.751 |
 | outline at 24 px | 0 | none | none | settings_accounts, 0.763 |
-| shape at 16 px | 1 | file_pdf, 1.427 | file_pdf, 1.427 | network, 1.227 |
+| shape at 16 px | 0 | none | none | network, 1.227 |
 | shape at 24 px | 0 | none | none | resource_monitor, 1.248 |
-| colour at 16 px | 2 | file_pdf, blue -40.024 | file_disk_image, red -32.307 | dll_default, red -27.408 |
+| colour at 16 px | 1 | file_pdf, blue -35.561 | file_pdf, blue -35.561 | file_disk_image, red -29.239 |
 | colour at 24 px | 0 | none | none | app_colophon, red -29.721 |
 | centre at 16 px | 0 | none | none | settings_personalization, down -1 |
-| centre at 24 px | 1 | event_viewer, across 1.5 | event_viewer, across 1.5 | windows_tools, down 1 |
+| centre at 24 px | 0 | none | none | windows_tools, down 1 |
 | size | 0 | none | none | settings_accounts, 0.9 |
 
 ## How were the limits set?
@@ -49,19 +49,12 @@ The live area is 40 units for every icon. Start may fill 44, so it passes as wel
 
 ## Which icons are outside?
 
-[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and 6 for 3 icons are left. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
+[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and one for one icon is left: the colour of `file_pdf` at 16 px, where the red band fills most of so small a page. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
 
 ## Which cards still read Needs review?
 
 | Icon | Failed point | Owner |
 | --- | --- | --- |
-| dll_default | light contrast | D06 T03 §4 |
-| file_audio | light contrast | D06 T03 §4 |
-| file_code | light contrast | D06 T03 §4 |
 | file_default | light contrast | D06 T03 §4 |
-| file_disk_image | light contrast | D06 T03 §4 |
-| file_email | light contrast | D06 T03 §4 |
-| file_font | light contrast | D06 T03 §4 |
-| text_file | light contrast | D06 T03 §4 |
 
 Registry Editor and Installer kept a cohesion fault for their angled view until 2026-12-22, when the operator decided "Keep both". The view is now an accepted exception, written in both records in `icons/approved/`.

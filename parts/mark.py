@@ -5,10 +5,10 @@ PARAMS = {'kind': {'text', 'image', 'archive', 'gear'}}
 def draw(p, *, kind='text'):
     if kind == 'text':
         return ('',
-                f'''<rect x="15" y="20" width="18" height="2" rx="1" fill="palette:paper.text"/>
-<rect x="15" y="25" width="18" height="2" rx="1" fill="palette:paper.text"/>
-<rect x="15" y="30" width="18" height="2" rx="1" fill="palette:paper.text"/>
-<rect x="15" y="35" width="11" height="2" rx="1" fill="palette:paper.text"/>''')
+                f'''<rect x="14" y="20" width="20" height="2" rx="1" fill="palette:paper.text"/>
+<rect x="14" y="25" width="20" height="2" rx="1" fill="palette:paper.text"/>
+<rect x="14" y="30" width="20" height="2" rx="1" fill="palette:paper.text"/>
+<rect x="14" y="35" width="12" height="2" rx="1" fill="palette:paper.text"/>''')
     if kind == 'image':
         return (f'''<linearGradient id="{p}-sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:image.sky.top"/><stop offset="1" stop-color="palette:image.sky.bottom"/></linearGradient>''',
                 f'''<rect x="14" y="19" width="20" height="18" rx="2" fill="url(#{p}-sky)"/>

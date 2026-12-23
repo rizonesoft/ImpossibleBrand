@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the red PDF strip fills 28 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the red PDF strip fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_pdf",
-  "sheet_pixels": "cde864d45bb521844a72cb20b67c3c680f68aa5224bc309512ea9d0f4cb3a5d5",
+  "sheet_pixels": "d1b4b4c3b9d6970889294d5eeaf7f3bb222cb8863209c62169e8a0d8dbca37cc",
   "sources": {
-    "icons/src/file_pdf.16.svg": "3eec41141b557af7d9e3b5440ab667d0d7246c76767b61916f74a9193ae2a864",
+    "icons/src/file_pdf.16.svg": "f4bacef92ac994a6afd0b83937078300da870171ca97d34229c9b38e2c918327",
     "icons/src/file_pdf.24.svg": "317d440a80edac41816d04d6fa34dc6128ca5e13f83b6b94e6c84af30fb27bdf",
-    "icons/src/file_pdf.svg": "9a3cf8064d41a16b38a070026bec72b0647d908bbd8132eafdd6502e248f061c"
+    "icons/src/file_pdf.svg": "796fe999fcd701b768cf25c384b17c0a5d1c5fde26f83a961e97f00fa6bc217e"
   }
 }

@@ -13,6 +13,6 @@
 <path d="M14.0 28.0H32.0V30.0H14.0Z" fill="palette:neutral.508" fill-opacity="1.0"/>
 <path d="M10.0 34.0H12.0V36.0H10.0Z" fill="palette:blue.600" fill-opacity="1.0"/>
 <path d="M14.0 34.0H36.0V36.0H14.0Z" fill="palette:neutral.508" fill-opacity="1.0"/>
-<path d="M35 24L47 46H23Z" fill="palette:event.warning"/>
-<path d="M34 30H36V38H34Z M34 40H36V42H34Z" fill="palette:event.outline"/>
+<g transform="translate(-2 0)"><path d="M35 24L47 46H23Z" fill="palette:event.warning"/>
+<path d="M34 30H36V38H34Z M34 40H36V42H34Z" fill="palette:event.outline"/></g>
 </svg>
