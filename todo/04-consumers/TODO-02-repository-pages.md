@@ -144,6 +144,8 @@ The operator asked for drift detection and automatic repair, on 2026-12-22 at 21
 
 ## 4. Icon and banners for Iodine
 
+> **Started:** 2026-12-23T00:19:43Z
+
 Iodine, the icon font of Impossible Fonts, gets a public repository of its own. Until its art exists the OS logo stands in there. The icon and the banners follow the style of the ones of Impossible Fonts.
 
 **Phase:** 2
