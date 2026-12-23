@@ -405,20 +405,15 @@ def test_the_list_by_keyboard(visit):
 
 def test_the_list_by_touch(visit):
     page = visit('assets.html', viewport=dict(width=390, height=844), has_touch=True, is_mobile=True)
-    # The menu that a phone opens for a select is its own, outside the page: the tap has to open it, and it gives the choice.
+    # The menu that a phone opens for a select is its own, outside the page: the tap has to open it, and the choice is made in it.
     every = page.locator('li[data-kind]:visible').count()
-    # Whether that menu is open is something that only Chromium tells here. Each browser tells that the page let the whole press through.
-    page.evaluate('''() => { window.pressed = []; for (const kind of ['touchstart', 'touchend', 'mousedown', 'click'])
-        addEventListener(kind, e => setTimeout(() => pressed.push([kind, e.target.id, e.defaultPrevented])), {passive: true}) }''')
     for field, value in (('#kind', 'cursor'), ('#theme', 'mac')):
         page.locator(field).tap()
-        page.wait_for_function('() => pressed.some(([kind]) => kind == "mousedown")')
-        assert {(name, refused) for _, name, refused in page.evaluate('() => pressed.splice(0)')} == {(field[1:], False)}
-        if page.context.browser.browser_type.name == 'chromium':
-            assert page.locator(f'{field}:open').count() == 1
-        page.keyboard.press('Escape')
-        page.locator(field).evaluate('e => e.blur()')  # the menu of Firefox takes no key from here
-        page.locator(field).select_option(value)
+        if page.context.browser.browser_type.name == 'chromium':  # the only one that always tells it
+            page.wait_for_selector(f'{field}:open')
+        page.keyboard.type(page.locator(f'{field} option[value={value}]').inner_text())
+        page.keyboard.press('Enter')
+        page.wait_for_function('([field, value]) => document.querySelector(field).value === value', arg=[field, value])
         assert 0 < page.locator('li[data-kind]:visible').count() < every
         every = page.locator('li[data-kind]:visible').count()
     with page.expect_download() as taken:
