@@ -1,13 +1,13 @@
 {
  "pictures": {
-  "showcase-light.webp": "9fe82b91b185e3a90ed31b0a1871ea163a66b4025526914d55b8c37695818a57",
-  "showcase-dark.webp": "06ad182b88d4a6daa4bc654d7089d872070032f824e0253ae3cebe406131dccb"
+  "showcase-light.webp": "63c95355547164be31c0e14cb18f75d070e5eecf0ad124fb880369b7d834cfb4",
+  "showcase-dark.webp": "4947331214f7a9ef809d31debdd0adb143ed71a61c5ae94dc122b794554f9f59"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
   "icons/color/96/camera.png": "f5424faa8e81d935237144b30df1e74ef594e65dd18cf7469b2e29fee1c39418",
   "icons/color/96/cloud_files.png": "d03d7e91331255a19fe599de08db40ae8c1d8ac78315a610798e2e9f54e861c2",
-  "icons/color/96/computer.png": "418934eb6c162dcbda1ecae13dacb7df61e4fa67aec4b328901775a7c433bddc",
+  "icons/color/96/computer.png": "6285acaeeb586b9fee57ad54d774c2fe6d4702326e1c2de00bca5e90032ae76e",
   "icons/color/96/computer_management.png": "7bab7aad9864534b7156517ac0a9223fad89c4b6ac05666c026a74d2684c59a1",
   "icons/color/96/control_panel.png": "3822b6f6d32d99e3b0a08d74724f078fb900e464e12657615d3807333256439c",
   "icons/color/96/device_camera.png": "2860c020b023684df212de15d71665163cb913fc5ff3d7a6b2dfde0bbaf413f4",
@@ -57,8 +57,8 @@
   "icons/color/96/installer.png": "088ab2c5b2fcb9965175db276ed9079536686692be4e60e2f91bf1e8abded31f",
   "icons/color/96/live_captions.png": "e2dab3b02cc74561331163b0ce7944e8a9ca4302700e4909f21497216df125cd",
   "icons/color/96/narrator.png": "76cc04cd80849f27d14ea06d8392164ecfc99be6d468c4006b666994f6183d13",
-  "icons/color/96/network.png": "690049aa85561acacb6b46557f0a0211cdcdb03776e1d06c36f25ffc23ddfd81",
-  "icons/color/96/network_computer.png": "b388b8304c4ae713f7c9d5d90135615c4223f15e76bf7deb3d5f9a3de19f5acf",
+  "icons/color/96/network.png": "3ab7a8ab0f9417662ec972735a2a1053406eab1786f10058b3f2e7c969b6d2fb",
+  "icons/color/96/network_computer.png": "a6db32edabda63bd0fa60f12d67a2673d4e702c16e6a2a5dae491eb263e29ec1",
   "icons/color/96/network_share.png": "0c69df23bf621899778194cb23568de1c05d4e1bdd3e59c4d668c365e92d9065",
   "icons/color/96/obbrowse.png": "0652d714855daa2a9e1926e695c1d4438cb21f514f3dd1dd32da2d7ed992dc54",
   "icons/color/96/optimize_drives.png": "57a6485dac845f67a24d901ed37640271138d035495d9e1f569395f4aaf11e64",

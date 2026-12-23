@@ -1,16 +1,16 @@
 {
   "computer": {
-    "colors": "aa76fbeacf4bc1dd905d10bc93b56b8c542d0f401db9b03774c249ed4b4db05a",
+    "colors": "77559c54025a47a96638fba891d64a974a223ab5024253aa01e52b0975fbfcba",
     "inputs": {
       "code": {
-        "parts/monitor.py": "0aa6732c8a843ff2903c8d89c3ff76b6b613294512f9d12688a1f56c269ab96e",
+        "parts/monitor.py": "bca6e32082207abfa66b6618db2e68530ad6889ac4376bfaa065ea2540882f6b",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
       "definition": "198364488f38024d49d14636a1dc92a7f0acd547a30f5d5b4bf477d6f4b1d8f1",
       "version": 1
     },
-    "output": "1794de0d1e19d7be2dc208317ddbe7654703602f1d487428bf236568fa45b985"
+    "output": "5e492ff209e1231e97bbafe47d906ad42a7efa990954c05407169878c9782fab"
   },
   "dll_default": {
     "colors": "d57bd9531cb12e5df475f1e405f70425abafa9e697457e35136e123e76f56ab9",
@@ -217,17 +217,17 @@
     "output": "ccd80b95e8656b50ba342ca29c9e2627302a5c7cfe3693a1db62839a5143d61f"
   },
   "network": {
-    "colors": "aa76fbeacf4bc1dd905d10bc93b56b8c542d0f401db9b03774c249ed4b4db05a",
+    "colors": "4163e7af3061fd933f6ba8c6fee2eb05cc302db85f73e8f6d0e77212f2914fd0",
     "inputs": {
       "code": {
-        "parts/monitor.py": "0aa6732c8a843ff2903c8d89c3ff76b6b613294512f9d12688a1f56c269ab96e",
+        "parts/monitor.py": "bca6e32082207abfa66b6618db2e68530ad6889ac4376bfaa065ea2540882f6b",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
       "definition": "c7abd21d0cca4d4106ce324bb134654f4519271138ccaf77de64946c4f9cc529",
       "version": 1
     },
-    "output": "ff040961fae70469848f9f917ff0ce4fb1317749ed0158efa3d9877a0731d090"
+    "output": "bb042357da1764a5d930fa3447b937d228462810208818d84af8eca635e2587f"
   },
   "recycle_bin_full": {
     "colors": "6bf769c27682936437a6275f1860e714e087edfc725d8d99bc097fc4e4383b6d",

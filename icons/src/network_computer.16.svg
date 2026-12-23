@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="network_computer-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="network_computer-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350"/><stop offset="1" stop-color="palette:blue.800"/></linearGradient></defs>
-<path d="M6.0 3.0H42.0a3.0 3.0 0 0 1 3.0 3.0V24.0a3.0 3.0 0 0 1-3.0 3.0H6.0a3.0 3.0 0 0 1-3.0-3.0V6.0a3.0 3.0 0 0 1 3.0-3.0Z" fill="url(#network_computer-16-g1)"/>
-<path d="M4.5 4.5H43.5V25.5H4.5Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3.0"/>
-<path d="M7.5 6.0H40.5a1.5 1.5 0 0 1 1.5 1.5V22.5a1.5 1.5 0 0 1-1.5 1.5H7.5a1.5 1.5 0 0 1-1.5-1.5V7.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#network_computer-16-g2)"/>
-<path d="M21.0 27.0H27.0V30.0H21.0Z" fill="palette:neutral.460" fill-opacity="1.0"/>
-<path d="M15.0 30.0H33.0V33.0H15.0Z" fill="palette:neutral.460" fill-opacity="1.0"/>
-<path d="M21 33H24V36H33V39H21Z" fill="palette:network.monitor.edge"/>
-<rect x="30" y="33" width="12" height="9" rx="2" fill="palette:network.monitor.blue"/>
+<defs><linearGradient id="network_computer-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="network_computer-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350"/><stop offset="1" stop-color="palette:blue.800"/></linearGradient><linearGradient id="network_computer-16-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.600"/></linearGradient></defs>
+<path d="M9 3H39a3 3 0 0 1 3 3V24a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="url(#network_computer-16-g1)"/>
+<path d="M7.5 4.5H40.5V25.5H7.5Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3"/>
+<path d="M9 6H39V24H9Z" fill="url(#network_computer-16-g2)"/>
+<path d="M9 18C18 11 30 15 39 14V24H9Z" fill="palette:blue.200" fill-opacity=".45"/>
+<path d="M21 27H27V30H21Z" fill="palette:neutral.460"/>
+<path d="M15 30H33V33H15Z" fill="palette:neutral.460"/>
+<path d="M21 33H27V36H21Z" fill="palette:neutral.724"/>
+<path d="M18 36H30V42H18Z" fill="url(#network_computer-16-g3)"/>
 </svg>

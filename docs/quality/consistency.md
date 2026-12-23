@@ -13,16 +13,16 @@ Measured on 2026-12-22 over all 128 families with `python3 tools/consistency.py 
 
 | Rule | Outside | Farthest | Nearest outside | Nearest inside |
 | --- | --- | --- | --- | --- |
-| margin at 16 px | 6 | system_information, bottom 196 | event_viewer, right 28 | windows_tools, top 0 |
-| margin at 24 px | 4 | drive_optical, top 113 | settings_personalization, right 30 | windows_tools, top 0 |
+| margin at 16 px | 4 | file_recovery, right 176 | event_viewer, right 28 | windows_tools, top 0 |
+| margin at 24 px | 2 | drive_optical, top 113 | event_viewer, right 60 | windows_tools, top 0 |
 | outline at 16 px | 2 | app_diskmap, 0.723 | drive_network, 0.738 | settings_network, 0.751 |
 | outline at 24 px | 2 | app_diskmap, 0.725 | app_stillframe, 0.728 | settings_accounts, 0.763 |
-| shape at 16 px | 4 | file_pdf, 1.427 | network_computer, 1.284 | drive_system, 0.844 |
-| shape at 24 px | 5 | drive_fixed, 1.474 | network, 1.297 | resource_monitor, 1.248 |
+| shape at 16 px | 2 | file_pdf, 1.427 | drive_fixed, 1.407 | network, 1.227 |
+| shape at 24 px | 3 | drive_fixed, 1.474 | drive_network, 1.3 | resource_monitor, 1.248 |
 | colour at 16 px | 2 | file_pdf, blue -40.024 | file_disk_image, red -32.307 | dll_default, red -27.408 |
 | colour at 24 px | 0 | none | none | app_colophon, red -29.721 |
 | centre at 16 px | 1 | file_recovery, down 1.5 | file_recovery, down 1.5 | settings_personalization, down -1 |
-| centre at 24 px | 5 | settings_personalization, down -2 | event_viewer, across 1.5 | windows_tools, down 1 |
+| centre at 24 px | 3 | drive_network, down -2 | event_viewer, across 1.5 | windows_tools, down 1 |
 | size | 0 | none | none | settings_accounts, 0.9 |
 
 ## How were the limits set?
@@ -49,7 +49,7 @@ The live area is 40 units for every icon. Start may fill 44, so it passes as wel
 
 ## Which icons are outside?
 
-[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and 31 for 16 icons are left. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
+[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and 21 for 11 icons are left. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
 
 ## Which cards still read Needs review?
 

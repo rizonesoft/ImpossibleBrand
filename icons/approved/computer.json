@@ -17,11 +17,11 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The upper bezel catches light above the shaded stand.",
+      "reason": "The dark bezel has a fine light rim and the chrome stand shades towards its foot.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the bare monitor with a rising reflection fills 40 by 36 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the bare monitor with a rising reflection fills 40 by 38 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "computer",
-  "sheet_pixels": "a6e0a0997fab71fa03dff942b32d877c90d8145940dbb8dce036209df7dd03c5",
+  "sheet_pixels": "aed6ad7b26a7f2e42bf5ebc3fdd94ce36e6b4cc7cf4d23886e2c0d2d1a7681d1",
   "sources": {
     "icons/src/computer.16.svg": "19e91ced4180c4f245127e78629aecc2b61da7610270539429129ec6b5ab4cd6",
     "icons/src/computer.24.svg": "2a7ee8453577436f40e06ab1ee6dfc322a72c6aa02f93a86813031856dfec386",
-    "icons/src/computer.svg": "1794de0d1e19d7be2dc208317ddbe7654703602f1d487428bf236568fa45b985"
+    "icons/src/computer.svg": "5e492ff209e1231e97bbafe47d906ad42a7efa990954c05407169878c9782fab"
   }
 }

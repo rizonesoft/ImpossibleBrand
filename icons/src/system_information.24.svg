@@ -5,8 +5,8 @@
 <path d="M5.0 6.0H35.0a1.0 1.0 0 0 1 1.0 1.0V27.0a1.0 1.0 0 0 1-1.0 1.0H5.0a1.0 1.0 0 0 1-1.0-1.0V7.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#system_information-24-g2)"/>
 <path d="M18.0 30.0H22.0V32.0H18.0Z" fill="palette:neutral.460" fill-opacity="1.0"/>
 <path d="M12.0 32.0H28.0V34.0H12.0Z" fill="palette:neutral.460" fill-opacity="1.0"/>
-<path d="M25.6 36.0a10.399999999999999 10.399999999999999 0 1 0 20.799999999999997 0a10.399999999999999 10.399999999999999 0 1 0 -20.799999999999997 0Z" fill="url(#system_information-24-g3)"/>
+<g transform="translate(-2 -2)"><path d="M25.6 36.0a10.399999999999999 10.399999999999999 0 1 0 20.799999999999997 0a10.399999999999999 10.399999999999999 0 1 0 -20.799999999999997 0Z" fill="url(#system_information-24-g3)"/>
 <path d="M26.8 36.0a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0Z" fill="url(#system_information-24-g4)"/>
 <path d="M34.0 34.0H38.0V42.0H34.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
-<path d="M34.0 28.0H38.0V32.0H34.0Z" fill="palette:paper.white" fill-opacity="1.0"/>
+<path d="M34.0 28.0H38.0V32.0H34.0Z" fill="palette:paper.white" fill-opacity="1.0"/></g>
 </svg>

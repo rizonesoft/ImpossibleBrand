@@ -19,15 +19,5 @@
  {"icon": "file_pdf", "rule": "colour", "size": 16, "value": {"green": -37.327, "blue": -40.024}, "owner": "D06 T03 §4", "reason": "Found on 2026-12-22, when the rule was written."},
  {"icon": "file_recovery", "rule": "margin", "size": 16, "value": {"right": 176, "bottom": 174}, "owner": "D06 T03 §7", "reason": "Found on 2026-12-22, when the rule was written."},
  {"icon": "file_recovery", "rule": "centre", "size": 16, "value": {"down": 1.5}, "owner": "D06 T03 §7", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "network", "rule": "shape", "size": 16, "value": {"ratio": 1.327}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "network", "rule": "shape", "size": 24, "value": {"ratio": 1.297}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "network_computer", "rule": "shape", "size": 16, "value": {"ratio": 1.284}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "network_computer", "rule": "shape", "size": 24, "value": {"ratio": 1.311}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "resource_monitor", "rule": "centre", "size": 24, "value": {"down": -2.0}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "security", "rule": "margin", "size": 16, "value": {"right": 121, "bottom": 119}, "owner": "D06 T03 §11", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "settings_personalization", "rule": "margin", "size": 16, "value": {"right": 149}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "settings_personalization", "rule": "margin", "size": 24, "value": {"right": 30}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "settings_personalization", "rule": "centre", "size": 24, "value": {"down": -2.0}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "system_information", "rule": "margin", "size": 16, "value": {"right": 195, "bottom": 196}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."},
- {"icon": "system_information", "rule": "margin", "size": 24, "value": {"right": 37, "bottom": 39}, "owner": "D06 T03 §2", "reason": "Found on 2026-12-22, when the rule was written."}
+ {"icon": "security", "rule": "margin", "size": 16, "value": {"right": 121, "bottom": 119}, "owner": "D06 T03 §11", "reason": "Found on 2026-12-22, when the rule was written."}
 ]

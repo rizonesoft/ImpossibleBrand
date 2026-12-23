@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "computer",
-    "light": "computer"
+    "dark": "network_computer",
+    "light": "network_computer"
   },
   "judged": {
     "cohesion": {
@@ -17,11 +17,11 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The upper bezel catches light above the shaded stand.",
+      "reason": "The dark bezel has a fine light rim and the chrome stand shades towards its foot.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the three nodes under the screen fills 34 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the three nodes under the screen fills 32 by 40 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "network",
-  "sheet_pixels": "fe01669167d2d294a9485989061fb8178f8dcf7d14e5f72375a93ba0f1894f54",
+  "sheet_pixels": "f7928b4d04609c99ca62021b0813e1bfd740a47f0cd9092e3819c0aac2c898c8",
   "sources": {
-    "icons/src/network.16.svg": "507dcdd623c6cb94e9f446183a351267a562b8d74ce194eb881229c138c36e41",
-    "icons/src/network.24.svg": "35f3cc2629a82e550bcd7dc99eb82cf966cf15d1ccc0733a840ca45c820b112a",
-    "icons/src/network.svg": "ff040961fae70469848f9f917ff0ce4fb1317749ed0158efa3d9877a0731d090"
+    "icons/src/network.16.svg": "4f6a5e921980f3155e82951b56c0544c0d8584d9198f783a5a7648971d08860f",
+    "icons/src/network.24.svg": "b74cc1b4bb5e781db9c22b3201cc1fd6032959175d70d754d80ede05485cf2bc",
+    "icons/src/network.svg": "bb042357da1764a5d930fa3447b937d228462810208818d84af8eca635e2587f"
   }
 }

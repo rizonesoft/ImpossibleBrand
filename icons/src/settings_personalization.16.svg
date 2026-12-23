@@ -6,7 +6,7 @@
 <path d="M18.0 33.0H24.0V36.0H18.0Z" fill="palette:neutral.460" fill-opacity="1.0"/>
 <path d="M12.0 36.0H30.0V39.0H12.0Z" fill="palette:neutral.460" fill-opacity="1.0"/>
 <path d="M6.0 22.8C15.0 10.8 24.0 18.0 36.0 19.2V30.0H6.0Z" fill="palette:settings.personalize.rose" fill-opacity="0.9"/>
-<path d="M45 5L33 17" stroke="url(#settings_personalization-16-g3)" stroke-width="4.199999999999999" stroke-linecap="round"/>
+<g transform="translate(-3 1.5)"><path d="M45 5L33 17" stroke="url(#settings_personalization-16-g3)" stroke-width="4.199999999999999" stroke-linecap="round"/>
 <path d="M33.6 16.4L29.4 20.6" stroke="palette:neutral.532" stroke-width="5.699999999999999"/>
-<path d="M30.9 16.3L33.7 19.1Q29.5 25.5 22 31Q24.5 23.5 30.9 16.3Z" fill="palette:logo.top.end"/>
+<path d="M30.9 16.3L33.7 19.1Q29.5 25.5 22 31Q24.5 23.5 30.9 16.3Z" fill="palette:logo.top.end"/></g>
 </svg>
