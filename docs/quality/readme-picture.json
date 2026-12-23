@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "64d3a5dc3bba9bdf1f836018b937db6fadb4f63f334849712486415e4356f1ea",
-  "showcase-dark.webp": "a5e59505acef3c30046d0ae15183b89695039701e6a8b848f2fc831c7de5d1f6"
+  "showcase-light.webp": "8d752a1f0c67b3c95debef99008ed7d730f76d8993d8c1836933cb352c21d0e8",
+  "showcase-dark.webp": "8a6ff417815fd80f971c23bdce3b77ad21a242bbba4d75c6504c347c9c0310a8"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -143,8 +143,8 @@
   "cursors/windows-11/src/move.svg": "91662372639135cf3b36df5c97634eb098ae9111431e0c598f790b4e1475ad86",
   "cursors/windows-11/src/ns-resize.svg": "9d4ca09ed18aac2e767148412d44d8ef82f1bc8d0b3450ebc788ca625ffbd8be",
   "cursors/windows-11/src/ew-resize.svg": "3bffbf2bad12c8f55d9d38cf7a3d0305212a9ac8fbfbcda33c7531289f02e28a",
-  "cursors/windows-11/src/nwse-resize.svg": "f57321b813e32b7e38a717c25861af751cb78de46e71ae205eee955a66c3cf81",
-  "cursors/windows-11/src/nesw-resize.svg": "f14834a926b291bcd0ed0766fc360b18be89c4d6b749d0412504ccc08904c05d",
+  "cursors/windows-11/src/nwse-resize.svg": "c9ae8110a2470e69270f0391effb175d64713429d848565be5b6c3c38678209c",
+  "cursors/windows-11/src/nesw-resize.svg": "ae4a4f4b3b9acbb9da3a5e37f4ff756c718763c6e81c0e615555a2273fd7109c",
   "cursors/windows-11/src/col-resize.svg": "cffa5f18f30c311c3f27dc3c1d86b3c643e7b36e411b82e32e01353f6067f5e5",
   "cursors/windows-11/src/row-resize.svg": "3a486f5bb491c7a46d4c4e1e6ce9610262cb86a9f3c5e41f9ef5e781a449c553",
   "cursors/windows-11/src/zoom-in.svg": "a3f4b725f7b15dc702f581433917ce89ad7bfc43576a482b866e8e9904490648",
