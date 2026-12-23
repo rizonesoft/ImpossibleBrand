@@ -208,23 +208,23 @@ def known(tool, command):
 
 
 @functools.cache
-def spare(tool, written):
-    """The words of a whole command, as a guide writes it, that the tool has no use for. The help of a tool comes before
-    a word too many is refused, so this asks with an option that no tool has. It stops each of them before it starts, and
-    the parser then names every word that is left over."""
+def refused(tool, written):
+    """What the parser of a tool has against a whole command, as a guide writes it, or None. The help of a tool comes
+    before a word too many is refused, so this asks with an option that no tool has. It stops each of them before it
+    starts, and the parser then names everything else that it does not take."""
     text = tool.read_text(encoding="utf-8")
     if "argparse" not in text or re.search(r"\.parse_known_args\(|argparse\.REMAINDER", text):
-        return ()
+        return None
     written = re.sub(r"<[^<>]*>", "x", written)  # what the reader fills in is one word
     try:
         words = shlex.split(written, comments=True)
     except ValueError:  # a quote that the end of the command cut off
         words = written.split()
     if not words:
-        return ()
+        return None
     said = subprocess.run([sys.executable, "-B", tool, "--no-such-option", *words], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60).stderr
-    left = re.search(r"unrecognized arguments: (.*)", said)
-    return tuple(word for word in left[1].split() if not word.startswith("--")) if left else ()
+    fault = re.search(r"error: (.*)", said)
+    return fault[1].replace(" --no-such-option", "", 1) if fault and not fault[1].endswith("arguments: --no-such-option") else None
 
 
 def guides():
@@ -261,11 +261,10 @@ def guides():
             if has is None:
                 yield Fault(guide, f"gives {tool} the command {command}, which it does not take", "person")
                 continue
-            for option in set(re.findall(r"(?<!\S)--[a-z][a-z-]*", options)) - {"--help"}:
-                if option not in has:
-                    yield Fault(guide, f"gives {tool} the option {option}, which it does not have" + (f" with {command}" if command else ""), "person")
-            for word in spare(ROOT / tool, options):
-                yield Fault(guide, f"gives {tool} the word {word} in{options.rstrip()}, which it does not take", "person")
+            lost = set(re.findall(r"(?<!\S)--[a-z][a-z-]*", options)) - {"--help"} - has
+            yield from (Fault(guide, f"gives {tool} the option {option}, which it does not have" + (f" with {command}" if command else ""), "person") for option in sorted(lost))
+            if not lost and (said := refused(ROOT / tool, options)):
+                yield Fault(guide, f"gives {tool}{options.rstrip()}, which it refuses: {said}", "person")
 
 
 def repair(reporting=False):
