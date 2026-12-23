@@ -16,7 +16,9 @@ December 2026 inspection after `11cf232`. I inspected all 88 strips at seven siz
 
 23 December 2026 inspection (D06 T03 §6). One drawing of the USB stick for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: drive_removable.
 
-Measurement SHA-256 `421c7a9cdc4395ba285897f3c06fca568734fdd5c925ff6eca70ddd1813d76c1`
+23 December 2026 inspection (D06 T03 §5). One drawing of the window for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: control_panel, exe_default, terminal.
+
+Measurement SHA-256 `2115bf9abdf33dc793bd8e5e59e2bdc5bab4c88585907813310ddbd738dbc73a`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 

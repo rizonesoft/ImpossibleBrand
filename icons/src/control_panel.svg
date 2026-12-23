@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="control_panel-body" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.100"/></linearGradient></defs>
+<path d="M7 7H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
 <rect x="4" y="7" width="40" height="34" rx="3" fill="url(#control_panel-body)"/>
-<rect x="4.5" y="7.5" width="39" height="33" rx="2.5" fill="none" stroke="palette:neutral.748" stroke-opacity=".35"/>
+<path d="M7 7H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M7 7.6H41" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
 <rect x="10" y="14.8" width="28" height="2.4" rx="1.2" fill="palette:neutral.340"/>
 <rect x="10" y="14.8" width="20" height="2.4" rx="1.2" fill="palette:logo.bottom.end"/>
 <circle cx="30" cy="16" r="3.2" fill="palette:paper.white" stroke="palette:logo.bottom.end" stroke-width="2"/>

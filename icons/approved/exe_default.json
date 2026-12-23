@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the window with a left pane fills 40 by 32 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the window with a left pane fills 40 by 33 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "exe_default",
-  "sheet_pixels": "abce505d7d65eb49a13e7cb709db1a12185fc2ee6ab815f63d84d875440f52b6",
+  "sheet_pixels": "85f39faab2d34919baae8d781b25715c9fb7d6b11bd34e52438f75b6a008f12c",
   "sources": {
     "icons/src/exe_default.16.svg": "3fc90f34ed4ba0534a07d567a6a6f4fcbb3d7697f8df3a190960877a9ac8e967",
     "icons/src/exe_default.24.svg": "c133c37b0104316c1ed2a0fde6450d773ac871a8f54dab06c38b67989486edc7",
-    "icons/src/exe_default.svg": "b1734cf415c04e9340e11d691cc6e040d4a4a9c18f4e947a52de4779b67e7d79"
+    "icons/src/exe_default.svg": "3a5c7a960ff050550fd4de17d4210d30c718b03a6a8cff62f29444f33d565014"
   }
 }

@@ -53,17 +53,17 @@
     "output": "0d7e8d2dd3b505e6fc1d9a83620795649e5563f32dab9f302b0c14263fd7ac2c"
   },
   "exe_default": {
-    "colors": "98ffc085e1d821c62e967eb1ba1cf9d6721dbdea85280075f08b67722849da37",
+    "colors": "e2b129645d3ebf2692901f0fb42b02db39e91678e87a20fd203300bfb6deb32a",
     "inputs": {
       "code": {
-        "parts/window.py": "c6afed3a681bc5154bf33d625d8465b51bd7e216216a63b54c9f125568ae7613",
+        "parts/window.py": "8aefcec3bc979db574270d1da8c39f419bf35a3ccb61079576d03066c3aaebfa",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
       "definition": "e4c3f10cffb522c9dc8d2ef6c338c825a2a086fc6fe1ffe1f2c3fd68402edbc6",
       "version": 1
     },
-    "output": "b1734cf415c04e9340e11d691cc6e040d4a4a9c18f4e947a52de4779b67e7d79"
+    "output": "3a5c7a960ff050550fd4de17d4210d30c718b03a6a8cff62f29444f33d565014"
   },
   "file_archive": {
     "colors": "9822b9a2634a779effd2e7acd037b6ec65d3d971e40d559619f298412640feba",

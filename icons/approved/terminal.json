@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "resource_monitor",
+    "dark": "app_nibble",
     "light": "app_nibble"
   },
   "judged": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the cyan prompt fills 40 by 34 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the cyan prompt fills 40 by 35 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "terminal",
-  "sheet_pixels": "f7ae213ed82a3ee1b06411e19483934e3ee39a9b04dc34f997f74f0cc8c3fe3b",
+  "sheet_pixels": "045ba4526f1057aa3af8f321b0b3ef41506ffb3d08e812b7f5392d776f22e0d6",
   "sources": {
-    "icons/src/terminal.16.svg": "6ab3c9e323b941bab8386dbdab74e721aa3d60993438e5c5e427c32fe8f021b8",
-    "icons/src/terminal.24.svg": "57b38d9594ad06195c4a7a4176612ff03ebc7cdc6f187a88cb72638a8359bdba",
-    "icons/src/terminal.svg": "fbe39820dade1b1cf852b3c3591869e00ca65dbd902d75d6b7aa8c06424e6ee1"
+    "icons/src/terminal.16.svg": "1e4563e699e931331a7efcf4fa8a391ded87f3898597c8e1830ffe0c519d2263",
+    "icons/src/terminal.24.svg": "50de5051749909fdebd08e52d84352e31b3d35f4c31236223d142b784064c486",
+    "icons/src/terminal.svg": "5f540af1d877c6e1b493e24c4446175b95874a4dc6f87d1384cce5e9cbabb535"
   }
 }
