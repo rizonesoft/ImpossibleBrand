@@ -311,7 +311,7 @@ The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 17980544
 **Job:** a visitor who wants new icons, cursors, wallpapers or sounds finds the product that makes them, and a tool can tell which commit is live.
 **Treatment:** one row of cards under the counts of the first page, each a single link with the icon, the name and the line of the product; one column on a phone; the commit as a quiet link in the footer.
 **Chrome:** the header, footer, colours and look switch of `tools/site/site.css`; no second navigation.
-**Threat model:** Linux with Python 3.12 or newer, Pillow, NumPy and markdown-it-py, on this PC and on Ubuntu at GitHub, and for the tests Playwright with its Chromium, Firefox and WebKit; one writer in the main checkout; tracked regular files only; the list of the family comes from Impossible SDK as data, and `tools/repository.py` accepts only addresses and names of the known form and the page escapes them. The website is made in a new folder that gets its name when it is whole (section 5), so a stopped run leaves no half record. No other repository is written.
+**Threat model:** Linux with Python 3.12 or newer and Pillow, on this PC and on Ubuntu at GitHub; one writer in the main checkout; tracked regular files only; the list of the family comes from Impossible SDK as data, and `tools/repository.py` accepts only addresses and names of the known form and the page escapes them. The website is made in a new folder that gets its name when it is whole (section 5), so a stopped run leaves no half record. No other repository is written.
 
 **Build order:**
 
@@ -329,7 +329,7 @@ The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 17980544
 - [x] Pass the commit in `.github/workflows/pages.yml` and in `website()` of `tools/repo_drift.py`. Done when: `tests/test_pages.py` fails when the workflow passes anything but `$GITHUB_SHA`, a server with an old first page beside the new record and one with an old record beside the new page each make `--live` fail by name, `--live` compares `site.json` and the first page too, and passes on the published commit. Cheaper substitute: a live check that skips the two files.
 - [ ] Commit: `site: an entrance to the family, and a record of what is live`
 
-**Test checkpoint:** `python3 -m pytest -q tests/test_showcase.py tests/test_pages.py tests/test_repository.py tests/test_requests.py tests/test_repo_drift.py` exits 0, and after the publication `python3 tools/repo_drift.py --live` exits 0 and `https://brand.impossibleos.co/site.json` names the commit of main.
+**Test checkpoint:** with Pillow, NumPy, markdown-it-py, and Playwright with its Chromium (Firefox and WebKit for `SHOWCASE_BROWSER`), `python3 -m pytest -q tests/test_showcase.py tests/test_pages.py tests/test_repository.py tests/test_requests.py tests/test_repo_drift.py` exits 0, and after the publication `python3 tools/repo_drift.py --live` exits 0 and `https://brand.impossibleos.co/site.json` names the commit of main.
 
 ## 9. Pictures of the screensavers from their own website
 

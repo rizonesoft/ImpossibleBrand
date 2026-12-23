@@ -10,7 +10,7 @@ import time
 
 import pytest
 
-from tools import readme_picture as showcase, repository
+from tools import readme_picture as showcase, repository, showcase as website
 
 ROOT = repository.ROOT
 README = (ROOT / 'README.md').read_text()
@@ -256,12 +256,19 @@ def test_an_old_website_is_named(monkeypatch, old):
         if address == (old and old.replace('CURSOR', cursor)):
             return b'old'
         path = address.removeprefix(HOME)
-        return (repository.ROOT / (path.removeprefix('pack/') if path.startswith('pack/') else 'site/' + (path or 'index.html'))).read_bytes()
+        data = (repository.ROOT / (path.removeprefix('pack/') if path.startswith('pack/') else 'site/' + (path or 'index.html'))).read_bytes()
+        return data if path else first
     cursor = [a for a in json.loads((repository.ROOT / 'pack/manifest.json').read_bytes())['assets'] if a['kind'] == 'cursor'][-1]['source']
+    commit = '0123456789abcdef0123456789abcdef01234567'
+    first = website.pages(commit=commit)['index.html'].encode()
     monkeypatch.setattr(repository, 'fetch', fetch)
     if not old:
-        return repository.main(['--live'])
-    with pytest.raises(SystemExit, match=re.escape(old.replace('CURSOR', cursor)) + ' is not '):
+        repository.main(['--live'])
+        first = first.replace(b'<p class="commit">', b'<p>')
+        with pytest.raises(SystemExit, match='does not name its commit'):
+            repository.main(['--live'])
+        first = b'old' + website.pages(commit=commit)['index.html'].encode()
+    with pytest.raises(SystemExit, match=re.escape((old or HOME).replace('CURSOR', cursor)) + (' is not ' if old != HOME else ' does not name its commit')):
         repository.main(['--live'])
 
 

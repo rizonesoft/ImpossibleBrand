@@ -278,12 +278,17 @@ def links():
 
 
 def live():
-    """The published pages hold the bytes of site/, the root leads to the others, and one file of each kind has its digest."""
+    """The published pages hold the bytes of site/, the first one with the line of its commit beside them, the root leads to the others, and one file of each kind has its digest."""
     home = json.loads((ROOT / "design/repository.json").read_bytes())["homepage"]
     root = (ROOT / "site/index.html").read_text(encoding="utf-8")
     for page in sorted((ROOT / "site").glob("*.html")):
         address = home if page.name == "index.html" else home + page.name
-        if fetch(address) != page.read_bytes():
+        there = fetch(address)
+        if address == home:
+            there, commits = re.subn(rb'<p class="commit">This page: <a href="https://github\.com/[\w./-]+/commit/([0-9a-f]{7})[0-9a-f]{33}">commit \1</a></p>', b"", there)
+            if commits != 1:
+                raise SystemExit(f"error: {address} does not name its commit")
+        if there != page.read_bytes():
             raise SystemExit(f"error: {address} is not site/{page.name}")
         if address != home and f'href="{page.name}"' not in root:
             raise SystemExit(f"error: site/index.html does not lead to {page.name}")
