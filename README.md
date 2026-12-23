@@ -1,4 +1,4 @@
-<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-23 seen=062e6d681a06 -->
+<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-23 seen=9049b10111cf -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-brand/banner-light.png">
