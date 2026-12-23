@@ -41,7 +41,7 @@ Sections: 37 | Checklist items: 248
 | [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
 | [x]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
 | [x]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 12    |
-| [ ]    | D04 T02 §1  | Banners for the first four programs                  | none        | 9     |
+| [x]    | D04 T02 §1  | Banners for the first four programs                  | none        | 9     |
 | [ ]    | D04 T02 §4  | Icon and banners for Iodine                          | none        | 7     |
 | [ ]    | D04 T02 §2  | README, address, badges and About box                | none        | 10    |
 | [ ]    | D04 T02 §5  | Searchable list of every asset                       | none        | 9     |
@@ -155,6 +155,6 @@ Sections: 16 | Checklist items: 152
 | [ ]    | D06 T03 §4  | Page drawing                                     | none                 | 12    |
 | [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 83/107 verified sections, 1 withdrawn, 5 ready to run now.
+Progress: 84/107 verified sections, 1 withdrawn, 5 ready to run now.
 
-Checklist: 583/799 items completed (includes Commit items).
+Checklist: 584/799 items completed (includes Commit items).

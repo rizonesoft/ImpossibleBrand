@@ -38,7 +38,7 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Banners for the first four programs | D06 T02 §17 | [ ] |
+| 1 | §1 | Banners for the first four programs | D06 T02 §17 | [x] |
 | 2 | §4 | Icon and banners for Iodine | §1 | [ ] |
 | 3 | §2 | README, address, badges and About box | §1, §4 | [ ] |
 | 4 | §5 | Searchable list of every asset | §2 | [ ] |
@@ -77,11 +77,16 @@ Three programs asked for README banners and the operator named a fourth. Each ba
 - [x] Test the four expected programs, the facts, literal text, the sizes, the record, the killed run and the failed render in `tests/test_identity.py`. Done when: each test fails without its rule. Cheaper substitute: a test that the files exist.
 - [x] Inspect the twelve pictures at full size and at 800 px on both page colours against the request, the approved icon, the strip and the source frames, record a verdict for each in `docs/quality/program-banners.md`, and show them on the canvas and the progress page named in the run file. Done when: both pages are read back with the pictures. Cheaper substitute: a list of paths.
 - [x] Once the commit is on `origin/main`, send each of the four programs an adoption request with `helio ask`, naming that commit, its paths in `identity/programs/` and the source of the art, and close the three requests with `helio done`. Done when: `helio` shows the four as sent and the three as done. Cheaper substitute: a note in the run file.
-- [ ] Commit: `identity: draw README banners for the first four programs`
+- [x] Commit: `identity: draw README banners for the first four programs`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_identity.py tests/test_brand_quality.py` exits 0 and `python3 tools/check.py` exits 0.
 
+> **Verified:** 2026-12-23 | §1 | 0c78f1d1f3c3ccdbfbf3e80a7cd392e330f360ae
+> **Review:** `docs/reviews/d04-t02-s1.json`
+
 ## 2. README, address, badges and About box
+
+> **Started:** 2026-12-23T00:47:15Z
 
 The site moved to its own address. The README has no badges and shows little of the art.
 
