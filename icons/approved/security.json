@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green tick badge fills 37 by 43 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green tick badge fills 35 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "security",
-  "sheet_pixels": "f686a042e27c684615a13e86b482bbceef67b5cf7143dcaca64e3bd507b0c11e",
+  "sheet_pixels": "b5eb86da3111360391a8e720414fedbe548bafd0f0d7c24b90a4e5f83cd989ac",
   "sources": {
-    "icons/src/security.16.svg": "89d01d18b7ba1ed3d189b175838a2830ab3e7680b7d8033354ae3408a44209de",
-    "icons/src/security.24.svg": "ff26e87d77e79f12e6a2ac0f4e77c8fe95d81150057232647fae0a95d7042883",
+    "icons/src/security.16.svg": "f0abd760f3e2ffd521d8f63f38c45ae7124596d3e6319191dccdaaa1a42074d6",
+    "icons/src/security.24.svg": "5112e23b2d37812a46276d2d7685fe99a714b3d432d24bacbe331f5ccee70b43",
     "icons/src/security.svg": "93cc1584d82168751c49ef45aacd9503df02288529fcc75214ee2b2ec5987eef"
   }
 }

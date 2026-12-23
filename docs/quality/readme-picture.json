@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "8d752a1f0c67b3c95debef99008ed7d730f76d8993d8c1836933cb352c21d0e8",
-  "showcase-dark.webp": "8a6ff417815fd80f971c23bdce3b77ad21a242bbba4d75c6504c347c9c0310a8"
+  "showcase-light.webp": "350641e3f7a83ff25995874081826feabac6db29f2cf5aaba34ed4f99d9c6a12",
+  "showcase-dark.webp": "18665fa2e8a84952cbb2bcaff8abe27e62107d585bbd1f181fbe5972f4503903"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -76,7 +76,7 @@
   "icons/color/96/settings_gaming.png": "0ca9f2361bad613f66d9c6d1538c98a0390170951fdf2b511aebfbd75bfe5951",
   "icons/color/96/settings_network.png": "7ef626f604a6935eee0512017ce061cfe98a288e060526d453d0039696c6daf0",
   "icons/color/96/settings_personalization.png": "bc18b3edfbec1be59546cd6ecced6a5239763fe30b506038a483a2ac969a27a4",
-  "icons/color/96/settings_privacy_security.png": "f5e8a25311a136e9d78611280616c101dcfce3964388be39c08a7d340a00c2fa",
+  "icons/color/96/settings_privacy_security.png": "0caf7816badb0ece973423d2cb60bca4b85d5af29b705df16ccbd9bbad27dc6a",
   "icons/color/96/settings_system.png": "368bb00feb8075430e74f9c07ee93417860cee3d8eb6f94032393612333950e8",
   "icons/color/96/settings_time_language.png": "748547985f280844b5c1c686356ac306fe4694ab7de2603f89354914d5219f09",
   "icons/color/96/settings_update.png": "425ce51904a11afef592e17574911cd4040fceaf8ec28f607dfc25b4afd51b2b",

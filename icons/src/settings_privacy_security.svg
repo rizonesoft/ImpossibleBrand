@@ -3,6 +3,6 @@
 <path d="M24 4L40 10V22C40 32 33 39.5 24 44C15 39.5 8 32 8 22V10Z" fill="palette:logo.shadow" fill-opacity="0.2" transform="translate(0 1.2)"/>
 <path d="M24 4L40 10V22C40 32 33 39.5 24 44C15 39.5 8 32 8 22V10Z" fill="url(#settings_privacy_security-g1)"/>
 <path d="M24 4L40 10V22C40 32 33 39.5 24 44C15 39.5 8 32 8 22V10Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M24 5.2L38.6 10.6" fill="none" stroke="palette:paper.white" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+<path d="M24 9L35 13.2V22.4C35 29.6 30.4 35.2 24 38.6Z" fill="palette:paper.white" fill-opacity=".16"/>
 <path d="M16.5 23.5L22 29L32 18.5" fill="none" stroke="palette:paper.white" stroke-opacity="1.0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
