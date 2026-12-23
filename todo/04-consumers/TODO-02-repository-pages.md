@@ -144,7 +144,9 @@ The operator asked for drift detection and automatic repair, on 2026-12-22 at 21
 
 ## 4. Icon and banners for Iodine
 
-> **Started:** 2026-12-23T00:19:43Z
+> **Started:** 2026-12-23T00:20Z
+
+**Corrected 2026-12-23:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-23T00:19:43Z; its review chain is kept as `docs/reviews/04-consumers/D04-T02-s4-chain1.md`.
 
 Iodine, the icon font of Impossible Fonts, gets a public repository of its own. Until its art exists the OS logo stands in there. The icon and the banners follow the style of the ones of Impossible Fonts.
 
@@ -155,7 +157,7 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 
 **Corrected 2026-12-22:** `identity/iodine/` became `identity/programs/iodine/`, beside the pictures of the other programs, so that one tool and one record cover them. The house of the icon is the Home symbol of Iodine, and the banner shows real symbols copied from its repository.
 
-**Corrected 2026-12-23:** the pictures are on main since 5c4bd87 and 56f9265, because the operator wanted them everywhere first. Home comes from Impossible SDK at b0392d9d, the house with a true point. What is left is the tool that draws them, its facts, its record and its tests.
+**Corrected 2026-12-23:** the pictures are on main since 5c4bd87 and 56f9265, because the operator wanted them everywhere first. Home comes from Impossible SDK at b0392d9d, the house with a true point. What is left is the tool that draws them, its facts, its record and its tests. The first plan review (`docs/reviews/04-consumers/D04-T02-s4-chain1.md`) found nine gaps, and the section is planned again with the font host in its threat model.
 
 **Build order:**
 
