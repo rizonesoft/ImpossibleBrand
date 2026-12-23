@@ -27,6 +27,11 @@ button:hover { background: var(--soft) }
 button:disabled { color: var(--quiet); opacity: .6; background: none }
 footer { border-top: 1px solid var(--border); padding: 24px 0 48px; color: var(--quiet); margin-top: 56px }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 10px }
+footer nav b { flex: 0 0 90px; min-height: 44px; display: flex; align-items: center; font-weight: 600 }
+footer nav div { display: flex; flex-wrap: wrap; gap: 0 20px; flex: 1 1 calc(100% - 110px) }
+footer .commit { font-size: 13px; margin-top: 8px }
+footer .commit a { color: inherit }
+@media (max-width:560px) { footer nav b { flex-basis: 100%; min-height: 32px } footer nav div { display: grid; grid-template-columns: 1fr 1fr; flex-basis: 100% } }
 footer nav a { min-height: 44px; display: inline-flex; align-items: center }
 #look { width: 44px; padding: 0; display: grid; place-items: center; background: none; border-color: transparent; color: var(--text) }
 #look:hover { background: var(--soft) }

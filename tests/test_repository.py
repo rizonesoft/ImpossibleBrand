@@ -53,7 +53,7 @@ def test_a_wrong_family_entry_is_refused(tmp_path, field, value):
         repository.family(tmp_path)
 
 
-@pytest.mark.parametrize('name', ['impossible-os', 'ImpossibleSDK', 'ImpossibleFonts', 'Iodine'])
+@pytest.mark.parametrize('name', ['impossible-os', 'ImpossibleSDK', 'ImpossibleFonts', 'Iodine', 'ImpossibleIcons', 'ImpossibleCursors', 'ImpossibleWallpapers', 'ImpossibleSounds'])
 def test_each_project_of_the_family_must_be_listed(tmp_path, name):
     listed = json.loads((repository.ROOT / 'design/family.json').read_bytes())
     listed['links'] = [e for e in listed['links'] if e['repository'] != 'rizonesoft/' + name]
@@ -390,7 +390,7 @@ def test_a_record_that_cannot_be_written_leaves_the_old_showcase(tmp_path, monke
 @pytest.mark.parametrize('path, before, after', [
     ('icons/defs/new.json', '20 system definitions', '21 system definitions'), ('icons/src/new.svg', '89 system icons', '90 system icons'),
     ('icons/apps/new.svg', '40 app icons', '41 app icons'), ('icons/color/512/new.png', 'at nine sizes', 'at ten sizes'),
-    ('wallpapers/new-dark.jpg', 'Five 2560', 'Five 2560'), ('wallpapers/new-light.jpg', 'Five 2560', 'Six 2560'), ('identity/programs/new/banner-light.png', 'banners of five', 'banners of six'),
+    ('wallpapers/new-dark.jpg', 'Five 2560', 'Five 2560'), ('wallpapers/new-light.jpg', 'Five 2560', 'Six 2560'), ('identity/programs/new/banner-light.png', 'banners of nine', 'banners of ten'),
     ('icons/apps/calculator.32.svg', '40 app icons', '40 app icons')])
 def test_each_number_of_the_table_follows_its_source(tmp_path, monkeypatch, path, before, after):
     for old in [*(ROOT / 'icons').glob('*/*'), *(ROOT / 'wallpapers').glob('*'), *(ROOT / 'identity/programs').glob('*/*')]:
@@ -420,7 +420,8 @@ SDK = {'members': [
     *(dict(name=name, short=short, kind='family', site=f'https://{host}impossibleos.co/', repository='https://github.com/rizonesoft/' + repository_)
       for name, short, host, repository_ in (('Impossible OS', 'OS', '', 'impossible-os'), ('Impossible SDK', 'SDK', 'sdk.', 'ImpossibleSDK'), ('Impossible Brand', 'Brand', 'brand.', 'ImpossibleBrand'),
                                              ('Impossible Fonts', 'Fonts', 'fonts.', 'ImpossibleFonts'), ('Impossible Iodine', 'Iodine', 'iodine.', 'Iodine'))),
-    *(dict(name=name, short=name, kind='program', site=None, repository='https://github.com/rizonesoft/' + name) for name in ('Calculator', 'Minesweeper', 'Sudoku', 'Screensavers'))]}
+    *(dict(name=name, short=name, kind='program', site=None, repository='https://github.com/rizonesoft/' + name) for name in ('Calculator', 'Minesweeper', 'Sudoku', 'Screensavers')),
+    *(dict(name='Impossible ' + short, short=short, kind='family', site=f'https://{short.lower()}.impossibleos.co/', repository='https://github.com/rizonesoft/Impossible' + short) for short in ('Icons', 'Cursors', 'Wallpapers', 'Sounds'))]}
 
 
 @pytest.fixture
@@ -465,7 +466,7 @@ def test_a_program_that_became_a_project_stands_once(taken):
 
 @pytest.mark.parametrize('change', [lambda _: b'<html>', lambda _: b'[]', lambda _: b'{"members": [{"name": "x"}]}',
                                     lambda s: s['members'][1].update(site='https://evil.example/') or s, lambda s: s['members'][1].update(repository='https://evil.example/x') or s,
-                                    lambda _: {'members': []}, lambda s: s['members'].pop(3) and s, lambda s: s['members'].append(s['members'][5]) or s])
+                                    lambda _: {'members': []}, *(lambda s, n=n: s['members'].pop(n) and s for n in (3, 9, 10, 11, 12)), lambda s: s['members'].append(s['members'][5]) or s])
 def test_a_wrong_list_leaves_the_last_good_one(taken, change):
     path, go = taken
     before = path.read_bytes()

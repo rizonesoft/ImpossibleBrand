@@ -3,7 +3,11 @@
   {"name": "Impossible OS", "short": "OS", "address": "https://impossibleos.co/", "repository": "rizonesoft/impossible-os"},
   {"name": "Impossible SDK", "short": "SDK", "address": "https://sdk.impossibleos.co/", "repository": "rizonesoft/ImpossibleSDK"},
   {"name": "Impossible Fonts", "short": "Fonts", "address": "https://fonts.impossibleos.co/", "repository": "rizonesoft/ImpossibleFonts"},
-  {"name": "Impossible Iodine", "short": "Iodine", "address": "https://iodine.impossibleos.co/", "repository": "rizonesoft/Iodine"}
+  {"name": "Impossible Iodine", "short": "Iodine", "address": "https://iodine.impossibleos.co/", "repository": "rizonesoft/Iodine"},
+  {"name": "Impossible Icons", "short": "Icons", "address": "https://icons.impossibleos.co/", "repository": "rizonesoft/ImpossibleIcons"},
+  {"name": "Impossible Cursors", "short": "Cursors", "address": "https://cursors.impossibleos.co/", "repository": "rizonesoft/ImpossibleCursors"},
+  {"name": "Impossible Wallpapers", "short": "Wallpapers", "address": "https://wallpapers.impossibleos.co/", "repository": "rizonesoft/ImpossibleWallpapers"},
+  {"name": "Impossible Sounds", "short": "Sounds", "address": "https://sounds.impossibleos.co/", "repository": "rizonesoft/ImpossibleSounds"}
  ],
  "programs": [
   {"name": "Calculator", "address": "https://github.com/rizonesoft/Calculator", "repository": "rizonesoft/Calculator"},

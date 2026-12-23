@@ -1,6 +1,8 @@
 <!-- page: sources=cursors/names.json,cursors/themes.json,tools/cursors.py reviewed=2026-12-23 seen=c3b1e325d78a -->
 # Cursor themes
 
+New and changed cursors are drawn in [Impossible Cursors](https://github.com/rizonesoft/ImpossibleCursors); ask there (`impossible/cursors`). The copies in this repository stand still.
+
 The default is `windows-11` in [defaults.json](../defaults.json). [The catalogue](../cursors/themes.json) registers the source, Xcursor folder and licence for each theme. Consumers read [the manifest](../pack/manifest.json) and open the requested name directly under its theme folder. To change the default, select a registered name in defaults.json and regenerate the pack with `python3 tools/pack.py build`. Run `python3 tools/check.py` before publishing.
 
 ## Which drawing serves a name?

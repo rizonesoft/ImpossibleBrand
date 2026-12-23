@@ -27,7 +27,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE = {f"rizonesoft/{name}" for name in ("impossible-os", "ImpossibleSDK", "ImpossibleFonts", "Iodine")}
+CORE = {f"rizonesoft/{name}" for name in ("impossible-os", "ImpossibleSDK", "ImpossibleFonts", "Iodine", "ImpossibleIcons", "ImpossibleCursors", "ImpossibleWallpapers", "ImpossibleSounds")}
 SECONDS, MOST = 30, 32 << 20  # one try of one address, and the most bytes it may send
 FAMILY = "https://raw.githubusercontent.com/rizonesoft/ImpossibleSDK/HEAD/site/family.json"
 WORDS = "no one two three four five six seven eight nine ten eleven twelve".split()

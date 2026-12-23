@@ -1,6 +1,8 @@
 <!-- page: sources=palette.json,tools/icon_engine.py,tools/check_icons.py,tools/consistency.py reviewed=2026-12-23 seen=26dd8da5eb2e -->
 # Icons: the art rules
 
+New and changed icons are drawn in [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons) by these rules; ask there (`impossible/icons`). The copies in this repository stand still.
+
 The colour icons are original artwork that reads instantly as Windows 11 while every shape and gradient is our own. This page is the art half of the icon spec: how an icon looks and how it is made. The interface half (the names the OS code asks for, the system SVG profile, token names, sizes and rendering) stays in Impossible OS, in [docs/design/icons.md](https://github.com/rizonesoft/impossible-os/blob/main/docs/design/icons.md), and reaches this repository as the pinned contract described in [the brand split design](specs/2026-11-25-brand-split-design.md). Sources live in [`icons/src/`](../icons/src/); the rendered PNGs are in `icons/color/<size>/`.
 
 ## At a glance

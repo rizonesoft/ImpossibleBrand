@@ -31,6 +31,8 @@ def handoff(workflow):
     made = [s for s in steps[: steps.index(upload)] if "tools/showcase.py --out " in s.get("run", "")]
     path = made[0]["run"].split("tools/showcase.py --out ")[1].split()[0] if made else "site"
     assert upload["with"]["path"] == path
+    if made:
+        assert '--out /tmp/website --commit "$GITHUB_SHA"\n' in made[0]["run"], "the website names no commit"
     assert steps.index(upload) < steps.index(deploy)
     names = []
     for attempt in ("1", "2"):

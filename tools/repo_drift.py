@@ -327,7 +327,8 @@ def website():
     """The folder of a website that is made now."""
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary) / "website"
-        subprocess.run([sys.executable, "-B", "tools/showcase.py", "--out", folder], cwd=ROOT, check=True)
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        subprocess.run([sys.executable, "-B", "tools/showcase.py", "--out", folder, "--commit", commit], cwd=ROOT, check=True)
         yield folder
 
 

@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / 'scripts/lib'))
 import todo_graph as todo
 
 DOMAIN = 'todo/07-requests'
+OWNERS = 'design/owners.json'
 INDEX = 'todo/TODO-00-INDEX.md'
 MARK = '**Request inputs** '
 JOURNAL = 'build/request-collection.json'
@@ -275,7 +276,15 @@ def known(meta, source):
     return any((prior | {'revision': source['revision']}) == source for prior in meta['sources'])
 
 
-def update(root, requests, status, ledger, *, inspect_only=False):
+def owners(root):
+    """Who draws a kind of art that this repository gave away: its repository, its website and its Heliograph lane."""
+    found = json.loads(reconcile.read(root, OWNERS), object_pairs_hook=reconcile.unique)
+    for kind, owner in found.items():
+        require(set(owner) == {'repository', 'website', 'lane'} and all(isinstance(v, str) for v in owner.values()), f'{OWNERS}: {kind} needs a repository, a website and a lane')
+    return found
+
+
+def update(root, requests, status, ledger, moved, *, inspect_only=False):
     cap = todo.plan_config(root)['caps']['sections_per_file']
     files, sections = existing(root)
     messages = []
@@ -288,6 +297,10 @@ def update(root, requests, status, ledger, *, inspect_only=False):
         done = status.get(key) in ('generated', 'hand-authored')
         if done and not row:
             messages.append(f'{kind} {name}: already in the pack')
+            continue
+        if kind in moved and not row:
+            who = ', '.join(sorted({source['consumer'] for source in requests[key]}))
+            messages.append(f'{kind} {name}: {moved[kind]["lane"]} draws it now, in {moved[kind]["repository"]}; ask there for {who}')
             continue
         for source in requests.get(key, []):
             if not source['draft_path']:
@@ -374,7 +387,8 @@ def publish(root, requests, *, pending=False):
     ledger = score.ledger(reconcile.read(root, score.REJECTIONS))
     if not requests and not (root / DOMAIN).exists():
         return []
-    unchanged = update(root, requests, status, ledger, inspect_only=True)
+    moved = owners(root)
+    unchanged = update(root, requests, status, ledger, moved, inspect_only=True)
     if unchanged is not None:
         return unchanged
     require(not pending, 'defer claim until collection is committed after CI')
@@ -389,7 +403,7 @@ def publish(root, requests, *, pending=False):
             dest = scratch / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
-        messages = update(scratch, requests, status, ledger)
+        messages = update(scratch, requests, status, ledger, moved)
         after = snapshot(scratch)
     require(before == snapshot(root), 'TODO inputs changed during collection')
     changes = {}

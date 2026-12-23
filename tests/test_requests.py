@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -87,6 +88,7 @@ def setup(world, monkeypatch):
             'todo/TODO-00-INDEX.md': '# TODO-00 -- Index\n\n## Active TODOs\n\n## Completed TODOs\n',
             'pack/manifest.json': '{"assets":[]}',
             'icons/rejections.json': '{}',
+            'design/owners.json': '{}',
             'docs/reviews/.keep': '',
         },
     )
@@ -161,6 +163,27 @@ def test_remote(setup):
     publish(setup['Print'], req(metaphor='paper'))
     assert 'already in the pack' in collect(root)
     assert 'paper' in (root / FIRST).read_text()
+
+
+def test_moved_kinds(setup):
+    """A new request for art that another repository draws now is answered with its lane and makes no work here."""
+    root = setup['brand']
+    kept = req('kept')
+    publish(setup['Print'], kept)
+    collect(root)
+    before = (root / FIRST).read_text()
+    owners = json.loads((REPO / 'design/owners.json').read_text())
+    commit_files(root, {'design/owners.json': json.dumps(owners)})
+    asked = [req(f'new{kind}') | {'kind': kind} for kind in ('icon', 'cursor', 'wallpaper')]
+    publish(setup['Print'], kept, *asked)
+    for pending in ([], ['--pending']):
+        said = command(root, 'tools/requests.py', 'collect', *pending)
+        for kind in ('icon', 'cursor', 'wallpaper'):
+            assert f'{kind} new{kind}: impossible/{kind}s draws it now, in rizonesoft/Impossible{kind.title()}s; ask there for Print' in said
+    assert not re.search('new(icon|cursor|wallpaper)', ''.join(path.read_text() for path in (root / 'todo').rglob('*.md')))
+    assert '"kept"' in before and '"kept"' in (root / FIRST).read_text()
+    commit_files(root, {'design/owners.json': json.dumps({'icon': {**owners['icon'], 'more': 'x'}})})
+    assert 'icon needs a repository, a website and a lane' in collect(root, error=True)
 
 
 def test_kinds(setup):

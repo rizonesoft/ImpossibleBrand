@@ -26,6 +26,7 @@ ROOT = showcase.ROOT
 FOUND = showcase.assets()
 MANIFEST = json.loads((ROOT / 'pack/manifest.json').read_bytes())['assets']
 ONE = {'icon': 'icon-folder_music', 'cursor': 'cursor-mac-wait', 'wallpaper': 'wallpaper-silk-dark', 'identity': 'identity-logo-svg'}
+COMMIT = '0123456789abcdef0123456789abcdef01234567'
 WIDE = dict(viewport=dict(width=1440, height=900))
 
 
@@ -38,7 +39,7 @@ TRUE = '''images => Promise.all(images.map(async i => {
 def site(tmp_path_factory):
     """The website as pages.yml makes it, behind a server of this computer."""
     folder = tmp_path_factory.mktemp('site') / 'out'
-    showcase.main(['--out', str(folder)])
+    showcase.main(['--out', str(folder), '--commit', COMMIT])
 
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *_):
@@ -170,7 +171,7 @@ def old_site(tmp_path, monkeypatch):
     for name in (*showcase.PAGES, 'icons.html'):
         (tmp_path / 'site' / name).write_text('old')
     monkeypatch.setattr(showcase, 'assets', lambda: FOUND)
-    monkeypatch.setattr(showcase, 'pages', lambda _: dict.fromkeys(showcase.PAGES, 'new'))
+    monkeypatch.setattr(showcase, 'pages', lambda *_: dict.fromkeys(showcase.PAGES, 'new'))
     monkeypatch.setattr(showcase, 'ROOT', tmp_path)
     return lambda: {path.name: path.read_text() for path in (tmp_path / 'site').iterdir()}
 
@@ -876,3 +877,85 @@ def test_the_pages_lead_to_each_other(visit, site):
         links = set(re.findall(r'href="([^"#?]+)', (site[0] / name).read_text()))
         assert {'./', 'assets.html', 'icons.html'} - {name.replace('index.html', './')} <= links, name
     assert '$' not in re.sub(r'\$\{', '', (ROOT / 'site/index.html').read_text().split('<script type="application/json"')[0])
+
+
+def family_reads(folder):
+    """The website as `live` in tools/family_sync.py of Impossible SDK reads it: the commit that the first page names, and every file against site.json."""
+    named = re.search(r'https://github\.com/rizonesoft/ImpossibleBrand/commit/([0-9a-f]{7,40})', (folder / 'index.html').read_text())
+    built = json.loads((folder / 'site.json').read_text())
+    files = {str(name): str(digest) for name, digest in built['files'].items()}
+    there = {path.relative_to(folder).as_posix(): sha256(path.read_bytes()).hexdigest() for path in folder.rglob('*') if path.is_file()}
+    del there['site.json']
+    return bool(named) and built['commit'] == named[1] and built['repository'] == 'rizonesoft/ImpossibleBrand' and files == there
+
+
+def test_the_record_names_the_commit_and_every_file(site, tmp_path):
+    assert family_reads(site[0]) and json.loads((site[0] / 'site.json').read_text())['commit'] == COMMIT
+    assert COMMIT not in (site[0] / 'assets.html').read_text()
+    small = tmp_path / 'small'
+    small.mkdir()
+    page = f'<a href="https://github.com/rizonesoft/ImpossibleBrand/commit/{COMMIT}">'
+    for name, text in {'index.html': page, 'assets.html': 'list'}.items():
+        (small / name).write_text(text)
+    showcase.record(small, COMMIT)
+    assert family_reads(small)
+    for name, text in {'index.html': page.replace('Brand/', 'Fonts/'), 'assets.html': 'other', 'new.html': 'not in the record'}.items():
+        old = (small / name).read_text() if (small / name).exists() else None
+        (small / name).write_text(text)
+        assert not family_reads(small), name
+        (small / name).unlink() if old is None else (small / name).write_text(old)
+    (small / 'assets.html').unlink()
+    assert not family_reads(small)
+    (small / 'assets.html').write_text('list')
+    showcase.record(small, COMMIT[::-1])
+    assert not family_reads(small)
+
+
+@pytest.mark.parametrize('words', [['--commit', COMMIT], ['--out', 'OUT', '--commit', COMMIT[:12]], ['--out', 'OUT', '--commit', ''], ['--check', '--commit', COMMIT]])
+def test_a_wrong_commit_is_refused_before_anything_is_written(tmp_path, capsys, words):
+    with pytest.raises(SystemExit) as stop:
+        showcase.main([str(tmp_path / 'out') if word == 'OUT' else word for word in words])
+    assert stop.value.code == 2 and '--commit belongs to --out and is a full commit' in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_the_tracked_pages_name_no_commit_and_no_false_owner():
+    for name in ('index.html', 'assets.html'):
+        text = (ROOT / 'site' / name).read_text()
+        assert '/commit/' not in text and 'Drawn in' not in text and 'new ones are drawn in the projects above' in text
+
+
+def test_each_product_has_its_card(visit):
+    family = {entry['name']: entry for entry in json.loads((ROOT / 'design/family.json').read_text())['links']}
+    facts = {fact['name']: fact['line'] for fact in json.loads((ROOT / 'design/program-banners.json').read_text()).values()}
+    names = ['Impossible Iodine', 'Impossible Icons', 'Impossible Cursors', 'Impossible Wallpapers', 'Impossible Sounds']
+    for scale, source in ((1, 48), (2, 128)):
+        page = visit(device_scale_factor=scale)
+        cards = page.locator('main .family li')
+        assert [card.locator('b').inner_text() for card in cards.all()] == names
+        for name, card in zip(names, cards.all()):
+            assert card.locator('a').count() == 1 and card.locator('a').get_attribute('href') == family[name]['address']
+            assert card.locator('span').inner_text() == facts[name.removeprefix('Impossible ')]
+            assert card.locator('img').evaluate('async e => { await e.decode(); return [new URL(e.currentSrc).pathname, e.getBoundingClientRect().width] }') == [
+                f'/pack/identity/programs/{family[name]["short"].lower()}/png/icon-{source}.png', 48]
+    tops = [card.bounding_box() for card in cards.all()]
+    assert len({box['y'] for box in tops}) < len(tops) and tops[0]['y'] > page.locator('.counts').bounding_box()['y']
+    asked = []
+    page.route('https://**', lambda route: (asked.append(route.request.url), route.fulfill(body='there', content_type='text/html')))
+    cards.first.locator('a').focus()
+    page.keyboard.press('Enter')
+    page.wait_for_url(family[names[0]]['address'])
+    assert asked[0] == family[names[0]]['address']
+    page.asked.clear()  # this one was meant to leave
+    phone = visit(viewport=dict(width=390, height=844)).locator('main .family li')
+    boxes = [card.bounding_box() for card in phone.all()]
+    assert len({box['x'] for box in boxes}) == 1 and all(a['y'] + a['height'] <= b['y'] for a, b in zip(boxes, boxes[1:]))
+
+
+@pytest.mark.parametrize('name', showcase.PAGES)
+def test_no_link_breaks_inside_a_word_and_no_logo_touches_its_card(visit, name):
+    page = visit(name, viewport=dict(width=390, height=844))
+    page.add_style_tag(content='li { content-visibility: visible !important }')
+    assert page.locator('.take a').evaluate_all('all => all.filter(a => { return [...a.childNodes].some(n => { const r = document.createRange(); r.selectNodeContents(n); return n.nodeType === 3 && new Set([...r.getClientRects()].map(b => b.top)).size > 1 }) }).map(a => a.textContent)') == []
+    close = page.locator('.identity .art').evaluate_all('all => all.filter(art => { const a = art.getBoundingClientRect(), i = art.querySelector("img").getBoundingClientRect(); return i.left - a.left < 13 || a.right - i.right < 13 }).map(art => art.closest("li").id)')
+    assert close == []

@@ -1,0 +1,6 @@
+{
+ "icon": {"repository": "rizonesoft/ImpossibleIcons", "website": "https://icons.impossibleos.co/", "lane": "impossible/icons"},
+ "cursor": {"repository": "rizonesoft/ImpossibleCursors", "website": "https://cursors.impossibleos.co/", "lane": "impossible/cursors"},
+ "wallpaper": {"repository": "rizonesoft/ImpossibleWallpapers", "website": "https://wallpapers.impossibleos.co/", "lane": "impossible/wallpapers"},
+ "sound": {"repository": "rizonesoft/ImpossibleSounds", "website": "https://sounds.impossibleos.co/", "lane": "impossible/sounds"}
+}

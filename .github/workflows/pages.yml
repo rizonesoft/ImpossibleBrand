@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 -m venv /tmp/python
           /tmp/python/bin/pip install --quiet --disable-pip-version-check markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0
-          /tmp/python/bin/python tools/showcase.py --out /tmp/website
+          /tmp/python/bin/python tools/showcase.py --out /tmp/website --commit "$GITHUB_SHA"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

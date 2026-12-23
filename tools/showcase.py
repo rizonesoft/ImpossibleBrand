@@ -159,7 +159,21 @@ def desktop(found):
                 themes={t: THEMES[t] for t in THEMES if t in cursors}, sizes=list(gallery.SIZES))
 
 
-def pages(found=None):
+def products():
+    """The projects of the family that have their own icon here, each with the line of its banner."""
+    facts = json.loads((ROOT / "design/program-banners.json").read_bytes())
+    for project in repository.family(ROOT)[0]:
+        name = project["short"].lower()
+        if (ROOT / f"identity/programs/{name}/icon/icon.svg").is_file():
+            yield project, name, facts[name]["line"]
+
+
+def product_cards():
+    return "\n".join(f'<li><a href="{escape(project["address"])}"><img src="pack/identity/programs/{name}/png/icon-48.png" srcset="pack/identity/programs/{name}/png/icon-128.png 2x" '
+                     f'alt="" width="48" height="48"><b>{escape(project["name"])}</b><span>{escape(line)}</span></a></li>' for project, name, line in products())
+
+
+def pages(found=None, commit=None):
     found = found or assets()
     read = lambda name: (SOURCES / name).read_text(encoding="utf-8")
     projects, programs = repository.family(ROOT)
@@ -174,10 +188,13 @@ def pages(found=None):
     if sorted(cards) != sorted(asset["address"] for asset in assets()):
         raise ValueError("the cards are not the assets of the manifest")
     data = json.dumps(desktop(found), separators=(",", ":")).replace("<", "\\u003c")
+    home = f'https://github.com/{json.loads((ROOT / "design/repository.json").read_bytes())["repository"]}'
+    common["made"] = f'The logo, the banners and the colours are made in <a href="{home}">rizonesoft/ImpossibleBrand</a>. The icons, cursors and wallpapers here are copies: new ones are drawn in the projects above. Each asset names its own licence.'
     return {
         "assets.html": Template(read("assets.html")).substitute(common),
-        "index.html": Template(read("index.html")).substitute(common, desktop_css=read("desktop.css"), desktop_js=read("desktop.js"), data=data,
-            counts="".join(f'<li><a href="assets.html?kind={k}"><b>{counts[k]}</b> {v.lower()}</a></li>' for k, v in KINDS.items())),
+        "index.html": Template(read("index.html")).substitute(common, desktop_css=read("desktop.css"), desktop_js=read("desktop.js"), data=data, products=product_cards(),
+            commit=f'<p class="commit">This page: <a href="{home}/commit/{commit}">commit {commit[:7]}</a></p>' if commit else "",
+            counts="".join(f'<li><a href="assets.html?kind={k}"><b>{counts[k]}</b> {"logos and banners" if k == "identity" else v.lower()}</a></li>' for k, v in KINDS.items())),
     }
 
 
@@ -229,6 +246,13 @@ def copy(folder, found):
                 small(preview(asset)[0], image, quality=88)
 
 
+def record(folder, commit):
+    """site.json, in the form that Impossible SDK reads: the commit of the website and the digest of each of its files."""
+    files = {path.relative_to(folder).as_posix(): sha256(path.read_bytes()).hexdigest() for path in sorted(folder.rglob("*")) if path.is_file()}
+    name = json.loads((ROOT / "design/repository.json").read_bytes())["repository"]
+    (folder / "site.json").write_text(json.dumps(dict(repository=name, commit=commit, files=files), separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def publish(site, made):
     """Give the folder of the pages its new pages in one step. A whole new folder is written beside it, then both change
     their names at once, so whatever stops a run, the visible pages are all old or all new and each is whole."""
@@ -254,9 +278,12 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--commit", help="with --out: the full commit that the website is made from, for site.json and the first page")
     options = parser.parse_args(arguments)
+    if options.commit is not None and (not options.out or not re.fullmatch("[0-9a-f]{40}", options.commit)):
+        parser.error("--commit belongs to --out and is a full commit")
     found = assets()
-    made = pages(found)
+    made = pages(found, options.commit)
     site = ROOT / "site"
     if options.check:
         old = [name for name, text in made.items() if not (site / name).is_file() or (site / name).read_text(encoding="utf-8") != text]
@@ -278,6 +305,8 @@ def main(arguments=None):
                 shutil.copyfile(page, whole / page.name)
             for name, text in made.items():
                 (whole / name).write_text(text, encoding="utf-8")
+            if options.commit:
+                record(whole, options.commit)
             whole.rename(options.out)  # the folder gets its name when it is whole
         return
     publish(site, {name: text.encode() for name, text in made.items()})

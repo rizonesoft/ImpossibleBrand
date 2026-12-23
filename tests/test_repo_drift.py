@@ -15,6 +15,7 @@ import yaml
 from tools import repo_drift as drift, repository, showcase
 
 MANIFEST = json.loads((drift.ROOT / 'pack/manifest.json').read_bytes())['assets']
+COMMIT = '0123456789abcdef0123456789abcdef01234567'
 ONE = {kind: next(a for a in MANIFEST if a['kind'] == kind) for kind in ('icon', 'cursor', 'wallpaper', 'identity')}
 
 
@@ -22,7 +23,7 @@ ONE = {kind: next(a for a in MANIFEST if a['kind'] == kind) for kind in ('icon',
 def website(tmp_path_factory):
     """A fresh website, and a published copy of it behind a server of this computer."""
     folder = tmp_path_factory.mktemp('drift')
-    showcase.main(['--out', str(folder / 'fresh')])
+    showcase.main(['--out', str(folder / 'fresh'), '--commit', COMMIT])
     shutil.copytree(folder / 'fresh', folder / 'live')
 
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -43,15 +44,15 @@ def live(website, tmp_path, monkeypatch):
     monkeypatch.setattr(drift, 'ROOT', tmp_path)
 
     def run(command, **_):
-        assert command[2:4] == ['tools/showcase.py', '--out']
+        assert command[2:4] == ['tools/showcase.py', '--out'] and command[5:] == ['--commit', COMMIT]
         shutil.copytree(folder / 'fresh', command[4])
-    monkeypatch.setattr(drift, 'subprocess', types.SimpleNamespace(run=run))  # of this tool alone: the asking of repository.py runs a program too
+    monkeypatch.setattr(drift, 'subprocess', types.SimpleNamespace(run=run, check_output=lambda *_, **__: COMMIT + '\n'))  # of this tool alone: the asking of repository.py runs a program too
     return folder, home
 
 
 def test_an_old_copy_of_each_kind_is_named_and_published_again(live, capsys):
     folder, home = live
-    paths = ['index.html', *(f"pack/{a['source']}" for a in ONE.values()), f"pack/icons/color/48/{ONE['icon']['name'].removeprefix('app_')}.png"]
+    paths = ['index.html', 'site.json', *(f"pack/{a['source']}" for a in ONE.values()), f"pack/icons/color/48/{ONE['icon']['name'].removeprefix('app_')}.png"]
     for spoil, said in ((lambda path: path.write_bytes(b'old'), 'holds other bytes than its source'), (lambda path: path.unlink(), 'is missing')):
         for path in paths:
             spoil(folder / 'live' / path)
@@ -60,6 +61,16 @@ def test_an_old_copy_of_each_kind_is_named_and_published_again(live, capsys):
         for path in paths:
             shutil.copyfile(folder / 'fresh' / path, folder / 'live' / path)
     assert drift.main(['--live']) == 0
+
+
+@pytest.mark.parametrize('name', ['index.html', 'site.json'])
+def test_a_page_and_a_record_of_two_commits_are_named(live, tmp_path, capsys, name):
+    folder, home = live
+    path = folder / 'live' / name
+    path.write_text(path.read_text().replace(COMMIT, COMMIT[::-1]))
+    assert drift.main(['--live']) == 1
+    assert capsys.readouterr().out == f'publish: {home}{name} holds other bytes than its source\n'
+    shutil.copyfile(folder / 'fresh' / name, path)
 
 
 def test_a_website_on_its_way_is_asked_again_only_for_what_differs(live, monkeypatch):

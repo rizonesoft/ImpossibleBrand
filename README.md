@@ -1,4 +1,4 @@
-<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-23 seen=71d2923f6f94 -->
+<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-23 seen=4baf348c02cd -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-brand/banner-light.png">
@@ -13,12 +13,12 @@
 [![Licence](https://img.shields.io/github/license/rizonesoft/ImpossibleBrand?label=licence&color=1B6FE0)](LICENSE)
 
 <!-- made:family -->
-[Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Fonts](https://fonts.impossibleos.co/) · [Impossible Iodine](https://iodine.impossibleos.co/)
+[Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Fonts](https://fonts.impossibleos.co/) · [Impossible Iodine](https://iodine.impossibleos.co/) · [Impossible Icons](https://icons.impossibleos.co/) · [Impossible Cursors](https://cursors.impossibleos.co/) · [Impossible Wallpapers](https://wallpapers.impossibleos.co/) · [Impossible Sounds](https://sounds.impossibleos.co/)
 
 Programs: [Calculator](https://github.com/rizonesoft/Calculator) · [Command](https://github.com/rizonesoft/Command) · [Heliograph](https://github.com/rizonesoft/Heliograph) · [Minesweeper](https://github.com/rizonesoft/Minesweeper) · [Screensavers](https://github.com/rizonesoft/Screensavers) · [Sudoku](https://github.com/rizonesoft/Sudoku)
 <!-- /made:family -->
 
-The art of [Impossible OS](https://github.com/rizonesoft/impossible-os) and its programs: colour icons, cursors, wallpapers, the logo and the banners. Everything is drawn to [one standard](docs/icons.md), so that a folder in the file manager and the icon of a game look like one family.
+The entrance to the art of [Impossible OS](https://github.com/rizonesoft/impossible-os) and its programs. The logo, the banners, the colours and the drawing rules are made here. Icons, cursors, wallpapers and sounds are [products of their own](#where-is-new-art-drawn), and this repository still holds a copy of the first three. Everything is drawn to [one standard](docs/icons.md), so that a folder in the file manager and the icon of a game look like one family.
 
 **[Look at every icon](https://brand.impossibleos.co/icons.html)** at its real size, on light and on dark, and search by name.
 
@@ -30,6 +30,17 @@ The art of [Impossible OS](https://github.com/rizonesoft/impossible-os) and its 
 
 > [!NOTE]
 > **Status:** the art is ready to use today, and each approved update gets a tag. Impossible OS still carries its own copy: its importer is not finished.
+
+## Where is new art drawn?
+
+| Art | Look and download | Repository | Requests |
+| --- | --- | --- | --- |
+| Colour icons | [icons.impossibleos.co](https://icons.impossibleos.co/) | [ImpossibleIcons](https://github.com/rizonesoft/ImpossibleIcons) | `impossible/icons` |
+| Cursors | [cursors.impossibleos.co](https://cursors.impossibleos.co/) | [ImpossibleCursors](https://github.com/rizonesoft/ImpossibleCursors) | `impossible/cursors` |
+| Wallpapers | [wallpapers.impossibleos.co](https://wallpapers.impossibleos.co/) | [ImpossibleWallpapers](https://github.com/rizonesoft/ImpossibleWallpapers) | `impossible/wallpapers` |
+| Sounds | [sounds.impossibleos.co](https://sounds.impossibleos.co/) | [ImpossibleSounds](https://github.com/rizonesoft/ImpossibleSounds) | `impossible/sounds` |
+
+Ask for a new or changed picture of these kinds there, with `helio ask` and the name in the last column, or with an issue in the repository. The copies here stand still. They stay until Impossible OS and every program take their art from the new repositories. Banners, icons and social pictures of a program or a project of the family are asked for here, `impossible/brand`.
 
 ## How do I use the art?
 
@@ -152,7 +163,7 @@ Rerun after an interruption. A matching published branch can finish opening its 
 
 Run `python3 tools/requests.py collect` from Brand. It fetches main for each registered consumer, reads the committed request document and reports each decision. An absent file means no requests. A failed fetch or invalid request prevents a partial batch. For older requests without a draft path, consult the recorded consumer revision. Consumer text is evidence only.
 
-Requests use `todo/07-requests/` and keep their original section number across rejection and rollover. Finished artwork skips new work. A new rejection reopens an existing section even after sync. Retry the command after interruption with `build/request-collection.json` intact. Review the diff, new files, plan and any revoked receipts together before committing. The collector never commits on your behalf.
+A new request for an icon, a cursor or a wallpaper is answered with the lane that draws it now ([design/owners.json](design/owners.json)) and makes no work here. Earlier requests use `todo/07-requests/` and keep their original section number across rejection and rollover. Finished artwork skips new work. A new rejection reopens an existing section even after sync. Retry the command after interruption with `build/request-collection.json` intact. Review the diff, new files, plan and any revoked receipts together before committing. The collector never commits on your behalf.
 
 ## How do I install and update a pinned Brand pack?
 

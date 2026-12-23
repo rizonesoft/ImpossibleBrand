@@ -57,6 +57,11 @@ button:hover { background: var(--soft) }
 button:disabled { color: var(--quiet); opacity: .6; background: none }
 footer { border-top: 1px solid var(--border); padding: 24px 0 48px; color: var(--quiet); margin-top: 56px }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 10px }
+footer nav b { flex: 0 0 90px; min-height: 44px; display: flex; align-items: center; font-weight: 600 }
+footer nav div { display: flex; flex-wrap: wrap; gap: 0 20px; flex: 1 1 calc(100% - 110px) }
+footer .commit { font-size: 13px; margin-top: 8px }
+footer .commit a { color: inherit }
+@media (max-width:560px) { footer nav b { flex-basis: 100%; min-height: 32px } footer nav div { display: grid; grid-template-columns: 1fr 1fr; flex-basis: 100% } }
 footer nav a { min-height: 44px; display: inline-flex; align-items: center }
 #look { width: 44px; padding: 0; display: grid; place-items: center; background: none; border-color: transparent; color: var(--text) }
 #look:hover { background: var(--soft) }
@@ -79,7 +84,7 @@ li:target,li:focus { outline: 3px solid var(--accent); outline-offset: 2px }
 .icon .art img:only-child,.cursor .art img:only-child { grid-column: 1 }
 .wallpaper .art,.identity .art { background: var(--paper) }
 .wallpaper .art img { width: 100%; height: 100%; object-fit: cover }
-.identity .art img { width: auto; height: auto; max-width: 100%; max-height: 96px }
+.identity .art img { width: auto; height: auto; max-width: calc(100% - 28px); max-height: 80px }
 .identity .night { background: var(--night) }
 h3 { font-size: 15px; line-height: 1.35 }
 h3 a { color: inherit; text-decoration: none; display: block; padding-block: 2px }
@@ -89,7 +94,7 @@ code { display: block; font: 12.5px/1.5 ui-monospace,monospace; color: var(--qui
 .links { display: grid; grid-template-columns: repeat(5,1fr); align-items: center }
 .links span { font-size: 11.5px }
 .links a { min-height: 28px; display: grid; align-items: center }
-.take { display: flex; gap: 18px; margin-top: 4px; font-weight: 600; font-size: 14px }
+.take { display: flex; flex-wrap: wrap; gap: 0 18px; white-space: nowrap; margin-top: 4px; font-weight: 600; font-size: 14px }
 .take a { min-height: 32px; display: inline-flex; align-items: center }
 #empty { text-align: center; padding: 64px 0 }
 #empty button { margin-top: 14px }
@@ -128,16 +133,20 @@ code { display: block; font: 12.5px/1.5 ui-monospace,monospace; color: var(--qui
 </div>
 
 </main>
-<footer><nav aria-label="Impossible projects"><a href="https://impossibleos.co/">Impossible OS</a>
+<footer><nav aria-label="Impossible projects"><b>Projects</b><div><a href="https://impossibleos.co/">Impossible OS</a>
 <a href="https://sdk.impossibleos.co/">Impossible SDK</a>
 <a href="https://fonts.impossibleos.co/">Impossible Fonts</a>
 <a href="https://iodine.impossibleos.co/">Impossible Iodine</a>
-<a href="https://github.com/rizonesoft/Calculator">Calculator</a>
+<a href="https://icons.impossibleos.co/">Impossible Icons</a>
+<a href="https://cursors.impossibleos.co/">Impossible Cursors</a>
+<a href="https://wallpapers.impossibleos.co/">Impossible Wallpapers</a>
+<a href="https://sounds.impossibleos.co/">Impossible Sounds</a></div>
+<b>Programs</b><div><a href="https://github.com/rizonesoft/Calculator">Calculator</a>
 <a href="https://github.com/rizonesoft/Command">Command</a>
 <a href="https://github.com/rizonesoft/Heliograph">Heliograph</a>
 <a href="https://github.com/rizonesoft/Minesweeper">Minesweeper</a>
 <a href="https://github.com/rizonesoft/Screensavers">Screensavers</a>
-<a href="https://github.com/rizonesoft/Sudoku">Sudoku</a></nav><p>Drawn in <a href="https://github.com/rizonesoft/ImpossibleBrand">rizonesoft/ImpossibleBrand</a>. Each asset names its own licence.</p></footer>
+<a href="https://github.com/rizonesoft/Sudoku">Sudoku</a></div></nav><p>The logo, the banners and the colours are made in <a href="https://github.com/rizonesoft/ImpossibleBrand">rizonesoft/ImpossibleBrand</a>. The icons, cursors and wallpapers here are copies: new ones are drawn in the projects above. Each asset names its own licence.</p></footer>
 <script>{const form = document.querySelector("form"), q = form.q, kind = form.kind, theme = form.theme
 const cards = [...document.querySelectorAll("li[data-kind]")].map(el => ({ el, text: (el.querySelector("h3").textContent + " " + el.querySelector("code").textContent + " " + el.querySelector("code").textContent.replace(/[-_/.]/g, " ")).toLowerCase() }))
 // Icons and cursors stand on a light and a dark ground, so that both can be judged.
