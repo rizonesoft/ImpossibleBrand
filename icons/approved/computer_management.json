@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "network_computer",
+    "dark": "system_information",
     "light": "system_information"
   },
   "judged": {
@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the gear at the screen corner fills 41 by 40 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the gear at the screen corner fills 40 by 39 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "computer_management",
-  "sheet_pixels": "e263a519255bba4fa63d9dc157cd3ee721f3f604e52a3a929dc45305b8c83885",
+  "sheet_pixels": "f8d60dc886e53336d3a61484a5bc183645fcc9d803cd627cad7290839a4cdf85",
   "sources": {
     "icons/src/computer_management.16.svg": "bb0197c8df20759efa85d7266c4e63ecddb1beea06f854e1c9f2f699bcde3a8e",
     "icons/src/computer_management.24.svg": "5613efab835c56facc006eb3f192a0c55c412f354cab97206f549a3509eb15df",
-    "icons/src/computer_management.svg": "42a7737b3e1149b1df439e26fc445bdbd3184d9a32cdbae435765b152a2e0e60"
+    "icons/src/computer_management.svg": "d897d6a50c97e3e4b47f285fa80002571a170e772d39c466ea0b9aa7bc6cca18"
   }
 }

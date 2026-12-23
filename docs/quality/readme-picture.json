@@ -1,14 +1,14 @@
 {
  "pictures": {
-  "showcase-light.webp": "2e6e4219ccd83f1dc671187d6fb84428aceebff667e57756818988cb0ab6c87b",
-  "showcase-dark.webp": "7f81cb945fa83d179eb209874225f67a80660e9bf4c9893e3a6be25e1a07d19b"
+  "showcase-light.webp": "0e2baddc9016d13451097ee634331d5d3f823efd357491f5e1eae8653d69af46",
+  "showcase-dark.webp": "ec61e42ace3aa0eab8e624bbdc02d73915bedd49c433c7b56ad60380fcfdc6bf"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
   "icons/color/96/camera.png": "f5424faa8e81d935237144b30df1e74ef594e65dd18cf7469b2e29fee1c39418",
   "icons/color/96/cloud_files.png": "d03d7e91331255a19fe599de08db40ae8c1d8ac78315a610798e2e9f54e861c2",
   "icons/color/96/computer.png": "6285acaeeb586b9fee57ad54d774c2fe6d4702326e1c2de00bca5e90032ae76e",
-  "icons/color/96/computer_management.png": "7bab7aad9864534b7156517ac0a9223fad89c4b6ac05666c026a74d2684c59a1",
+  "icons/color/96/computer_management.png": "e82959fec4ebbb9a04bc7d79ee886df593d217e4d64ae324685aeb5e38d2f9c6",
   "icons/color/96/control_panel.png": "1a6a38db9e50320d47bc14b96fbf3a4209a4355df9a3f3ccec51cc7355b873f6",
   "icons/color/96/device_camera.png": "2860c020b023684df212de15d71665163cb913fc5ff3d7a6b2dfde0bbaf413f4",
   "icons/color/96/device_generic.png": "3282330f7c3b346775f57556e5da9990ea93cd5da0c7c8b92eb68d33b40073dd",
@@ -67,7 +67,7 @@
   "icons/color/96/registry_editor.png": "6ec76d14b629b429a3e2bef1d955305c553ec2583381166d46d8273725f82e35",
   "icons/color/96/resource_monitor.png": "5fcafb0ace15e4584ac4f75d6a6694cdc1cdf0549d9e6f5b5844cacf59be0ab1",
   "icons/color/96/security.png": "8ea333f62df782afa84c795b637711e806c89d37ba7e837429ac738c9bd3b954",
-  "icons/color/96/services.png": "10a9a8ee9f3ed4433536737e0ec18e2923732f9914f0d91dd03f52c3d0c7b7c7",
+  "icons/color/96/services.png": "03fec43b148b9b6bff4badc680913247ac5a992bb62e77cc780241497983c06a",
   "icons/color/96/settings.png": "39162734bfdcf3f3356ef21895476878786d871ccaef5c9c548c17da26899d4f",
   "icons/color/96/settings_accessibility.png": "6c342f09c11e9b65acc49fbc35b4c4af1b2f7537b36812096004e989fdb00f5d",
   "icons/color/96/settings_accounts.png": "1b060262ab3652d8907dacca82bbbeadac030ee8d70202a7a972c7d66bbd8ec1",
@@ -92,7 +92,7 @@
   "icons/color/96/user_folder.png": "5486c20bef5a34d069b20be2634f6964ee0d50229e9ec3eeba3b2bfa65e9eeab",
   "icons/color/96/voice_access.png": "d827531cfe0eb1679fe5560d4e9c1f5f195b7f332a8f818040e372284d4d9eb2",
   "icons/color/96/widgets.png": "940e7ff10a4d99b106b63ae6a6a2ecead5dd051eb110c0fa125712888450e599",
-  "icons/color/96/windows_tools.png": "a0eb0f2e4d8e5be910a095240cd178d33da353d7d1710dd468bc854a32e86f96",
+  "icons/color/96/windows_tools.png": "998100d976fce59de023022727bfc1a9c16bb60c085086706400cb98e5a10010",
   "icons/color/96/browser.png": "8fdf8c6e3560bd060ab1d2fb5c1c28c3925024055feca50c967579e4090d9d31",
   "icons/color/96/calculator.png": "d41566774c08289cbdb59f41527d6611ef011f212513471e630f0708a5488ff3",
   "icons/color/96/calendar.png": "8b531e29aaca2083406ac1223c9be861277329928be356f065e9d07e4057f9b6",
