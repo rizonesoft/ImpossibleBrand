@@ -1,4 +1,4 @@
-<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-23 seen=c8e1bb9e1044 -->
+<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-23 seen=1fdf54d6be93 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-brand/banner-light.png">
@@ -57,7 +57,7 @@ Use Python 3.12 or newer, Pillow and rsvg-convert (built with Pillow 13.0.0 and 
 
 Run `python3 tools/check.py` at the repository root. It uses the pinned OS contract without an OS checkout. It checks the SVG profile on main, 16 px and 24 px icon drawings, validates migrated paints in system icons, the logo and the shortcuts, and verifies fingerprints, outputs, colour providers and cursor coverage in each theme. Only app icons permit literal colours. The generated full Recycle Bin follows the same palette rules as other system icons. The command reports failures by path or public name and exits 1. It leaves art and pack outputs unchanged. The contract loader can acquire its lock and recover an interrupted pull.
 
-Run `python3 tools/limits.py` to compare the size of the pack and of each drawing with `contract/limits.json`; `tools/check.py` does it too. That file holds what was measured, and the limit follows from it: a tenth more for bytes, elements, paths and gradients. `tests/test_limits.py` counts the renders of each check, and on GitHub it also holds the checks to twice their measured processor time and memory. A larger drawing or a slower check needs a higher number and a line in `raised` with the limit, its old and new value, the reason and the measured commit. Run the workflow Measure the limits for new readings of time and memory.
+Run `python3 tools/limits.py` to compare the size of everything a release holds, and of each drawing, with `contract/limits.json`; `tools/check.py` does it too. That file holds what was measured, and the limit follows from it: a tenth more for bytes, elements, paths and gradients. `tests/test_limits.py` counts the renders of each check, and on GitHub it also holds the checks to twice their measured processor time and memory. A larger drawing or a slower check needs a higher number and a line in `raised` with the limit, its old and new value, the reason and the measured commit. Run the workflow Measure the limits for new readings of time and memory.
 
 Set `git config core.hooksPath .githooks` once per clone. After the kit and icon checks, the hook runs `python3 tools/check.py --staged` when pack inputs change. It reads raw Git index blobs in a temporary directory. Stage the matching manifest and fingerprints with the assets.
 
