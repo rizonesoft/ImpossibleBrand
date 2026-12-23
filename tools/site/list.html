@@ -1,0 +1,12 @@
+<noscript><style>#filters { display: none }</style></noscript>
+<form id="filters" role="search">
+<label class="search">Find an asset<input id="q" name="q" type="search" placeholder="folder, wait, silk, banner" autocomplete="off"></label>
+<label>Kind<select id="kind" name="kind"><option value="">Everything</option>$kinds</select></label>
+<label>Cursor theme<select id="theme" name="theme"><option value="">All themes</option>$themes</select></label>
+<button type="reset">Reset</button>
+<output aria-live="polite">$total assets</output>
+</form>
+<div id="empty" hidden><h2>Nothing has that name</h2><p></p><button type="reset" form="filters">Clear the search</button></div>
+<div id="list" tabindex="-1">
+$sections
+</div>

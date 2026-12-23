@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impossible Brand: the art of Impossible OS</title>
+<meta name="description" content="Try the icons, cursors and wallpapers of Impossible OS on a desktop in this page, then find and take any of them.">
+<link rel="icon" href="pack/identity/png/os_logo_32.png">
+<script>$look</script>
+<style>$css
+$list_css
+$desktop_css</style>
+</head>
+<body>
+<a class="skip" href="#assets">Skip the desktop</a>
+<header><div class="bar"><a href="./" aria-current="page"><img src="pack/identity/png/os_logo_64.png" alt="" width="32" height="32">Impossible Brand</a>
+<nav aria-label="Pages"><a href="assets.html">Every asset</a><a href="icons.html">Icon gallery</a><a href="https://github.com/rizonesoft/ImpossibleBrand">Source</a></nav>$switch</div></header>
+<main>
+<div id="desk" role="region" aria-label="An Impossible OS desktop to try">
+<noscript><picture><source media="(prefers-color-scheme: dark)" srcset="pack/previews/wallpapers/silk-dark-1600.webp"><img class="wall" src="pack/previews/wallpapers/silk-light-1600.webp" alt=""></picture>
+<p>This desktop needs JavaScript. The list below it works without.</p></noscript>
+</div>
+<div class="page">
+<div class="lead"><div><h1>The art of Impossible OS, to try and to take</h1>
+<p>Open the folders above, change the wallpaper, and move the real cursors about. Then take any piece from the list, with its licence.</p></div>
+<ul class="counts">$counts</ul></div>
+<div id="assets">$list</div>
+</div>
+</main>
+<footer><nav aria-label="Impossible projects">$family
+$programs</nav><p>Drawn in <a href="https://github.com/rizonesoft/ImpossibleBrand">rizonesoft/ImpossibleBrand</a>. Each asset names its own licence.</p></footer>
+<script type="application/json" id="data">$data</script>
+<script>{$desktop_js}</script>
+<script>{$list_js}</script>
+</body>
+</html>

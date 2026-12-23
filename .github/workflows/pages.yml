@@ -25,11 +25,17 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Make the website with its copy of the pack
+        timeout-minutes: 5
+        run: |
+          python3 -m venv /tmp/python
+          /tmp/python/bin/pip install --quiet --disable-pip-version-check markdown-it-py==3.0.0 numpy==2.3.5 pillow==13.0.0
+          /tmp/python/bin/python tools/showcase.py --out /tmp/website
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}
-          path: site
+          path: /tmp/website
       - name: Confirm a stable gallery listing for this attempt
         timeout-minutes: 2
         env:

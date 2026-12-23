@@ -32,6 +32,7 @@ main { padding-block: 30px 64px }
 nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px }
 nav a { padding-block: 6px; color: var(--accent); font-weight: 600; text-underline-offset: 3px }
 nav a:hover { text-decoration-thickness: 2px }
+.bar nav { margin: 0 0 0 auto; font-size: 15px }
 h1,h2,h3,p,figure { margin: 0 }
 h1 { font-size: clamp(30px,4vw,40px); letter-spacing: -.04em; line-height: 1.2 }
 p { color: var(--secondary); margin-top: 8px }
@@ -104,7 +105,7 @@ ol span,.pending { color: var(--muted) }
   select,input { width: 100%; padding-inline: 6px; font-size: 14px }
   article { padding: 12px 10px 6px }
   h3 { font-size: 17px }
-  .bar { height: 54px }
+  .bar { height: auto; min-height: 54px; flex-wrap: wrap }
 }
 small { display: block; font-size: inherit }
 ol span { white-space: pre-line }
@@ -116,7 +117,7 @@ aside .reason { margin-bottom: 0 }
 </style>
 </head>
 <body>
-<header><div class="bar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAADk0lEQVRYhbWXTWhcVRTHf/fe9zUzsTGkjTptaYcqgnHj0kWloG6EunAj7m03EpVCu7MIFRdFTDXgwuwVwY3owoUgqYKguKsuxA8qaf3INLbBTN68ee8eF2+SvJl3XxlnkgNnc+559/zv+Z9z7n2KCjn5yfrlQw8FC48c9KMZU+U1umxuSfrtz1vvfXZq5pWiXQ07tq78/UQU6A/nn4qaXqQnj9yXhlYcNYovr8VnV56+d7kE4PG3pdY27Y+Mr08HofDwk7U9C16UeENirjdmPz2tOgAewIkra2fWvfa7RusIQBlFZmVfAPhTROv33PkYeAZAPbi4tugF6tWiU1CD1sloXwAA2Exo/5Se+ubZmRXPGP2SyOBpBbCODNy4+icogwpDTBii9HjVqT3w6/oD4LAH4mMHHSQTsqwMYOOXVbx6A//ANP6BAB2MV6QZ0Nug+ejy2mVv+PSQZyCzJTMIiB3UScQYf8HDUWticRehFUQEsbs6iWhN5DlPIXmhOMx9EOwAmVQ8XBSIOwNi87W9ogDAc8TPAWRle3i8dS6+nf6QUcuSjraqVL6Q/tV+7N9rPy6KCNv0ioWpEy1m5o+WAbgzUDGI5hrf/7Ywd/VuJ5p78btACHdLSwTp7+mizF0DVsaehMqrZypMwPYzIIISwAvcAJxdAFgHBaSjAAisDqfzYH0AYkF5obNmnHPAVrThCPFRxlilffKhkQPIRY+eAcA5CUeDUCEVbeu5jJJm9LbKwaQjEz0QnBS4MmCThOTWZsmeprXxAQgVGXAVYbdLdutOeUEx9uNMRBAHrc45YJOUdL1TsvvhffNH3lxLSpv3Uk2WaEk6RnXjeVuB090FDqP2ZwmYLS/0WDT0yhunCVnnNtLZwCYdoOWIXkFBVRf8L5GCVrlU1sB2v04SX6Sg1SDdXWCJESZ7ANq+3jUL7jmg0XaJgRNMrhXxBx4y0n/cKIBjr63eEKG5g357kyI7MmQoBBJrkbSL9BIk7WHjqdJdEBwK8af8QVCKngdgjH6+182+2r7Bdj7uv34QAZtzvbs+5CsasRFIWJ2BwgWnAAn0Oxrg19ebX2ujP3d/uUdSoAAktr45e/3S4fM7o7W5aZ9TmnjfAOgcgAr4Yjr75+DvbzSXYejn9MjFm2d0nL5vx6Ig59plB0V4f/0PqfsvrF56YKUYs/R3fOzi6ls2zl6WDH9iAID2dawbwdLNpeMXXIn5D24tjh/2yPMgAAAAAElFTkSuQmCC" alt="" width="32" height="32"><strong>Impossible OS</strong><span>Brand</span></div></header>
+<header><div class="bar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAADk0lEQVRYhbWXTWhcVRTHf/fe9zUzsTGkjTptaYcqgnHj0kWloG6EunAj7m03EpVCu7MIFRdFTDXgwuwVwY3owoUgqYKguKsuxA8qaf3INLbBTN68ee8eF2+SvJl3XxlnkgNnc+559/zv+Z9z7n2KCjn5yfrlQw8FC48c9KMZU+U1umxuSfrtz1vvfXZq5pWiXQ07tq78/UQU6A/nn4qaXqQnj9yXhlYcNYovr8VnV56+d7kE4PG3pdY27Y+Mr08HofDwk7U9C16UeENirjdmPz2tOgAewIkra2fWvfa7RusIQBlFZmVfAPhTROv33PkYeAZAPbi4tugF6tWiU1CD1sloXwAA2Exo/5Se+ubZmRXPGP2SyOBpBbCODNy4+icogwpDTBii9HjVqT3w6/oD4LAH4mMHHSQTsqwMYOOXVbx6A//ANP6BAB2MV6QZ0Nug+ejy2mVv+PSQZyCzJTMIiB3UScQYf8HDUWticRehFUQEsbs6iWhN5DlPIXmhOMx9EOwAmVQ8XBSIOwNi87W9ogDAc8TPAWRle3i8dS6+nf6QUcuSjraqVL6Q/tV+7N9rPy6KCNv0ioWpEy1m5o+WAbgzUDGI5hrf/7Ywd/VuJ5p78btACHdLSwTp7+mizF0DVsaehMqrZypMwPYzIIISwAvcAJxdAFgHBaSjAAisDqfzYH0AYkF5obNmnHPAVrThCPFRxlilffKhkQPIRY+eAcA5CUeDUCEVbeu5jJJm9LbKwaQjEz0QnBS4MmCThOTWZsmeprXxAQgVGXAVYbdLdutOeUEx9uNMRBAHrc45YJOUdL1TsvvhffNH3lxLSpv3Uk2WaEk6RnXjeVuB090FDqP2ZwmYLS/0WDT0yhunCVnnNtLZwCYdoOWIXkFBVRf8L5GCVrlU1sB2v04SX6Sg1SDdXWCJESZ7ANq+3jUL7jmg0XaJgRNMrhXxBx4y0n/cKIBjr63eEKG5g357kyI7MmQoBBJrkbSL9BIk7WHjqdJdEBwK8af8QVCKngdgjH6+182+2r7Bdj7uv34QAZtzvbs+5CsasRFIWJ2BwgWnAAn0Oxrg19ebX2ujP3d/uUdSoAAktr45e/3S4fM7o7W5aZ9TmnjfAOgcgAr4Yjr75+DvbzSXYejn9MjFm2d0nL5vx6Ig59plB0V4f/0PqfsvrF56YKUYs/R3fOzi6ls2zl6WDH9iAID2dawbwdLNpeMXXIn5D24tjh/2yPMgAAAAAElFTkSuQmCC" alt="" width="32" height="32"><strong>Impossible OS</strong><span>Brand</span><nav aria-label="Pages"><a href="./">Desktop</a> <a href="assets.html">Every asset</a></nav></div></header>
 <main>
 <h1>Icon gallery</h1>
 <nav aria-label="Impossible projects">

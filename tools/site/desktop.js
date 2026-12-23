@@ -1,0 +1,193 @@
+const data = JSON.parse(document.querySelector("#data").textContent), desk = document.querySelector("#desk")
+const calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 760px)")
+let look = "light", ground = "", state = {}, top = 10, folder = "folder", icon = data.icons.folder.find(i => i[0] === "folder_closed") || data.icons.folder[0]
+try { state = { ...JSON.parse(localStorage.getItem("impossible-brand")) } } catch {}
+if (!data.wallpapers.includes(state.wallpaper)) state.wallpaper = data.wallpapers[0]
+if (!Object.hasOwn(data.themes, state.cursors)) state.cursors = Object.keys(data.themes)[0]
+function keep(change) {
+  Object.assign(state, change)
+  try { localStorage.setItem("impossible-brand", JSON.stringify({ ...JSON.parse(localStorage.getItem("impossible-brand")), ...change })) } catch {}
+}
+function el(tag, attributes, ...children) {
+  const made = document.createElement(tag)
+  for (const [name, value] of Object.entries(attributes || {})) {
+    if (typeof value === "function") made.addEventListener(name, value)
+    else if (value !== false && value != null) made.setAttribute(name, value === true ? "" : value)
+  }
+  made.append(...children.filter(child => child != null))
+  return made
+}
+const file = (name, size) => `pack/icons/color/${size}/${name}.png`
+// A picture for each screen scale, so that one picture pixel stays one screen pixel.
+const picture = (name, size) => {
+  const near = scale => data.sizes.find(n => n >= size * scale)
+  return el("img", { loading: "lazy", src: file(name, size), srcset: [1, 1.5, 2].map(s => `${file(name, near(s))} ${s}x`).join(", "), width: size, height: size, alt: "", draggable: "false" })
+}
+const glyph = path => { const box = el("span", { "aria-hidden": "true" }); box.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="${path}"/></svg>`; return box }
+
+// The ground
+const wall = el("img", { class: "wall", alt: "", sizes: "max(100vw, calc(178svh - 108px))", draggable: "false" })
+function paint() {
+  const name = `${state.wallpaper}-${look}`, small = `pack/previews/wallpapers/${name}`
+  if (wall.dataset.name === name) return
+  wall.dataset.name = name
+  wall.srcset = `${small}.webp 640w, ${small}-1600.webp 1600w, ${small}-2560.webp 2560w`
+  wall.src = `${small}-1600.webp`
+}
+
+// The cursors: every role of the chosen theme with its own click point
+const rules = document.head.appendChild(el("style"))
+function cursors() {
+  const roles = data.cursors[state.cursors], rule = (selector, role, rest) => {
+    const [x, y] = roles[role], path = `pack/previews/${state.cursors}/${role}`
+    return `${selector} { cursor: url("${path}.png") ${x} ${y}, ${rest}; cursor: image-set(url("${path}.png") 1x, url("${path}-64.png") 2x) ${x} ${y}, ${rest} }`
+  }
+  rules.textContent = [rule("#desk", "default", "default"), rule("#desk :is(button, a, select, label)", "pointer", "pointer"), rule("#desk input[type=search]", "text", "text"),
+    rule("#desk .title", "move", "move"), rule("#desk .title:active", "grabbing", "grabbing"), rule("#desk .title button", "pointer", "pointer"), rule("#desk .corner", "se-resize", "se-resize"),
+    ...Object.keys(roles).map(role => rule(`#desk [data-role="${role}"]`, role, "default"))].join("\n")
+}
+// A browser shows only the first picture of a moving cursor. Its pad carries the moving one instead.
+const moving = el("img", { id: "moving", alt: "", hidden: true })
+desk.addEventListener("pointermove", event => {
+  const role = event.pointerType === "mouse" && !calm.matches && event.target.closest?.("[data-moves]")?.dataset.role
+  moving.hidden = !role
+  if (!role) return
+  const [x, y] = data.cursors[state.cursors][role], box = desk.getBoundingClientRect(), src = `pack/previews/${state.cursors}/${role}.webp`
+  if (!moving.src.endsWith(src)) moving.src = src
+  moving.style.transform = `translate(${event.clientX - box.left - x}px, ${event.clientY - box.top - y}px)`
+})
+desk.addEventListener("pointerleave", () => { moving.hidden = true })
+
+// The windows
+const views = {
+  explorer: { title: "File Explorer", icon: "file_explorer", fill: explorer },
+  sizes: { title: "Icon sizes", icon: "magnifier", fill: sizes, wide: true },
+  cursors: { title: "Cursors", icon: "device_mouse", fill: pads },
+  look: { title: "Personalise", icon: "settings_personalization", fill: personalise },
+}
+const open = {}
+function raise(win) { win.style.zIndex = ++top }
+function marks() { for (const button of desk.querySelectorAll(".taskbar [data-view]")) button.setAttribute("aria-expanded", !!open[button.dataset.view]) }
+function close(name) {
+  const { win, from } = open[name]
+  delete open[name]
+  win.remove(); marks()
+  ;(from?.isConnected ? from : desk.querySelector(`.taskbar [data-view="${name}"]`)).focus({ preventScroll: true })
+}
+function show(name, focus = true) {
+  const view = views[name]
+  menu(false)
+  if (!open[name]) {
+    const from = desk.contains(document.activeElement) ? document.activeElement : null, count = Object.keys(open).length
+    const win = el("section", { class: view.wide ? "window wide" : "window", role: "dialog", "aria-label": view.title, tabindex: "-1", pointerdown: () => raise(win), keydown: event => { if (event.key === "Escape") { event.stopPropagation(); close(name) } } })
+    const full = () => win.classList.toggle("full")
+    const title = el("div", { class: "title", dblclick: event => { if (!event.target.closest("button")) full() } }, picture(view.icon, 16), el("h2", null, view.title),
+      el("button", { type: "button", "data-act": "full", "aria-label": "Fill the desktop", click: full }, glyph("M1.5 1.5h9v9h-9z")),
+      el("button", { type: "button", "aria-label": `Close ${view.title}`, click: () => close(name) }, glyph("M1.5 1.5l9 9M10.5 1.5l-9 9")))
+    win.append(title, view.fill(win), el("div", { class: "corner", "aria-hidden": "true" }))
+    drag(win, title, (box, x, y) => {
+      win.style.left = Math.min(desk.clientWidth - 90, Math.max(90 - box.width, box.left + x)) + "px"
+      win.style.top = Math.min(desk.clientHeight - 94, Math.max(0, box.top + y)) + "px"
+    })
+    drag(win, win.lastChild, (box, x, y) => {
+      win.style.width = Math.max(320, Math.min(desk.clientWidth - box.left, box.width + x)) + "px"
+      win.style.height = Math.max(260, Math.min(desk.clientHeight - 50 - box.top, box.height + y)) + "px"
+    })
+    desk.append(win)
+    win.style.left = Math.max(12, Math.min(desk.clientWidth - win.offsetWidth - 12, (desk.clientWidth - win.offsetWidth) / 2 + count * 34)) + "px"
+    win.style.top = Math.max(6, Math.min(desk.clientHeight - win.offsetHeight - 56, (desk.clientHeight - win.offsetHeight) / 2 - 24 + count * 30)) + "px"
+    open[name] = { win, from }
+  } else refill(name)
+  raise(open[name].win); marks()
+  if (focus) open[name].win.focus({ preventScroll: true })
+}
+function refill(name) {
+  if (!open[name]) return
+  const { win } = open[name], held = win.contains(document.activeElement) && document.activeElement.dataset.key
+  win.children[1].replaceWith(views[name].fill(win))
+  if (held) win.querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true })
+}
+function drag(win, handle, move) {
+  handle.addEventListener("pointerdown", event => {
+    if (event.target.closest("button") || event.button || phone.matches || win.classList.contains("full")) return
+    const box = { left: win.offsetLeft, top: win.offsetTop, width: win.offsetWidth, height: win.offsetHeight }, x = event.clientX, y = event.clientY
+    // Firefox does not tell of a button that goes up outside the page, so the next move without a button ends it.
+    const step = e => e.buttons ? move(box, e.clientX - x, e.clientY - y) : handle.releasePointerCapture(event.pointerId)
+    handle.setPointerCapture(event.pointerId)
+    handle.addEventListener("pointermove", step)
+    handle.addEventListener("lostpointercapture", () => handle.removeEventListener("pointermove", step), { once: true })
+  })
+}
+const pick = found => el("button", { type: "button", "data-icon": found[0], click: () => { icon = found; show("sizes") } }, picture(found[0], 48), found[1])
+const mark = ([name, address, path]) => el("a", { href: `#${address}`, class: "mark" }, el("img", { loading: "lazy", src: `pack/${path}`, alt: "", draggable: "false" }), name)
+function explorer() {
+  const names = { ...data.folders, identity: "Identity" }, holds = key => key === "identity" ? data.identity : data.icons[key]
+  return el("div", { class: "body split" },
+    el("nav", { "aria-label": "Folders" }, ...Object.entries(names).map(([key, name]) => el("button", { type: "button", "data-key": key, "aria-current": key === folder && "true", click: () => { folder = key; refill("explorer") } }, picture(key === folder ? "folder_open" : "folder_closed", 16), `${name} (${holds(key).length})`))),
+    el("div", { class: "files", role: "group", "aria-label": names[folder] }, ...holds(folder).map(folder === "identity" ? mark : pick)))
+}
+function sizes() {
+  const scale = devicePixelRatio || 1, on = ground || look
+  return el("div", { class: "body" },
+    el("div", { class: "choose" }, el("label", { style: "display: grid; gap: 6px" }, "Icon", el("select", { id: "which", "data-key": "which", change: event => { icon = Object.values(data.icons).flat().find(i => i[0] === event.target.value); refill("sizes") } },
+      ...Object.entries(data.icons).map(([key, group]) => el("optgroup", { label: data.folders[key] }, ...group.map(i => el("option", { value: i[0], selected: i[0] === icon[0] }, i[1])))))),
+      el("a", { href: `#${icon[2]}`, style: "min-height: 40px; display: inline-flex; align-items: center" }, "Show it in the list"),
+      radios("ground", "", [["light", "On light"], ["dark", "On dark"]], on, value => { ground = value; refill("sizes") })),
+    el("div", { class: on === "dark" ? "sizes-row night" : "sizes-row", role: "group", "aria-label": `${icon[1]} at every size` }, ...data.sizes.map(n => el("figure", null,
+      el("img", { src: file(icon[0], n), alt: `${icon[1]} at ${n} pixels`, style: `width: ${n / scale}px; height: ${n / scale}px` }), el("a", { href: file(icon[0], n), download: true, "aria-label": `PNG of ${n} pixels` }, String(n))))),
+    el("p", null, "Each size is its own picture, and one picture pixel is one pixel of your screen."))
+}
+const radios = (name, legend, options, chosen, change, extra) => el("fieldset", { class: extra }, el("legend", { class: legend ? null : "hush" }, legend || "Ground"), ...options.map(([value, label, image]) =>
+  el("label", null, image, el("input", { type: "radio", name, value, "data-key": name + value, checked: value === chosen, change: () => change(value) }), label)))
+const themes = () => radios("cursors", "Cursor theme", Object.entries(data.themes), state.cursors, value => { keep({ cursors: value }); cursors(); refill("cursors"); refill("look") })
+function pads() {
+  return el("div", { class: "body" }, themes(), el("div", { class: "pads" }, ...Object.entries(data.cursors[state.cursors]).map(([role, [, , moves]]) =>
+    el("div", { "data-role": role, "data-moves": moves || false }, el("img", { loading: "lazy", src: `pack/previews/${state.cursors}/${role}.${moves && !calm.matches ? "webp" : "png"}`, width: 32, height: 32, alt: "", draggable: "false" }), role))))
+}
+function personalise() {
+  const papers = data.wallpapers.map(name => [name, name[0].toUpperCase() + name.slice(1), el("img", { src: `pack/previews/wallpapers/${name}-${look}.webp`, alt: "" })])
+  return el("div", { class: "body" }, radios("wallpaper", "Wallpaper", papers, state.wallpaper, value => { keep({ wallpaper: value }); paint() }, "papers"),
+    radios("look", "Look", [["light", "Light"], ["dark", "Dark"]], look, value => { if (value !== look) document.querySelector("#look").click() }), themes())
+}
+
+// The start menu and its search
+let start = null
+function menu(on) {
+  const button = desk.querySelector("[data-start]")
+  if (!on) { start?.remove(); start = null; button?.setAttribute("aria-expanded", "false"); return }
+  const all = Object.values(data.icons).flat(), files = el("div", { class: "files", role: "group", "aria-label": "Icons" }), heading = el("h2", null, "Programs")
+  const fill = query => {
+    const found = query ? all.filter(i => (i[0].replaceAll("_", " ") + " " + i[1]).toLowerCase().includes(query)) : data.icons.app
+    heading.textContent = query ? (found.length ? `Found ${found.length}` : "Nothing has that name") : "Programs"
+    files.replaceChildren(...found.map(pick))
+  }
+  start = el("section", { class: "start", role: "dialog", "aria-label": "Start", keydown: event => { if (event.key === "Escape") { menu(false); button.focus() } } },
+    el("input", { type: "search", "aria-label": "Search the icons", placeholder: "Search the icons", autocomplete: "off", input: event => fill(event.target.value.trim().toLowerCase()) }), heading, files)
+  heading.setAttribute("aria-live", "polite")
+  fill("")
+  desk.append(start)
+  button.setAttribute("aria-expanded", "true")
+  start.querySelector("input").focus({ preventScroll: true })
+}
+desk.addEventListener("pointerdown", event => { if (start && !event.target.closest(".start, [data-start]")) menu(false) })
+
+const shortcut = (name, label, act) => el("button", { type: "button", "data-shortcut": label, click: act }, picture(name, 48), label)
+const task = (view, name) => el("button", { type: "button", "data-view": view, "aria-expanded": "false", "aria-label": views[view].title, click: () => open[view] && +open[view].win.style.zIndex === top ? close(view) : show(view) }, picture(name, 24))
+const clock = el("time")
+const tick = () => { const now = new Date(); clock.replaceChildren(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), el("br"), now.toLocaleDateString()) }
+desk.replaceChildren(wall,
+  el("div", { class: "shortcuts" }, ...Object.entries({ folder: "folder_closed", drive: "computer", file: "folder_documents", system: "control_panel", app: "folder_libraries" }).map(([key, name]) => shortcut(name, data.folders[key], () => { folder = key; show("explorer") })),
+    shortcut("file_image", "Identity", () => { folder = "identity"; show("explorer") }), shortcut("device_mouse", "Cursors", () => show("cursors")), shortcut("settings_personalization", "Personalise", () => show("look"))),
+  el("div", { class: "taskbar" }, el("div", null, el("button", { type: "button", "data-start": true, "aria-expanded": "false", "aria-label": "Start", click: () => menu(!start) }, el("img", { src: "pack/identity/png/os_logo_24.png", srcset: "pack/identity/png/os_logo_48.png 2x", width: 24, height: 24, alt: "" })),
+    ...Object.entries(views).map(([key, view]) => task(key, view.icon))), clock), moving)
+document.addEventListener("look", event => { look = event.detail; paint(); refill("look"); refill("sizes") })
+let scale = devicePixelRatio
+addEventListener("resize", () => {
+  for (const { win } of Object.values(open)) {
+    win.style.left = Math.max(0, Math.min(desk.clientWidth - win.offsetWidth, win.offsetLeft)) + "px"
+    win.style.top = Math.max(0, Math.min(desk.clientHeight - 94, win.offsetTop)) + "px"
+  }
+  if (scale !== devicePixelRatio) { scale = devicePixelRatio; refill("sizes") }
+})
+cursors(); tick(); setInterval(tick, 10000)
+if (!phone.matches) show("explorer", false)
