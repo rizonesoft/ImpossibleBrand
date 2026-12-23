@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
-    timeout-minutes: 60
+    timeout-minutes: 100
     defaults:
       run:
         shell: bash
@@ -48,7 +48,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Compare the live website, and publish it again where it differs
-        run: python3 tools/repo_drift.py --repair || [ $? = 3 ]  # 3: a server does not answer, which proves nothing
+        timeout-minutes: 50  # the report has its own time, whatever happens here
+        run: python3 tools/repo_drift.py --repair --report || [ $? = 3 ]  # 3: a server does not answer, which proves nothing
       - name: Compare the rest, and keep one issue for each fault
         if: always()
         run: python3 tools/repo_drift.py --check --report
