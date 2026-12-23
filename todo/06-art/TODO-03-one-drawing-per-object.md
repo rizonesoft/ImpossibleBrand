@@ -2,7 +2,7 @@
 schema_version: 1
 id: one-drawing-per-object
 domain: 06-art
-status: active
+status: done
 title: "TODO-03 -- One Drawing per Object"
 ---
 
@@ -38,7 +38,7 @@ One number at a time, in the operator's order: 1, 2, 3, 6, 5, 7, 8, 9, 10, 11, t
 | 1 | §1 | Folder drawing | D06 T02 §17 | [x] |
 | 2 | §2 | Monitor drawing | §1 | [x] |
 | 3 | §3 | Drive drawing | §2 | [x] |
-| 4 | §4 | Page drawing | §11 | [ ] |
+| 4 | §4 | Page drawing | §11 | [x] |
 | 5 | §5 | Window drawing | §6 | [x] |
 | 6 | §6 | USB stick drawing | §3 | [x] |
 | 7 | §7 | Recycle bin drawing | §5 | [x] |
@@ -196,9 +196,12 @@ Operator number S4. PICK: the page with the small fold, the fine edge and the sh
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside the fifteen page icons and `event_viewer`. Cheaper substitute: rendering by hand.
 - [x] Move the shared art baseline in `tests/gitfixtures.py`, in a commit of its own after the art, to the commit that holds the drawings of all eleven numbers. Done when: `tests/test_seed_identity.py` and `tests/test_approved.py` pass and still fail on a changed byte. Cheaper substitute: dropping the byte comparison.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one page drawing (S4)`
+- [x] Commit: `art: one page drawing (S4)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py tests/test_approved.py tests/test_seed_identity.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §4 | 56171b22ed95f82337e99d7d3f8f89da37f15995
+> **Review:** `docs/reviews/d06-t03-s4.json`
 
 ## 5. Window drawing
 

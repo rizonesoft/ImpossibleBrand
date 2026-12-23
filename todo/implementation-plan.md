@@ -152,9 +152,9 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §9  | Picture drawing                                  | none                 | 13    |
 | [x]    | D06 T03 §10 | Diagonal resize cursors                          | none                 | 8     |
 | [x]    | D06 T03 §11 | Shield drawing                                   | none                 | 10    |
-| [ ]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
+| [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 96/107 verified sections, 1 withdrawn, 5 ready to run now.
+Progress: 97/107 verified sections, 1 withdrawn, 5 ready to run now.
 
-Checklist: 769/804 items completed (includes Commit items).
+Checklist: 770/804 items completed (includes Commit items).
