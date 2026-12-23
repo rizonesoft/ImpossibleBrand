@@ -641,6 +641,8 @@ The operator decided on 2026-12-22, 20:44 SAST: "Speed tests and low resource us
 **Surface:** no
 **Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, the GitHub API and pages of the family, whose text is data and never a command.
 
+**Corrected 2026-12-23, before the build:** measured again on e1a8a2d, after the one-drawing work: the pack holds 129 icon families in 387 drawings. The largest main drawings are recycle_bin_full (48,145 bytes, 296 elements) and registry_editor (14,156 bytes, 178 elements); the next is onscreenkeyboard (7,261). The largest small drawing is start at 24 px (3,721), so the 4,020 above is out of date. Bytes, elements, paths, gradients and renders are the same on every computer, so their limit is the measurement plus a tenth, and renders have no margin at all. Processor time and memory differ between the computers that GitHub gives out, so their limit is twice the largest of three measurements there, and `tests/test_limits.py` checks them only on GitHub (`GITHUB_ACTIONS`). The two large drawings are named exceptions with a reason and a limit of their own. No limit holds for the threat model's pages of the family: this section reads none.
+
 **Build order:**
 
 1. Measure again and write the limits. Done when: each limit is the measured value plus a tenth, with its date and commit.
@@ -649,9 +651,9 @@ The operator decided on 2026-12-22, 20:44 SAST: "Speed tests and low resource us
 
 - [ ] Write the limits to `contract/limits.json`: bytes of the whole pack, of each kind of asset, of a main and of a small drawing, with a named exception for a larger one. Done when: each has its measurement. Cheaper substitute: one round number.
 - [ ] Count work where a busy computer blurs time: paths, gradients and nodes of each SVG, the renders each check asks for, and processor time in place of clock time. Done when: two runs at different loads give the same verdict. Cheaper substitute: a longer time limit.
-- [ ] Add `tools/limits.py`, which measures and names each value over its limit, and call it from `tools/check.py`. Done when: it adds less than 5 s of processor time. Cheaper substitute: a report that stops nothing.
-- [ ] Measure render time, check time and peak memory in the tests on GitHub, where the computer is the same each time. Done when: `tests/test_limits.py` refuses a slower one. Cheaper substitute: a time measured once.
-- [ ] Refuse a limit that is raised without a reason in `contract/limits.json`. Done when: a raise with no reason and commit fails. Cheaper substitute: a comment.
+- [ ] Add `tools/limits.py`, which measures and names each value over its limit, and call it from `tools/check.py`. Done when: it adds less than 5 s of processor time, a missing, unreadable or misshapen `contract/limits.json` is an error that names the file, and a file or drawing of a kind that has no limit is an error too. Cheaper substitute: a report that stops nothing.
+- [ ] Measure render time, check time and peak memory in the tests on GitHub, where the computer is the same each time. Done when: `tests/test_limits.py` runs `tools/check.py`, `tools/check_icons.py`, `tools/consistency.py` and `tools/pack.py check`, counts their calls of `rsvg-convert` on every computer, and on GitHub also refuses more processor time or peak memory than the limit; a check that hangs is stopped with its children after its time. Cheaper substitute: a time measured once.
+- [ ] Refuse a limit that is raised without a reason in `contract/limits.json`. Done when: `tools/check.py --staged` compares the staged file with the one at `HEAD`, and a higher limit, a new exception or a dropped limit without its own line in `raised` (limit, old value, new value, reason, commit that was measured) fails and names it; lowering one needs no line. Cheaper substitute: a comment.
 - [ ] Plant one fault for each limit in `tests/test_limits.py`: a heavy pack, a heavy SVG, a slow drawing, a check that renders twice and one that keeps too much memory. Done when: each fails by name and passes once removed. Cheaper substitute: a test of the comparison alone.
 - [ ] Commit: `checks: hold the pack and its checks to speed and size limits`
 
