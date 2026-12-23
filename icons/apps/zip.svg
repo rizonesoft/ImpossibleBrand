@@ -1,26 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="zip-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B429"/><stop offset="1" stop-color="#D9920F"/></linearGradient><linearGradient id="zip-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD75E"/><stop offset="1" stop-color="#F5B82E"/></linearGradient><linearGradient id="zip-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DEE8"/><stop offset="1" stop-color="#7F91A6"/></linearGradient></defs>
-<path d="M4 13a3 3 0 0 1 3-3H18L21 14H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="#08245F" fill-opacity="0.2" transform="translate(0 1.2)"/>
-<path d="M4 13a3 3 0 0 1 3-3H18L21 14H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="url(#zip-g1)"/>
-<path d="M4 13a3 3 0 0 1 3-3H18L21 14H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="none" stroke="#33465F" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M7 17H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3Z" fill="url(#zip-g2)"/>
-<path d="M7 17H41a3 3 0 0 1 3 3V38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3Z" fill="none" stroke="#33465F" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M7 17.6H41" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
-<rect x="21.6" y="14.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="24" y="16.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="21.6" y="18.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="24" y="20.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="21.6" y="22.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="24" y="24.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="21.6" y="26.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="24" y="28.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="21.6" y="30.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="24" y="32.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="21.6" y="34.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="24" y="36.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<rect x="21.6" y="38.40" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
-<path d="M20.6 18H27.4L26.4 23H21.6Z" fill="url(#zip-g3)"/>
-<path d="M20.9 18.5H27.1" stroke="#FFFFFF" stroke-opacity=".8" stroke-width=".8"/>
-<rect x="22.4" y="22.2" width="3.2" height="6.6" rx="1.4" fill="url(#zip-g3)"/>
-<rect x="23.4" y="24.2" width="1.2" height="2.8" rx=".6" fill="#5D6B7C"/>
+<defs><linearGradient id="zip-back" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#F0B429"/><stop offset="1" stop-color="#D9920F"/></linearGradient><linearGradient id="zip-front" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#FFD75E"/><stop offset="1" stop-color="#F5B82E"/></linearGradient><linearGradient id="zip-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DEE8"/><stop offset="1" stop-color="#7F91A6"/></linearGradient></defs>
+<path d="M6 8h10.6c.8 0 1.5.3 2.1.9L21.6 12H42c1.1 0 2 .9 2 2v24c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="url(#zip-back)"/>
+<path d="M6 8.5h10.6c.7 0 1.3.3 1.8.8L21.4 12.5" fill="none" stroke="#FFE08A" stroke-opacity=".55"/>
+<rect x="8" y="12.5" width="32" height="8" rx="1" fill="#FFFFFF" fill-opacity=".92"/>
+<path d="M4 17.5c0-1.1.9-2 2-2h36c1.1 0 2 .9 2 2V38c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z" fill="url(#zip-front)"/>
+<path d="M6 16h36c.8 0 1.5.7 1.5 1.5" fill="none" stroke="#FFF1B8" stroke-opacity=".9"/>
+<path d="M4.5 17.5V38c0 .8.7 1.5 1.5 1.5h36c.8 0 1.5-.7 1.5-1.5" fill="none" stroke="#B87A0C" stroke-opacity=".28"/>
+<rect x="21.6" y="16.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="24" y="18.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="21.6" y="20.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="24" y="22.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="21.6" y="24.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="24" y="26.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="21.6" y="28.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="24" y="30.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="21.6" y="32.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="24" y="34.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<rect x="21.6" y="36.2" width="2.4" height="1.5" rx=".4" fill="#5D6B7C"/>
+<path d="M20.6 16.5H27.4L26.4 21.5H21.6Z" fill="url(#zip-metal)"/>
+<path d="M20.9 17H27.1" stroke="#FFFFFF" stroke-opacity=".8" stroke-width=".8"/>
+<rect x="22.4" y="20.7" width="3.2" height="6.6" rx="1.4" fill="url(#zip-metal)"/>
+<rect x="23.4" y="22.7" width="1.2" height="2.8" rx=".6" fill="#5D6B7C"/>
 </svg>

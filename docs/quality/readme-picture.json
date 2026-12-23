@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "d852733f02b4949fa65562bdbe9dd8b5d83f10b9e0066077483478da2a10e143",
-  "showcase-dark.webp": "280e1bc1c0c5e21fa8949cb9c51ae598427e86efb4c3cf67d6cbdd068b88efab"
+  "showcase-light.webp": "9fe82b91b185e3a90ed31b0a1871ea163a66b4025526914d55b8c37695818a57",
+  "showcase-dark.webp": "06ad182b88d4a6daa4bc654d7089d872070032f824e0253ae3cebe406131dccb"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -132,7 +132,7 @@
   "icons/color/96/sudoku.png": "65fefc32fd2e3b997129c5d01fd8aebda4ea703ec937d2cf77611b1a3d1f876c",
   "icons/color/96/weather.png": "a8e7acf59a9c029e18827e42c97465117db4dd38c8319fd512584c63a5940888",
   "icons/color/96/wordpad.png": "b0a98ce594d791e4bdf3fb640b44ae981c7a61e5be1c2dc96a1ec521027bd09b",
-  "icons/color/96/zip.png": "b8a712c2f44fd0a5190277f3e8f88912f0e1f643c7d267667f329217622b5303",
+  "icons/color/96/zip.png": "4b5449ddf8d7eeee6edad26b1d972db6b93daf20cd62688ebb00d0d1fcdcfbc1",
   "cursors/windows-11/src/arrow.svg": "266bfd60365f04754126334a1e9745cbdd48b340226366a351b97a2fc52f9d88",
   "cursors/windows-11/src/help.svg": "7c4d0701e07fcb08b94330398db67039055b15673c331c5875d677c0c202f340",
   "cursors/windows-11/src/crosshair.svg": "2b508db35bd139a83349ba08f5d72281cb85b5fc6e2408b9a6d89190b27c7069",
