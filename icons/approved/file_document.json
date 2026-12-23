@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the blue heading above blue rules fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_document",
-  "sheet_pixels": "3daca09988ff7d6ad57511cddf190a064aadf97ede83025fc38184a9a48fe1d7",
+  "sheet_pixels": "0b1263bdd8736b3ea4803005549dfc484d173bd8ccb7f30fbf02b19a06542339",
   "sources": {
     "icons/src/file_document.16.svg": "38c0aa0010a6c6d7438fe97008465deb7b218d9a703088b647fa161be0c5e4e0",
     "icons/src/file_document.24.svg": "8e5ffff63b551e1330c3ea21246164949ece830025237c0a1e7e27ecd8b698f4",

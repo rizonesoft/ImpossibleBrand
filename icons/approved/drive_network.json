@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "drive_system",
-    "light": "drive_system"
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the rail below the drive fills 40 by 33 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 33 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The rail and three nodes below the drive distinguish Network drive from the keys of Keyboard on both grounds.",
+      "reason": "The rail and three blue nodes below the case distinguish Network drive from Fixed drive on both grounds.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "drive_network",
-  "sheet_pixels": "329977d61ea445fa459b6c0aefdda2415cbaba7ae75d27ac386042bb661331a5",
+  "sheet_pixels": "7c78baf105f7c0124bb16258f3025ef8e738c94adbd1957e1d633418d8601893",
   "sources": {
     "icons/src/drive_network.16.svg": "1f688ea08b29f8281f98b583b2621c4aa26a2a75121b4f075b7896c697242032",
     "icons/src/drive_network.24.svg": "e138a0b1645ebf504259bf3610ed70c5eb77317986dd4ba6616bcae4a38436be",

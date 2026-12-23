@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the bare monitor with a rising reflection fills 40 by 38 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 38 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "computer",
-  "sheet_pixels": "aed6ad7b26a7f2e42bf5ebc3fdd94ce36e6b4cc7cf4d23886e2c0d2d1a7681d1",
+  "sheet_pixels": "73347a72594264cefb244ea8ae5adada3830af12e2ef3fdaef7c54175990c04f",
   "sources": {
     "icons/src/computer.16.svg": "19e91ced4180c4f245127e78629aecc2b61da7610270539429129ec6b5ab4cd6",
     "icons/src/computer.24.svg": "2a7ee8453577436f40e06ab1ee6dfc322a72c6aa02f93a86813031856dfec386",

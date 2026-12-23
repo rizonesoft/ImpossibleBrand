@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the three slider stops fills 40 by 35 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 35 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "control_panel",
-  "sheet_pixels": "abd9f5f9496c07ee2cd92b64fd0162f1657e610a27a17ab891fc3471616fb38a",
+  "sheet_pixels": "1529c890811051f16fed47820d987eeddca02856cdd3adfc87ba00fa0feb568a",
   "sources": {
     "icons/src/control_panel.16.svg": "529a0b3b48cb75819671281dc518952313dfb111fc00703db9559277f3dc7994",
     "icons/src/control_panel.24.svg": "2dd7a19a756abe2a15766c232ceb0878db9fb03b31edba09a678bf22220d944c",

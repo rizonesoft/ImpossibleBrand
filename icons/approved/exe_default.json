@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the window with a left pane fills 40 by 33 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 33 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "exe_default",
-  "sheet_pixels": "85f39faab2d34919baae8d781b25715c9fb7d6b11bd34e52438f75b6a008f12c",
+  "sheet_pixels": "f355e5759c0b784a3ef331ab5c3f66aeca87c3ca0347b21aa75207ffd08cd9e0",
   "sources": {
     "icons/src/exe_default.16.svg": "3fc90f34ed4ba0534a07d567a6a6f4fcbb3d7697f8df3a190960877a9ac8e967",
     "icons/src/exe_default.24.svg": "c133c37b0104316c1ed2a0fde6450d773ac871a8f54dab06c38b67989486edc7",

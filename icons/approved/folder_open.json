@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "At 48 px the sloping front with exposed paper fills 40 by 30 px. The flap now ends one clear pixel before the right edge at 16 and 24 px.",
+      "reason": "At 48 px the whole icon fills 40 by 30 px. The flap now ends one clear pixel before the right edge at 16 and 24 px.",
       "status": "pass"
     },
     "recognition": {

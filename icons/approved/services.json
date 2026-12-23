@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the gear beside the list fills 40 by 38 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 40 by 38 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "services",
-  "sheet_pixels": "6dde6d9ced12205f693437c8b39efd8aa06f2ba1bb8f33f3f3ef435150f464a9",
+  "sheet_pixels": "ca8018ff06ac00e6040c9b2cda301ff878c463971a04289c83c4ceae397a8357",
   "sources": {
-    "icons/src/services.16.svg": "c7346d4e5a5edca49870618ceb9827797411b97ee8a3a5ff3328de0e72142941",
-    "icons/src/services.24.svg": "5f94d061a6cbdae0818d19fb381ac81a6e4ea36cf362604c3885411504e498be",
+    "icons/src/services.16.svg": "e8b8e7bb0d268d6ecd7fcc229834e8452569f5dba13863c4a88a08b1f24f0e45",
+    "icons/src/services.24.svg": "209130122a35a105b31ea48222eca1485ab9145847072a3f21c2dd9c6905e070",
     "icons/src/services.svg": "a3739f8aa675c4385ca82fd2f20167a3ae271a5d1dd138239a2d76ff4a77739f"
   }
 }

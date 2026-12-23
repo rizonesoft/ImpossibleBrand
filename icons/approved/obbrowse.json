@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the branching tree on gold fills 42 by 35 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 35 px.",
       "status": "pass"
     },
     "recognition": {

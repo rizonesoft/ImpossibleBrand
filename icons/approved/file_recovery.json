@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green arrow beside the bin fills 40 by 37 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 40 by 37 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The green arrow beside the bin distinguishes File Recovery from Mouse at 16 and 24 px.",
+      "reason": "The green arrow badge distinguishes File Recovery from Recycle Bin (full) at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_recovery",
-  "sheet_pixels": "0e072223ab9b1ddc5501193528a7902bd9ef0399772a9e1694e7812ab537e355",
+  "sheet_pixels": "176df078f86fe561afd27d99cd60b5457c239b3aa5503286a989df76b377d8fa",
   "sources": {
     "icons/src/file_recovery.16.svg": "1cbcfaad6dcebeb13eb2e5ed24b120d67924445491ef4f8bfdfcd82871db01b1",
     "icons/src/file_recovery.24.svg": "296304e816cc9457caddb2aeb08bdb2c4f810c0d0f82643e120656ea72fcd601",

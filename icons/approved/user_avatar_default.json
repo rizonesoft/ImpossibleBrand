@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the bust inside a disc fills 42 by 43 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 43 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "user_avatar_default",
-  "sheet_pixels": "18268822737c9cae5ecad5fb7ef60c85264ff6f64125e75b8926e166f8aa0344",
+  "sheet_pixels": "a3aaa24b75c853f3e934c9ff71482c0b69705ad730ed30738af5dfeef6999d6a",
   "sources": {
     "icons/src/user_avatar_default.16.svg": "0b034d084f1feb742b7b87564177b5b3f39f0b3b7a5ab9c680d4ccfa2b56933a",
     "icons/src/user_avatar_default.24.svg": "1dfe02c429b19ce593ace10435a527d2d9f03b65bc02de97526832dcfeef813f",

@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "optimize_drives",
-    "light": "optimize_drives"
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the rows of keys fills 42 by 22 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 22 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The rows of keys distinguishes Keyboard from Optimise Drives at 16 and 24 px.",
+      "reason": "The rows of keys distinguish Keyboard from the plain case of Fixed drive at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_keyboard",
-  "sheet_pixels": "7106b265c5a384bfe892c23c928e84350610371ba70056ee8e397c7b28246479",
+  "sheet_pixels": "3408e2f4e076f3d8896c2483d2d5bce046cddf18d32541032e4460a45a50d492",
   "sources": {
     "icons/src/device_keyboard.16.svg": "1ec2a537ac05bd14453fe46aabd4cc478ab8957bfc3fcd30b430909f51e6e103",
     "icons/src/device_keyboard.24.svg": "1a703f6cd8502e06940c2655841890a2a6e5b1152620cf781d2448127b55f762",

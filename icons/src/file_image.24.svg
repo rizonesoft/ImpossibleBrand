@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="file_image-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_image-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.200"/><stop offset="1" stop-color="palette:folder.glyph.top"/></linearGradient></defs>
-<path d="M12.0 2.0H30.0L38.0 10.0V44.0a2.0 2.0 0 0 1-2.0 2.0H12.0a2.0 2.0 0 0 1-2.0-2.0V4.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#file_image-24-g1)"/>
-<path d="M13.0 3.0H29.6L37.0 10.4V43.0a2.0 2.0 0 0 1-2.0 2.0H13.0a2.0 2.0 0 0 1-2.0-2.0V5.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.0" stroke-linejoin="round"/>
-<path d="M30.0 2.0V10.0H38.0Z" fill="palette:neutral.364"/>
+<path d="M10.0 2.0H32.0L40.0 10.0V44.0a2.0 2.0 0 0 1-2.0 2.0H10.0a2.0 2.0 0 0 1-2.0-2.0V4.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#file_image-24-g1)"/>
+<path d="M11.0 3.0H31.6L39.0 10.4V43.0a2.0 2.0 0 0 1-2.0 2.0H11.0a2.0 2.0 0 0 1-2.0-2.0V5.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.0" stroke-linejoin="round"/>
+<path d="M32.0 2.0V10.0H40.0Z" fill="palette:neutral.364"/>
 <path d="M15.0 18.0H33.0a1.0 1.0 0 0 1 1.0 1.0V41.0a1.0 1.0 0 0 1-1.0 1.0H15.0a1.0 1.0 0 0 1-1.0-1.0V19.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#file_image-24-g2)"/>
 <path d="M14 34C17 29 21 29 26 34V42H14Z" fill="palette:accent.green.dark"/>
 <path d="M20 42C24 34 29 33 34 36V42Z" fill="palette:gallery.hill"/>

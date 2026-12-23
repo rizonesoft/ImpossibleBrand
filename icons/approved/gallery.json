@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "file_image",
-    "light": "drive_fixed"
+    "dark": "control_panel",
+    "light": "control_panel"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the overlapping photo prints fills 42 by 36 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 42 by 36 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The overlapping photo prints distinguishes Gallery from Image file and Fixed drive at 16 and 24 px.",
+      "reason": "The two overlapping photos distinguish Gallery from the three sliders of Control Panel at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "gallery",
-  "sheet_pixels": "816cb4ec6c4cc48267f4567b843b4271694cc0a0d06047311ad01651d1f87c14",
+  "sheet_pixels": "f5fe9437c459bff34a34a4c082e615284f09e2c50faab158ee1a7f186b3fc7a4",
   "sources": {
     "icons/src/gallery.16.svg": "63356a58f064a62afac4964ab1598d31f41bcbfd600b702ee2f39f02d1e4fdf4",
     "icons/src/gallery.24.svg": "493ca8f20843b980430d68fed96e795d34d683cfffa2c82b4c946b2905ed1aca",

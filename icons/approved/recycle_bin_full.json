@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the paper inside the glass fills 34 by 37 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 34 by 37 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "recycle_bin_full",
-  "sheet_pixels": "9242a5a2fb763dbed22cbb6bbe738f435c34ff633ae47a30a534804f1cf5aca7",
+  "sheet_pixels": "b2d3f9fceee8c0745fe0bf9299960215743d090e114f8076979ebc06acf14e64",
   "sources": {
     "icons/src/recycle_bin_full.16.svg": "2e92e959d181bee326c49c002a06fdf65e0c9bb8779d4218acf88c9ec3654c52",
     "icons/src/recycle_bin_full.24.svg": "ddf0ff9951273346ae08f7090406de5b31e2b477f9b5fe250e9d30c5b9ea143e",

@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the pair of stacked cones fills 24 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 24 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_speakers",
-  "sheet_pixels": "2ebead2bc61bab7c2c9aad7d8d275fc0dc07d6592962a4b6a6a2546343067ce4",
+  "sheet_pixels": "a171852e6ab4f4ce98b1194baf7922ef3befb25fd953488a68e080f7534634a4",
   "sources": {
     "icons/src/device_speakers.16.svg": "3d895cfd79554bd26ae43e43f390a81cab3ae940576d515e3c550edb6540f9ec",
     "icons/src/device_speakers.24.svg": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",

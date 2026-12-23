@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "Capture brackets round a small picture are unlike the rook of Chess on light and the cubes of Registry Editor on dark.",
+      "reason": "The capture brackets round a small picture distinguish Stillframe from the plain case of Fixed drive at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {

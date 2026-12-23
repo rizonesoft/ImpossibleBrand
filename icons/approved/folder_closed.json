@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "folder_downloads",
-    "light": "folder_downloads"
+    "dark": "app_zip",
+    "light": "app_zip"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the flat gold front fills 40 by 32 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 32 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The flat gold front distinguishes Folder from Downloads at 16 and 24 px.",
+      "reason": "The front without a mark distinguishes Folder from Zip, which has a zipper down its middle at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "folder_closed",
-  "sheet_pixels": "07457c9a0099d319d2e1b849d6fdc337f133e1396f953b8f3da7de24fab5fc67",
+  "sheet_pixels": "6569128fbc365925c165e7317f9c982b8aba4a6705a12db25bfc57f1d30299a1",
   "sources": {
     "icons/src/folder_closed.16.svg": "54ef44892eec1a826245eca579a5d79f817ed85395a8ff5a587fc90b74310ae7",
     "icons/src/folder_closed.24.svg": "ba517a7dc9798e1fef1cf8b4f4cdd58bd758896b190769b3f56160a8fd93c4a7",

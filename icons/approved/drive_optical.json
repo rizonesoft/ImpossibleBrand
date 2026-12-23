@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the disc above the slot fills 40 by 39 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 39 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "drive_optical",
-  "sheet_pixels": "b9bd2df1b22b11016ee2125f228618b484009af8c4e2677b7b9a8ecc72a0a4e0",
+  "sheet_pixels": "a38520b69ea19d84ef755d1bce789635ee132c4f25f942785bf74ffcdd4ef606",
   "sources": {
     "icons/src/drive_optical.16.svg": "3eb38dc1c9d0c4416218c53f7317be7574037a14e335955ab811566e92c990f6",
     "icons/src/drive_optical.24.svg": "11c4e31f38399fd8d34fdf25a0c2d1649215472bb937206e28437da726f308bc",

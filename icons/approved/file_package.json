@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the download carton on paper fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_package",
-  "sheet_pixels": "28fc8aa6b0cae6d22aff6c8a51657dc872c25304107da71d6335286abb73aab7",
+  "sheet_pixels": "1c6ea6e9bfce245a391e3227434cb69ae1d1f9f187ea178ec4550aefb3c1c607",
   "sources": {
     "icons/src/file_package.16.svg": "309c5a5c3c9bb40a676f7246d6798eb55b97eef73b72fef2ebf0781d4317d929",
     "icons/src/file_package.24.svg": "66dc46d6946d5189bee885d54fb6c4ffdc895cb7efad2dd08e57a56dbadb4180",

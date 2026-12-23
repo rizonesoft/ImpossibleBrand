@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the blue hill in the display fills 42 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 40 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_system",
-  "sheet_pixels": "da60255773010bbac98539211eef313b84af33ee0e587c95c7d5857382c744f8",
+  "sheet_pixels": "ab3857dbf10bc63c5700b7d6653472a7b3ca642725bad2444faa84209bd6e4fc",
   "sources": {
     "icons/src/settings_system.16.svg": "f4a5aea391331c3574fa815663406680dbc20d7f9b3f2512ec2e195556473ba2",
     "icons/src/settings_system.24.svg": "3a088397f5c29c5872e4025d25c8c3ca96a88257b6491e7729d23bca2d689e51",

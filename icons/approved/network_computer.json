@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the single node below the screen fills 32 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 32 by 40 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "network_computer",
-  "sheet_pixels": "4bf1c2d10ec66577746ab12aa742cc05e01ba38b9fbd1ac28c8ff17a43748c81",
+  "sheet_pixels": "a08734d06d5f9ce5211ff7aff42ec6ba08aae76c458ca84c3bd2f6fab3f6f691",
   "sources": {
     "icons/src/network_computer.16.svg": "a78ba8efd1159295ad449867a15f6992a0ff9c87919d2715b36ded68519294c1",
     "icons/src/network_computer.24.svg": "2b11fb960c2a4419cf102b55e7023c4f193d17f8778e3e23366d39dc759e4d45",

@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the zipper on gold fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The zipper on gold distinguishes Archive from Sticky Notes at 16 and 24 px.",
+      "reason": "The zipper down a yellow page distinguishes Archive from Package at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_archive",
-  "sheet_pixels": "8f5c281ec809bc55aef0924645518a7dcbd9f450455778742e613229777a104a",
+  "sheet_pixels": "0d32865ee7123a333a1f7b67d6ce236dea00aadabac48211e98f3b3a7e74731b",
   "sources": {
     "icons/src/file_archive.16.svg": "725c4d120371b505cd2918157e99b7cbe590781e7bd494234d6d75d74e1d2517",
-    "icons/src/file_archive.24.svg": "1aee407869c4e65b477912fa6e492a6cde6488576c98606c65b67d73d80f6dae",
+    "icons/src/file_archive.24.svg": "19e722834b61e42f0210c6b2df16e9663b59e3f8979d5dc26f90f408f25c1d46",
     "icons/src/file_archive.svg": "01b6dc86044e7111838618170e5e66aa23e1427dc2de221ab15bf5f2423d0b50"
   }
 }

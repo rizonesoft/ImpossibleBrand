@@ -28,7 +28,9 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 23 December 2026 inspection (D06 T03 §4). One drawing of the page for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. No view of this group changed.
 
-Measurement SHA-256 `a5592e9fd834d626bd6c811ef276d77c89d6c56c6ae6b44d8b6b5368255eb3ea`
+23 December 2026 inspection (D06 T03, repairs after the first review). The drives, pages, gears, windows and USB sticks now keep one shape at the small sizes too. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: ssh, wordpad, zip.
+
+Measurement SHA-256 `3496fb0dd59f6c1915eb6bd93e6d4fc002b61da051d320cf527db4a73c49c532`
 
 ## Replay
 

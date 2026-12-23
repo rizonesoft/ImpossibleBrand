@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the three coloured partitions fills 42 by 27 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 27 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "disk_management",
-  "sheet_pixels": "ff4da78ead05d176f4ce5f153cdbc707b1ef4308f035e7d66b1a67591eee2be4",
+  "sheet_pixels": "126784653c963e0eee17d12eb320a1537a65e6d62f70b79f24ede0994a43f2d6",
   "sources": {
     "icons/src/disk_management.16.svg": "4ebf8463c0281af74102b68bb7c9106114c0ef70507d341e0ab4d96e28ca53e7",
     "icons/src/disk_management.24.svg": "91bdc9def706370f4f03905ba9d9f2f6a81da77533f83023352c94bff90fa39b",

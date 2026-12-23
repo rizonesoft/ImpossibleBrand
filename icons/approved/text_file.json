@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the set of grey rules fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "text_file",
-  "sheet_pixels": "e0a0ec122b91163a7c4a6aaf199c11ce8490fbd1636a6fdd965f334b168b68d2",
+  "sheet_pixels": "ac9608281822ba8dc282ed1e2be066807636f1722946b6be4aad8480ec6bea2f",
   "sources": {
     "icons/src/text_file.16.svg": "13b45f2905366b0a9b25cb0ac405ddc686f707715cb450d1ca849f667cb49694",
-    "icons/src/text_file.24.svg": "5fd8bb3026dc98deef29c8b71216d40b340bee5055f4e63ca1e565a0710acda2",
+    "icons/src/text_file.24.svg": "c524322644e33c18d7c27f398fc2070ab72043ff5dcacd35d18667a03d9804cf",
     "icons/src/text_file.svg": "6b0825b23eab1485a3f537b71f0d9567e074186a15615c2c6bc5338fe9798e82"
   }
 }

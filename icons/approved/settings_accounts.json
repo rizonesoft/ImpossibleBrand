@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the unframed bust fills 30 by 38 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 30 by 38 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_accounts",
-  "sheet_pixels": "f0c181d171b78dc8d28edfbfe6b43065d23e8f6220abcd105b190a9614508aad",
+  "sheet_pixels": "aad323ae078cebd1a2dace2089d3696552269cd1d7cd17a34b24f8631f5b5f92",
   "sources": {
     "icons/src/settings_accounts.16.svg": "3857f4cf0471be6b3721dc3c201c0fab7fd73b1166519013dd4b4c64d60ba097",
     "icons/src/settings_accounts.24.svg": "ae40dea05150f54073cabdb239ab14180bf6f4a62c72b65c070a2506e184e4a9",

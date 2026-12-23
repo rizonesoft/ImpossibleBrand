@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the gable and blue door fills 38 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 38 by 40 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "home",
-  "sheet_pixels": "dd1938d0953a51028bf147fc80a453d9ce5b50c60e7bca54119d39633ea2b783",
+  "sheet_pixels": "8af89001204d9dc5d649fbdc68468e1fe80535173814127b84a2863ecfd3b0c2",
   "sources": {
     "icons/src/home.16.svg": "34dd304f0f66185779e1d8e6ae692ecbb4f131f4b61af36a5c4b4d108c44a52d",
     "icons/src/home.24.svg": "75c040af59e2917d171efd0576a22228d9e32193c47b346d5e866357726665e1",

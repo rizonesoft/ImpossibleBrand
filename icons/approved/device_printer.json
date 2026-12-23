@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "drive_fixed",
+    "dark": "file_disk_image",
     "light": "drive_fixed"
   },
   "judged": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the sheet projecting from the tray fills 38 by 37 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 38 by 37 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The sheet projecting from the tray distinguishes Printer from Fixed drive at 16 and 24 px.",
+      "reason": "The sheet projecting from the tray distinguishes Printer from Fixed drive on light and from the page of Disk image on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_printer",
-  "sheet_pixels": "9379cfd4ade3a8facb6946e2ac6ad96e18a04265d501568176ef66d3acd8361e",
+  "sheet_pixels": "b9ffa37919ec516813bd7afc660d6915df751f838b2c7163b2589d367e50571a",
   "sources": {
     "icons/src/device_printer.16.svg": "7d20561d6390a54c16b8723d317be727d667677a857156e958ad830e74739f8c",
     "icons/src/device_printer.24.svg": "ce06774206ed8d4a745e7607f6995a3f8b9bd1341e8759fde7a4e1b07fcaf4e1",

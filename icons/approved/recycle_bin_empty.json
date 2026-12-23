@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the open empty rim fills 34 by 37 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 34 by 37 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "recycle_bin_empty",
-  "sheet_pixels": "78efb0110ffce7b8f5d70cd483a02fd4f72b32b50e375e6a2e3e1f7943cd6c53",
+  "sheet_pixels": "c3f9a6cb29cf85999431a4df4a702dd1f9b6a72ed674b61559f1445d6659e688",
   "sources": {
     "icons/src/recycle_bin_empty.16.svg": "96a3e8e2ddb6dd54c34b89a025f8499ce5fdeed57a8e524d8e35eac9519edd2c",
     "icons/src/recycle_bin_empty.24.svg": "a1af540051bdaf5c86d62935e6087ec7cb3f6c8969f651ffc61025380b52ec7c",

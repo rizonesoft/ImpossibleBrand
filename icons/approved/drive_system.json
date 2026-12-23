@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "drive_network",
-    "light": "drive_network"
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the blue logo on the drive fills 40 by 25 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 40 by 25 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The blue logo on the drive distinguishes System drive from Mail and Scanner at 16 and 24 px.",
+      "reason": "The blue logo above the slot distinguishes System drive from the plain Fixed drive at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_system",
-  "sheet_pixels": "2d14cd73c884ca1600d0e28430878d2b31baf8aa1ccf8b2644125d464ef79ab5",
+  "sheet_pixels": "8adde778d073a68faee39eb78a051a2b63429e47f703e122653c26708941b710",
   "sources": {
-    "icons/src/drive_system.16.svg": "173f13f530243915cc5ab800ae4081f4789db591360c972772a5ca0f6844b3fe",
-    "icons/src/drive_system.24.svg": "713d88db1299eb29b044b8554e966e28556a8747f95cfadaf1761dbe7433d0f1",
+    "icons/src/drive_system.16.svg": "e3670c31cad38b784faa41317cb059ecffebc87f33fd2c66ffe987b0a5ccd1e3",
+    "icons/src/drive_system.24.svg": "a3293939e81e73c8eaa45190f9f7774a8ce6f638e1a0fa9e940071614da2ebae",
     "icons/src/drive_system.svg": "0d7e8d2dd3b505e6fc1d9a83620795649e5563f32dab9f302b0c14263fd7ac2c"
   }
 }

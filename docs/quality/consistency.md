@@ -1,6 +1,6 @@
 # How alike are the three drawings of an icon?
 
-Measured on 2026-12-22 over all 128 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the three drawings look like one icon?". The command prints this table, and a test compares the two.
+Measured on 2026-12-23 over all 128 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the three drawings look like one icon?". The command prints this table, and a test compares the two.
 
 | Rule | Limit |
 | --- | --- |

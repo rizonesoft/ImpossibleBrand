@@ -4,7 +4,7 @@ PARAMS = {'network': bool, 'x': (-48, 48), 'y': (-48, 48), 'scale': (.1, 1)}
 
 def draw(p, *, network=False, x=0, y=0, scale=1):
     # The dark monitor with the chrome stand that Settings System and the tools show. The wallpaper with its light
-    # streak belongs to This PC alone, and keeps it distinct from Settings System.
+    # streak is the one of This PC and Network, and keeps both distinct from Settings System.
     slab = 'M7 5H41a3 3 0 0 1 3 3V31a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z'
     foot = 'M15.6 38.5H32.4a1.6 1.6 0 0 1 1.6 1.6V40.4a1.6 1.6 0 0 1-1.6 1.6H15.6a1.6 1.6 0 0 1-1.6-1.6V40.1a1.6 1.6 0 0 1 1.6-1.6Z'
     defs = f'''<linearGradient id="{p}-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="{p}-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="palette:logo.blue.light"/><stop offset="0.55" stop-color="palette:logo.blue.mid"/><stop offset="1" stop-color="palette:logo.blue.dark"/></linearGradient><linearGradient id="{p}-stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.460"/></linearGradient>'''

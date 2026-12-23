@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the logo on a carton fills 38 by 41 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 38 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "installer",
-  "sheet_pixels": "433822da9f72b8f1d77ee49d90ec24bd94138da2f94be24f6b57ce05575668ee",
+  "sheet_pixels": "40be8ad140437b9dc00f6fa97a959fee64ac9709208f86993cfe5ed876a23deb",
   "sources": {
     "icons/src/installer.16.svg": "8007f3e8776238444452215a0c9f22a7d51f3b90378ac3623e50373a442670cd",
     "icons/src/installer.24.svg": "29186f4c70215a0975bcf378f9e14f55ad24b30bbf43bf104ab41b4758327728",

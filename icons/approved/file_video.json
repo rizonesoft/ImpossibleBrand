@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the play tile on paper fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_video",
-  "sheet_pixels": "63e29c83d7bef97133fbd48797d6e04246e1c3a43903decedb721996681f1efc",
+  "sheet_pixels": "d5c5fdc9cdda3fdfc8fe345382621f1ad4b4fcafcf241551ea198190dd99d5dd",
   "sources": {
     "icons/src/file_video.16.svg": "832db25a9d20597faa0163b7523a650ca0b8b49742fb4e30442a8209c8515977",
     "icons/src/file_video.24.svg": "a03dd4213e0fc1cd4a509b4aeda00e298e957c51352b62567cb8834127338eb0",

@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the chip at the screen corner fills 42 by 39 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 42 by 39 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_manager",
-  "sheet_pixels": "5bd223609f86f2d78f9692cef453e86c1e273524a678676a8707ad1ec8398e2f",
+  "sheet_pixels": "666653d370391ec9c7ddb5919134f53f3051b53c9e292088d1c2af19f01d1e10",
   "sources": {
     "icons/src/device_manager.16.svg": "a106e26b0f7414f6fb2708cfada9a1f7997b2a5a81eadacba5bed41569a1d66f",
     "icons/src/device_manager.24.svg": "a9e9d327468f8708edf0a27f2fbac1f16206f1e8201c77c5a39e06d1299d9c60",

@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the interlocking ribbons fills 44 by 44 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 44 by 44 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "start",
-  "sheet_pixels": "6b212f106c7ec5a3d0cd4ab424c9be49a6dc18c2114b63b06870cdac973574c7",
+  "sheet_pixels": "9b8482206e1a3c880f76e862f21c40ddcd842f4c4a6f1d162faf61ac2a328298",
   "sources": {
     "icons/src/start.16.svg": "ff4d1e6b82dff978843250bd9544555f8ab20853b06ddbbd9b3d5425a7342e22",
     "icons/src/start.24.svg": "8a34baad028eddc1bf98bed4130d213089625ba03458c58b821622f424be9112",

@@ -34,10 +34,10 @@
     }
   },
   "name": "app_ssh",
-  "sheet_pixels": "efd2eb1d719ff0efee63761727908de604c64a9ed9d6eb45a92c5d424e0e6e95",
+  "sheet_pixels": "61fd8b0eeb0641a5342aa6d94b2f022fed32a6ff3357dd406e20dbe45d0925fc",
   "sources": {
-    "icons/apps/ssh.16.svg": "00e746f3b06d6c55f848cb9ca1fb52a8759af83eb1be5454dc0e0e7f789ea300",
-    "icons/apps/ssh.24.svg": "0f94016ea047249235587fa72d693ff686191b0e48244b8df26fba830c37ba2c",
+    "icons/apps/ssh.16.svg": "0001df63a5a83048016dec2b14c5606ee03dbffc9ee96c4b5c8e03a5930ea80b",
+    "icons/apps/ssh.24.svg": "9049ca86d857136142cfe22cb3a30099a7a15151e21d29461d71e15690b529a2",
     "icons/apps/ssh.svg": "575524cbebf1a39063f8ea51df3c1303a6c0d8d1ac7115a9217251d01ca90d47"
   }
 }

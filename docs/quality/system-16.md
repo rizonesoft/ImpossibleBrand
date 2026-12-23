@@ -32,7 +32,11 @@ December 2026 inspection after `11cf232`. I compared all 88 small drawings again
 
 23 December 2026 inspection (D06 T03 §4). One drawing of the page for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: dll_default, event_viewer, file_archive, file_audio, file_calendar, file_code, file_default, file_disk_image, file_document, file_email, file_font, file_image, file_package, file_pdf, file_video, text_file.
 
-Measurement SHA-256 `227339b81f02f64041418c0672e7e2e776c743609bf4f3a8c4986e9319bcb62b`
+23 December 2026 inspection (D06 T03, repairs after the first review). The drives, pages, gears, windows and USB sticks now keep one shape at the small sizes too. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: computer_management, drive_removable, drive_system, file_email, services, terminal, text_file.
+
+23 December 2026 inspection (D06 T03, repairs after the first review). The drives, pages, gears, windows and USB sticks now keep one shape at the small sizes too. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: computer_management, drive_removable, drive_system, services, terminal.
+
+Measurement SHA-256 `690a5c3f0e6e9bea828ec6f4d9c5ceec8ac7c429afedcb36a7e85f6fa1b43a87`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
@@ -55,7 +59,7 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - camera | 16 px | light pass | dark pass | Blue lens holds its ring inside the black body, distinct from the webcam on a foot.
 - cloud_files | 16 px | light pass | dark pass | Blue cloud retains the raised centre and flat base without the larger shine.
 - computer | 16 px | light pass | dark pass | Blue screen sits square above a fine neck and centred foot.
-- computer_management | 16 px | light pass | dark pass | Cog stays on the lower right of the blue monitor without obscuring the screen.
+- computer_management | 16 px | light pass | dark pass | Gear with flared teeth stands at the lower right of the blue monitor without covering the screen.
 - control_panel | 16 px | light pass | dark pass | Three slider stops keep their stagger across the pale panel.
 - device_camera | 16 px | light pass | dark pass | Dark round lens separates from the webcam foot, with blue glass still visible.
 - device_generic | 16 px | light pass | dark pass | Upright blue stick leaves the pale USB plug clear at the top.
@@ -70,8 +74,8 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - drive_fixed | 16 px | light pass | dark pass | Green dot stays apart from the slot on the plain drive.
 - drive_network | 16 px | light pass | dark pass | Three blue endpoints hang below the drive on a crisp horizontal rail.
 - drive_optical | 16 px | light pass | dark pass | Round disc rises above the case with its dark hub still distinct.
-- drive_removable | 16 px | light pass | dark pass | Horizontal blue stick keeps the silver connector on the right.
-- drive_system | 16 px | light pass | dark pass | Blue Start badge occupies the left end above the drive slot.
+- drive_removable | 16 px | light pass | dark pass | Horizontal blue stick with two contacts on the silver plug at the right.
+- drive_system | 16 px | light pass | dark pass | Blue Start badge stands above the left end of the drive slot.
 - event_viewer | 16 px | light pass | dark pass | Yellow warning triangle leaves the list bullets visible down the left.
 - exe_default | 16 px | light pass | dark pass | Window retains the blue title strip and left pane with space for lines at right.
 - file_archive | 16 px | light pass | dark pass | Dark zipper teeth run down the pale yellow page inside a warm gold outline to the pull.
@@ -114,7 +118,7 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - registry_editor | 16 px | light pass | dark pass | One block of teal cubes with two loose cubes at the right, lit from above.
 - resource_monitor | 16 px | light pass | dark pass | Cyan and green traces cross on the dark display above its foot.
 - security | 16 px | light pass | dark pass | White tick in a green circle overlaps the shield edge without hiding the blue field.
-- services | 16 px | light pass | dark pass | Small grey cog clears the coloured list markers at left.
+- services | 16 px | light pass | dark pass | Grey gear with flared teeth clears the coloured list markers at left.
 - settings | 16 px | light pass | dark pass | Teeth of the main outline surround a round blue hub with a pale gap.
 - settings_accessibility | 16 px | light pass | dark pass | White figure keeps its head separate and legs splayed inside a 14 px blue disc.
 - settings_accounts | 16 px | light pass | dark pass | Blue head sits above rounded shoulders with a clear gap.
@@ -133,7 +137,7 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - system_information | 16 px | light pass | dark pass | Blue information circle meets the screen corner while the stand stays clear.
 - task_manager | 16 px | light pass | dark pass | Green zigzag sits below a green header on the light chart.
 - task_scheduler | 16 px | light pass | dark pass | Clock hands remain distinct from the rows on the schedule.
-- terminal | 16 px | light pass | dark pass | Cyan chevron and short baseline stay apart against the dark window.
+- terminal | 16 px | light pass | dark pass | Cyan chevron and cursor stay apart in the dark window with rounded corners.
 - text_file | 16 px | light pass | dark pass | Grey text rules retain the shorter last line inside the pale page.
 - user_avatar_default | 16 px | light pass | dark pass | Blue bust remains framed by the circular light field.
 - user_folder | 16 px | light pass | dark pass | Blue head and shoulders sit below the paper stripe on gold.

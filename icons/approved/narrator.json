@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the waves beside the page fills 41 by 33 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 41 by 33 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "narrator",
-  "sheet_pixels": "991f3259351cd4ee106d9f5479281f878b4e8c12bc24bb2412a925df0ff09bd6",
+  "sheet_pixels": "3215ee73b30c879c524987639156177184f61f083e325edff1c5139229e5592f",
   "sources": {
     "icons/src/narrator.16.svg": "cf9e570ebb4d9cfe609b48c806f1d0b67cc4ec6c3fe15dcb01f126859749f488",
     "icons/src/narrator.24.svg": "2a28b1fd9a01cb74113139a39f3b55bf1cab25560a1b4b5d1afa854cb22f70e7",

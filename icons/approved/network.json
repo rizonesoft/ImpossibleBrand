@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the three nodes under the screen fills 32 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 32 by 40 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The three nodes under the screen distinguishes Network from This PC at 16 and 24 px.",
+      "reason": "The three nodes under the screen distinguish Network from the single node of Network computer at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "network",
-  "sheet_pixels": "f7928b4d04609c99ca62021b0813e1bfd740a47f0cd9092e3819c0aac2c898c8",
+  "sheet_pixels": "ece424a64328109ff192b530b5e9c1f88c391e36b89ab5230459f736f7e1c88d",
   "sources": {
     "icons/src/network.16.svg": "4f6a5e921980f3155e82951b56c0544c0d8584d9198f783a5a7648971d08860f",
     "icons/src/network.24.svg": "b74cc1b4bb5e781db9c22b3201cc1fd6032959175d70d754d80ede05485cf2bc",

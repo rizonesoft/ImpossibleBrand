@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the wrench on gold fills 40 by 32 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 32 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The steel wrench and gear on the folder face read at 32 to 256 px and differ from every other folder glyph.",
+      "reason": "The steel wrench on the folder face distinguishes Windows Tools from the glyph of Screenshots at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "windows_tools",
-  "sheet_pixels": "8cca423e214e5ab3119f911c7cb673165dae95acb2f5c13348bf2d050aa41334",
+  "sheet_pixels": "47c2db6ec2454966269f269db561b32467cf8cf092241d4c35ae8dd7ecd32907",
   "sources": {
     "icons/src/windows_tools.16.svg": "76321034ca195e536d301681943e10e64f3ca51df0c3e2c186880f89ab147038",
-    "icons/src/windows_tools.24.svg": "b9821635bf207e88516e7fa5b9f4d7caeb2be8a5fed91fa58cdee374059f9996",
+    "icons/src/windows_tools.24.svg": "b510844853c8f3e3a355919ade4fe112f7b49287f421e0233124115a0ba995c0",
     "icons/src/windows_tools.svg": "715b4257ff293eb87f2b22f91cbd1cc1623de8c6cf51cafbdd1b47d3dd788adf"
   }
 }

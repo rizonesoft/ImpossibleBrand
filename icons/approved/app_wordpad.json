@@ -34,10 +34,10 @@
     }
   },
   "name": "app_wordpad",
-  "sheet_pixels": "e184425edf49bc1fe2d1b4fecfb08501ce6ccb40620059e1220a7e53d6cee530",
+  "sheet_pixels": "fafa3917d14ef4fc6aa20d14fb585c40a5b9e182905623e86c5117e1a1b2a400",
   "sources": {
-    "icons/apps/wordpad.16.svg": "11b67fb70fec26b6cda8191cff03ebdc31a2787029f503691a85a0ee566213c9",
-    "icons/apps/wordpad.24.svg": "1ea75e3bcbb54203e28bb779c7b268e074f5eda11f2124db2472ddf4d104d31b",
+    "icons/apps/wordpad.16.svg": "1ac2ec70ddf9ce83dd0eb4353e6ce2962039dd7ff30013dbf827e1bfa0dca2f6",
+    "icons/apps/wordpad.24.svg": "2620c07cd3fdf6c34af421be0b390e42514725285bf948adff2a5f0ecb6dead9",
     "icons/apps/wordpad.svg": "57294603b658a80df4c0f67ed95d999532a67cf56e20acb937dc6d88e0da4855"
   }
 }

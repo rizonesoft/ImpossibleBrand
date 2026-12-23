@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="drive_removable-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.600"/></linearGradient><linearGradient id="drive_removable-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.040"/><stop offset="1" stop-color="palette:neutral.412"/></linearGradient></defs>
-<path d="M30 17.5H42.5a1.5 1.5 0 0 1 1.5 1.5V29a1.5 1.5 0 0 1-1.5 1.5H30Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
-<path d="M30 17.5H42.5a1.5 1.5 0 0 1 1.5 1.5V29a1.5 1.5 0 0 1-1.5 1.5H30Z" fill="url(#drive_removable-metal)"/>
-<path d="M30 17.5H42.5a1.5 1.5 0 0 1 1.5 1.5V29a1.5 1.5 0 0 1-1.5 1.5H30Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M34 18.1H42.5" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
-<rect x="37" y="20" width="3" height="3" rx=".5" fill="palette:neutral.724"/><rect x="37" y="25" width="3" height="3" rx=".5" fill="palette:neutral.724"/>
-<path d="M8 13H29a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
-<path d="M8 13H29a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="url(#drive_removable-body)"/>
-<path d="M8 13H29a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
-<path d="M8 13.6H29" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
-<path d="M18.5 18V30" stroke="palette:paper.white" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+<path d="M30 16H41.5a1.5 1.5 0 0 1 1.5 1.5V30.5a1.5 1.5 0 0 1-1.5 1.5H30Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M30 16H41.5a1.5 1.5 0 0 1 1.5 1.5V30.5a1.5 1.5 0 0 1-1.5 1.5H30Z" fill="url(#drive_removable-metal)"/>
+<path d="M30 16H41.5a1.5 1.5 0 0 1 1.5 1.5V30.5a1.5 1.5 0 0 1-1.5 1.5H30Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M32 16.6H41.5" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
+<rect x="36" y="19" width="3" height="3" rx=".5" fill="palette:neutral.724"/><rect x="36" y="26" width="3" height="3" rx=".5" fill="palette:neutral.724"/>
+<path d="M9 13H27a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M9 13H27a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="url(#drive_removable-body)"/>
+<path d="M9 13H27a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M9 13.6H27" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
+<path d="M18 18V30" stroke="palette:paper.white" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
 </svg>

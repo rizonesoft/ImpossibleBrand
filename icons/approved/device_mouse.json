@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the cable and blue wheel fills 22 by 40 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 22 by 40 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_mouse",
-  "sheet_pixels": "f322728fe8bdc5f2964f39d1f69dbf76dcd2ce59e737d946932b7cf73be6b832",
+  "sheet_pixels": "65bb35d273fd98f6291f64ccd490c589f19367b063d7082a920e4cf4f0b7cd62",
   "sources": {
     "icons/src/device_mouse.16.svg": "5d660eaaf64f03dea70ffd0c9652fdec27ad2be8bd7d4a2eb6e7f594eab8c611",
     "icons/src/device_mouse.24.svg": "c410bdcf53f14202bfb481cbfd4c59b587c12be65e68225d126a2236f0d71754",

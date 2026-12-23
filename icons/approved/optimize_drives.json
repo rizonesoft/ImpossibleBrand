@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "disk_management",
-    "light": "disk_management"
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the series of narrow blue bars fills 42 by 27 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 27 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The series of narrow blue bars distinguishes Optimise Drives from Disk Management at 16 and 24 px.",
+      "reason": "The row of narrow blue bars distinguishes Optimise Drives from the plain Fixed drive at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "optimize_drives",
-  "sheet_pixels": "fd9bdffd2d1815360e800227fb9dcd8d06548be0f3c8ea5f49441701ee6a40ac",
+  "sheet_pixels": "4afda6e1dd781a9b447d48022b9a6c5d2d390516dc5e7313e081c118e749cc90",
   "sources": {
     "icons/src/optimize_drives.16.svg": "2b7457e21f746f496332f5134a1d3ce8c5f37a42f01328ec199cdc78d7289947",
     "icons/src/optimize_drives.24.svg": "9499420777516527c3236708f008249f3f9e9c6203e5a701f2559b06428345ad",

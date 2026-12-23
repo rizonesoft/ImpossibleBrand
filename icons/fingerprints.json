@@ -3,7 +3,7 @@
     "colors": "77559c54025a47a96638fba891d64a974a223ab5024253aa01e52b0975fbfcba",
     "inputs": {
       "code": {
-        "parts/monitor.py": "bca6e32082207abfa66b6618db2e68530ad6889ac4376bfaa065ea2540882f6b",
+        "parts/monitor.py": "15032fa562f3e6438136966bf388dc8ebf8ed007bce3bd18b280e701712cccf8",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -30,20 +30,20 @@
     "colors": "13c5f6a77c792f801ac447c7ebcc09647ec632a3fe2aa39cb939633d4a21905b",
     "inputs": {
       "code": {
-        "parts/drive.py": "0507d663fb1b0c5dbadedaadfece2db290d61a5669abae04559ac851015b4e53",
+        "parts/drive.py": "a1fa2353c1a89983b1fe6dc9d04849448bb45ea114d744c4f48832d1e72b20d9",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
       "definition": "a721f0734fe0e3bfcd363d97096afb7c6cedffa954b9929f6001a94ee189faa3",
       "version": 1
     },
-    "output": "739d8c089e324d7674d7198cc5a86d67ca3159482ec27af2320ba6ea5462717d"
+    "output": "7140aedf1a6027ea7d168a659f4fe597a197f3aa14c490ca2de78d0225bb664b"
   },
   "drive_system": {
     "colors": "c1385a14241807748374002cb6298987aed3c389a8cfd56e3a52f799a0ceb0ca",
     "inputs": {
       "code": {
-        "parts/drive.py": "0507d663fb1b0c5dbadedaadfece2db290d61a5669abae04559ac851015b4e53",
+        "parts/drive.py": "a1fa2353c1a89983b1fe6dc9d04849448bb45ea114d744c4f48832d1e72b20d9",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -220,7 +220,7 @@
     "colors": "4163e7af3061fd933f6ba8c6fee2eb05cc302db85f73e8f6d0e77212f2914fd0",
     "inputs": {
       "code": {
-        "parts/monitor.py": "bca6e32082207abfa66b6618db2e68530ad6889ac4376bfaa065ea2540882f6b",
+        "parts/monitor.py": "15032fa562f3e6438136966bf388dc8ebf8ed007bce3bd18b280e701712cccf8",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },

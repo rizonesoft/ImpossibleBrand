@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the envelope on paper fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_email",
-  "sheet_pixels": "b1ffd599bf43f527be3818fa9e72b2b530b9c161e6f4306262e5567b1ef6b6ed",
+  "sheet_pixels": "eddc196b86dff9c2e5b990309a6c00d5d5107b7f0eb6281faceb790667ba27f1",
   "sources": {
     "icons/src/file_email.16.svg": "c894e12cd9d27351dd401ae240100ffdebda2969da93b3f96168bad00e3cfd50",
     "icons/src/file_email.24.svg": "66fcc87924c25e822f9deec861ba912f844974d54944187e97d6387f2a3fed18",

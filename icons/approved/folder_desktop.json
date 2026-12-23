@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the monitor on the folder fills 40 by 32 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 32 px.",
       "status": "pass"
     },
     "recognition": {

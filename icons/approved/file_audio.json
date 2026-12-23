@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the purple note on paper fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_audio",
-  "sheet_pixels": "f6ec85064b467e038326118e39642f1a930150ed93af7cd28b75996ff0fcdc08",
+  "sheet_pixels": "03fffa6736e91790f15aa9d98002fc3b9f0f63c71ba213293f137a34d2e45d48",
   "sources": {
     "icons/src/file_audio.16.svg": "7589e6ee0f4021e45e7630555b33f991f63c102f2c7de68aaa7e558e8dc8c1a0",
     "icons/src/file_audio.24.svg": "49b65c41ecf354aab6119837650db3e12601f68c77e134fc64ce3bfd2785f99a",

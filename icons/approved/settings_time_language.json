@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the A beside a clock fills 41 by 40 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 41 by 40 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_time_language",
-  "sheet_pixels": "0011774aeb4ca52772de3c9efaace695032def474ac08e0018369fe5980fb1b7",
+  "sheet_pixels": "e19e053fc9b4914d60b87ed45deac23017db26f9288a7953b0ba7814b0245de6",
   "sources": {
     "icons/src/settings_time_language.16.svg": "cb7cac00bdd37e0c129650f923f78253405bbdb41f796858a3a5bf144cac6dd8",
     "icons/src/settings_time_language.24.svg": "84983770fa3c5a492b41adddeeb62b3fe79e1902973a7af35d23a81c9eb927fc",

@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "settings_privacy_security",
-    "light": "drive_removable"
+    "light": "app_chess"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The tag point and the caret distinguish Rename from the stick of Removable drive on light and the shield of Privacy and security on dark.",
+      "reason": "The tag point and the caret distinguish Rename from the rook of Chess on light and the shield of Privacy and security on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_rename",
-  "sheet_pixels": "bf2a6931667dc7ea21770d0c5c0ab2126ca730181f83bc95aee37385977a5d6b",
+  "sheet_pixels": "0a954fdc52fb87d1428d056f6e3a3039a034261a4ddad41107d3f1eb32c531ae",
   "sources": {
     "icons/apps/rename.16.svg": "e26ac58c259293e8a1a90e7801f4c89bf20c1b79c616a467c3e3afa39d3feed4",
     "icons/apps/rename.24.svg": "dee6586f06e3d88efb124783408e71a20520025cecf2533317ba5b7f373e5319",

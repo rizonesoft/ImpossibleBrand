@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the clock over a checklist fills 41 by 42 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 41 by 42 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "task_scheduler",
-  "sheet_pixels": "47b7315b2425682c304f38662c497e1156de6af90989d753ebef5cb709c8b21c",
+  "sheet_pixels": "78ec0c4be2ef34ff3f9afb3fbaf96493b2189d13443307e5aea2ae4cd88211c3",
   "sources": {
     "icons/src/task_scheduler.16.svg": "91fa59fb4cd9e039d0a8cbff1934cf1921c19fa1d15f18e3f25b8123681b9af7",
     "icons/src/task_scheduler.24.svg": "df12ecba5d5a3f4939922de20c5f93d1b30a3b5e5e3470de6cf3b0159548ca22",

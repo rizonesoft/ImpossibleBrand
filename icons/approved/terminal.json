@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the cyan prompt fills 40 by 35 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 35 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "terminal",
-  "sheet_pixels": "045ba4526f1057aa3af8f321b0b3ef41506ffb3d08e812b7f5392d776f22e0d6",
+  "sheet_pixels": "9771b0fe5e603dfd6201bd46722175acf6e3ddec250416850991a9a2359051f9",
   "sources": {
-    "icons/src/terminal.16.svg": "1e4563e699e931331a7efcf4fa8a391ded87f3898597c8e1830ffe0c519d2263",
-    "icons/src/terminal.24.svg": "50de5051749909fdebd08e52d84352e31b3d35f4c31236223d142b784064c486",
-    "icons/src/terminal.svg": "5f540af1d877c6e1b493e24c4446175b95874a4dc6f87d1384cce5e9cbabb535"
+    "icons/src/terminal.16.svg": "b2e01be9728c48869a63bbe04b4aaec3bd5117a6616a6fca47ffcee03ed9ea0c",
+    "icons/src/terminal.24.svg": "1050e4f6e6bbd7d75c3d43786ed8c29daf19ee5d84ae514f56477b2c9955ac77",
+    "icons/src/terminal.svg": "215e5faa332aec8fb54629cf9326a95202f15bf51ed3ce48366150b1dea2dff0"
   }
 }

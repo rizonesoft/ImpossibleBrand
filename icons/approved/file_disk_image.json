@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the disc on paper fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_disk_image",
-  "sheet_pixels": "1424cb186d98dbb5583724d77f7a12884948a969f2db073507a230e24f4bf994",
+  "sheet_pixels": "9b577611c4264033ec5bab835319bb9fc66effadcf8fc2e7c3278f8e2847210c",
   "sources": {
     "icons/src/file_disk_image.16.svg": "1478e3dcd0be45aa552bdd1442cc9e841543ff8765046e67df91bafb3f0dbeaf",
     "icons/src/file_disk_image.24.svg": "5910a2699da9503657c87fb51dfc13ee3e02b8ddec9c497bdaf5b72958ed5e2a",

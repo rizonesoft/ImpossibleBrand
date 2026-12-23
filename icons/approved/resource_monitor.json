@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "terminal",
-    "light": "terminal"
+    "light": "settings_personalization"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the pair of traces on a dark monitor fills 40 by 37 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 37 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The pair of traces on a dark monitor distinguishes Resource Monitor from Terminal at 16 and 24 px.",
+      "reason": "The two traces on a dark monitor distinguish Resource Monitor from the bright picture of Personalization on light and the window of Terminal on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "resource_monitor",
-  "sheet_pixels": "9ab3335d79f2d23c01db1d59953918476f36d128b4db944ec76a0c82bb79e62d",
+  "sheet_pixels": "529cae4191d45bc9f010a47b4982501bc801d533142cd8fc55a6f95cb8ec8b65",
   "sources": {
     "icons/src/resource_monitor.16.svg": "90d6eef8877264698901bb76ebad425832313f870dbe56003bb775ed1df71299",
     "icons/src/resource_monitor.24.svg": "aa614e2f12ebef3661f7fa2067ee800cf6ac56359049f9b06813b421a888cb67",

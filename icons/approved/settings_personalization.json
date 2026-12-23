@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the brush on the sunset display fills 40 by 33 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 40 by 33 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_personalization",
-  "sheet_pixels": "413416b83fac36e50f7be6f27a6d9e87f414a667992d8495f9c5476d25e1fbf6",
+  "sheet_pixels": "af3deddd1d6ed0c403de78f383c3853fa2f81954341e60d0124c15b1b13aa7ba",
   "sources": {
     "icons/src/settings_personalization.16.svg": "d8d8c85375a325560114bd7eb9895dc1ae8d3f2d5bcf14cdbb9c8f63f8706f11",
     "icons/src/settings_personalization.24.svg": "78a64a69b2954e4a427529c9b8d8b267f39f586230d13a4d84bce8d1e5f156fe",

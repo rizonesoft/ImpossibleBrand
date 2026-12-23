@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the gear on paper fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "dll_default",
-  "sheet_pixels": "8ff25538d3d5b26a14d3e7d4d97d0c2fb0f0583066c68eecc6027f1f9c27b2db",
+  "sheet_pixels": "a4b0673a27a723ce5d24526224218801e471cf6c094e22b946f596b5d9a22b3d",
   "sources": {
     "icons/src/dll_default.16.svg": "2eb05fd6439f1b6830799ae8b3950e463358891b22b65d0a0223e58221e28033",
-    "icons/src/dll_default.24.svg": "49eeeb3cb7093d4524cb395f63f397aecee81a3baa0557963e2786e9ad2a5511",
+    "icons/src/dll_default.24.svg": "69d292d76dd9b3d9c0db662a314317da287df550ca9e36e38c2bfc274240df8a",
     "icons/src/dll_default.svg": "74356127b3f66aab0e60202993185a680f13dfb1b6c499edc01901e6336c61bb"
   }
 }

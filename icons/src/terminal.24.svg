@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="terminal-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient></defs>
 <path d="M4.0 8.0H44.0a2.0 2.0 0 0 1 2.0 2.0V38.0a2.0 2.0 0 0 1-2.0 2.0H4.0a2.0 2.0 0 0 1-2.0-2.0V10.0a2.0 2.0 0 0 1 2.0-2.0Z" fill="url(#terminal-24-g1)"/>
-<path d="M2 8H46V14H2Z" fill="palette:terminal.rim"/>
-<path d="M3.0 9.0H45.0V39.0H3.0Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.0"/>
+<path d="M2 10a2 2 0 0 1 2-2H44a2 2 0 0 1 2 2V14H2Z" fill="palette:terminal.rim"/>
+<path d="M4 9H44a1 1 0 0 1 1 1V38a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.0"/>
 <path d="M7 21L13 25L7 29" fill="none" stroke="palette:terminal.prompt" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M18 28H30V30H18Z" fill="palette:terminal.prompt" fill-opacity="1.0"/>
 </svg>

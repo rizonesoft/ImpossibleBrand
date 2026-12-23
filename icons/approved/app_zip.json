@@ -34,10 +34,10 @@
     }
   },
   "name": "app_zip",
-  "sheet_pixels": "5e727e5c12e88e3fe25c7b8c0b08a0999a0b4c3788c631cb313af3b0bc85a731",
+  "sheet_pixels": "c045203201222a4ea7770161b12e70f8bfd95e925cd3af6b1a48ade9675b3a35",
   "sources": {
-    "icons/apps/zip.16.svg": "281fc760eeb26a27a6c9a4f29a786f372e6292d53964c4daa68030e1e656cd09",
-    "icons/apps/zip.24.svg": "ca0380650d4bb6bec6a36b2614b401246017d192a8b31ead621246325db7d193",
+    "icons/apps/zip.16.svg": "d9200ca58e9ed14a4470840f675a48d19fadc2fbfef910be597e8edc0452fe31",
+    "icons/apps/zip.24.svg": "3c1597bfc6632fb3ea2a218e55c006d741634eee3422317d89864a9187d99d9a",
     "icons/apps/zip.svg": "672b594abc68b70005573a48b11068dfa9cc8f0834e123cbe386ec3e47444947"
   }
 }

@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the unmarked folded sheet fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_default",
-  "sheet_pixels": "155489c999518fd6943ec73503ecc690519e83682e4950859dc82af571d14ddd",
+  "sheet_pixels": "04fadaed97084899f2d8d0c6c2ea3353ecdc389601cc48ce419f2a089d1df19d",
   "sources": {
     "icons/src/file_default.16.svg": "c24f0c73584aa2d97153d09c2847212bddde66a9db1cea1ff3ee7d42b6953861",
-    "icons/src/file_default.24.svg": "1ba9883092a8e5495d1ce6c678635ae1973229d03d1ad346ded94b67fd74b0f6",
+    "icons/src/file_default.24.svg": "4f3ddeaac17f3ed4a1a9d34eff942f964043e49656e8759a991fbd7386c3ca3f",
     "icons/src/file_default.svg": "0d76f2a1c19e4ceb4ffd7ebef14b5464db2aae8660e169bfa3a12148732224c2"
   }
 }

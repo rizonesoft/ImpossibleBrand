@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the pair of code brackets fills 28 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 28 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_code",
-  "sheet_pixels": "9541f24ce0a1c25c866655df1dac09466f7ffbed5990179073c767269af1b145",
+  "sheet_pixels": "16de3574c0bee6d67f147fc75bc76f81bf00bacb46b72f74d7f4305149c3e721",
   "sources": {
     "icons/src/file_code.16.svg": "b0dbae51c0b3bd83545ba1b90a8bf477ef20e2034f42a429fee91bdd405edd19",
     "icons/src/file_code.24.svg": "6d328407518eeaacbb0d02bb26a9b9955c50fb5acc81ad78398dd0492872bb52",

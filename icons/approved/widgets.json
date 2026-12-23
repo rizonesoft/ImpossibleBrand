@@ -1,6 +1,6 @@
 {
   "closest": {
-    "dark": "app_rename",
+    "dark": "drive_removable",
     "light": "security"
   },
   "judged": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the three coloured tiles fills 42 by 35 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 42 by 35 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The coloured tiles distinguish Widgets from the shield of Security on light and the tag of Rename on dark.",
+      "reason": "The coloured tiles distinguish Widgets from the shield of Security on light and the stick of Removable drive on dark.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "widgets",
-  "sheet_pixels": "e681515accedcbf6e5b75368ad68ac5a51bb4b9bc4a810fb12414030568261b1",
+  "sheet_pixels": "5b90f6bef6538f02117d03150b1c485901e6007f9c79bde88ab715f317388ba6",
   "sources": {
     "icons/src/widgets.16.svg": "42bbfabb22cf03c8a1a337299907c87c17bf5fb5eb5d6972d9397deb9f53d5b6",
     "icons/src/widgets.24.svg": "36b9650e98305cf7f2ced404123f111af61d981542662f5ad67f9d2eaf29ecdd",

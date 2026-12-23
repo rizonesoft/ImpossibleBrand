@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "optimize_drives",
-    "light": "optimize_drives"
+    "dark": "drive_fixed",
+    "light": "drive_fixed"
   },
   "judged": {
     "cohesion": {
@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the blue line under the lid fills 38 by 23 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 38 by 23 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The blue line under the lid distinguishes Scanner from Optimise Drives at 16 and 24 px.",
+      "reason": "The blue line under the lid distinguishes Scanner from Fixed drive at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_scanner",
-  "sheet_pixels": "faf3351a93b13e2e74eb044aaa841457c240ae46a0e4d32195c5597181557ba9",
+  "sheet_pixels": "15a804d129995585e8265acb7aeabd68978d31d73990cb963be687eeb83114ca",
   "sources": {
     "icons/src/device_scanner.16.svg": "e3b32f3e84d4c941d02a685019ee7877b8002b8fb006e3dcc0c1ee85e9a84205",
     "icons/src/device_scanner.24.svg": "c4375a6e5c451a314852b75e36cdbb1e92638b592669d0848a0e106d36afa140",

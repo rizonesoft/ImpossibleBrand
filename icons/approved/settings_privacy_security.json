@@ -21,11 +21,11 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the white check inside the shield fills 32 by 41 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 32 by 41 px.",
       "status": "pass"
     },
     "recognition": {
-      "reason": "The white check in a shield distinguishes Privacy and security from the tag and caret of Rename on both grounds.",
+      "reason": "The white check in the middle of the shield distinguishes Privacy and security from Security, whose check stands in a green badge at the corner at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_privacy_security",
-  "sheet_pixels": "72c9903f4eea630dca259e1b116ff959c6d18a3617777d0ca81399a1477b5b35",
+  "sheet_pixels": "8dcdb7fb744e48d793dda2a2fb94e07bdd6f17086b2347b2acd8a66e93d93ed9",
   "sources": {
     "icons/src/settings_privacy_security.16.svg": "f13e2617ce2dd56fd73284351cc54960ca77eb1c053e92bf4c4c92a5e138cf24",
     "icons/src/settings_privacy_security.24.svg": "8a38ebb90da7e136f81913a8c787ee716e1c738ff048d66e015b4b43da9af1bf",

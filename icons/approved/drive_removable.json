@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the horizontal USB plug fills 40 by 23 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 23 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_removable",
-  "sheet_pixels": "6895997be8139d496de647795a337073d083c9e925091effd7fad057c68be283",
+  "sheet_pixels": "ab3a94695f85bc0c0d2c36063d117a8f8f7a98dd393883da239c82a1407d9499",
   "sources": {
-    "icons/src/drive_removable.16.svg": "95429bbbd19959aeb26c3bb5f646ded06176d17d438f1f96aae979d90df9c43c",
-    "icons/src/drive_removable.24.svg": "f677deb82f714c83ecde4294846b3d3ccfe4d9cd225b61d576b613b13682ed29",
-    "icons/src/drive_removable.svg": "739d8c089e324d7674d7198cc5a86d67ca3159482ec27af2320ba6ea5462717d"
+    "icons/src/drive_removable.16.svg": "9489f8e38cb20e2546347040c0561f43e2f09fa92d27cda6f4859ded672d81e3",
+    "icons/src/drive_removable.24.svg": "f58e1c1d27a26c714d9fd0b8a6aef2aaf18f8c2193f6b5e96149423cb1376ad5",
+    "icons/src/drive_removable.svg": "7140aedf1a6027ea7d168a659f4fe597a197f3aa14c490ca2de78d0225bb664b"
   }
 }

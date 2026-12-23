@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_zip",
-    "light": "app_zip"
+    "dark": "folder_open",
+    "light": "folder_open"
   },
   "judged": {
     "cohesion": {
@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The yellow note has horizontal lines and a curled tip where Zip has a vertical fastener and folder tab at 16 and 24 px.",
+      "reason": "The yellow note has horizontal lines and a curled corner where Open folder has a tab and white paper at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_stickynotes",
-  "sheet_pixels": "b9e1d28e52c8b328ff1a1facc88fe8399aa08e100b2dfed76d849f76133793cb",
+  "sheet_pixels": "44c905e128e6240c7070e74e5f412d29992aac29517378c765c8b836ea3ce23b",
   "sources": {
     "icons/apps/stickynotes.16.svg": "ef25bd9225ff580c6f6d8ad065b9085f58bc6a828ac7bcd250346f48b92a685d",
     "icons/apps/stickynotes.24.svg": "e167503a2ee5ec8c1f16f49a0db9ca37b7c6abeb0a7c2971bf8a2a405170c1f3",

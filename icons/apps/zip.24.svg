@@ -4,10 +4,6 @@
 <path d="M4 14H44V18H4Z" fill="#FFF3CE"/>
 <path d="M3.0 16.0H45.0a1.0 1.0 0 0 1 1.0 1.0V39.0a1.0 1.0 0 0 1-1.0 1.0H3.0a1.0 1.0 0 0 1-1.0-1.0V17.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#zip-24-g2)"/>
 <path d="M2.0 16.0H46.0V18.0H2.0Z" fill="#FFE79A" fill-opacity="1.0"/>
-<path d="M24 18h2v2h-2Z" fill="#5D6B7C"/>
-<path d="M22 20h2v2h-2Z" fill="#5D6B7C"/>
-<path d="M24 22h2v2h-2Z" fill="#5D6B7C"/>
-<path d="M22 24h2v2h-2Z" fill="#5D6B7C"/>
 <path d="M24 26h2v2h-2Z" fill="#5D6B7C"/>
 <path d="M22 28h2v2h-2Z" fill="#5D6B7C"/>
 <path d="M24 30h2v2h-2Z" fill="#5D6B7C"/>
@@ -16,6 +12,5 @@
 <path d="M22 36h2v2h-2Z" fill="#5D6B7C"/>
 <path d="M24 38h2v2h-2Z" fill="#5D6B7C"/>
 <path d="M20 16H28V20H20Z" fill="#7F91A6"/>
-<path d="M20 16H28V18H20Z" fill="#C9D3DE"/>
 <path d="M22 20H26V26H22Z" fill="#7F91A6"/>
 </svg>

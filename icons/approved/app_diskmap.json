@@ -25,7 +25,7 @@
       "status": "pass"
     },
     "recognition": {
-      "reason": "The multicolour treemap over a drive differs from the window and clock of Task Scheduler on light and Solitaire on dark.",
+      "reason": "The multicolour treemap over the drive distinguishes Disk Map from the disc of Optical drive at 16 and 24 px.",
       "status": "pass"
     },
     "stroke": {

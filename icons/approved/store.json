@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the bag handle fills 34 by 42 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 34 by 42 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "store",
-  "sheet_pixels": "27b6897805801bf2ed742d98d9c11817a632f6ca41339c33e2a93f8a1d174752",
+  "sheet_pixels": "6669b9fe1c10fb4f7f707d9e15c5ad8877db0a3b5fb4cea93e98747f3aa1b8d2",
   "sources": {
     "icons/src/store.16.svg": "8ef3f6016e19a9475d839018765d03403252c57ebc016034ad18002448045679",
     "icons/src/store.24.svg": "25775bf34706804146088fd29317fb16f3275c9fa226d3f248b27a96cf81a4fa",

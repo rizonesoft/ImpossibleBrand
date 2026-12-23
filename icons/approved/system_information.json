@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the round information badge fills 40 by 39 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 40 by 39 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "system_information",
-  "sheet_pixels": "9d603b19e1eaeeec3c040ccde9b444295af63b43636c4aebfe556fd06c025fba",
+  "sheet_pixels": "d28401378b4d794431d904b6c3134aae202da84dadd03eec47917d996e0b623c",
   "sources": {
     "icons/src/system_information.16.svg": "5feee2d11b621c378c4a8191f30603f952838697b33279710a6466f2ad1b9072",
     "icons/src/system_information.24.svg": "9d7f57a424abdc7aae92b2e0231ca2268cdb7683bf2ae2d464a4574c41185053",

@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the stepped cluster of cubes fills 38 by 34 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 38 by 34 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "registry_editor",
-  "sheet_pixels": "becc5638bc0ab9121f3e2ce3e021ef714a97ae4a50d25cdd7b1544c219ea9275",
+  "sheet_pixels": "121b20384c0eb242e20bb374fbbe30e4b710a8f8e12e328e0ced466de2f93a68",
   "sources": {
     "icons/src/registry_editor.16.svg": "f5438c60ff62cf51e48d029618bc6991cb052752e8470dba10fb7749e000699c",
     "icons/src/registry_editor.24.svg": "cde18a65f347f16d3b1013381de072bfd36f87aadbfb1e855035d98142f528cb",

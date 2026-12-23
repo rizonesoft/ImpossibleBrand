@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="drive_system-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.532"/></linearGradient></defs>
-<rect x="3" y="9" width="42" height="30" rx="3" fill="url(#drive_system-16-g1)"/>
-<rect x="4.5" y="10.5" width="39" height="27" rx="1.5" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3"/>
-<path d="M9 33H30V36H9Z" fill="palette:drive.system.edge"/>
-<path d="M36 33H39V36H36Z" fill="palette:drive.led"/>
-<g transform="translate(-9 -6)">
-<path d="M19.500 18.000L29.625 18.000C30.141 18.000 30.623 18.267 30.895 18.703L32.747 21.666C32.475 21.262 32.016 21.000 31.500 21.000L21.000 21.000L21.000 30.000L18.000 30.000L18.000 19.500C18.000 18.670 18.670 18.000 19.500 18.000Z" fill="palette:logo.top.end"/>
-<path d="M33.000 22.500L33.000 32.625C33.000 33.141 32.733 33.623 32.297 33.895L29.339 35.747C29.737 35.475 30.000 35.016 30.000 34.500L30.000 24.000L21.000 24.000L21.000 21.000L31.500 21.000C32.330 21.000 33.000 21.670 33.000 22.500Z" fill="palette:drive.system.mid"/>
-<path d="M30.000 24.000L30.000 34.500C30.000 35.330 29.330 36.000 28.500 36.000L18.375 36.000C17.859 36.000 17.377 35.733 17.105 35.297L15.253 32.334C15.525 32.737 15.984 33.000 16.500 33.000L27.000 33.000L27.000 24.000Z" fill="palette:drive.system.blue"/>
-<path d="M27.000 30.000L27.000 33.000L16.500 33.000C15.670 33.000 15.000 32.330 15.000 31.500L15.000 21.375C15.000 20.859 15.267 20.377 15.703 20.105L18.666 18.253C18.262 18.525 18.000 18.984 18.000 19.500L18.000 30.000Z" fill="palette:drive.system.light"/>
-<path d="M18.000 27.000L21.000 27.000L21.000 30.000L18.000 30.000Z" fill="palette:logo.shadow" fill-opacity="0.3"/>
-<path d="M24.000 21.000L24.000 24.000L21.000 24.000L21.000 21.000Z" fill="palette:logo.shadow" fill-opacity="0.3"/>
-<path d="M27.000 27.000L27.000 24.000L30.000 24.000L30.000 27.000Z" fill="palette:logo.shadow" fill-opacity="0.3"/>
-<path d="M24.000 30.000L27.000 30.000L27.000 33.000L24.000 33.000Z" fill="palette:logo.shadow" fill-opacity="0.3"/>
-</g>
+<rect x="3" y="12" width="42" height="24" rx="3" fill="url(#drive_system-16-g1)"/>
+<rect x="4.5" y="13.5" width="39" height="21" rx="1.5" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3"/>
+<path d="M9 30H27V33H9Z" fill="palette:drive.system.edge"/>
+<path d="M36 30H39V33H36Z" fill="palette:drive.led"/>
+<path d="M9 15H18V18H9Z" fill="palette:logo.top.end"/>
+<path d="M18 15H21V24H18Z" fill="palette:drive.system.mid"/>
+<path d="M12 24H21V27H12Z" fill="palette:drive.system.blue"/>
+<path d="M9 18H12V27H9Z" fill="palette:drive.system.light"/>
 </svg>

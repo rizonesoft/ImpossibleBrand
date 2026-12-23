@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the warning triangle over the list fills 37 by 41 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the whole icon fills 37 by 41 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "event_viewer",
-  "sheet_pixels": "9b5aa61babcca5e4690e006e649288f03aef70317cb8fafcc05379f746b0fb1e",
+  "sheet_pixels": "d27bd21de967bd7378c1a17cfd50f9face0a839a37f5458e4b3c0a0d1d006658",
   "sources": {
     "icons/src/event_viewer.16.svg": "79960d0d7dc9cac3af5253fd1c46656bf5112e2977c86654a4723954ba3cad9f",
     "icons/src/event_viewer.24.svg": "5c625fcc7e5e43df616bc16867ef0c642aafdd54121a043e5853f02765d228b7",

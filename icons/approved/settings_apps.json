@@ -21,7 +21,7 @@
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the coloured list markers fills 40 by 39 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the whole icon fills 40 by 39 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "settings_apps",
-  "sheet_pixels": "ab90b2ffa0956dffde3ffb1861c00ea67fbd43b99e059d8809f7809d4bb392b0",
+  "sheet_pixels": "203533a38964d2b25e70b7ab2fa00e45dc9470b46aac6dc15c6c2e68dc5f5ec1",
   "sources": {
     "icons/src/settings_apps.16.svg": "6a3cda0eebbb110551b9e44e58ad1f9e55b94fd52a7c9529375ad2a3c09652b3",
     "icons/src/settings_apps.24.svg": "5399057d2d95c3a30ea1b21e6d30b01ad239b2f8f8141c15cc3cf06c01668fe5",
