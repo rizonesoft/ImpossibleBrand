@@ -249,13 +249,12 @@ def test_the_picture_of_an_icon_opens_every_size_at_true_pixels(visit, scale):
     assert sizes.locator('figure img').evaluate_all(TRUE) == [[f'{n}/folder_music.png', n, n] for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
 
 
-def test_each_size_and_drawing_of_a_card_is_taken(visit):
-    page = visit('assets.html?q=folder+music')
-    links = page.locator('#icon-folder_music .links a')
-    names = [f'icons/color/{n}/folder_music.png' for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)] + [f'icons/src/folder_music.{n}.svg' for n in (16, 24)]
+@pytest.mark.parametrize('row, names', [(0, [f'icons/color/{n}/folder_music.png' for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)]), (1, [f'icons/src/folder_music.{n}.svg' for n in (16, 24)])])
+def test_each_size_and_drawing_of_a_card_is_taken(visit, row, names):  # in two pages, for Chromium gives one page ten downloads
+    links = visit('assets.html?q=folder+music').locator('#icon-folder_music .links').nth(row).locator('a')
     assert links.count() == len(names)
     for link, name in zip(links.all(), names):
-        with page.expect_download() as taken:
+        with link.page.expect_download() as taken:
             link.click()
         assert Path(taken.value.path()).read_bytes() == (ROOT / name).read_bytes()
 
