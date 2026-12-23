@@ -8,47 +8,48 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 2: Contract, palette and pack
 
-Sections: 37 | Checklist items: 248
+Sections: 38 | Checklist items: 254
 
-| Status | Reference   | Deliverable                                          | Needs       | Items |
-| ------ | ----------- | ---------------------------------------------------- | ----------- | ----- |
-| [x]    | D01 T01 §1  | OS locator and Need probes                           | none        | 12    |
-| [x]    | D01 T01 §2  | Contract pull at a pinned OS commit                  | none        | 9     |
-| [x]    | D01 T01 §3  | Art palette file                                     | none        | 6     |
-| [x]    | D01 T01 §4  | Named colours in every seeded source                 | none        | 6     |
-| [x]    | D01 T01 §8  | First contract pull                                  | os-contract | 4     |
-| [x]    | D01 T01 §5  | Pack manifest generator                              | none        | 10    |
-| [x]    | D01 T01 §6  | Brand check                                          | none        | 13    |
-| [x]    | D01 T01 §7  | Check wired into commits and runs                    | none        | 7     |
-| [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller | none        | 2     |
-| [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices  | none        | 6     |
-| [x]    | D01 T01 §11 | Checkout-relative policy through symlinks            | none        | 3     |
-| [x]    | D02 T02 §2  | Test suite on GitHub runners                         | none        | 9     |
-| [x]    | D06 T02 §1  | Windows 11 cursors                                   | none        | 4     |
-| [x]    | D06 T02 §2  | Mac cursors                                          | none        | 4     |
-| [x]    | D06 T02 §3  | Application icons                                    | none        | 4     |
-| [x]    | D06 T02 §4  | System icons at 16 px                                | none        | 4     |
-| [x]    | D06 T02 §5  | System icons at 24 px                                | none        | 5     |
-| [x]    | D06 T02 §6  | System icons from 32 to 256 px                       | none        | 4     |
-| [x]    | D06 T02 §7  | Wallpaper pairs                                      | none        | 4     |
-| [x]    | D06 T02 §8  | Adwaita cursors                                      | none        | 4     |
-| [x]    | D06 T02 §9  | OS logo and wordmarks                                | none        | 4     |
-| [x]    | D06 T02 §10 | Boot shortcuts                                       | none        | 4     |
-| [x]    | D06 T02 §11 | Brand mark and promotional artwork                   | none        | 4     |
-| [x]    | D06 T02 §12 | Windows cursor correction evidence                   | none        | 4     |
-| [x]    | D06 T02 §13 | OS identity browser and reversal evidence            | none        | 4     |
-| [x]    | D06 T02 §14 | Icon and cursor redraw release verification          | none        | 5     |
-| [x]    | D06 T02 §15 | Approved improved drawings of 17 families            | none        | 13    |
-| [x]    | D06 T02 §16 | Consistency checks for icon families                 | none        | 11    |
-| [x]    | D06 T02 §17 | Repairs the consistency checks find                  | none        | 12    |
-| [x]    | D04 T02 §1  | Banners for the first four programs                  | none        | 9     |
-| [x]    | D04 T02 §4  | Icon and banners for Iodine                          | none        | 7     |
-| [x]    | D04 T02 §2  | README, address, badges and About box                | none        | 10    |
-| [ ]    | D04 T02 §5  | Searchable list of every asset                       | none        | 10    |
-| [ ]    | D04 T02 §6  | A desktop one can touch                              | none        | 9     |
-| [ ]    | D04 T02 §3  | Drift check and repair for every asset               | none        | 10    |
-| [ ]    | D04 T02 §7  | Rows of the family map and stale guides              | none        | 7     |
-| [-]    | D06 T02 §18 | Front view for Registry Editor and Installer         | none        | 5     |
+| Status | Reference   | Deliverable                                              | Needs       | Items |
+| ------ | ----------- | -------------------------------------------------------- | ----------- | ----- |
+| [x]    | D01 T01 §1  | OS locator and Need probes                               | none        | 12    |
+| [x]    | D01 T01 §2  | Contract pull at a pinned OS commit                      | none        | 9     |
+| [x]    | D01 T01 §3  | Art palette file                                         | none        | 6     |
+| [x]    | D01 T01 §4  | Named colours in every seeded source                     | none        | 6     |
+| [x]    | D01 T01 §8  | First contract pull                                      | os-contract | 4     |
+| [x]    | D01 T01 §5  | Pack manifest generator                                  | none        | 10    |
+| [x]    | D01 T01 §6  | Brand check                                              | none        | 13    |
+| [x]    | D01 T01 §7  | Check wired into commits and runs                        | none        | 7     |
+| [x]    | D01 T01 §9  | Replacement-ref regression independent of the caller     | none        | 2     |
+| [x]    | D01 T01 §10 | OS pack defaults, cursor themes and release notices      | none        | 6     |
+| [x]    | D01 T01 §11 | Checkout-relative policy through symlinks                | none        | 3     |
+| [x]    | D02 T02 §2  | Test suite on GitHub runners                             | none        | 9     |
+| [x]    | D06 T02 §1  | Windows 11 cursors                                       | none        | 4     |
+| [x]    | D06 T02 §2  | Mac cursors                                              | none        | 4     |
+| [x]    | D06 T02 §3  | Application icons                                        | none        | 4     |
+| [x]    | D06 T02 §4  | System icons at 16 px                                    | none        | 4     |
+| [x]    | D06 T02 §5  | System icons at 24 px                                    | none        | 5     |
+| [x]    | D06 T02 §6  | System icons from 32 to 256 px                           | none        | 4     |
+| [x]    | D06 T02 §7  | Wallpaper pairs                                          | none        | 4     |
+| [x]    | D06 T02 §8  | Adwaita cursors                                          | none        | 4     |
+| [x]    | D06 T02 §9  | OS logo and wordmarks                                    | none        | 4     |
+| [x]    | D06 T02 §10 | Boot shortcuts                                           | none        | 4     |
+| [x]    | D06 T02 §11 | Brand mark and promotional artwork                       | none        | 4     |
+| [x]    | D06 T02 §12 | Windows cursor correction evidence                       | none        | 4     |
+| [x]    | D06 T02 §13 | OS identity browser and reversal evidence                | none        | 4     |
+| [x]    | D06 T02 §14 | Icon and cursor redraw release verification              | none        | 5     |
+| [x]    | D06 T02 §15 | Approved improved drawings of 17 families                | none        | 13    |
+| [x]    | D06 T02 §16 | Consistency checks for icon families                     | none        | 11    |
+| [x]    | D06 T02 §17 | Repairs the consistency checks find                      | none        | 12    |
+| [x]    | D04 T02 §1  | Banners for the first four programs                      | none        | 9     |
+| [x]    | D04 T02 §4  | Icon and banners for Iodine                              | none        | 7     |
+| [x]    | D04 T02 §2  | README, address, badges and About box                    | none        | 10    |
+| [ ]    | D04 T02 §5  | Searchable list of every asset                           | none        | 10    |
+| [ ]    | D04 T02 §6  | A desktop one can touch                                  | none        | 9     |
+| [ ]    | D04 T02 §3  | Drift check and repair for every asset                   | none        | 10    |
+| [ ]    | D04 T02 §7  | Rows of the family map and stale guides                  | none        | 7     |
+| [ ]    | D04 T02 §8  | Entrance to the family, and a record of the live website | none        | 6     |
+| [-]    | D06 T02 §18 | Front view for Registry Editor and Installer             | none        | 5     |
 
 ### Phase 3: Engine
 
@@ -93,26 +94,28 @@ Sections: 5 | Checklist items: 31
 
 ### Phase 5: Programs and SDK
 
-Sections: 16 | Checklist items: 130
+Sections: 18 | Checklist items: 140
 
-| Status | Reference   | Deliverable                                              | Needs           | Items |
-| ------ | ----------- | -------------------------------------------------------- | --------------- | ----- |
-| [x]    | D04 T01 §1  | Consumer list                                            | none            | 7     |
-| [x]    | D04 T01 §2  | Request collection                                       | none            | 15    |
-| [x]    | D04 T01 §3  | Programs offered this repository's pull requests         | none            | 12    |
-| [x]    | D04 T01 §4  | App icon rules                                           | none            | 7     |
-| [x]    | D04 T01 §5  | App icons: text and documents                            | designs-apps    | 8     |
-| [x]    | D04 T01 §6  | App icons: pictures, sound and video                     | designs-apps    | 12    |
-| [x]    | D04 T01 §7  | App icons: games                                         | designs-apps    | 7     |
-| [x]    | D04 T01 §8  | App icons: internet and messages                         | designs-apps    | 11    |
-| [x]    | D04 T01 §9  | App icons: desktop utilities and system tools            | designs-apps    | 13    |
-| [ ]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand | 6     |
-| [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand | 6     |
-| [ ]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand | 5     |
-| [x]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none            | 4     |
-| [x]    | D04 T01 §14 | Pending collection transport diagnostics                 | none            | 6     |
-| [x]    | D04 T01 §15 | Pages deployment retry regression                        | none            | 6     |
-| [x]    | D04 T01 §16 | Pages retry timing across split delays                   | none            | 5     |
+| Status | Reference   | Deliverable                                              | Needs               | Items |
+| ------ | ----------- | -------------------------------------------------------- | ------------------- | ----- |
+| [x]    | D04 T01 §1  | Consumer list                                            | none                | 7     |
+| [x]    | D04 T01 §2  | Request collection                                       | none                | 15    |
+| [x]    | D04 T01 §3  | Programs offered this repository's pull requests         | none                | 12    |
+| [x]    | D04 T01 §4  | App icon rules                                           | none                | 7     |
+| [x]    | D04 T01 §5  | App icons: text and documents                            | designs-apps        | 8     |
+| [x]    | D04 T01 §6  | App icons: pictures, sound and video                     | designs-apps        | 12    |
+| [x]    | D04 T01 §7  | App icons: games                                         | designs-apps        | 7     |
+| [x]    | D04 T01 §8  | App icons: internet and messages                         | designs-apps        | 11    |
+| [x]    | D04 T01 §9  | App icons: desktop utilities and system tools            | designs-apps        | 13    |
+| [ ]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand     | 6     |
+| [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand     | 6     |
+| [ ]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand     | 5     |
+| [x]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none                | 4     |
+| [x]    | D04 T01 §14 | Pending collection transport diagnostics                 | none                | 6     |
+| [x]    | D04 T01 §15 | Pages deployment retry regression                        | none                | 6     |
+| [x]    | D04 T01 §16 | Pages retry timing across split delays                   | none                | 5     |
+| [ ]    | D04 T02 §9  | Pictures of the screensavers from their own website      | saver-pictures      | 5     |
+| [ ]    | D04 T02 §10 | Brand without the art that moved                         | art-owners-switched | 5     |
 
 ### Phase 6: Cursors
 
@@ -155,6 +158,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 99/107 verified sections, 1 withdrawn, 3 ready to run now.
+Progress: 99/110 verified sections, 1 withdrawn, 3 ready to run now.
 
-Checklist: 778/804 items completed (includes Commit items).
+Checklist: 778/820 items completed (includes Commit items).

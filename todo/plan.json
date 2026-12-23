@@ -30,7 +30,9 @@
     "designs-system-icons",
     "designs-cursors-windows-11",
     "designs-cursors-mac",
-    "designs-wallpapers"
+    "designs-wallpapers",
+    "saver-pictures",
+    "art-owners-switched"
   ],
   "probes": {
     "os-contract": [

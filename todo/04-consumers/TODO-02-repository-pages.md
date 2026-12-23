@@ -45,6 +45,9 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 5 | §6 | A desktop one can touch | §5 | [ ] |
 | 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [ ] |
 | 7 | §7 | Rows of the family map and stale guides | §3 | [ ] |
+| 8 | §8 | Entrance to the family, and a record of the live website | §7 | [ ] |
+| 9 | §9 | Pictures of the screensavers from their own website | §8 | [ ] |
+| 10 | §10 | Brand without the art that moved | §8, §9 | [ ] |
 
 ## 1. Banners for the first four programs
 
@@ -294,6 +297,85 @@ The first page of https://brand.impossibleos.co shows the art at work: an Imposs
 - [ ] Commit: `sync: report copies of the art and guides that fall behind`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_repo_drift.py tests/test_repository.py tests/test_consumers.py` exits 0 and `python3 tools/repo_drift.py --check` exits 0.
+
+## 8. Entrance to the family, and a record of the live website
+
+The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 1798054449827270-e6e9f4), that icons, cursors, wallpapers and sounds each become a repository and a product of their own. Brand keeps the logo, the banners, the colours and the drawing rules, and is the entrance to the family. Its pages still say that all art is drawn here. Impossible SDK holds every website of the family against its repository through `/site.json` and the commit on the first page (Heliograph 1798057111927086-27fcf4), and brand.impossibleos.co has neither: `/site.json` answers 404.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** yes
+**Fidelity:** `site/assets.html` (section 5) for the page; the row of products takes the look of its cards, and its pictures are `identity/programs/<product>/png/`.
+**Job:** a visitor who wants new icons, cursors, wallpapers or sounds finds the product that makes them, and a tool can tell which commit is live.
+**Treatment:** one row of cards under the counts of the first page, each a single link with the icon, the name and the line of the product; one column on a phone; the commit as a quiet link in the footer.
+**Chrome:** the header, footer, colours and look switch of `tools/site/site.css`; no second navigation.
+**Threat model:** Linux with Python 3.12 or newer and Pillow, on this PC and on Ubuntu at GitHub; one writer in the main checkout; tracked regular files only; the list of the family comes from Impossible SDK as data, and `tools/repository.py` accepts only addresses and names of the known form and the page escapes them. The website is made in a new folder that gets its name when it is whole (section 5), so a stopped run leaves no half record. No other repository is written.
+
+**Build order:**
+
+1. Take the family list. Done when: README.md and both pages link the four products.
+2. Say where new art is drawn. Done when: the README, the guides and AGENTS.md send a request to the right repository.
+3. Show the products on the first page. Done when: each card leads to its website.
+4. Write the record. Done when: the live `/site.json` names the live commit and the digest of each published file.
+
+- [ ] Take the four products into `design/family.json` with `python3 tools/repository.py --family` and `python3 tools/repository.py`. Done when: `tools/repo_drift.py --check` names no difference from the list of Impossible SDK, and the README and the footer of both pages link the four websites. Cheaper substitute: links typed into the README.
+- [ ] Add "Where is new art drawn?" to `README.md`: for icons, cursors, wallpapers and sounds the website, the repository and the Heliograph lane, that a request for new art of these kinds goes there, and that the copies here stand still until each importer has switched. `docs/icons.md`, `docs/cursors.md`, the section about collected requests and `AGENTS.md` say the same in one line each. Done when: no guide sends a request for a new colour icon, cursor, wallpaper or sound to this repository, and each address answers. Cheaper substitute: a list of links without where a request goes.
+- [ ] Add the row of products to `tools/site/index.html`, made by `tools/showcase.py` from `design/family.json`, `design/program-banners.json` and `identity/programs/<product>/png/`: every project that has an icon there. Done when: `tests/test_showcase.py` finds one card for each such project with its name, its line, its address and an icon that loads, sharp at a screen scale of 1 and 2; each is reached and named by keyboard; nothing overflows at 320 px; and the text keeps a contrast of 4.5 to 1 in light and dark. Cheaper substitute: five cards typed into the page.
+- [ ] Add `--commit SHA` to `tools/showcase.py --out`: `site.json` with the repository, the commit and the SHA-256 of every published file but itself, and in the footer of the first page a link to that commit. Done when: the digests equal the files of the folder, no file is left out, a word that is not a full commit is refused before anything is written, `--commit` without `--out` is refused, and the tracked `site/` holds no commit. Cheaper substitute: a commit without digests.
+- [ ] Pass the commit in `.github/workflows/pages.yml` and in `website()` of `tools/repo_drift.py`. Done when: `tests/test_pages.py` fails when the workflow leaves it out, `--live` compares `site.json` and the first page too, and passes on the published commit. Cheaper substitute: a live check that skips the two files.
+- [ ] Commit: `site: an entrance to the family, and a record of what is live`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_showcase.py tests/test_pages.py tests/test_repository.py` exits 0, and after the publication `python3 tools/repo_drift.py --live` exits 0 and `https://brand.impossibleos.co/site.json` names the commit of main.
+
+## 9. Pictures of the screensavers from their own website
+
+The operator said on 2026-12-23, relayed by Oliver Grant (Heliograph 1798058076795603-d71894), that the pictures of the savers may stay for now, and that each new look must follow in every repository that shows it. The banners of Screensavers hold six scenes, taken by hand from `design/frames/` of rizonesoft/Screensavers at one commit. Impossible Screensavers will publish one ready picture of each saver at a fixed address, with its digest in its `site.json`.
+
+**Phase:** 5
+**Needs:** saver-pictures
+**Surface:** no
+**Threat model:** Linux with Python 3.12 or newer, Pillow and Playwright Chromium; one writer in the main checkout; the pictures and the list come from the website of Screensavers and are data: only its own host is asked, an answer has a limit in size and time, a picture must have the digest that `site.json` names and be a PNG of a known size before a file here changes, and every file is replaced in one step, so that a stopped run leaves each file old or new and the next run finishes the rest.
+
+**Build order:**
+
+1. Name the addresses. Done when: each scene has one address in the facts of the banner.
+2. See a new picture. Done when: the drift check names the saver whose picture changed.
+3. Take it and draw the banners again. Done when: one command brings scenes, banners, social picture, guide and pack to the new look.
+
+- [ ] Give each scene of Screensavers its address in `design/program-banners.json`, checked by `programs()` of `tools/program_banners.py`. Done when: a scene without an address, with another host or without a digest in the `site.json` of that host is refused by name. Cheaper substitute: the commit in the guide.
+- [ ] Compare the scenes with the published digests in `borrowed()` of `tools/repo_drift.py`, in place of the comparison with `design/frames/`. Done when: a changed picture is named with its saver and the command that takes it, and a silent website counts as unknown and never as equal. Cheaper substitute: a comparison of dates.
+- [ ] Add `--scenes` to `tools/program_banners.py`: take each changed picture, scale it to 192 x 108 as the scenes are now, and draw the banners and the social picture again. Done when: a wrong digest, a wrong size and a stop between two files each leave whole files, and a second run finishes and then changes nothing. Cheaper substitute: scenes that are replaced without new banners.
+- [ ] Tell the takers of the changed banners with `python3 tools/consumers.py behind --ask` after the release. Done when: Screensavers gets one request that names the files and the commit. Cheaper substitute: a release note.
+- [ ] Commit: `banners: the scenes of Screensavers follow its website`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_identity.py tests/test_repo_drift.py` exits 0 and `python3 tools/repo_drift.py --check` names no scene.
+
+## 10. Brand without the art that moved
+
+The operator said on 2026-12-23, relayed by Oliver Grant: "Remember to cleanup [Brand] when the move is done, verified, and tested." Nothing is removed before Oliver Grant writes that Impossible OS, Impossible SDK, Impossible Fonts, Iodine, every program and the websites take the art from the new repositories, and that the files were compared one last time.
+
+**Phase:** 5
+**Needs:** art-owners-switched
+**Surface:** yes
+**Fidelity:** `tools/site/index.html` as section 8 leaves it, without the desktop and the list of what moved.
+**Job:** a visitor finds the logo, the banners, the colours and the rules here, and everything else one click away.
+**Treatment:** the entrance of section 8 becomes the first thing on the page; an old address of a card or of the gallery leads to the website that has that art now.
+**Chrome:** the header, footer, colours and look switch of `tools/site/site.css`.
+**Threat model:** Linux with Python 3.12 or newer; one writer in the main checkout; the removal is one commit that `git revert` brings back, and tags of old packs stay, so a consumer with an old pin still builds; the comparison with the new repositories reads their `origin/main` and writes nothing there.
+
+**Build order:**
+
+1. Prove that nobody needs the copies. Done when: every row of `consumers.json` names another owner and the last comparison is recorded.
+2. Remove the art with all that serves only it. Done when: no tool, test, limit, page or guide names a file that is gone.
+3. Lead the old addresses on. Done when: each old page answers with the way to the new one.
+
+- [ ] Compare `icons/`, `parts/`, `cursors/` and `wallpapers/` byte for byte with the new repositories at their `origin/main`, and search each repository of `consumers.json` and of `design/family.json` for a path or an address that points here. Done when: each difference and each such line is either repaired by its owner or named in the record with the reason, and none is left open. Cheaper substitute: the word of the message alone.
+- [ ] Remove `icons/`, `parts/`, `cursors/`, `wallpapers/` and the tools, tests, limits, workflows and pages that serve only them; keep the logo, `identity/`, the banners, the colours, the drawing rules and `defaults.json`, and keep the sources that `tools/identity.py` and `tools/program_banners.py` draw from. Done when: the whole suite, `tools/check.py`, `tools/pack.py check` and `tools/program_banners.py --check` pass, and a search for each removed path finds only history. Cheaper substitute: empty folders.
+- [ ] Leave one line in `README.md` for each kind with the repository that has it, and lead the old addresses of the website on. Done when: `icons.html`, `assets.html` and the address of one card of each kind end at the right website, also without JavaScript. Cheaper substitute: a page that answers 404.
+- [ ] Release the smaller pack with a new schema or an empty list for each kind that is gone, as `tools/release.py` needs. Done when: a consumer with the new pin gets the logo and the banners, and one with the old pin builds as before. Cheaper substitute: a release without a test of both pins.
+- [ ] Commit: `brand: the art that moved is gone from here`
+
+**Test checkpoint:** `python3 -m pytest -q` exits 0, `python3 tools/check.py` exits 0 and `python3 tools/repo_drift.py --live` exits 0 after the publication.
 
 ## Verification
 
