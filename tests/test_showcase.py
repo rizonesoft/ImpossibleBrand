@@ -29,6 +29,11 @@ ONE = {'icon': 'icon-folder_music', 'cursor': 'cursor-mac-wait', 'wallpaper': 'w
 WIDE = dict(viewport=dict(width=1440, height=900))
 
 
+# What each picture of the window of sizes is, and how many pixels of the screen it covers
+TRUE = '''images => Promise.all(images.map(async i => {
+        await i.decode(); return [i.src.split('/').slice(-2).join('/'), i.naturalWidth, Math.round(i.getBoundingClientRect().width * devicePixelRatio * 10) / 10]}))'''
+
+
 @pytest.fixture(scope='session')
 def site(tmp_path_factory):
     """The website as pages.yml makes it, behind a server of this computer."""
@@ -45,20 +50,20 @@ def site(tmp_path_factory):
 
 
 @pytest.fixture(scope='module')
-def chromium():
+def browser():
     with sync_playwright() as api:
-        browser = getattr(api, os.environ.get('SHOWCASE_BROWSER', 'chromium')).launch()
-        yield browser
-        browser.close()
+        opened = getattr(api, os.environ.get('SHOWCASE_BROWSER', 'chromium')).launch()
+        yield opened
+        opened.close()
 
 
 @pytest.fixture
-def visit(site, chromium):
+def visit(site, browser):
     """Open a page. A script error, a missing file and a request to another host each fail the test."""
     opened, faults = [], []
 
     def go(path='', storage='', **options):
-        context = chromium.new_context(**(WIDE | options))
+        context = browser.new_context(**(WIDE | options))
         if storage:
             context.add_init_script(storage)
         opened.append(context)
@@ -125,10 +130,13 @@ def test_a_stopped_copy_leaves_no_website(tmp_path, monkeypatch):
         showcase.main(['--out', str(tmp_path / 'out')])
 
 
-def test_a_killed_copy_is_taken_away_by_the_next(tmp_path, monkeypatch):
-    others = [tmp_path / name for name in ('out.old', '.out', '.other.unfinished-1')]
+@pytest.mark.parametrize('when', ['before', 'after'])
+def test_a_killed_copy_is_taken_away_by_the_next(tmp_path, monkeypatch, when):
+    """The process ends without any clean-up, with half a copy or right after the folder got its name."""
+    others = [tmp_path / name for name in ('out.old', '.out', '.other.unfinished-1', '.out.unfinished-backup')]
     for other in others:
         other.mkdir()
+        (other / 'index.html').write_text('of somebody')
     code = f"""import os, sys
 from pathlib import Path
 sys.path.insert(0, {str(ROOT / 'tools')!r})
@@ -136,14 +144,23 @@ import showcase
 def copy(folder, _):
     folder.mkdir(parents=True)
     (folder / 'half').write_bytes(b'x' * 9999)
-    os._exit(9)
+    if {when!r} == 'before': os._exit(9)
 showcase.copy = copy
+real = Path.rename
+Path.rename = lambda *arguments: (real(*arguments), os._exit(9))
 showcase.main(['--out', {str(tmp_path / 'out')!r}])"""
     assert subprocess.run([sys.executable, '-c', code]).returncode == 9
-    assert len(list(tmp_path.iterdir())) == 4 and not (tmp_path / 'out').exists()
+    assert (tmp_path / 'out').exists() == (when == 'after')
+    assert len(set(tmp_path.iterdir()) - {*others, tmp_path / 'out'}) == 1
     monkeypatch.setattr(showcase, 'copy', lambda folder, _: folder.mkdir(parents=True))
-    showcase.main(['--out', str(tmp_path / 'out')])
+    if when == 'after':
+        with pytest.raises(SystemExit, match='exists'):
+            showcase.main(['--out', str(tmp_path / 'out')])
+        assert (tmp_path / 'out/pack/half').exists()
+    else:
+        showcase.main(['--out', str(tmp_path / 'out')])
     assert sorted(tmp_path.iterdir()) == sorted([*others, tmp_path / 'out'])
+    assert all((other / 'index.html').read_text() == 'of somebody' for other in others)
 
 
 @pytest.fixture
@@ -222,14 +239,34 @@ def test_what_a_preview_opens_asks_no_other_host(visit, site):
         page.wait_for_load_state('networkidle')
 
 
-def test_each_size_of_a_card_opens_at_true_pixels(visit, site):
+@pytest.mark.parametrize('scale', [1, 1.5, 2])
+def test_the_picture_of_an_icon_opens_every_size_at_true_pixels(visit, scale):
+    page = visit('assets.html?q=folder+music', device_scale_factor=scale)
+    page.locator('#icon-folder_music a.art').click()
+    page.wait_for_url('**/?icon=folder_music')
+    sizes = window(page, 'Icon sizes')
+    assert sizes.locator('select').input_value() == 'folder_music' and sizes.evaluate('e => e === document.activeElement')
+    assert sizes.locator('figure img').evaluate_all(TRUE) == [[f'{n}/folder_music.png', n, n] for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
+
+
+def test_each_size_and_drawing_of_a_card_is_taken(visit):
     page = visit('assets.html?q=folder+music')
-    sizes = {int(a.text_content()): a.get_attribute('href') for a in page.locator('#icon-folder_music .links').first.locator('a').all()}
-    assert list(sizes) == [16, 24, 32, 48, 64, 72, 96, 128, 256]
-    for size, path in sizes.items():
-        page.goto(site[1] + path)
-        assert path.endswith(f'/{size}/folder_music.png')
-        assert page.locator('img').evaluate('i => [i.naturalWidth, i.getBoundingClientRect().width]') == [size, size]
+    links = page.locator('#icon-folder_music .links a')
+    names = [f'icons/color/{n}/folder_music.png' for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)] + [f'icons/src/folder_music.{n}.svg' for n in (16, 24)]
+    assert links.count() == len(names)
+    for link, name in zip(links.all(), names):
+        with page.expect_download() as taken:
+            link.click()
+        assert Path(taken.value.path()).read_bytes() == (ROOT / name).read_bytes()
+
+
+def test_no_listener_stays_after_a_card_is_reached(visit):
+    page = visit('assets.html', storage="""window.kept = new Set(); const add = window.addEventListener
+        window.addEventListener = function (kind, act, options) { if (options?.signal) { const id = {}; kept.add(id); options.signal.addEventListener('abort', () => kept.delete(id)) }
+            return add.call(this, kind, act, options) }""")
+    page.evaluate('location.hash = "icon-folder_music"')
+    page.wait_for_function('document.activeElement.id === "icon-folder_music" && kept.size > 0')
+    page.wait_for_function('kept.size === 0')
 
 
 def test_every_link_of_a_card_gives_the_file_of_the_manifest(site):
@@ -404,15 +441,17 @@ def test_each_control_has_a_name(visit, path):
     assert page.evaluate('[...document.querySelectorAll("img")].every(i => i.hasAttribute("alt"))')
 
 
-SEEN = '''() => [...document.querySelectorAll("li[data-kind]")].filter(card => {
+# The cards in full view: those whose links are drawn too, and how many are still to be drawn.
+SEEN = '''() => { const near = [...document.querySelectorAll("li[data-kind]")].filter(card => {
         const all = card.getBoundingClientRect(), links = [...card.querySelectorAll(".take a")];
         if (all.top < 0 || all.bottom > innerHeight || all.width < 100 || all.height < 100 || links.length !== 2) return false;
-        return links.every(link => {
+        card.drawn = links.every(link => {
             const box = link.getBoundingClientRect();
             return box.width >= 15 && box.height >= 15 && box.left >= all.left && box.right <= all.right && box.top >= all.top && box.bottom <= all.bottom &&
                 link.checkVisibility({visibilityProperty: true, opacityProperty: true, contentVisibilityAuto: true});
         });
-    }).map(card => card.id)'''
+        return true;
+    }); return [near.filter(card => card.drawn).map(card => card.id), near.filter(card => !card.drawn).length] }'''
 
 
 @pytest.mark.parametrize('path', ['', 'assets.html'])
@@ -422,8 +461,12 @@ def test_the_list_works_without_javascript(visit, path):
     # The visitor scrolls down. Each card that comes into view has its size and both of its links theirs, inside the card.
     lost, step = {asset['address'] for asset in FOUND}, page.viewport_size['height'] // 2
     for _ in range(200):
-        page.screenshot()  # draws what came into view, as the visitor's browser does
-        lost -= set(page.evaluate(SEEN))
+        for _ in range(20):
+            page.screenshot()  # draws what came into view, as the visitor's browser does, and WebKit a moment later
+            drawn, waiting = page.evaluate(SEEN)
+            if not waiting:
+                break
+        lost -= set(drawn)
         if page.evaluate('scrollY + innerHeight >= document.documentElement.scrollHeight - 1'):
             break
         page.evaluate('step => scrollBy({top: step, behavior: "instant"})', step)  # from where the page is now: it grows while cards get their true size
@@ -610,9 +653,8 @@ def test_each_size_is_its_own_picture_at_true_pixels(visit, scale):
     page = visit(device_scale_factor=scale)
     page.locator('.taskbar').get_by_role('button', name='Icon sizes').click()
     window(page, 'Icon sizes').locator('select').select_option('clock')
-    found = window(page, 'Icon sizes').locator('figure img').evaluate_all('''images => Promise.all(images.map(async i => {
-        await i.decode(); return [i.src.split('/').slice(-2).join('/'), i.naturalWidth, i.getBoundingClientRect().width * devicePixelRatio]}))''')
-    assert [(name, wide, round(shown, 1)) for name, wide, shown in found] == [(f'{n}/clock.png', n, n) for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
+    found = window(page, 'Icon sizes').locator('figure img').evaluate_all(TRUE)
+    assert found == [[f'{n}/clock.png', n, n] for n in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
 
 
 def test_the_sizes_on_each_ground_and_their_files(visit):
@@ -628,6 +670,17 @@ def test_the_sizes_on_each_ground_and_their_files(visit):
         with page.expect_download() as taken:
             sizes.get_by_role('link', name=f'PNG of {size} pixels', exact=True).click()
         assert Path(taken.value.path()).read_bytes() == (ROOT / f'icons/color/{size}/clock.png').read_bytes()
+
+
+def test_the_focus_goes_back_to_a_pressed_button_that_got_none(visit):
+    page = visit()
+    # Safari gives a pressed button no focus.
+    page.evaluate('document.querySelector("#desk").addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault() })')
+    entry = window(page, 'File Explorer').locator('[data-icon]').first
+    entry.click()
+    assert window(page, 'Icon sizes').count() == 1
+    page.keyboard.press('Escape')
+    assert entry.evaluate('e => e === document.activeElement')
 
 
 def test_the_focus_goes_back_to_what_asked_last(visit):
@@ -685,13 +738,26 @@ def test_a_window_moves_grows_and_stays_in_reach(visit):
     page.set_viewport_size(dict(width=900, height=620))
     page.wait_for_function('(e => e.offsetLeft + e.offsetWidth <= 900)(document.querySelector(".window"))')
     assert reach()
+    title = win.locator('.title').bounding_box()
+    page.mouse.move(title['x'] + 200, title['y'] + 20)
+    page.mouse.down()
+    page.mouse.move(title['x'] + 230, title['y'] - 60)
+    page.mouse.up()
     small = win.bounding_box()
+    assert small['x'] > 0
     assert 'arrow keys' in win.get_attribute('aria-description')
     win.get_by_role('button', name='Fill the desktop').click()
     desk, bar, full = page.locator('#desk').bounding_box(), page.locator('.taskbar').bounding_box(), win.bounding_box()
     assert [round(full[k] - desk[k]) for k in ('x', 'y', 'width')] == [0, 0, 0] and round(full['y'] + full['height']) == round(bar['y'])
-    assert win.get_attribute('aria-description') is None
+    assert win.get_attribute('aria-description') is None and '/move.png' not in win.locator('.title').evaluate('e => getComputedStyle(e).cursor')
+    glyph = lambda: win.locator('[data-act=full] path').get_attribute('d')
+    restores = glyph()
+    # A browser that changes its size meanwhile leaves the place alone.
+    page.set_viewport_size(dict(width=880, height=620))
+    page.set_viewport_size(dict(width=900, height=620))
+    page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
     win.get_by_role('button', name='Restore the window').click()
+    assert glyph() != restores
     assert win.bounding_box() == small and 'arrow keys' in win.get_attribute('aria-description')
     assert win.get_by_role('button', name='Fill the desktop').count() == 1
     win.focus()

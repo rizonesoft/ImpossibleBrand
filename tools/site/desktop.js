@@ -42,7 +42,7 @@ function cursors() {
     return `${selector} { cursor: url("${path}.png") ${x} ${y}, ${rest}; cursor: image-set(url("${path}.png") 1x, url("${path}-64.png") 2x) ${x} ${y}, ${rest} }`
   }
   rules.textContent = [rule("#desk", "default", "default"), rule("#desk :is(button, a, select, label)", "pointer", "pointer"), rule("#desk input[type=search]", "text", "text"),
-    rule("#desk .title", "move", "move"), rule("#desk .title:active", "grabbing", "grabbing"), rule("#desk .title button", "pointer", "pointer"), rule("#desk .corner", "se-resize", "se-resize"),
+    rule("#desk .window:not(.full) .title", "move", "move"), rule("#desk .window:not(.full) .title:active", "grabbing", "grabbing"), rule("#desk .window .title button", "pointer", "pointer"), rule("#desk .corner", "se-resize", "se-resize"),
     ...Object.keys(roles).map(role => rule(`#desk [data-role="${role}"]`, role, "default"))].join("\n")
 }
 // A browser shows only the first picture of a moving cursor. Its pad carries the moving one instead.
@@ -78,10 +78,13 @@ function close(name) {
   if (next) raise(next)
   ;(from?.isConnected ? from : desk.querySelector(`.taskbar [data-view="${name}"]`)).focus({ preventScroll: true })
 }
+// What was pressed, for Safari gives a pressed button no focus.
+let pressed = null
+desk.addEventListener("click", event => { pressed = event.target.closest("button") }, true)
 function show(name, focus = true) {
-  const view = views[name], held = document.activeElement
+  const view = views[name], held = pressed
   // What the start menu opens goes back to its button, for the menu itself is gone by then.
-  const from = start?.contains(held) ? desk.querySelector("[data-start]") : desk.contains(held) ? held : null
+  const from = start?.contains(held) ? desk.querySelector("[data-start]") : held
   menu(false)
   if (!open[name]) {
     const count = Object.keys(open).length
@@ -102,9 +105,9 @@ function show(name, focus = true) {
       event.preventDefault()
       ;(event.shiftKey ? grow : place)(boxed(), way[0] * 24, way[1] * 24)
     })
-    const full = () => { win.classList.toggle("full"); tell(win) }
+    const full = () => { win.classList.toggle("full"); tell(win); if (!fixed(win)) place(boxed(), 0, 0) }
     const title = el("div", { class: "title", dblclick: event => { if (!event.target.closest("button")) full() } }, picture(view.icon, 16), el("h2", null, view.title),
-      el("button", { type: "button", "data-act": "full", "aria-label": "Fill the desktop", click: full }, glyph("M1.5 1.5h9v9h-9z")),
+      el("button", { type: "button", "data-act": "full", "aria-label": "Fill the desktop", click: full }),
       el("button", { type: "button", "aria-label": `Close ${view.title}`, click: () => close(name) }, glyph("M1.5 1.5l9 9M10.5 1.5l-9 9")))
     win.append(title)
     win.append(view.fill(win), el("div", { class: "corner", "aria-hidden": "true" }))
@@ -137,11 +140,19 @@ function refill(name) {
 const fixed = win => phone.matches || win.classList.contains("full")
 // What a screen reader hears of a window: its button by what it does next, and the keys only while they move it.
 function tell(win) {
-  win.querySelector("[data-act=full]").setAttribute("aria-label", win.classList.contains("full") ? "Restore the window" : "Fill the desktop")
+  const button = win.querySelector("[data-act=full]"), full = win.classList.contains("full")
+  button.setAttribute("aria-label", full ? "Restore the window" : "Fill the desktop")
+  button.replaceChildren(glyph(full ? "M3.5 3.5v-2h7v7h-2M1.5 3.5h7v7h-7z" : "M1.5 1.5h9v9h-9z"))
   if (fixed(win)) win.removeAttribute("aria-description")
   else win.setAttribute("aria-description", "The arrow keys move the window, and with Shift they size it.")
 }
-phone.addEventListener("change", () => { for (const { win } of Object.values(open)) tell(win) })
+// A window that can move stays in reach. One that fills the desktop keeps the place that it goes back to.
+function inside(win) {
+  if (fixed(win)) return
+  win.style.left = Math.max(0, Math.min(desk.clientWidth - win.offsetWidth, win.offsetLeft)) + "px"
+  win.style.top = Math.max(0, Math.min(desk.clientHeight - 94, win.offsetTop)) + "px"
+}
+phone.addEventListener("change", () => { for (const { win } of Object.values(open)) { tell(win); inside(win) } })
 function drag(win, handle, boxed, move) {
   handle.addEventListener("pointerdown", event => {
     if (event.target.closest("button") || event.button || fixed(win)) return
@@ -224,11 +235,10 @@ calm.addEventListener("change", () => { moving.hidden = true; refill("cursors") 
 document.addEventListener("look", event => { look = event.detail; paint(); refill("look"); refill("sizes") })
 let scale = devicePixelRatio
 addEventListener("resize", () => {
-  for (const { win } of Object.values(open)) {
-    win.style.left = Math.max(0, Math.min(desk.clientWidth - win.offsetWidth, win.offsetLeft)) + "px"
-    win.style.top = Math.max(0, Math.min(desk.clientHeight - 94, win.offsetTop)) + "px"
-  }
+  for (const { win } of Object.values(open)) inside(win)
   if (scale !== devicePixelRatio) { scale = devicePixelRatio; refill("sizes") }
 })
 cursors(); tick(); setInterval(tick, 10000)
-if (!phone.matches) show("explorer", false)
+const wanted = Object.values(data.icons).flat().find(i => i[0] === new URLSearchParams(location.search).get("icon"))
+if (wanted) { icon = wanted; show("sizes") }
+else if (!phone.matches) show("explorer", false)

@@ -49,8 +49,8 @@ main .counts li { all: unset }
 .status { grid-column: 1 / -1; background: var(--win); margin: 0; padding: 5px 14px; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line) }
 .choose { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end }
 .window.wide { width: min(972px,calc(100% - 24px)) }
-.sizes-row { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px; margin: 16px 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #f3f3f3; color: #1b1b1b }
-.sizes-row.night { background: #202020; color: #fff }
+.sizes-row { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px; margin: 16px 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: #1b1b1b }
+.sizes-row.night { background: var(--night); color: #fff }
 .choose fieldset { margin: 0 0 0 auto }
 #desk figure { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums }
 #desk figure a { color: inherit; min-width: 24px; min-height: 24px; text-align: center; cursor: inherit }
