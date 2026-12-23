@@ -137,7 +137,9 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 **Phase:** 7
 **Needs:** none
 **Surface:** no
-**Threat model:** Work only on the approved Fonts folder family after the owner releases the hold. Check for collisions with existing Fonts names and reject stale or incomplete renders before publishing the archive.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, ImageMagick and rsvg-convert, and Ubuntu on GitHub; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; the drawing is made here from the parts of this repository, with no outside art and no traced letter.
+
+**Corrected 2026-12-23, before the build:** the hold is lifted, so nothing waits for the owner any more. `design/system-icons.json` stays the record of the 88 drawings that the owner approved, so the new family does not go into it. `tools/icon_quality.py` gets one more group, `later`, for every finished family of `icons/src/` that the approved record does not name; it is measured at all ten sizes and has its own `docs/quality/later.csv` and `docs/quality/later.md`. `tests/test_seed_identity.py` already compares the 128 families of the baseline by name; the item stays, for the parts that still assume that no other family exists. The specimen is a capital A and a small a, drawn as shapes, in the blue of the other folder glyphs. The small sizes use the shared small folder of the known folders, and the 16 px drawing shows the capital alone. The consistency rules of D06 T02 §16 hold for the new family without an exception, and every card whose neighbour changes is recorded again. A stop half way leaves a draft, which no pack or gallery calls finished; the way back is git. The checkpoint also runs `tools/consistency.py` and all quality groups.
 
 **Build order:**
 
@@ -156,7 +158,7 @@ Owner request of 2026-12-15. Give the OS Fonts folder a dedicated manila folder 
 - [ ] Check the committed archive with `python3 tools/release.py --verify-asset icon folder_fonts HEAD`. Done when: the family resolves from the archive before the verified tag is announced to the OS. Cheaper substitute: inspecting the checkout alone.
 - [ ] Commit: `icons: add the Fonts folder family`
 
-**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py tests/test_seed_identity.py tests/test_pack.py tests/test_gallery.py::test_published_artifact && python3 tools/check_icons.py && python3 tools/check.py && python3 tools/pack.py check` exits 0.
+**Test checkpoint:** `python3 tools/icon_engine.py validate folder_fonts && python3 tools/icon_engine.py score folder_fonts && python3 tools/icon_engine.py sheet folder_fonts && python3 -m pytest -q tests/test_icon_quality.py tests/test_seed_identity.py tests/test_pack.py tests/test_gallery.py::test_published_artifact && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/icon_quality.py later --check --release && python3 tools/icon_quality.py system-main --check --release && python3 tools/check.py && python3 tools/pack.py check` exits 0.
 
 ## Verification
 
