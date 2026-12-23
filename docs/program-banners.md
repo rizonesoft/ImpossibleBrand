@@ -2,7 +2,7 @@
 
 The files are in [`identity/programs/`](../identity/programs/). Each program has `banner-light.png` and `banner-dark.png` (2560 x 720) for its README and `social-preview.png` (1280 x 640) for GitHub.
 
-`python3 tools/program_banners.py` draws them from the facts in [`design/program-banners.json`](../design/program-banners.json) and records what each was drawn from. The test suite runs it with `--check`, which names a program whose pictures are out of date. Iodine is not in the facts yet: its pictures were drawn by the next version of the tool (D04 T02 §4). What was looked at is in [`docs/quality/program-banners.md`](quality/program-banners.md).
+`python3 tools/program_banners.py`, or `python3 tools/program_banners.py iodine` for one program, draws them from the facts in [`design/program-banners.json`](../design/program-banners.json) and records what each was drawn from. The test suite runs it with `--check`, which names a program whose pictures are out of date. What was looked at is in [`docs/quality/program-banners.md`](quality/program-banners.md).
 
 | Folder | Icon | Strip |
 | --- | --- | --- |
@@ -23,4 +23,22 @@ The six scenes are parts of `design/frames/<name>-38.png` of [rizonesoft/Screens
 | glyphfall | left upper quarter | `2013094f0a29775aecd30dca996783a237ee8a87b1e4affabb50f7d38ea3962c` |
 | clock | 640 x 360 from 240, 20 | `eca16fa56098b04bc46cb34a4e018700c4d4234fe75040bef8e5de60d30c74d4` |
 
-The symbols in `identity/programs/iodine/symbols/` are copies of the 20 px drawings of [rizonesoft/Iodine](https://github.com/rizonesoft/Iodine) at commit 2229485, but Home, the house with a true point, comes from [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) at commit b0392d9d: Filled for Home, Save, Heart and Cloud, Accent for Mail, Camera, Lock, Wifi, Microphone and Download, and Regular for the rest.
+The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [rizonesoft/Iodine](https://github.com/rizonesoft/Iodine) at commit 2229485. Home, the house with a true point, comes from [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) at commit b0392d9d. The code points are the ones of `icons/index.json` there. The social preview shows the first five.
+
+| Symbol | Style | Code point | SHA-256 of the drawing |
+| --- | --- | --- | --- |
+| Search | Regular | U+E721 | `74809a84be905ccf415eef6123809420ba388020f0e9e6b10fd9bfd2cefcecc3` |
+| Mail | Accent | U+E715 | `695894af4071ecd4b5177f6e11f853132195dce2846620f31b34abcb5b49b951` |
+| Home | Filled | U+E80F | `5465fe6cccda88ac3f2abacdcd32e4ab0cd825bc015ee2828dcd611899a3642c` |
+| Camera | Accent | U+E722 | `a72f07214d619b6b85cede5ba92db9c1cd73e3fa22b6e0ad922f4210764eb2de` |
+| Settings | Regular | U+E713 | `c0047dcc41f8159ade8693c71a89b729a458b2e29e21fe788377d4324c868fe6` |
+| Folder | Regular | U+E8B7 | `31b32497555b62f22cad33b2329a936f769cda5c5f9ed998016f4e19117a5f6b` |
+| Save | Filled | U+E74E | `cc26a609e468a0b04ea0ed9ecf25205dbba71f08672f1f751ef8c1af32986b11` |
+| Lock | Accent | U+E72E | `bd6fcbc7cdb5444b8989c256bbd3badb8ce0fd20a21dddc284495a0a39d0a3ff` |
+| Calendar | Regular | U+E787 | `05b469ce15a56febaacdb65b6b47beee4fbde7ed58153975e3e0be3bb8024f58` |
+| Heart | Filled | U+EB51 | `87b8cbccc1d894d13ab8a17db7112f3b72ab3423ecea5bd97411d9869aab175c` |
+| Wifi | Accent | U+E701 | `75ca40666c46c8fca0eb4c40ed045f4e74cfbd75316717d884b8cb2e51273925` |
+| Microphone | Accent | U+E720 | `9c0c79a27feb451d79e72119fba3d5739212bdc1a701b4dd32101c2f77ff152b` |
+| Cloud | Filled | U+E753 | `ed271c39836b8ab91b6482eeaf73c4a2e1ba1767881de7740e3f47e79ea8fda8` |
+| Game | Regular | U+E7FC | `53d3c3742a65f7f05667b4e574e8a357afd4a4c2a26100606c9ce37b6b63396c` |
+| Download | Accent | U+E896 | `6ce0debaa51e8e1875b340234d88d76e9f7fddbe4fd443f3bdb1c80414a28d4e` |

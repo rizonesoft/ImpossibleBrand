@@ -22,5 +22,13 @@
   "line": "Six living scenes: Silk, Aurora, Drift, Starfield, Glyphfall and Clock.",
   "icon": "screensavers",
   "strip": [["silk", "scene"], ["aurora", "scene"], ["drift", "scene"], ["starfield", "scene"], ["glyphfall", "scene"], ["clock", "scene"]]
+ },
+ "iodine": {
+  "name": "Iodine",
+  "line": "The interface symbols of Impossible OS, drawn pixel by pixel in three styles.",
+  "icon": "identity/programs/iodine/icon/icon.svg",
+  "strip": [["Search E721", "card"], ["Mail E715", "card"], ["Home E80F", "card chosen"], ["Camera E722", "card"], ["Settings E713", "card"],
+   ["Folder E8B7", "card"], ["Save E74E", "card"], ["Lock E72E", "card"], ["Calendar E787", "card"], ["Heart EB51", "card"],
+   ["Wifi E701", "card"], ["Microphone E720", "card"], ["Cloud E753", "card"], ["Game E7FC", "card"], ["Download E896", "card"]]
  }
 }
