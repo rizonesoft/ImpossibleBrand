@@ -634,6 +634,8 @@ Both icons show two sides of a box at once, which breaks the front view rule in 
 
 ## 19. Speed and size limits of the pack and its checks
 
+> **Started:** 2026-12-23T13:49:01Z
+
 The operator decided on 2026-12-22, 20:44 SAST: "Speed tests and low resource usage tests should be build into all Impossible repos." The watcher relayed it. The scope here is its proposal, which the writer accepted: the size of the pack and of each SVG, its render time, and the time of the checks. Measured that day on fec20d7 at a load average above 20: the largest drawings are recycle_bin_full (48,145 bytes) and registry_editor (14,156), the median is 1,409, and the largest small drawing has 4,020. `check_icons.py` used 21 s of processor time, `consistency.py` 9, `pack.py check` 9 and `check.py` 76, with at most 182 MB of memory. It comes after the one-drawing work, because that changes the sizes.
 
 **Phase:** 7
