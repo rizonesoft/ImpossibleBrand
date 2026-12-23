@@ -375,12 +375,13 @@ def test_a_check_that_fails_is_no_measurement(tmp_path):
 
 def test_a_small_drawing_that_renders_slowly_is_found(tmp_path):
     slow = tmp_path / 'slow.svg'
-    slow.write_text(SVG.format('<filter id="f"><feTurbulence baseFrequency="9" numOctaves="200"/></filter><rect width="48" height="48" filter="url(#f)"/>'))
+    slow.write_text(SVG.format('<filter id="f">' + '<feTurbulence baseFrequency="9" numOctaves="200"/>' * 10 + '</filter><rect width="48" height="48" filter="url(#f)"/>'))
     plain = tmp_path / 'plain.svg'
     plain.write_text(SVG.format('<rect width="48" height="48"/>'))
     assert limits.drawing(slow)['bytes'] < FILE['main']['bytes']
-    most = {'processor.one render': 5 * limits.one_render(plain)}
-    took = {path.name: limits.one_render(path) for path in (slow, plain)}
+    limit = 5 * limits.one_render(plain, 0)  # the least of three: the first render on a shared computer can be slow
+    most = {'processor.one render': limit}
+    took = {path.name: limits.one_render(path, limit) for path in (slow, plain)}
     assert [line.split(': ')[1] for line in limits.slow(most, took)] == ['slow.svg']
 
 
