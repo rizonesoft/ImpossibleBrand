@@ -6,9 +6,39 @@
 
 # Impossible Brand
 
-[Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Fonts](https://fonts.impossibleos.co/)
+[![Tests](https://github.com/rizonesoft/ImpossibleBrand/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/rizonesoft/ImpossibleBrand/actions/workflows/tests.yml)
+[![Site](https://github.com/rizonesoft/ImpossibleBrand/actions/workflows/pages.yml/badge.svg?branch=main)](https://brand.impossibleos.co/)
+[![Pack](https://img.shields.io/github/v/tag/rizonesoft/ImpossibleBrand?label=pack&color=0078D4)](https://github.com/rizonesoft/ImpossibleBrand/tags)
+[![Licence](https://img.shields.io/github/license/rizonesoft/ImpossibleBrand?label=licence&color=1B6FE0)](LICENSE)
 
-The art of Impossible OS and its programs: colour icons, cursors, the logo and wordmarks, boot shortcuts, banners and wallpapers. Everything is drawn to one standard. The plan is a pinned pack that Impossible OS, Impossible SDK and every program repository import, so no program has to depend on the OS to look like it. The pack lists icons, identity files, wallpapers and cursor themes. The Brand archive test selects wallpapers and cursor themes. OS main at `7d1f1aa` still tracks the importer in D08 T01 §12.
+<!-- made:family -->
+[Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Fonts](https://fonts.impossibleos.co/) · [Impossible Iodine](https://iodine.impossibleos.co/)
+
+Programs: [Calculator](https://github.com/rizonesoft/Calculator) · [Command](https://github.com/rizonesoft/Command) · [Heliograph](https://github.com/rizonesoft/Heliograph) · [Minesweeper](https://github.com/rizonesoft/Minesweeper) · [Screensavers](https://github.com/rizonesoft/Screensavers) · [Sudoku](https://github.com/rizonesoft/Sudoku)
+<!-- /made:family -->
+
+The art of [Impossible OS](https://github.com/rizonesoft/impossible-os) and its programs: colour icons, cursors, wallpapers, the logo and the banners. Everything is drawn to [one standard](docs/icons.md), so that a folder in the file manager and the icon of a game look like one family.
+
+**[Look at every icon](https://brand.impossibleos.co/icons.html)** at its real size, on light and on dark, and search by name.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/showcase-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/showcase-light.webp">
+  <img alt="Every icon of Impossible OS and its programs in rows, from the camera and the folders to the calculator and the weather, with the cursors of the Windows 11 theme and the five wallpapers below them." src="docs/images/showcase-light.webp" width="100%">
+</picture>
+
+> [!NOTE]
+> **Status:** the art is ready to use today, and each approved update gets a tag. Impossible OS still carries its own copy: its importer is not finished.
+
+## How do I use the art?
+
+- **One picture:** open [the gallery](https://brand.impossibleos.co/icons.html), or take the SVG from [`icons/`](icons/) and the PNG from [`icons/color/`](icons/color/). Each icon has separate drawings for 16 and 24 px.
+- **A program of the family:** [pin the pack](#how-do-i-install-and-update-a-pinned-brand-pack) to one commit. A changed byte is noticed, and an update is one command.
+- **Your own project:** the art is under [GPL-3.0-only](LICENSE), and third-party art keeps [its own licence](CREDITS.md).
+
+## What is in the pack?
+
+[pack/manifest.json](pack/manifest.json) lists every icon, identity file, wallpaper and cursor theme with its hash. Impossible OS, Impossible SDK and the programs import it by commit, so no program depends on the OS to look like it.
 
 ## How does the OS pick its defaults?
 
@@ -58,12 +88,14 @@ The first command verifies the complete archive, including the selected wallpape
 | [`wallpapers/`](wallpapers/) | Five 2560 x 1440 JPEG wallpaper pairs, with Silk Dark as the default |
 | [`identity/impossible-brand/`](identity/impossible-brand/) | This repository's own icon, banners and social preview; `python3 tools/identity.py` renders them |
 | [`identity/programs/`](identity/programs/) | The banners of five programs (see [their guide](docs/program-banners.md)) |
+| [`design/family.json`](design/family.json) | The projects and programs linked above and on the website; `python3 tools/repository.py` writes the links here, `--links` asks each address and `--about` sets the About box from [`design/repository.json`](design/repository.json) |
+| [`docs/images/`](docs/images/) | The picture of the whole set at the top of this page; `python3 tools/readme_picture.py` draws it from the pack |
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
 | [`docs/specs/`](docs/specs/) | How the art left the OS, how consumers pin it and how a missing icon is drafted and designed |
 
 ## Where can I browse every icon?
 
-[Open the icon gallery](https://rizonesoft.github.io/ImpossibleBrand/icons.html) or open `site/icons.html` locally. Filter by state (including Needs review and Pending) and category, or search by name. The paired backgrounds use the same committed PNG at its native pixel size. On narrow screens, scroll the 256 px pair sideways to compare both tiles. Unpublished drafts use previews. Scores measure both theme variants. Open Score for individual thresholds, pending judgements and visual review notes.
+[Open the icon gallery](https://brand.impossibleos.co/icons.html) or open `site/icons.html` locally. Filter by state (including Needs review and Pending) and category, or search by name. The paired backgrounds use the same committed PNG at its native pixel size. On narrow screens, scroll the 256 px pair sideways to compare both tiles. Unpublished drafts use previews. Scores measure both theme variants. Open Score for individual thresholds, pending judgements and visual review notes.
 
 After changing artwork, status, requests or review evidence, refresh the pack and run `python3 tools/gallery.py`, then `python3 tools/check.py`. Commit the generated `site/` with its inputs. The generator refreshes ignored score reports, while verification recomputes them without requiring a populated build directory. Gallery tests use Playwright for Python with Chromium installed. GitHub Pages publishes the two static files on pushes to main.
 

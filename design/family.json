@@ -1,0 +1,16 @@
+{
+ "links": [
+  {"name": "Impossible OS", "short": "OS", "address": "https://impossibleos.co/", "repository": "rizonesoft/impossible-os"},
+  {"name": "Impossible SDK", "short": "SDK", "address": "https://sdk.impossibleos.co/", "repository": "rizonesoft/ImpossibleSDK"},
+  {"name": "Impossible Fonts", "short": "Fonts", "address": "https://fonts.impossibleos.co/", "repository": "rizonesoft/ImpossibleFonts"},
+  {"name": "Impossible Iodine", "short": "Iodine", "address": "https://iodine.impossibleos.co/", "repository": "rizonesoft/Iodine"}
+ ],
+ "programs": [
+  {"name": "Calculator", "address": "https://github.com/rizonesoft/Calculator", "repository": "rizonesoft/Calculator"},
+  {"name": "Command", "address": "https://github.com/rizonesoft/Command", "repository": "rizonesoft/Command"},
+  {"name": "Heliograph", "address": "https://github.com/rizonesoft/Heliograph", "repository": "rizonesoft/Heliograph"},
+  {"name": "Minesweeper", "address": "https://github.com/rizonesoft/Minesweeper", "repository": "rizonesoft/Minesweeper"},
+  {"name": "Screensavers", "address": "https://github.com/rizonesoft/Screensavers", "repository": "rizonesoft/Screensavers"},
+  {"name": "Sudoku", "address": "https://github.com/rizonesoft/Sudoku", "repository": "rizonesoft/Sudoku"}
+ ]
+}
