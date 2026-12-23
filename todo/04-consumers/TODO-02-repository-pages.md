@@ -356,7 +356,7 @@ The operator said on 2026-12-23, relayed by Oliver Grant (Heliograph 17980580767
 
 ## 10. Brand without the art that moved
 
-The operator said on 2026-12-23, relayed by Oliver Grant: "Remember to cleanup [Brand] when the move is done, verified, and tested." Nothing is removed before Oliver Grant writes that Impossible OS, Impossible SDK, Impossible Fonts, Iodine, every program and the websites take the art from the new repositories, and that the files were compared one last time.
+The operator said on 2026-12-23, relayed by Oliver Grant: "Remember to cleanup [Brand] when the move is done, verified, and tested." Nothing is removed before Oliver Grant writes that Impossible OS, Impossible SDK, Impossible Fonts, Iodine, every program and the websites take the art from the new repositories, and that the files were compared one last time. The requests are Heliograph 1798054449827270-e6e9f4 (point 4) and 1798050011032856-2128cb: from 5d06961 on, `icons/`, `parts/`, `cursors/` and `wallpapers/` stand still here.
 
 **Phase:** 5
 **Needs:** art-owners-switched
