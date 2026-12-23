@@ -82,8 +82,8 @@ Then run `python3 tools/consumers.py behind --ask`. It compares the icons and ba
 
 | Path | Holds |
 | --- | --- |
-| [`icons/defs/`](icons/defs/) | 19 system definitions composed from shared parts |
-| [`icons/src/`](icons/src/) | 88 system icons with main, 24 px and 16 px SVG drawings |
+| [`icons/defs/`](icons/defs/) | 20 system definitions composed from shared parts |
+| [`icons/src/`](icons/src/) | 89 system icons with main, 24 px and 16 px SVG drawings |
 | [`icons/apps/`](icons/apps/) | 40 app icons with main, 24 px and 16 px SVG drawings |
 | [`icons/color/`](icons/color/) | Both sets rendered as PNGs at nine sizes from 16 to 256 pixels |
 | [`cursors/`](cursors/) | Windows 11, Mac and Adwaita (see [credits](CREDITS.md)) |

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_fonts-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="folder_fonts-16-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient></defs>
+<path d="M3 21V11Q3 9 5 9H18L21 12H43Q45 12 45 14V21Z" fill="url(#folder_fonts-16-g1)"/>
+<path d="M6 15H42V21H6Z" fill="palette:manila.reflected"/>
+<path d="M4.5 18.0H43.5a1.5 1.5 0 0 1 1.5 1.5V37.5a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V19.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#folder_fonts-16-g2)"/>
+<path d="M3.0 18.0H45.0V21.0H3.0Z" fill="palette:accent.amber" fill-opacity="1.0"/>
+<path d="M22.2 21H25.8L33 36H29.4L28 33H20L18.6 36H15ZM21.4 30H26.6L24 24.6Z" fill-rule="evenodd" fill="palette:blue.700"/>
+</svg>

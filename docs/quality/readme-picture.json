@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "830e64099de9e08f4d615b20850d07370038f1fca2a021f80d93e942c4ded13a",
-  "showcase-dark.webp": "e17fa0a9434b4f8919320195081e86f20ae50f51ab8a5f9d629dfd8da556db93"
+  "showcase-light.webp": "2dd8260da372a4cfcbeb3de3719c2c007d74e6f859a214eabe6d3d667ad4982a",
+  "showcase-dark.webp": "3e3dc3cf85079d64907388b089969bcb329e100f6d968dc6efa60193195c78a3"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -46,6 +46,7 @@
   "icons/color/96/folder_desktop.png": "0f2c68007e34cde4569f33664f7010a2d2adef6f1f253cddf80c81aa6788f595",
   "icons/color/96/folder_documents.png": "cb3a376210b655cd0f30a169461cf23b3f11d82798e6380a89e0f06dd2d27041",
   "icons/color/96/folder_downloads.png": "e6233cad6199500b03a8f0db232513934a277c4f4de7abbbf7ed83b9227d7071",
+  "icons/color/96/folder_fonts.png": "41351f9a5d72b8d8549f66646c9b75bdb885c257aed0daccc9dd478da35a79d6",
   "icons/color/96/folder_libraries.png": "6d108ff272ff0ab41816cd3223e924dc0b696bf79792026cb2da70fe86a7ddac",
   "icons/color/96/folder_music.png": "95a8c81daba16eb5790b8c69d232681262e0daeb491410ec4625ce2f89282676",
   "icons/color/96/folder_open.png": "99518344702ef1735c31297afb56a4896da8a4fdbc25b91ead62205e2a578268",

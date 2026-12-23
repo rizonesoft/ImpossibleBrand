@@ -115,6 +115,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Documents | `folder_documents.svg` | The Documents known folder |
 | Downloads | `folder_downloads.svg` | The Downloads known folder |
 | Pictures | `folder_pictures.svg` | The Pictures known folder |
+| Fonts | `folder_fonts.svg` | The Fonts folder. Aa on the shared folder, never a font file and never the font viewer |
+| + | folder_fonts | Score 13/13 in 1 round, attempt 1 |
 | Music | `folder_music.svg` | The Music known folder |
 | Videos | `folder_videos.svg` | The Videos known folder |
 | Desktop | `folder_desktop.svg` | The Desktop known folder |
@@ -330,7 +332,7 @@ Older drafts can retain their original Needed by reference. The score still requ
 
 ## App icons
 
-Brand owns 40 approved app families in `design/apps.json`. The OS font viewer, Fonts folder and Fonts page in Settings are the intended uses of `app_fonts`. Keep all three drawings. The folder can use this key until its dedicated folder family ships. The four font file extensions in The set share `file_font`. The OS owns the extension mappings. Impossible Fonts is the system font pack and has its own repository identity. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
+Brand owns 40 approved app families in `design/apps.json`. The OS font viewer and the Fonts page in Settings are the intended uses of `app_fonts`. Keep all three drawings. The Fonts folder has its own key, `folder_fonts`. A consumer whose pinned pack is older than that family keeps `app_fonts` for the folder until it moves its pin. The four font file extensions in The set share `file_font`. The OS owns the extension mappings. Impossible Fonts is the system font pack and has its own repository identity. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
 
 Review each Brand family with `python3 tools/icon_engine.py score app_browser` and `python3 tools/icon_engine.py sheet app_browser`, substituting its name. Inspect the sheet at actual size on both #F3F3F3 and #202020. Record each visual judgement and reason under the polish rubric above. For approved work, record any failed point on the catalogue row and preserve the selection.
 

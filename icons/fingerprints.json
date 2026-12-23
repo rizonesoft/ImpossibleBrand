@@ -124,7 +124,7 @@
     "inputs": {
       "code": {
         "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
-        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -138,7 +138,7 @@
     "inputs": {
       "code": {
         "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
-        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -152,7 +152,7 @@
     "inputs": {
       "code": {
         "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
-        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -161,12 +161,26 @@
     },
     "output": "57c70b08ab231ce15628dc97ac0bae3f6f49bbdbabdbc2ce2ed602b35cd7ba19"
   },
+  "folder_fonts": {
+    "colors": "ebf50338e1e5819646f72aba293dbaa9d4533a29ed119bc07f9e2f9d8423f83b",
+    "inputs": {
+      "code": {
+        "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
+        "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
+        "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
+      },
+      "definition": "67aca382f975820e0b23f58098e47cafd7934b245abe1c3ce2a27a52f329caae",
+      "version": 1
+    },
+    "output": "74748288deadb6c4c9e2806f93b095ebff0e1b14cfa6c0f44d60c8c77ee23c0e"
+  },
   "folder_music": {
     "colors": "ebf50338e1e5819646f72aba293dbaa9d4533a29ed119bc07f9e2f9d8423f83b",
     "inputs": {
       "code": {
         "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
-        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -193,7 +207,7 @@
     "inputs": {
       "code": {
         "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
-        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },
@@ -207,7 +221,7 @@
     "inputs": {
       "code": {
         "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
-        "parts/glyph.py": "8af4804c1e69a9fa72773342bdbfbd38a06f6dd465aed1118fe6a808365cd6eb",
+        "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
         "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
         "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
       },

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_fonts-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="folder_fonts-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient></defs>
+<path d="M2 18V12Q2 10 4 10H18L20 12H44Q46 12 46 13V18Z" fill="url(#folder_fonts-24-g1)"/>
+<path d="M4 14H44V18H4Z" fill="palette:manila.reflected"/>
+<path d="M3.0 16.0H45.0a1.0 1.0 0 0 1 1.0 1.0V39.0a1.0 1.0 0 0 1-1.0 1.0H3.0a1.0 1.0 0 0 1-1.0-1.0V17.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#folder_fonts-24-g2)"/>
+<path d="M2.0 16.0H46.0V18.0H2.0Z" fill="palette:accent.amber" fill-opacity="1.0"/>
+<path d="M16.4 20H19.6L26 36H22.8L21.2 32H14.8L13.2 36H10ZM15.6 30H20.4L18 24Z" fill-rule="evenodd" fill="palette:blue.700"/>
+<path d="M30 26H36V28H30ZM34 28H38V30H34ZM30 30H38V32H30ZM28 32H32V34H28ZM34 32H38V34H34ZM30 34H38V36H30Z" fill="palette:blue.700"/>
+</svg>

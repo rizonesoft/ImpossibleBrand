@@ -1,5 +1,5 @@
 """Folder glyphs. Horizontal scaling preserves line weight."""
-FOLDERS = ('desktop', 'documents', 'downloads', 'music', 'pictures', 'videos')
+FOLDERS = ('desktop', 'documents', 'downloads', 'fonts', 'music', 'pictures', 'videos')
 PARAMS = {'kind': set(FOLDERS), 'width': (12, 20), 'stroke': (1.6, 2.5)}
 
 
@@ -18,6 +18,9 @@ def draw(p, *, kind='documents', width=12, stroke=1.6):
     elif kind == 'downloads':
         page = f'''<path d="M22.4 20.5h3.2v8.2h3.8L24 34.6l-5.4-5.9h3.8z" fill="url(#{p}-g)"/>
 <rect x="17" y="35.5" width="14" height="2.4" rx="1.2" fill="url(#{p}-g)"/>'''
+    elif kind == 'fonts':
+        page = f'''<path d="M17.4 20.5h3.9l5.7 16h-3.6l-1.3-3.9h-5.6l-1.3 3.9h-3.5zM17.4 29.8h3.8l-1.9-5.6z" fill="url(#{p}-g)"/>
+<path d="M28.6 28.2c1-1 2.4-1.6 4-1.6 2.9 0 4.4 1.5 4.4 4.1v5.8h-3v-1.1c-.8.9-1.8 1.3-3 1.3-2 0-3.4-1.2-3.4-3 0-2 1.5-3.1 4.1-3.1h2.2c0-1.1-.6-1.7-1.9-1.7-.9 0-1.7.3-2.4.9zM33.9 32.7h-1.7c-1.1 0-1.6.3-1.6 1 0 .6.5 1 1.3 1 1.1 0 1.9-.7 2-2z" fill="url(#{p}-g)"/>'''
     elif kind == 'music':
         page = f'''<path d="M22 22.6l9-2.1V33a3 3 0 1 1-2.2-2.9v-6.2l-4.6 1.1v9.5A3 3 0 1 1 22 31.6z" fill="url(#{p}-g)"/>'''
     elif kind == 'pictures':

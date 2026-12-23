@@ -404,6 +404,13 @@
     "requested_by": [],
     "status": "generated"
   },
+  "folder_fonts": {
+    "category": "folder",
+    "requested_by": [
+      "impossible-os"
+    ],
+    "status": "generated"
+  },
   "folder_libraries": {
     "category": "folder",
     "requested_by": [],

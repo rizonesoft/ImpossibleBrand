@@ -1,0 +1,2020 @@
+{
+  "checksum": "55cbb5f591a4369fb3afc0494f1fb18862aa89514a17bf6023a3653d23a5231d",
+  "name": "folder_fonts",
+  "rounds": [
+    {
+      "attempt": 1,
+      "failed": [],
+      "judged": {
+        "cohesion": {
+          "reason": "It sits beside Desktop, Documents and Downloads as one more known folder with the same yellow and blue",
+          "status": "pass"
+        },
+        "corners": {
+          "reason": "The folder corners are those of the shared folder part, and the letters end square on the baseline",
+          "status": "pass"
+        },
+        "legibility": {
+          "reason": "Aa reads from 20 px up and the single A reads at 16 px with an open counter on both grounds",
+          "status": "pass"
+        },
+        "light": {
+          "reason": "The folder and the letters are lighter at the top and darker at the bottom, as on every known folder",
+          "status": "pass"
+        },
+        "optical_size": {
+          "reason": "The folder has the same body as Documents and Downloads at every size, and the letters fill the front as the other glyphs do",
+          "status": "pass"
+        },
+        "recognition": {
+          "reason": "Two letters on a folder say that it holds fonts, and no page or window suggests a font file or the viewer",
+          "status": "pass"
+        },
+        "stroke": {
+          "reason": "The stems of both letters are two pixels at 24 px and one to two at 16 px, and match each other at 48 px",
+          "status": "pass"
+        }
+      },
+      "revision": "Initial design: the shared known folder with a capital A and a small a in the blue of the other folder glyphs",
+      "round": 1,
+      "score": {
+        "channel_delta": 32,
+        "grounds": {
+          "dark": 32,
+          "light": 243
+        },
+        "inputs": {
+          "contract/os.json": "2196f7e18a2a0886adef015408cda0242f4f14bdbfa99e4bfb56893c71dc2923",
+          "contract/source.json": "2d051688b7abbd3d5862329fe4238ba3bada5a6b236fa336c0abb1816a6529a0",
+          "icons/apps/browser.16.svg": "15c8a7c20f6b93a80ace017835b291dca849ef3e0251c28a7b65eeeb81d61bd0",
+          "icons/apps/browser.svg": "ed901185337072b65f7d57bb555e12b85911dd79bd2f19ed9f4a3eafb135296f",
+          "icons/apps/calculator.16.svg": "399f5ab80aa5edcb074d143921797b2dec48b044624ccd3613f48a6cb68e82cf",
+          "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de",
+          "icons/apps/calendar.16.svg": "cdcdb3d57940b96777780040e3b9973d5ae0809533588eebc7a4d66d6dc45ab3",
+          "icons/apps/calendar.svg": "021b758aa921c1b28c2eeead0c82e93503dc7ef5a3eb6e4b55f17e77bb0cda56",
+          "icons/apps/charactermap.16.svg": "a316ad77885b0fd10ab03816905345b94a36899cee5bd3edbc1d403112b49426",
+          "icons/apps/charactermap.svg": "e254af6de7aacb26c0de89782ace90ae7905dac2745024288f7b09956347d9e5",
+          "icons/apps/chat.16.svg": "91c9b3c6af025b200b20fac414bd248b2e62ffd65cba38255813a5d9c17e1e19",
+          "icons/apps/chat.svg": "01ca67981c4b8947c1f385f7ebea096606a4336a56c7abf7814bed607a1f40b9",
+          "icons/apps/chess.16.svg": "f158d69c90deb49741b26988c548719b9f69fff9012b1cca03f9aae3f52596b6",
+          "icons/apps/chess.svg": "78198fdcce798613faa17ce81ba1c45f683af7303490f8344efa92866626a847",
+          "icons/apps/clock.16.svg": "6b59cea783163a76e2c336d29d8c530d4db62437c4dd312749dbc83e7137873f",
+          "icons/apps/clock.svg": "0824f8f360eb19d3367c98839ad19cf9f18f61dccdc16b8e16aeff4d19cb6b39",
+          "icons/apps/colophon.16.svg": "fc95b18bb58bcf8796d39aed1117e6ed0e0f9da56e8e225506abae2f7a4463d8",
+          "icons/apps/colophon.svg": "94d3edc5654aabb1d0e1180e98636d4595fff609cc4dee5f9f79df0c49d91375",
+          "icons/apps/colorpicker.16.svg": "acdd4f6574abe0b02f3969ca9cbd3c87aa72363c61ceddb296ace4544199ee74",
+          "icons/apps/colorpicker.svg": "0c72323dc132dfa94c8db715535c28888c28bb4aa4886b9a425177eff2491e02",
+          "icons/apps/command.16.svg": "2f4632ce59445f92b8340f225bf4d3d4dc23f9b8082061de1b6657563cd14058",
+          "icons/apps/command.svg": "cb4571a70e3dbc173701bdc2155d4793146f7fe16a4c340fc4bb47eb609e1038",
+          "icons/apps/compare.16.svg": "09d1536a240d129c9dc419007b58f460c6ee9367c52f183347dea244fa93b695",
+          "icons/apps/compare.svg": "6d71a6a4715ed6b44cdcee652ff4cd416099d5077516efc624c8e9ea6adb1911",
+          "icons/apps/diskmap.16.svg": "346fbd5b9c589c8a10f0516483df56a4ce6fdfcd6618a2686a71654bf4785128",
+          "icons/apps/diskmap.svg": "34ffa78e31f3d4e47f57c8380bacfc88b878b5bf28c2e78ce8a4f1b3d707eb05",
+          "icons/apps/fonts.16.svg": "65be1f1c69e0108ba4b84bd6451b2cb12e8592ee9b65f4402f2cb8de7c97c26b",
+          "icons/apps/fonts.svg": "88ea050a8f41e099c32d606cc5bf3bc3b044766aa3cc9c844461563a6559347b",
+          "icons/apps/ftp.16.svg": "70d534658f833611be3b8fd28f5cf92bc7dccf4a1b7376036658e155eb6b414e",
+          "icons/apps/ftp.svg": "e45fafacafc10c56f1b5180c0d0a7ad6f8078eb9490b5f0f1d7dd6221d3b7f2b",
+          "icons/apps/iconeditor.16.svg": "de9b995fc97a93aeba3325bd85f5916ad09715cd989b51c16bbf6bf31ea98ef2",
+          "icons/apps/iconeditor.svg": "094602121da20a1962e136168c7eec9e173c31ab5b834798d811204d1f56364e",
+          "icons/apps/imprint.16.svg": "4604c6b382245571a8c5df8e5ad0d13179d6a75049f3c07df896b96c104cb1ec",
+          "icons/apps/imprint.svg": "c4a553b26ac63db5dee54210f0958cd14ab33de91b855db22ffa62cee678b4eb",
+          "icons/apps/magnifier.16.svg": "bea3f263c044bdd191f0e20479fef4939b19b6c8fa5a12010e64804872f867a6",
+          "icons/apps/magnifier.svg": "d720d82217f3523e4862e67a4b1109e13270b0c7d11018c2afbfa3af243dd933",
+          "icons/apps/mail.16.svg": "f7b5f90270c548562bc4908b167788bb350d6bcb096fd2b5bc1c82fa4381f96b",
+          "icons/apps/mail.svg": "35b1432ff8e5d67d20184bacee4e2106ee818dc6f501740787cd7242560af50d",
+          "icons/apps/mediaplayer.16.svg": "ef93370e7239afc5aafa6dc26935bf405b2f9352667dd5c9b931fc6df56e06ac",
+          "icons/apps/mediaplayer.svg": "66454f45c3b2cdff1ed4bb92e435ed1c9dc881948afd42ff8c6b1c15f0b564c4",
+          "icons/apps/minesweeper.16.svg": "2d1fd690737addfb5dc83a24618d81a09349a25d7d187b563172d3af0fa97c02",
+          "icons/apps/minesweeper.svg": "5a6c43f0f7a998caa37d3edb0717be60d00360f2658db735f82f29d9ba0f0d2a",
+          "icons/apps/music.16.svg": "e4f745ed37259e5f2c0596c2410798901f109d0dbfa5e771139154f2dc9a4c2b",
+          "icons/apps/music.svg": "c2857a14088a3def921863ff1d202a334e1b735c2f06b8433e991e527bd482ec",
+          "icons/apps/newsreader.16.svg": "700a4118ca81176f1768361a7266b57d35e3e59709b2916bf64f96b2a4ce1c22",
+          "icons/apps/newsreader.svg": "4763c808d427f01feaba3b38c4abfb5016e8676cb3ee8c8103b7a07bcd4177eb",
+          "icons/apps/nibble.16.svg": "dd743ac4adeb8f86cfdbac4e344b93af6912e63e7f71248648d1fb65e8bd941c",
+          "icons/apps/nibble.svg": "3bcb3a12f26205adb54ed269552e266632a665fc3f3b643d35f593eebd1e6bf9",
+          "icons/apps/notepad.16.svg": "7d4cc16b33c5178a561e911334401f9875a2f5c9fe97b2c81c02a41c7e88723b",
+          "icons/apps/notepad.svg": "f0ab01e5c45cbb3a2585886d03560a26d5bb5bf2f91394b2d75aa701e8c1a88a",
+          "icons/apps/onscreenkeyboard.16.svg": "72b09c9c8a54aee69064a48840b17e91493992c10029275a751a97afcc6fab0e",
+          "icons/apps/onscreenkeyboard.svg": "b4c4667d0767d8225581c72aa7d40766a87a6ad0752012ba0f246b1b6a0ca874",
+          "icons/apps/paint.16.svg": "8598ff3487e72c7efae65952888f9755a3571a1eed4717c1f95fa46b2e3d4a3b",
+          "icons/apps/paint.svg": "76d8b4074116ffb20cce1ca6cb05ce5f2c9dad131c600339b55b356fc1d15031",
+          "icons/apps/perihelion.16.svg": "d63a5e3aa121ab727ad45ca89611a8eb2d8aebb25955bdc9c828d55e2a28f637",
+          "icons/apps/perihelion.svg": "df025b1e1340f6f13072e0494449ce15e015c57ba3a00096b0877622816b30ba",
+          "icons/apps/photos.16.svg": "57782f547be7880141015b73c004f69e18a68f72cbe0e23876270b6ca9793d43",
+          "icons/apps/photos.svg": "36633625b52e8f728987a967bf1d2dfcb1c96a0d19975070de4cfbdeed99681e",
+          "icons/apps/remotedesktop.16.svg": "4b3234aca7718b5a999a06c9151766500c54bcc30421d8a87009b60cc5049e98",
+          "icons/apps/remotedesktop.svg": "983d471d92879beb445db14cfc48b3be8930477da4a821ecd578af0d5f00ce8b",
+          "icons/apps/rename.16.svg": "e26ac58c259293e8a1a90e7801f4c89bf20c1b79c616a467c3e3afa39d3feed4",
+          "icons/apps/rename.svg": "2800f812dd54cf3b0c1373cea99dd39c3154c42a6f58fedf16a1b2be1c9d141e",
+          "icons/apps/screensavers.16.svg": "6fea92b96d60d648e3cea4bca7f56a7039fde08cb213aaa24744be4668dee878",
+          "icons/apps/screensavers.svg": "a4f11e368449ddb34fb0bf8136bc5cd1b63c3472aa03364363bcc4a28c347a7e",
+          "icons/apps/solitaire.16.svg": "124caac7894dbd708c1f5bbb13e161fd93ac3feb908911640e716c683c4dcb1e",
+          "icons/apps/solitaire.svg": "9f0e5557cc225e374266ac8a5324892ad765e8c598462875bd12e19cd563679b",
+          "icons/apps/soundrecorder.16.svg": "82c0e794fca2e918c2b5efb930c32bb1bc31175e7efe8c222d1f51fc105aac65",
+          "icons/apps/soundrecorder.svg": "7ea6f1d646dd95be1cb37854949bda6a6cb3f06a4dccaa33ac8b28b4fb7b457e",
+          "icons/apps/ssh.16.svg": "0001df63a5a83048016dec2b14c5606ee03dbffc9ee96c4b5c8e03a5930ea80b",
+          "icons/apps/ssh.svg": "575524cbebf1a39063f8ea51df3c1303a6c0d8d1ac7115a9217251d01ca90d47",
+          "icons/apps/stickynotes.16.svg": "ef25bd9225ff580c6f6d8ad065b9085f58bc6a828ac7bcd250346f48b92a685d",
+          "icons/apps/stickynotes.svg": "fa0cdaef74ac365cebd8f84653adf46461d27365b52a4dbce0345e816b49fcb5",
+          "icons/apps/stillframe.16.svg": "5c7b5c0b9d30ade4286fe8280df8fd01167f064062b4d4d120c8324df501a448",
+          "icons/apps/stillframe.svg": "f80c26fafbebd66da713de03124bb4927b1545ce9ca083c881dfc0108bf9dc49",
+          "icons/apps/sudoku.16.svg": "f97ff39358fc4a0bd2810f1ff61f2ebd5e8d6d4b42b251e1c25401e87235c4f3",
+          "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de",
+          "icons/apps/weather.16.svg": "57a41159dba3010d82c108bcc956b1a9e44c89f03f281db41b220fbc71c2a221",
+          "icons/apps/weather.svg": "347893863c2939ebfdad591dd4a668e5d4ee63012a50ec92fb5725e7df885674",
+          "icons/apps/wordpad.16.svg": "1ac2ec70ddf9ce83dd0eb4353e6ce2962039dd7ff30013dbf827e1bfa0dca2f6",
+          "icons/apps/wordpad.svg": "57294603b658a80df4c0f67ed95d999532a67cf56e20acb937dc6d88e0da4855",
+          "icons/apps/zip.16.svg": "d9200ca58e9ed14a4470840f675a48d19fadc2fbfef910be597e8edc0452fe31",
+          "icons/apps/zip.svg": "672b594abc68b70005573a48b11068dfa9cc8f0834e123cbe386ec3e47444947",
+          "icons/defs/computer.json": "198364488f38024d49d14636a1dc92a7f0acd547a30f5d5b4bf477d6f4b1d8f1",
+          "icons/defs/dll_default.json": "7a781b3d1c1618af7a05162687d01b0923b40d404c11299bddc03269fc8284b5",
+          "icons/defs/drive_removable.json": "a721f0734fe0e3bfcd363d97096afb7c6cedffa954b9929f6001a94ee189faa3",
+          "icons/defs/drive_system.json": "37e2715e14573a08fd0a3c8ff88ab4167a07892accda4fa2f37f5423fc1dc1e9",
+          "icons/defs/exe_default.json": "e4c3f10cffb522c9dc8d2ef6c338c825a2a086fc6fe1ffe1f2c3fd68402edbc6",
+          "icons/defs/file_archive.json": "d6254c10b3f639bc0095c480ab69a54354e218fc6e8fabd29c6f4e8a5cf0e6e7",
+          "icons/defs/file_default.json": "9b44cdb23eee4ce23bc4deccbe462a8ff344713d983fb22d3cd5ddb712a8e8a5",
+          "icons/defs/file_image.json": "aa80344ef324edcf18d16ac97805cfd02582436ea4e4595388769d188726a1e1",
+          "icons/defs/folder_closed.json": "7925be5cae5ef9167d111c0fc993eda0bb89493375f9f75a1783b711db43ac4c",
+          "icons/defs/folder_desktop.json": "cb9eb6932aa46eed7e028b4fb1c91cf6190aec5266791609d832fbd2c75dfaca",
+          "icons/defs/folder_documents.json": "3abfce0bf1ae8ad8db9a5ceee4fb7066973d7851d7487555ba0a362c1780e7c4",
+          "icons/defs/folder_downloads.json": "95164e7bbb18e15945ae0c02878d1a349db517049efa0f2f03669f0ea2d0e092",
+          "icons/defs/folder_fonts.json": "67aca382f975820e0b23f58098e47cafd7934b245abe1c3ce2a27a52f329caae",
+          "icons/defs/folder_music.json": "a7d4fbad7cac31afb6fdc9a6c59c234bc9d9f57433e748c44d65de56283eec3d",
+          "icons/defs/folder_open.json": "1b4c351848125097bf786976f730739ee331e2f52c2ae3f9d5c57b0795c8639e",
+          "icons/defs/folder_pictures.json": "e502c942551b7d5b58a8c2ffa3b8bad1114e5d1b8862a14b35d4c26bdfb2fee0",
+          "icons/defs/folder_videos.json": "714303ce5caa858c51b79545e007ce8e80d226fcca10fc365f15c7ea26faca9d",
+          "icons/defs/network.json": "c7abd21d0cca4d4106ce324bb134654f4519271138ccaf77de64946c4f9cc529",
+          "icons/defs/recycle_bin_full.json": "a3e838cc7f2a744c30115609125f9baf6213067afe6d63361269651ec19e59f1",
+          "icons/defs/text_file.json": "a66f232c9c6db32e29f033c9140ce743a12b814752f2806a774d10357e69642d",
+          "icons/drafts/folder_fonts.json": null,
+          "icons/drafts/folder_fonts.svg": null,
+          "icons/fingerprints.json": "1d6b5e747c16559b8acfb10ce8e55ceb1a41ff71a6d554602881572eb58a9166",
+          "icons/rejections.json": null,
+          "icons/src/camera.16.svg": "41bdd6a6a9d4c20ae8b93bf832d29f950fb3e559d3490c9ca481b310c6f141c7",
+          "icons/src/camera.svg": "b667846e533efb1433901885f7330b72c13701a9013ce144ba1e64cd0225fe4c",
+          "icons/src/cloud_files.16.svg": "3326f6f819365a48fd3697e193a02647728e74a55c235a01dbfe5ace432c9700",
+          "icons/src/cloud_files.svg": "a90731855cfb2edd31591cba6dc621f6a4792fd036b49ba5a2d174bcbfea96d7",
+          "icons/src/computer.16.svg": "19e91ced4180c4f245127e78629aecc2b61da7610270539429129ec6b5ab4cd6",
+          "icons/src/computer.svg": "5e492ff209e1231e97bbafe47d906ad42a7efa990954c05407169878c9782fab",
+          "icons/src/computer_management.16.svg": "b2041d8d894ff2d3631d84545cb1568673e5e533f4326cd1478a48810a0e137c",
+          "icons/src/computer_management.svg": "d897d6a50c97e3e4b47f285fa80002571a170e772d39c466ea0b9aa7bc6cca18",
+          "icons/src/control_panel.16.svg": "529a0b3b48cb75819671281dc518952313dfb111fc00703db9559277f3dc7994",
+          "icons/src/control_panel.svg": "8d3c2f51dda48dacbc366f688d2fd27bb82540cd0ebe77091858c4f5b29cc8d6",
+          "icons/src/device_camera.16.svg": "67a20d3236946088b5a98feca98191b7fa09bacc7ab3aaa4963744f7b0820ea6",
+          "icons/src/device_camera.svg": "1bae7d59a1e1210c4a206e7d42c94feacdb0782827a5c21103a631388a6067ae",
+          "icons/src/device_generic.16.svg": "57a0ef730cbd6e236c8f2ed401c81c42ed3ca14547aca3751ae325397d80eaa7",
+          "icons/src/device_generic.svg": "1c9b9e51659e7fed9bbd54b6538ecc1dec86675c31ce2bc96fb5707ee9b163cc",
+          "icons/src/device_keyboard.16.svg": "1ec2a537ac05bd14453fe46aabd4cc478ab8957bfc3fcd30b430909f51e6e103",
+          "icons/src/device_keyboard.svg": "7bbde87c828faaca108bba4f770e8569446fc4070f46b0d8e1884fc2633a8fa8",
+          "icons/src/device_manager.16.svg": "a106e26b0f7414f6fb2708cfada9a1f7997b2a5a81eadacba5bed41569a1d66f",
+          "icons/src/device_manager.svg": "11ab809bd953e8997db53b13e2f2900245834e5c9a16b3dcfdf39d5c1d2d7683",
+          "icons/src/device_mouse.16.svg": "5d660eaaf64f03dea70ffd0c9652fdec27ad2be8bd7d4a2eb6e7f594eab8c611",
+          "icons/src/device_mouse.svg": "d4517907d8daebc0961bf2568435fe08fa613dfca5df325f73a70c85805c1929",
+          "icons/src/device_printer.16.svg": "7d20561d6390a54c16b8723d317be727d667677a857156e958ad830e74739f8c",
+          "icons/src/device_printer.svg": "29590d33413fb644d656ad181f54f20c31ec4ac039cfac0f5536becc41e9045b",
+          "icons/src/device_scanner.16.svg": "e3b32f3e84d4c941d02a685019ee7877b8002b8fb006e3dcc0c1ee85e9a84205",
+          "icons/src/device_scanner.svg": "5cfa55b914de9d59fcb3e335de4acb646e7070ae7c85453c3f39c1c929bf619b",
+          "icons/src/device_speakers.16.svg": "3d895cfd79554bd26ae43e43f390a81cab3ae940576d515e3c550edb6540f9ec",
+          "icons/src/device_speakers.svg": "59b67065acace00722e0d010bd93de4a6f198cfdb85f148a9aaa44ee46f98067",
+          "icons/src/disk_management.16.svg": "4ebf8463c0281af74102b68bb7c9106114c0ef70507d341e0ab4d96e28ca53e7",
+          "icons/src/disk_management.svg": "56bfdcb1695b6f37282eb2a57715cd96ed787e5cf4819f080e8cb9503f5f0290",
+          "icons/src/dll_default.16.svg": "2eb05fd6439f1b6830799ae8b3950e463358891b22b65d0a0223e58221e28033",
+          "icons/src/dll_default.svg": "74356127b3f66aab0e60202993185a680f13dfb1b6c499edc01901e6336c61bb",
+          "icons/src/drive_fixed.16.svg": "d8df3c940b91029ddcbf83d57902a40d124031e0adcc888ae08b918e2d3e4d01",
+          "icons/src/drive_fixed.svg": "b98260240d368980c8e5e14de7c3a2b2ddec66e73b66574e8f5b71903563b266",
+          "icons/src/drive_network.16.svg": "1f688ea08b29f8281f98b583b2621c4aa26a2a75121b4f075b7896c697242032",
+          "icons/src/drive_network.svg": "3977414dbf7673ef2c278817ff515805447e9adc22c084c52de05ddac013d744",
+          "icons/src/drive_optical.16.svg": "3eb38dc1c9d0c4416218c53f7317be7574037a14e335955ab811566e92c990f6",
+          "icons/src/drive_optical.svg": "db557e423cc33822012850c975df8c652e66b4fe0e8d48159c462fd559a7c8c7",
+          "icons/src/drive_removable.16.svg": "9489f8e38cb20e2546347040c0561f43e2f09fa92d27cda6f4859ded672d81e3",
+          "icons/src/drive_removable.svg": "7140aedf1a6027ea7d168a659f4fe597a197f3aa14c490ca2de78d0225bb664b",
+          "icons/src/drive_system.16.svg": "e3670c31cad38b784faa41317cb059ecffebc87f33fd2c66ffe987b0a5ccd1e3",
+          "icons/src/drive_system.svg": "0d7e8d2dd3b505e6fc1d9a83620795649e5563f32dab9f302b0c14263fd7ac2c",
+          "icons/src/event_viewer.16.svg": "79960d0d7dc9cac3af5253fd1c46656bf5112e2977c86654a4723954ba3cad9f",
+          "icons/src/event_viewer.svg": "c8b59b35da1f45110311e939a4b7fa7e3e5527e7dce841d74b48c2a211c9e7ff",
+          "icons/src/exe_default.16.svg": "3fc90f34ed4ba0534a07d567a6a6f4fcbb3d7697f8df3a190960877a9ac8e967",
+          "icons/src/exe_default.svg": "3a5c7a960ff050550fd4de17d4210d30c718b03a6a8cff62f29444f33d565014",
+          "icons/src/file_archive.16.svg": "725c4d120371b505cd2918157e99b7cbe590781e7bd494234d6d75d74e1d2517",
+          "icons/src/file_archive.svg": "01b6dc86044e7111838618170e5e66aa23e1427dc2de221ab15bf5f2423d0b50",
+          "icons/src/file_audio.16.svg": "7589e6ee0f4021e45e7630555b33f991f63c102f2c7de68aaa7e558e8dc8c1a0",
+          "icons/src/file_audio.svg": "3cb7dd17bfc29844e03f2358ef2ffac8d8c7391d2e8c9ac2b99d704229ad8e13",
+          "icons/src/file_calendar.16.svg": "ea5e6e501bca44f38a61a5e5820b9b58d009b149e3a2da8dd824aff61c4aed5e",
+          "icons/src/file_calendar.svg": "e102a38816d124bc9f1600839f453dd826ccd7d89b71285859a699940eca2dcc",
+          "icons/src/file_code.16.svg": "b0dbae51c0b3bd83545ba1b90a8bf477ef20e2034f42a429fee91bdd405edd19",
+          "icons/src/file_code.svg": "d7ffc973cfe6014489966eee643777b1d11a5a4b249e028c02ae733ad216cd51",
+          "icons/src/file_default.16.svg": "c24f0c73584aa2d97153d09c2847212bddde66a9db1cea1ff3ee7d42b6953861",
+          "icons/src/file_default.svg": "0d76f2a1c19e4ceb4ffd7ebef14b5464db2aae8660e169bfa3a12148732224c2",
+          "icons/src/file_disk_image.16.svg": "1478e3dcd0be45aa552bdd1442cc9e841543ff8765046e67df91bafb3f0dbeaf",
+          "icons/src/file_disk_image.svg": "4db2b9d2f394b2c9496ff053d37e30c14cbdf4475bfe659b8bb4c807c7b2c473",
+          "icons/src/file_document.16.svg": "38c0aa0010a6c6d7438fe97008465deb7b218d9a703088b647fa161be0c5e4e0",
+          "icons/src/file_document.svg": "df1b5dff07fa923ea6ccb6e94591dd79800955a31b28c27d9115319803605b13",
+          "icons/src/file_email.16.svg": "c894e12cd9d27351dd401ae240100ffdebda2969da93b3f96168bad00e3cfd50",
+          "icons/src/file_email.svg": "33eacbcb22a3ff1269af9eaa028c7e0ec1127765bef48905030a77214b13994d",
+          "icons/src/file_explorer.16.svg": "ffb9ab862e7563059fbb9850cfc2379ca64f0d7a06c5631add5de18af8e7c0b5",
+          "icons/src/file_explorer.svg": "3de7647ea61404356b25e9d8c5340f93b5beb15f7abd06e9eb5f686a8c7745a0",
+          "icons/src/file_font.16.svg": "7c6a2acba2e99da630e36f695abc6ac27e23dfb41b8f25df67aa520639a0ee0b",
+          "icons/src/file_font.svg": "56ded85f5a41965bbd4ccea71bd2f3d1b1c9f8ef2cbb739e861653fe5bbd5c4b",
+          "icons/src/file_image.16.svg": "9a256d58f0cc9e18b181ea0e245da6ca231c238475e19cec5eeb481eb62fd3d5",
+          "icons/src/file_image.svg": "989e2fdf8d048ba23fbaf9f4f37d4d79ad29cee94c7d34501328944f5f7f7956",
+          "icons/src/file_package.16.svg": "309c5a5c3c9bb40a676f7246d6798eb55b97eef73b72fef2ebf0781d4317d929",
+          "icons/src/file_package.svg": "35a192c9cb965f4f7fb872062adbf15237a2cee7e9f4dc8095eba7dfea2f0f95",
+          "icons/src/file_pdf.16.svg": "f4bacef92ac994a6afd0b83937078300da870171ca97d34229c9b38e2c918327",
+          "icons/src/file_pdf.svg": "796fe999fcd701b768cf25c384b17c0a5d1c5fde26f83a961e97f00fa6bc217e",
+          "icons/src/file_recovery.16.svg": "1cbcfaad6dcebeb13eb2e5ed24b120d67924445491ef4f8bfdfcd82871db01b1",
+          "icons/src/file_recovery.svg": "fbb9be34814b0788c47fd8255cd799720263f3a6417b718e9d80c85f51df49c7",
+          "icons/src/file_video.16.svg": "832db25a9d20597faa0163b7523a650ca0b8b49742fb4e30442a8209c8515977",
+          "icons/src/file_video.svg": "ddb3ddb097cb241f59c274a878a79c2536a02c945cf7338a5ec28ff3beb833dc",
+          "icons/src/folder_closed.16.svg": "54ef44892eec1a826245eca579a5d79f817ed85395a8ff5a587fc90b74310ae7",
+          "icons/src/folder_closed.svg": "8dee3b28d1b50ed7e2ca9256cfb02428a3366cd43aefe5ef3349dac93192bffe",
+          "icons/src/folder_desktop.16.svg": "9ea91a294c0bf8a11417f693244ce28dbf0c61c8eed872ded710c26fcbd35830",
+          "icons/src/folder_desktop.svg": "d5f2ae7063b38f2eef2e8df1e496e9d9594f064026515dca9898af0807c9c9fa",
+          "icons/src/folder_documents.16.svg": "9459b5f7a77729e36a3056bd9f68caf2e6095372c8e4ed1b44f32e6fe55726e5",
+          "icons/src/folder_documents.svg": "db7d490aa1aa537090044914afbde5173d81b2181fc19fecaae9ac6382c95809",
+          "icons/src/folder_downloads.16.svg": "4816c415f88a4e966169e04d578ed1d2348f321c84c8c178fe2bc2439accb51a",
+          "icons/src/folder_downloads.svg": "57c70b08ab231ce15628dc97ac0bae3f6f49bbdbabdbc2ce2ed602b35cd7ba19",
+          "icons/src/folder_fonts.16.svg": "9a2da5af68591f6ab6433907409bf5682f351d2e7c0fcedf3bb979bd68df3cc7",
+          "icons/src/folder_fonts.24.svg": "7aa2efde21ad72c7600dc6cf38987590156cfc2cf2ed628a6c15a43831753287",
+          "icons/src/folder_fonts.svg": "74748288deadb6c4c9e2806f93b095ebff0e1b14cfa6c0f44d60c8c77ee23c0e",
+          "icons/src/folder_libraries.16.svg": "a055fca0514c54fb9186b5ba0f5170c247b7bf99d550c6122694525e6c83e537",
+          "icons/src/folder_libraries.svg": "90a20cdfc2230a745ab305e309c44abaf98146756ef4bdb518c46539457f95d3",
+          "icons/src/folder_music.16.svg": "f083641f1295ec33bd15aef56bb4a14813890974bf0ba13a21ad8b21bcca2bd7",
+          "icons/src/folder_music.svg": "4b009ede4928a07663109f889e5e114e4eda43d9729786512e904a0cf9dfe6f4",
+          "icons/src/folder_open.16.svg": "f4296b17671e98338766a20b942c61347cd1bc4195c9b65d9c3267b52233df66",
+          "icons/src/folder_open.svg": "19ccff9bc5f8d34708fb83178b531a5f8c33bd568ec1a96e65d932a3f3005de7",
+          "icons/src/folder_pictures.16.svg": "7ac32c0ada2a83101a1edc015d48f65329135d40e08e2d389be5a2e9d60dc339",
+          "icons/src/folder_pictures.svg": "cb1c2dba5fb7d7ee857f7c953e2658c546d8293a28fe529080507ad2896fdb0c",
+          "icons/src/folder_screenshots.16.svg": "dfeb9bc88d2749ee49193813495471b8fade2d5a11c659b47143179426620ea2",
+          "icons/src/folder_screenshots.svg": "4996fd6dfde09d6345c3bb08098e6bf680c80c1e0e6da9471efdda993e50c6b8",
+          "icons/src/folder_videos.16.svg": "dfbefdcc45c0196972b5c66dade9313f428c93a178e63a7fa36b37fa698431a9",
+          "icons/src/folder_videos.svg": "ccd80b95e8656b50ba342ca29c9e2627302a5c7cfe3693a1db62839a5143d61f",
+          "icons/src/gallery.16.svg": "63356a58f064a62afac4964ab1598d31f41bcbfd600b702ee2f39f02d1e4fdf4",
+          "icons/src/gallery.svg": "dee0ad517ae6c9d2b30d5a04c879278f7ecfd3b88735401331fa10574160f39e",
+          "icons/src/home.16.svg": "34dd304f0f66185779e1d8e6ae692ecbb4f131f4b61af36a5c4b4d108c44a52d",
+          "icons/src/home.svg": "38fcd0ef66ab867dc8042f8e9663f65928948e8c4c559d1de7a3300add9d9287",
+          "icons/src/installer.16.svg": "8007f3e8776238444452215a0c9f22a7d51f3b90378ac3623e50373a442670cd",
+          "icons/src/installer.svg": "6f34a64d0743c16d17399e6afe5d5a1052ba69f7765f7a7b937c2539f0735758",
+          "icons/src/live_captions.16.svg": "eedaa9d6a6fac15f41ae57d5b24e6ad614c9d4c3564bf4a637e47709679b8dd3",
+          "icons/src/live_captions.svg": "328fe401a1e5ff84303823a40cb2b003d173655f70faf442861faddaf0029b74",
+          "icons/src/narrator.16.svg": "cf9e570ebb4d9cfe609b48c806f1d0b67cc4ec6c3fe15dcb01f126859749f488",
+          "icons/src/narrator.svg": "1b3eef8c6c833b03033b16f2a7bcd0831519adcc39ceac4dff654fa87de11367",
+          "icons/src/network.16.svg": "4f6a5e921980f3155e82951b56c0544c0d8584d9198f783a5a7648971d08860f",
+          "icons/src/network.svg": "bb042357da1764a5d930fa3447b937d228462810208818d84af8eca635e2587f",
+          "icons/src/network_computer.16.svg": "a78ba8efd1159295ad449867a15f6992a0ff9c87919d2715b36ded68519294c1",
+          "icons/src/network_computer.svg": "c0dfe621e8fedf940e9218357cb15bbe28bc4209cd5289989c8c91a43cdb5925",
+          "icons/src/network_share.16.svg": "915614a4bc7a83b9ccc144ad001dad1f13db3b8e68dc95618eb8c67ca4802db2",
+          "icons/src/network_share.svg": "dc5a363328baaa01b2377d2d486ff19f6e576f628ce032e0c48230bc97e46382",
+          "icons/src/obbrowse.16.svg": "da04dbbcf74661c2bfd2f81ae5ef9ccf33da0d532e954c37f02e5e1e11db8e67",
+          "icons/src/obbrowse.svg": "99c316c9e776fca0cce1aafaa9a3571a1418b3ee055c7868f56de0de89416e7e",
+          "icons/src/optimize_drives.16.svg": "2b7457e21f746f496332f5134a1d3ce8c5f37a42f01328ec199cdc78d7289947",
+          "icons/src/optimize_drives.svg": "c0bb6637743ef1a79aba0aaf777def1a9d34a95a8ee82ab8594aaa752cacac15",
+          "icons/src/recycle_bin_empty.16.svg": "96a3e8e2ddb6dd54c34b89a025f8499ce5fdeed57a8e524d8e35eac9519edd2c",
+          "icons/src/recycle_bin_empty.svg": "654b2cf9e77e5fb3f7af837cd310f2a0969b265f9983aa5f4e30cd18c3115cad",
+          "icons/src/recycle_bin_full.16.svg": "2e92e959d181bee326c49c002a06fdf65e0c9bb8779d4218acf88c9ec3654c52",
+          "icons/src/recycle_bin_full.svg": "659271c9f2f3e404006fe46f9c5caf54c35de2dc85959b84c7d410ddf10d5ac6",
+          "icons/src/registry_editor.16.svg": "f5438c60ff62cf51e48d029618bc6991cb052752e8470dba10fb7749e000699c",
+          "icons/src/registry_editor.svg": "ba7331311d7aa68faa9a1e3b74b0d0c8e0f4752ff62b943675653b3dac0052fd",
+          "icons/src/resource_monitor.16.svg": "90d6eef8877264698901bb76ebad425832313f870dbe56003bb775ed1df71299",
+          "icons/src/resource_monitor.svg": "e9c217941fee8e93110fedc10bef76a3e9dde29049482ac21ccdb10c67a1e31b",
+          "icons/src/security.16.svg": "f0abd760f3e2ffd521d8f63f38c45ae7124596d3e6319191dccdaaa1a42074d6",
+          "icons/src/security.svg": "93cc1584d82168751c49ef45aacd9503df02288529fcc75214ee2b2ec5987eef",
+          "icons/src/services.16.svg": "e8b8e7bb0d268d6ecd7fcc229834e8452569f5dba13863c4a88a08b1f24f0e45",
+          "icons/src/services.svg": "a3739f8aa675c4385ca82fd2f20167a3ae271a5d1dd138239a2d76ff4a77739f",
+          "icons/src/settings.16.svg": "79ff2f0cdf134b75b9f5a91dfaf9429a056d82e4f7c519e93c9e4c4cc8035b8b",
+          "icons/src/settings.svg": "bb13280f0070210bfbf68feaeba461a2e8a1369a4f1577f617a9ac6b633123d1",
+          "icons/src/settings_accessibility.16.svg": "3e6b94425b988f6e40f5b16818bd68ffcbbbbb2300159fe2199d066816ac7931",
+          "icons/src/settings_accessibility.svg": "5e98d1a648ae55d035820804d3a3ddd199d97822158167e302560a29f16979be",
+          "icons/src/settings_accounts.16.svg": "3857f4cf0471be6b3721dc3c201c0fab7fd73b1166519013dd4b4c64d60ba097",
+          "icons/src/settings_accounts.svg": "3a0f5a65ab96ccb39c11fd778f6ed1da6e09cbee86eed1ab2b0ae326e49422e7",
+          "icons/src/settings_apps.16.svg": "6a3cda0eebbb110551b9e44e58ad1f9e55b94fd52a7c9529375ad2a3c09652b3",
+          "icons/src/settings_apps.svg": "9b076ca2b3b91909d1cb1ed9b868ed0d7a1133909010e2252d3a55258a7bde74",
+          "icons/src/settings_devices.16.svg": "91142b023e29ca716c8832b43cf2d507bf8cb9a4b420a7e36eaf6fc9c6210084",
+          "icons/src/settings_devices.svg": "749da2a99666a9d5ee0e1da71b63c64b52b9e5ca05dc438409d93a5af57e03a8",
+          "icons/src/settings_gaming.16.svg": "820413e3eb14c0f30004e47e4f4b0683938579c75acb849c08c2866aafd4b30a",
+          "icons/src/settings_gaming.svg": "4e6172e2eff0231ec2609ab3f1d4f79b28efc19795990b12246f85d904575e71",
+          "icons/src/settings_network.16.svg": "8ef7b815fdb70a17083887719d30b2f4c265eeb5e25a64a608982c7223facc8f",
+          "icons/src/settings_network.svg": "58ab07fe3021d6fe67902bce99df66e46436a6872f369af302ad24d9dfd3d9b5",
+          "icons/src/settings_personalization.16.svg": "d8d8c85375a325560114bd7eb9895dc1ae8d3f2d5bcf14cdbb9c8f63f8706f11",
+          "icons/src/settings_personalization.svg": "0942ab8cd8db1c175c250f904c9bdca3b235d464936c23989b45737a30d130d8",
+          "icons/src/settings_privacy_security.16.svg": "f13e2617ce2dd56fd73284351cc54960ca77eb1c053e92bf4c4c92a5e138cf24",
+          "icons/src/settings_privacy_security.svg": "92ec2a6b74ddb32f6fbc9255a8e0aae42a2d373d903f214d2c99e2f8a37e3749",
+          "icons/src/settings_system.16.svg": "f4a5aea391331c3574fa815663406680dbc20d7f9b3f2512ec2e195556473ba2",
+          "icons/src/settings_system.svg": "6f4243d27d41733c251b57b36933745ddbd68b432a1881a35997dd0162172d71",
+          "icons/src/settings_time_language.16.svg": "cb7cac00bdd37e0c129650f923f78253405bbdb41f796858a3a5bf144cac6dd8",
+          "icons/src/settings_time_language.svg": "18124d3ae1aa8848777eff5112803cec85001c06aada55156eb5a1f4e42ed945",
+          "icons/src/settings_update.16.svg": "704965efb8cf63fa5e26c189c37bf81116e120cb28a734bd3d2da5f27f404d17",
+          "icons/src/settings_update.svg": "a86632b58581fbfabe775e277f6a7533ff6b94f73ed396175d710e551d7b9901",
+          "icons/src/snapshot_manager.16.svg": "2e7a1b12099112c2289cf0bcea31179c68ff664c026dc5724c60df56b1e0b6a6",
+          "icons/src/snapshot_manager.svg": "8c57ed298fc0fbe4e41eedf9cf843c3ae467986a049180ca1f1416e11ea7cb86",
+          "icons/src/start.16.svg": "ff4d1e6b82dff978843250bd9544555f8ab20853b06ddbbd9b3d5425a7342e22",
+          "icons/src/start.svg": "b33e951b90e6e7d57a61ee186468654670849123dbcd2ca420eb54f1064d5874",
+          "icons/src/store.16.svg": "8ef3f6016e19a9475d839018765d03403252c57ebc016034ad18002448045679",
+          "icons/src/store.svg": "e729ac63d1507a2cb5234a828a800ea3203033a49008c59c4f3ce98768b7d227",
+          "icons/src/system_information.16.svg": "5feee2d11b621c378c4a8191f30603f952838697b33279710a6466f2ad1b9072",
+          "icons/src/system_information.svg": "4c9e4d244433539ce81f7fc7fd52608b414cd7ba42fb48c22223e86ef3c39bda",
+          "icons/src/task_manager.16.svg": "a85cb3eb144ba5af63162fc668eb77c3408081ad09f6c22118b4737773d4a903",
+          "icons/src/task_manager.svg": "5881fb0fb8c1e3124e05b5ff6a21e7d46bef2860a7e9b5f0488fcf7e7bdcbccd",
+          "icons/src/task_scheduler.16.svg": "91fa59fb4cd9e039d0a8cbff1934cf1921c19fa1d15f18e3f25b8123681b9af7",
+          "icons/src/task_scheduler.svg": "2807f244304965e4b6d5507102484a3d6f6d8bf06ba33dd501275fddce556ee8",
+          "icons/src/terminal.16.svg": "b2e01be9728c48869a63bbe04b4aaec3bd5117a6616a6fca47ffcee03ed9ea0c",
+          "icons/src/terminal.svg": "215e5faa332aec8fb54629cf9326a95202f15bf51ed3ce48366150b1dea2dff0",
+          "icons/src/text_file.16.svg": "13b45f2905366b0a9b25cb0ac405ddc686f707715cb450d1ca849f667cb49694",
+          "icons/src/text_file.svg": "6b0825b23eab1485a3f537b71f0d9567e074186a15615c2c6bc5338fe9798e82",
+          "icons/src/user_avatar_default.16.svg": "0b034d084f1feb742b7b87564177b5b3f39f0b3b7a5ab9c680d4ccfa2b56933a",
+          "icons/src/user_avatar_default.svg": "2f3b6cef84f74ff4d843f4c531c984e52d0bb4ce41dfae8dacc1c1426ac4fbcd",
+          "icons/src/user_folder.16.svg": "c5ce7fedf59f43ef323bc8d7d19abfa25bf297da9b1c0d4d5986e61428b9218e",
+          "icons/src/user_folder.svg": "43851adda8b520c9c35835280aa2b37aa841ebf1db3f3971065c13f347d8805f",
+          "icons/src/voice_access.16.svg": "dd2e9753aa2c632cdfd6b3a7d11839d474eed2568dea72bf900ac2c0bdd7a319",
+          "icons/src/voice_access.svg": "83880ff531350d43cfae211f0089a50f39631aadbae9e8f83c86ab49703d3af9",
+          "icons/src/widgets.16.svg": "42bbfabb22cf03c8a1a337299907c87c17bf5fb5eb5d6972d9397deb9f53d5b6",
+          "icons/src/widgets.svg": "80d9973fe56d79ef0d13656844256f98549848ccf92aa6482b6c13597734c3ec",
+          "icons/src/windows_tools.16.svg": "76321034ca195e536d301681943e10e64f3ca51df0c3e2c186880f89ab147038",
+          "icons/src/windows_tools.svg": "715b4257ff293eb87f2b22f91cbd1cc1623de8c6cf51cafbdd1b47d3dd788adf",
+          "icons/status.json": "2d778a02b0045a46cd10384bd6cc5a56865ec295be00e146552601e1f61534ee",
+          "palette.json": "ea411abc7fc2b59e52e1ffd1934965eee9172a9fceca86b5f390c7a2abad5c59",
+          "parts/badge.py": "be8bb330b6371fdc08365356c3dd1d105dd4d48b7a58712b38c14e052a14d670",
+          "parts/bin.py": "922e091b9e8184db5df01c84925ccfa722faf406ba05c4b34ca60cd6570da80f",
+          "parts/document.py": "0a47ea132f027d51660f7513c3bdd7b8476c77749e60c2cd7f763176145d2f25",
+          "parts/drive.py": "a1fa2353c1a89983b1fe6dc9d04849448bb45ea114d744c4f48832d1e72b20d9",
+          "parts/folder.py": "43b993e12092b200cac24b226df906326d8b9248e575fb572abfdcafc25e5b07",
+          "parts/glyph.py": "9b7369f59aca7e74129e8db2a8e58c093303979120670e7526b245a5a6482f85",
+          "parts/mark.py": "ac4a095c4386c3e86ac8776d9f1d3b0aeb9cf48035ecd414575b11d365890eea",
+          "parts/monitor.py": "15032fa562f3e6438136966bf388dc8ebf8ed007bce3bd18b280e701712cccf8",
+          "parts/paper.json": "8cfb4732bd5dec380f70f3aafcf2f5be107b082318606479a45f4a43dd19b998",
+          "parts/registry.json": "781d6e208a1473db6bab7a5e3919252705d583dd31686c8bdd2a2ddd087a7475",
+          "parts/tile.py": "f730ac5db30da8ba7984373158441a2e58b47fc9ac2c9548e18c07bf5d0df29f",
+          "parts/window.py": "8aefcec3bc979db574270d1da8c39f419bf35a3ccb61079576d03066c3aaebfa",
+          "tools/icon_engine.py": "62dd09f615586ad2f375fe98d3d777be11364c0fc4f830864dc9224561340dfc",
+          "tools/parts.py": "0d1060ad3e300545bccc1e2be9d4e35d5d16d3d7097fb6037b22321066c47279"
+        },
+        "name": "folder_fonts",
+        "points": {
+          "cohesion": {
+            "status": "pending"
+          },
+          "contrast": {
+            "measurements": {
+              "dark/16": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 26,
+                "value": 132
+              },
+              "dark/20": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 40,
+                "value": 244
+              },
+              "dark/24": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 58,
+                "value": 317
+              },
+              "dark/32": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 103,
+                "value": 563
+              },
+              "dark/48": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 231,
+                "value": 1186
+              },
+              "light/16": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 26,
+                "value": 132
+              },
+              "light/20": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 40,
+                "value": 232
+              },
+              "light/24": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 58,
+                "value": 317
+              },
+              "light/32": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 103,
+                "value": 541
+              },
+              "light/48": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 231,
+                "value": 1122
+              }
+            },
+            "operator": ">=",
+            "status": "pass",
+            "threshold": 0,
+            "value": 106
+          },
+          "corners": {
+            "status": "pending"
+          },
+          "distance": {
+            "measurements": {
+              "dark/app_browser": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "dark/app_calculator": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 178
+              },
+              "dark/app_calendar": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 165
+              },
+              "dark/app_charactermap": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 179
+              },
+              "dark/app_chat": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 149
+              },
+              "dark/app_chess": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 144
+              },
+              "dark/app_clock": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "dark/app_colophon": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 173
+              },
+              "dark/app_colorpicker": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 155
+              },
+              "dark/app_command": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "dark/app_compare": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "dark/app_diskmap": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 172
+              },
+              "dark/app_fonts": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 178
+              },
+              "dark/app_ftp": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 147
+              },
+              "dark/app_iconeditor": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 192
+              },
+              "dark/app_imprint": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 152
+              },
+              "dark/app_magnifier": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 152
+              },
+              "dark/app_mail": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 140
+              },
+              "dark/app_mediaplayer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "dark/app_minesweeper": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 196
+              },
+              "dark/app_music": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 162
+              },
+              "dark/app_newsreader": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 187
+              },
+              "dark/app_nibble": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 135
+              },
+              "dark/app_notepad": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 172
+              },
+              "dark/app_onscreenkeyboard": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "dark/app_paint": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 141
+              },
+              "dark/app_perihelion": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 149
+              },
+              "dark/app_photos": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 137
+              },
+              "dark/app_remotedesktop": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 170
+              },
+              "dark/app_rename": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 134
+              },
+              "dark/app_screensavers": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 167
+              },
+              "dark/app_solitaire": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 174
+              },
+              "dark/app_soundrecorder": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "dark/app_ssh": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "dark/app_stickynotes": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 116
+              },
+              "dark/app_stillframe": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "dark/app_sudoku": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 179
+              },
+              "dark/app_weather": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 133
+              },
+              "dark/app_wordpad": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/app_zip": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 28
+              },
+              "dark/camera": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 130
+              },
+              "dark/cloud_files": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/computer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "dark/computer_management": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 162
+              },
+              "dark/control_panel": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "dark/device_camera": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "dark/device_generic": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "dark/device_keyboard": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/device_manager": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 158
+              },
+              "dark/device_mouse": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 147
+              },
+              "dark/device_printer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 169
+              },
+              "dark/device_scanner": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/device_speakers": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 163
+              },
+              "dark/disk_management": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/dll_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/drive_fixed": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/drive_network": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 146
+              },
+              "dark/drive_optical": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 163
+              },
+              "dark/drive_removable": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 128
+              },
+              "dark/drive_system": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/event_viewer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 169
+              },
+              "dark/exe_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "dark/file_archive": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "dark/file_audio": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_calendar": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_code": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_disk_image": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 173
+              },
+              "dark/file_document": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_email": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_explorer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 52
+              },
+              "dark/file_font": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 169
+              },
+              "dark/file_image": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_package": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 174
+              },
+              "dark/file_pdf": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 175
+              },
+              "dark/file_recovery": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "dark/file_video": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "dark/folder_closed": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 20
+              },
+              "dark/folder_desktop": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 20
+              },
+              "dark/folder_documents": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 20
+              },
+              "dark/folder_downloads": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 22
+              },
+              "dark/folder_libraries": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 107
+              },
+              "dark/folder_music": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 22
+              },
+              "dark/folder_open": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 65
+              },
+              "dark/folder_pictures": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 29
+              },
+              "dark/folder_screenshots": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 101
+              },
+              "dark/folder_videos": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 27
+              },
+              "dark/gallery": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 159
+              },
+              "dark/home": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 150
+              },
+              "dark/installer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 155
+              },
+              "dark/live_captions": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 119
+              },
+              "dark/narrator": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 136
+              },
+              "dark/network": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 178
+              },
+              "dark/network_computer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 166
+              },
+              "dark/network_share": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 144
+              },
+              "dark/obbrowse": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 103
+              },
+              "dark/optimize_drives": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/recycle_bin_empty": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "dark/recycle_bin_full": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "dark/registry_editor": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 137
+              },
+              "dark/resource_monitor": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 147
+              },
+              "dark/security": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 172
+              },
+              "dark/services": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 162
+              },
+              "dark/settings": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 154
+              },
+              "dark/settings_accessibility": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 170
+              },
+              "dark/settings_accounts": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 154
+              },
+              "dark/settings_apps": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "dark/settings_devices": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 135
+              },
+              "dark/settings_gaming": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "dark/settings_network": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 141
+              },
+              "dark/settings_personalization": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 155
+              },
+              "dark/settings_privacy_security": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 165
+              },
+              "dark/settings_system": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "dark/settings_time_language": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "dark/settings_update": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 150
+              },
+              "dark/snapshot_manager": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "dark/start": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 188
+              },
+              "dark/store": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "dark/system_information": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "dark/task_manager": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "dark/task_scheduler": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 173
+              },
+              "dark/terminal": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "dark/text_file": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 174
+              },
+              "dark/user_avatar_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 169
+              },
+              "dark/user_folder": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 22
+              },
+              "dark/voice_access": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "dark/widgets": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 163
+              },
+              "dark/windows_tools": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 97
+              },
+              "light/app_browser": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 167
+              },
+              "light/app_calculator": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 178
+              },
+              "light/app_calendar": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 155
+              },
+              "light/app_charactermap": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/app_chat": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 148
+              },
+              "light/app_chess": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 144
+              },
+              "light/app_clock": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/app_colophon": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 155
+              },
+              "light/app_colorpicker": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "light/app_command": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "light/app_compare": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 152
+              },
+              "light/app_diskmap": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 172
+              },
+              "light/app_fonts": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/app_ftp": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 147
+              },
+              "light/app_iconeditor": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "light/app_imprint": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 152
+              },
+              "light/app_magnifier": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 143
+              },
+              "light/app_mail": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 140
+              },
+              "light/app_mediaplayer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "light/app_minesweeper": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 190
+              },
+              "light/app_music": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 171
+              },
+              "light/app_newsreader": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 166
+              },
+              "light/app_nibble": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 136
+              },
+              "light/app_notepad": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "light/app_onscreenkeyboard": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/app_paint": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 139
+              },
+              "light/app_perihelion": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 150
+              },
+              "light/app_photos": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 137
+              },
+              "light/app_remotedesktop": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 170
+              },
+              "light/app_rename": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 134
+              },
+              "light/app_screensavers": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 167
+              },
+              "light/app_solitaire": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "light/app_soundrecorder": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 149
+              },
+              "light/app_ssh": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 159
+              },
+              "light/app_stickynotes": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 115
+              },
+              "light/app_stillframe": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "light/app_sudoku": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 167
+              },
+              "light/app_weather": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/app_wordpad": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 166
+              },
+              "light/app_zip": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 28
+              },
+              "light/camera": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/cloud_files": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 131
+              },
+              "light/computer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/computer_management": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 165
+              },
+              "light/control_panel": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "light/device_camera": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/device_generic": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/device_keyboard": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/device_manager": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 164
+              },
+              "light/device_mouse": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 149
+              },
+              "light/device_printer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "light/device_scanner": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/device_speakers": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 169
+              },
+              "light/disk_management": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/dll_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/drive_fixed": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/drive_network": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 146
+              },
+              "light/drive_optical": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 162
+              },
+              "light/drive_removable": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 128
+              },
+              "light/drive_system": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/event_viewer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/exe_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "light/file_archive": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 163
+              },
+              "light/file_audio": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 158
+              },
+              "light/file_calendar": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_code": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_disk_image": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_document": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 162
+              },
+              "light/file_email": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_explorer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 52
+              },
+              "light/file_font": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 151
+              },
+              "light/file_image": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_package": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/file_pdf": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/file_recovery": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 158
+              },
+              "light/file_video": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "light/folder_closed": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 20
+              },
+              "light/folder_desktop": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 20
+              },
+              "light/folder_documents": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 20
+              },
+              "light/folder_downloads": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 22
+              },
+              "light/folder_libraries": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 107
+              },
+              "light/folder_music": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 22
+              },
+              "light/folder_open": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 65
+              },
+              "light/folder_pictures": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 29
+              },
+              "light/folder_screenshots": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 101
+              },
+              "light/folder_videos": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 27
+              },
+              "light/gallery": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 155
+              },
+              "light/home": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 150
+              },
+              "light/installer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 152
+              },
+              "light/live_captions": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 119
+              },
+              "light/narrator": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 136
+              },
+              "light/network": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 178
+              },
+              "light/network_computer": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 166
+              },
+              "light/network_share": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 144
+              },
+              "light/obbrowse": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 103
+              },
+              "light/optimize_drives": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/recycle_bin_empty": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/recycle_bin_full": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 157
+              },
+              "light/registry_editor": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 137
+              },
+              "light/resource_monitor": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 154
+              },
+              "light/security": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "light/services": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "light/settings": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 154
+              },
+              "light/settings_accessibility": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "light/settings_accounts": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 154
+              },
+              "light/settings_apps": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "light/settings_devices": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 134
+              },
+              "light/settings_gaming": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 132
+              },
+              "light/settings_network": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 141
+              },
+              "light/settings_personalization": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 153
+              },
+              "light/settings_privacy_security": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 163
+              },
+              "light/settings_system": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/settings_time_language": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 156
+              },
+              "light/settings_update": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 150
+              },
+              "light/snapshot_manager": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/start": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 188
+              },
+              "light/store": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "light/system_information": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 165
+              },
+              "light/task_manager": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "light/task_scheduler": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 161
+              },
+              "light/terminal": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 168
+              },
+              "light/text_file": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 156
+              },
+              "light/user_avatar_default": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 160
+              },
+              "light/user_folder": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 22
+              },
+              "light/voice_access": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 169
+              },
+              "light/widgets": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 163
+              },
+              "light/windows_tools": {
+                "operator": ">=",
+                "status": "pass",
+                "threshold": 5,
+                "value": 97
+              }
+            },
+            "operator": ">=",
+            "status": "pass",
+            "threshold": 5,
+            "value": 20
+          },
+          "grid": {
+            "errors": [],
+            "operator": "==",
+            "status": "pass",
+            "threshold": 0,
+            "value": 0
+          },
+          "legibility": {
+            "status": "pending"
+          },
+          "light": {
+            "status": "pending"
+          },
+          "native": {
+            "errors": [],
+            "operator": "==",
+            "status": "pass",
+            "threshold": 0,
+            "value": 0
+          },
+          "optical_size": {
+            "status": "pending"
+          },
+          "palette": {
+            "errors": [],
+            "operator": "==",
+            "status": "pass",
+            "threshold": 0,
+            "value": 0
+          },
+          "profile": {
+            "errors": [],
+            "operator": "==",
+            "status": "pass",
+            "threshold": 0,
+            "value": 0
+          },
+          "recognition": {
+            "status": "pending"
+          },
+          "stroke": {
+            "status": "pending"
+          }
+        },
+        "rejections": []
+      },
+      "score_sha256": "04d5d36965475ad8e1a888dc3aa226b37625838c0499901547b870a8425d34fe",
+      "sheet_sha256": "a45ca8cc5bd466e9fb95e696b7040c18f99fdab172e6b351d1290bfde6854104",
+      "subject": "d5d6a8a8063ae47c0cd33e5c48e648016bfb25c0246a533f48378ac1d4072660"
+    }
+  ]
+}
