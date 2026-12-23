@@ -39,8 +39,8 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Banners for the first four programs | D06 T02 §17 | [x] |
-| 2 | §4 | Icon and banners for Iodine | §1 | [ ] |
-| 3 | §2 | README, address, badges and About box | §1, §4 | [ ] |
+| 2 | §4 | Icon and banners for Iodine | §1 | [x] |
+| 3 | §2 | README, address, badges and About box | §1, §4 | [x] |
 | 4 | §5 | Searchable list of every asset | §2 | [ ] |
 | 5 | §6 | A desktop one can touch | §5 | [ ] |
 | 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [ ] |
@@ -114,9 +114,12 @@ The site moved to its own address. The README has no badges and shows little of 
 - [x] Set the description, address and topics of the About box from `design/repository.json` with `python3 tools/repository.py --about`. Done when: a test holds the repository and the address, the tool reads the same three back through the API, and a field that GitHub did not take is named, so that a second run sets it. Cheaper substitute: a click that nothing records.
 - [x] Test the lists, the marks, the links, the badges, the showcase and the About box in `tests/test_repository.py`. Done when: each test fails without its rule. Cheaper substitute: a test that the files exist.
 - [x] Once `--live` passes, close the request of Iodine with `helio done` and tell `impossible/iodine` with `helio ask`, naming the commit and the address. Done when: `helio` shows the request as done and the message as sent. Cheaper substitute: a note in the run file.
-- [ ] Commit: `docs: move to brand.impossibleos.co and finish the README`
+- [x] Commit: `docs: move to brand.impossibleos.co and finish the README`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_repository.py tests/test_gallery.py` exits 0, `python3 tools/repository.py --links` exits 0, and after the push `python3 tools/repository.py --live` exits 0.
+
+> **Verified:** 2026-12-23 | §2 | 48108e230d5662552ac2a6d418c1b3128ed1c460
+> **Review:** `docs/reviews/d04-t02-s2.json`
 
 ## 3. Drift check and repair for every asset
 
@@ -179,9 +182,12 @@ Iodine, the icon font of Impossible Fonts, gets a public repository of its own. 
 - [x] Extend `tests/test_identity.py` to the Iodine set. Done when: a changed icon source, symbol or fact without a new render fails by name, a changed symbol changes the pixels of its own card, each card in all three pictures holds its symbol, name and code point inside its edge, a card without its symbol stops the run, and each PNG and each frame of `icon.ico` (16, 20, 24, 32, 40, 48, 64, 96, 128 and 256 px) equals the drawing for its size. Cheaper substitute: a test that the files exist.
 - [x] Show the icon and both banners on the canvas and the progress page named in the run file. Done when: the files of both pages are read back and equal, by digest, the pictures of the repository: the banners scaled to 1440 x 405, and the icon as `png/icon-256.png`. Cheaper substitute: a list of paths.
 - [x] Ask `impossible/iodine` with `helio ask` to take the paths in `identity/programs/iodine/`. Done when: `helio show` gives a request that names a commit of `origin/main` with the present pictures. Cheaper substitute: a note in the run file.
-- [ ] Commit: `identity: draw the icon and banners of Iodine`
+- [x] Commit: `identity: draw the icon and banners of Iodine`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_identity.py` exits 0 and `python3 tools/check.py` exits 0.
+
+> **Verified:** 2026-12-23 | §4 | 40182d5e393ace072d3510a9bc2ea67c3f25b30c
+> **Review:** `docs/reviews/d04-t02-s4.json`
 
 ## 5. Searchable list of every asset
 

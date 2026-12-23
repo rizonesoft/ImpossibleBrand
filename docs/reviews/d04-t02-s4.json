@@ -1,0 +1,113 @@
+{
+  "ref": "D04 T02 \u00a74",
+  "title": "Icon and banners for Iodine",
+  "implementation_sha": "40182d5e393ace072d3510a9bc2ea67c3f25b30c",
+  "date": "2026-12-23",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/04-consumers/D04-T02-s4.md",
+      "verdict": "fixed",
+      "writer_model": "claude-opus-5-6"
+    }
+  ],
+  "checks": [
+    "python3 -m pytest -q tests/test_identity.py -> 80 passed",
+    "python3 tools/check.py -> 384 icon drawings"
+  ],
+  "completion": {
+    "report": "docs/reviews/04-consumers/D04-T02-s4.md",
+    "verdict": "capped",
+    "candidate": "48108e230d5662552ac2a6d418c1b3128ed1c460",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [],
+    "writer_model": "claude-opus-5-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/04-consumers/D04-T02-s4.md",
+    "candidate": "b0ea3b68c65329b0682e3413769da4b22792b9e8",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "claude-opus-5-6"
+  },
+  "schedule_sha": "b0ea3b68c65329b0682e3413769da4b22792b9e8",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33,
+  "writer_model": "claude-opus-5-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-23T02:59:27Z",
+      "candidate": "da8c63ee2a1701f8cbe748072ea55c78d5bbfe04",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-23T03:16:49Z",
+      "candidate": "175776c6f5811de5e3f09953c4c894d58bbb7dbd",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-23T03:42:41Z",
+      "candidate": "48108e230d5662552ac2a6d418c1b3128ed1c460",
+      "writer_model": "claude-opus-5-6"
+    }
+  ]
+}
