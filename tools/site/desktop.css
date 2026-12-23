@@ -7,7 +7,7 @@ main .counts li { all: unset }
 .counts a { display: block; color: var(--quiet); text-decoration: none; padding: 8px 0 }
 .counts a:hover { color: var(--accent); text-decoration: underline }
 .counts b { display: block; font-size: 30px; line-height: 1.1; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums }
-#desk { --win: light-dark(#f3f5fa,#1f2230); --pane: light-dark(#fff,#262626); --side: light-dark(#e9edf6,#232a44); --line: light-dark(rgba(15,23,42,.13),rgba(255,255,255,.1)); --ink: light-dark(#141a26,#fff); --dim: light-dark(#4b566a,#c3cbdb); --hit: light-dark(rgba(15,40,90,.08),rgba(255,255,255,.09)); --light: light-dark(#005fb8,#60cdff);
+#desk { --win: light-dark(#f3f5fa,#212639); --pane: light-dark(#fff,#181d2d); --side: light-dark(#e9edf6,#1d2438); --line: light-dark(rgba(15,23,42,.13),rgba(255,255,255,.1)); --ink: light-dark(#141a26,#fff); --dim: light-dark(#4b566a,#c3cbdb); --hit: light-dark(rgba(15,40,90,.08),rgba(255,255,255,.09)); --light: light-dark(#005fb8,#60cdff);
   position: relative; height: clamp(560px,calc(100svh - 61px),1100px); overflow: clip; background: light-dark(#cfe0f5,#050c24); color: var(--ink); isolation: isolate; font-size: 14px }
 #desk noscript p { position: absolute; inset: auto 0 0; padding: 14px; text-align: center; background: var(--win) }
 .wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1 }
@@ -19,7 +19,7 @@ main .counts li { all: unset }
 .shortcuts { position: absolute; inset: 10px auto 66px 8px; display: flex; flex-flow: column wrap; align-content: start; gap: 4px }
 .shortcuts button,.files button { display: grid; justify-items: center; align-content: start; gap: 6px; width: 92px; padding: 8px 4px; text-align: center; line-height: 1.25 }
 .shortcuts button { color: light-dark(#0c1526,#fff); text-shadow: 0 0 4px light-dark(#fff,#000),0 0 9px light-dark(#fff,#000); min-height: 84px }
-.taskbar { position: absolute; inset: auto 0 0; height: 50px; z-index: 900; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: light-dark(rgba(238,243,251,.95),rgba(26,29,42,.95)); border-top: 1px solid var(--line) }
+.taskbar { position: absolute; inset: auto 0 0; height: 50px; z-index: 900; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: light-dark(rgba(238,243,251,.95),rgba(27,32,50,.96)); border-top: 1px solid var(--line) }
 .taskbar>div { display: flex; gap: 4px; grid-column: 2 }
 .taskbar button { width: 44px; padding: 0; display: grid; place-items: center; position: relative }
 .taskbar [aria-expanded=true] { background: var(--hit) }
@@ -29,21 +29,24 @@ main .counts li { all: unset }
 .window.full { inset: 0 0 50px !important; width: auto !important; height: auto !important; border-radius: 0; border-width: 0 }
 .title { display: flex; align-items: center; height: 44px; padding-left: 14px; gap: 10px; flex: none; touch-action: none; user-select: none }
 .title h2 { font-size: 14px; font-weight: 600; margin: 0 auto 0 0; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.window:not(.active) .title { background: var(--side) }
+.window:not(.active) .title h2 { color: var(--dim); font-weight: 400 }
 .title button { width: 46px; padding: 0; border-radius: 0 !important; display: grid; place-items: center }
 .title button:last-child:hover { background: #c42b1c !important; color: #fff }
 .corner { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; touch-action: none }
 .full .corner { display: none }
 .body { flex: 1; overflow: auto; background: var(--pane); border-top: 1px solid var(--line); padding: 16px }
-.split { display: grid; grid-template-columns: 190px minmax(0,1fr); padding: 0; overflow: hidden }
+.split { display: grid; grid-template: minmax(0,1fr) auto / 190px minmax(0,1fr); padding: 0; overflow: hidden }
 .split nav { background: var(--side); padding: 8px; overflow: auto }
-.split nav button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 0 10px }
-.split nav [aria-current] { background: var(--hit); box-shadow: inset 3px 0 0 var(--light) }
+.split nav button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 0 10px }
+.split nav [aria-current] { background: light-dark(#d3def2,#33405f); font-weight: 600 !important }
+.split nav [aria-current]::before { content: ""; position: absolute; left: 0; width: 3px; height: 18px; border-radius: 2px; background: var(--light) }
 .files { overflow: auto; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill,minmax(100px,1fr)); gap: 6px; align-content: start; justify-items: center }
 .files button,.mark { width: 100%; min-height: 98px }
 #desk .mark { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 8px 4px; text-align: center; line-height: 1.25; color: inherit; text-decoration: none; border-radius: 6px; cursor: inherit; overflow-wrap: anywhere; font-size: 12.5px }
 #desk .mark:hover { background: var(--hit) }
 .mark img { height: 48px; max-width: 100%; object-fit: contain }
-.status { flex: none; padding: 5px 14px; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line) }
+.status { grid-column: 1 / -1; background: var(--win); margin: 0; padding: 5px 14px; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line) }
 .choose { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end }
 .window.wide { width: min(972px,calc(100% - 24px)) }
 .sizes-row { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px; margin: 16px 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #f3f3f3; color: #1b1b1b }
@@ -56,13 +59,13 @@ legend { font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 10px }
 fieldset label { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--win) }
 fieldset label:has(:checked) { border-color: var(--light); box-shadow: inset 0 0 0 1px var(--light) }
 fieldset label:has(:focus-visible) { outline: 3px solid var(--light); outline-offset: 2px }
-fieldset input { min-height: 0 !important; accent-color: var(--light); margin: 0 }
+fieldset input { position: absolute; opacity: 0 }
 .papers label { display: grid; padding: 0 0 8px; width: 148px; overflow: clip; justify-items: center; gap: 8px }
 .papers img { width: 148px; height: 83px; object-fit: cover; display: block }
-.papers input { position: absolute; opacity: 0 }
 .pads { display: grid; grid-template-columns: repeat(auto-fill,minmax(126px,1fr)); gap: 8px }
 .pads div { height: 104px; border: 1px solid var(--line); border-radius: 8px; background: var(--win); display: grid; justify-items: center; align-content: center; gap: 10px; font-size: 13px; text-align: center; padding: 4px; overflow-wrap: anywhere }
 .pads div:hover { background: var(--hit) }
+.pads img { box-sizing: content-box; padding: 8px; border-radius: 8px; background: light-dark(#b9cbe6,#46557a) }
 .start { position: absolute; bottom: 60px; left: 50%; translate: -50% 0; width: min(600px,calc(100% - 20px)); height: min(560px,calc(100% - 74px)); z-index: 800; background: light-dark(#f1f4fb,#252733); border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 18px 44px rgba(0,0,0,.4); padding: 20px; display: flex; flex-direction: column; gap: 14px }
 .start input { width: 100%; border-radius: 20px; padding-inline: 18px }
 .start h2 { font-size: 15px; margin: 0 }
@@ -79,9 +82,10 @@ fieldset input { min-height: 0 !important; accent-color: var(--light); margin: 0
   .taskbar { grid-template-columns: auto 1fr }
   .taskbar>div { grid-column: 1; gap: 0 }
   .taskbar time { grid-column: 2; padding-right: 10px; font-size: 12px }
-  .split { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) }
-  .split nav { display: flex; padding: 4px }
+  .split { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto }
+  .shortcuts { inset: 10px 0 66px; display: grid; grid-template-columns: repeat(auto-fill,92px); justify-content: space-evenly }
+  .split nav { display: flex; padding: 4px; scrollbar-width: none; mask: linear-gradient(90deg,#000 calc(100% - 44px),transparent) }
   .split nav button { width: auto; flex: none; padding: 0 12px }
-  .split nav [aria-current] { box-shadow: inset 0 -3px 0 var(--light) }
+  .split nav [aria-current]::before { inset: auto 12px 2px; width: auto; height: 3px }
 }
 @media (max-width:360px) { .taskbar time { display: none } }

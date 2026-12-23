@@ -1,4 +1,4 @@
-:root { color-scheme: light dark; --bg: light-dark(#f6f8fc,#0a0e1a); --card: light-dark(#fff,#151b2e); --soft: light-dark(#eef2f8,#1a2138); --text: light-dark(#0f172a,#eef2ff); --quiet: light-dark(#4b5a70,#a3b1c8); --accent: light-dark(#0a62bd,#5cc4f5); --border: light-dark(rgba(15,23,42,.14),rgba(148,163,184,.2)); --glass: light-dark(rgba(246,248,252,.86),rgba(10,14,26,.84)) }
+:root { color-scheme: light dark; --bg: light-dark(#f6f8fc,#0a0e1a); --card: light-dark(#fff,#151b2e); --soft: light-dark(#eef2f8,#1a2138); --text: light-dark(#0f172a,#eef2ff); --quiet: light-dark(#4b5a70,#a3b1c8); --accent: light-dark(#0a62bd,#5cc4f5); --border: light-dark(rgba(15,23,42,.14),rgba(148,163,184,.2)); --glass: light-dark(#fafbfe,#0d1220) }
 :root[data-look=light] { color-scheme: light }
 :root[data-look=dark] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 }
@@ -16,13 +16,15 @@ header { position: sticky; top: 0; z-index: 20; background: var(--glass); border
 .bar,main,footer { width: min(1392px,94%); margin-inline: auto }
 .bar { display: flex; align-items: center; gap: 4px 20px; min-height: 60px; flex-wrap: wrap }
 .bar>a:first-child { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; color: var(--text); text-decoration: none; margin-right: auto; min-height: 44px }
-.bar nav a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 18px; font-weight: 600; text-decoration: none }
-.bar nav a:hover { text-decoration: underline }
-.bar nav a[aria-current] { color: var(--text) }
+.bar>a span { border-left: 1px solid var(--border); padding-left: 14px; margin-left: 2px; color: var(--quiet); font-weight: 400 }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 18px; font-weight: 600 }
+.bar nav a:hover { text-decoration-thickness: 2px }
+.bar nav a[aria-current] { color: var(--text); text-decoration: none }
 h1 { font-size: clamp(30px,4vw,42px); letter-spacing: -.03em; line-height: 1.15; text-wrap: balance }
 button,select,input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 9px; min-height: 44px; padding: 0 14px }
 button { font-weight: 600; color: var(--accent) }
 button:hover { background: var(--soft) }
+button:disabled { color: var(--quiet); opacity: .6; background: none }
 footer { border-top: 1px solid var(--border); padding: 24px 0 48px; color: var(--quiet); margin-top: 56px }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 10px }
 footer nav a { min-height: 44px; display: inline-flex; align-items: center }

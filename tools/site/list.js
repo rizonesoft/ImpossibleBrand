@@ -18,7 +18,8 @@ function filter(save) {
   form.querySelector("output").textContent = total.toLocaleString("en") + (total === 1 ? " asset" : " assets")
   const empty = document.querySelector("#empty")
   empty.hidden = total > 0
-  empty.querySelector("p").textContent = [q.value.trim() && `"${q.value.trim()}"`, kind.selectedOptions[0].text, theme.value && theme.selectedOptions[0].text].filter(Boolean).join(", ")
+  empty.querySelector("p").textContent = `"${q.value.trim()}" is not in ${kind.value ? (theme.value ? theme : kind).selectedOptions[0].text : "the list"}. Try a shorter word${kind.value ? ", or look in Everything" : ""}.`
+  form.querySelector("[type=reset]").disabled = !q.value && !kind.value && !theme.value
   if (save) {
     const search = new URLSearchParams([...new FormData(form)].filter(([, value]) => value))
     history.replaceState(null, "", (search.size ? "?" + search : location.pathname) + location.hash)

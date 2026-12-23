@@ -66,12 +66,17 @@ const views = {
   look: { title: "Personalise", icon: "settings_personalization", fill: personalise },
 }
 const open = {}
-function raise(win) { win.style.zIndex = ++top }
+function raise(win) {
+  win.style.zIndex = ++top
+  for (const each of desk.querySelectorAll(".window")) each.classList.toggle("active", each === win)
+}
 function marks() { for (const button of desk.querySelectorAll(".taskbar [data-view]")) button.setAttribute("aria-expanded", !!open[button.dataset.view]) }
 function close(name) {
   const { win, from } = open[name]
   delete open[name]
   win.remove(); marks()
+  const next = Object.values(open).map(each => each.win).sort((a, b) => b.style.zIndex - a.style.zIndex)[0]
+  if (next) raise(next)
   ;(from?.isConnected ? from : desk.querySelector(`.taskbar [data-view="${name}"]`)).focus({ preventScroll: true })
 }
 function show(name, focus = true) {
@@ -84,7 +89,8 @@ function show(name, focus = true) {
     const title = el("div", { class: "title", dblclick: event => { if (!event.target.closest("button")) full() } }, picture(view.icon, 16), el("h2", null, view.title),
       el("button", { type: "button", "data-act": "full", "aria-label": "Fill the desktop", click: full }, glyph("M1.5 1.5h9v9h-9z")),
       el("button", { type: "button", "aria-label": `Close ${view.title}`, click: () => close(name) }, glyph("M1.5 1.5l9 9M10.5 1.5l-9 9")))
-    win.append(title, view.fill(win), el("div", { class: "corner", "aria-hidden": "true" }))
+    win.append(title)
+    win.append(view.fill(win), el("div", { class: "corner", "aria-hidden": "true" }))
     drag(win, title, (box, x, y) => {
       win.style.left = Math.min(desk.clientWidth - 90, Math.max(90 - box.width, box.left + x)) + "px"
       win.style.top = Math.min(desk.clientHeight - 94, Math.max(0, box.top + y)) + "px"
@@ -98,14 +104,20 @@ function show(name, focus = true) {
     win.style.top = Math.max(6, Math.min(desk.clientHeight - win.offsetHeight - 56, (desk.clientHeight - win.offsetHeight) / 2 - 24 + count * 30)) + "px"
     open[name] = { win, from }
   } else refill(name)
-  raise(open[name].win); marks()
+  raise(open[name].win); marks(); reveal(open[name].win)
   if (focus) open[name].win.focus({ preventScroll: true })
+}
+// On a phone the folders stand in one row, and the chosen one may be out of it.
+function reveal(win) {
+  const chosen = win.querySelector(".split nav [aria-current]")
+  if (chosen) chosen.parentNode.scrollLeft = chosen.offsetLeft - 40
 }
 function refill(name) {
   if (!open[name]) return
   const { win } = open[name], held = win.contains(document.activeElement) && document.activeElement.dataset.key
   win.children[1].replaceWith(views[name].fill(win))
   if (held) win.querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true })
+  reveal(win)
 }
 function drag(win, handle, move) {
   handle.addEventListener("pointerdown", event => {
@@ -118,13 +130,17 @@ function drag(win, handle, move) {
     handle.addEventListener("lostpointercapture", () => handle.removeEventListener("pointermove", step), { once: true })
   })
 }
+// The desktop and the side of the explorer show a folder with one picture.
+const faces = { folder: "folder_closed", drive: "computer", file: "folder_documents", system: "control_panel", app: "folder_libraries", identity: "file_image" }
 const pick = found => el("button", { type: "button", "data-icon": found[0], click: () => { icon = found; show("sizes") } }, picture(found[0], 48), found[1])
 const mark = ([name, address, path]) => el("a", { href: `#${address}`, class: "mark" }, el("img", { loading: "lazy", src: `pack/${path}`, alt: "", draggable: "false" }), name)
-function explorer() {
+function explorer(win) {
   const names = { ...data.folders, identity: "Identity" }, holds = key => key === "identity" ? data.identity : data.icons[key]
+  win.querySelector("h2").textContent = `${names[folder]} - File Explorer`
   return el("div", { class: "body split" },
-    el("nav", { "aria-label": "Folders" }, ...Object.entries(names).map(([key, name]) => el("button", { type: "button", "data-key": key, "aria-current": key === folder && "true", click: () => { folder = key; refill("explorer") } }, picture(key === folder ? "folder_open" : "folder_closed", 16), `${name} (${holds(key).length})`))),
-    el("div", { class: "files", role: "group", "aria-label": names[folder] }, ...holds(folder).map(folder === "identity" ? mark : pick)))
+    el("nav", { "aria-label": "Folders" }, ...Object.entries(names).map(([key, name]) => el("button", { type: "button", "data-key": key, "aria-current": key === folder && "true", click: () => { folder = key; refill("explorer") } }, picture(faces[key], 16), `${name} (${holds(key).length})`))),
+    el("div", { class: "files", role: "group", "aria-label": names[folder] }, ...holds(folder).map(folder === "identity" ? mark : pick)),
+    el("p", { class: "status" }, `${holds(folder).length} items`))
 }
 function sizes() {
   const scale = devicePixelRatio || 1, on = ground || look
@@ -176,8 +192,8 @@ const task = (view, name) => el("button", { type: "button", "data-view": view, "
 const clock = el("time")
 const tick = () => { const now = new Date(); clock.replaceChildren(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), el("br"), now.toLocaleDateString()) }
 desk.replaceChildren(wall,
-  el("div", { class: "shortcuts" }, ...Object.entries({ folder: "folder_closed", drive: "computer", file: "folder_documents", system: "control_panel", app: "folder_libraries" }).map(([key, name]) => shortcut(name, data.folders[key], () => { folder = key; show("explorer") })),
-    shortcut("file_image", "Identity", () => { folder = "identity"; show("explorer") }), shortcut("device_mouse", "Cursors", () => show("cursors")), shortcut("settings_personalization", "Personalise", () => show("look"))),
+  el("div", { class: "shortcuts" }, ...Object.entries(faces).map(([key, name]) => shortcut(name, data.folders[key] || "Identity", () => { folder = key; show("explorer") })),
+    shortcut("device_mouse", "Cursors", () => show("cursors")), shortcut("settings_personalization", "Personalise", () => show("look"))),
   el("div", { class: "taskbar" }, el("div", null, el("button", { type: "button", "data-start": true, "aria-expanded": "false", "aria-label": "Start", click: () => menu(!start) }, el("img", { src: "pack/identity/png/os_logo_24.png", srcset: "pack/identity/png/os_logo_48.png 2x", width: 24, height: 24, alt: "" })),
     ...Object.entries(views).map(([key, view]) => task(key, view.icon))), clock), moving)
 document.addEventListener("look", event => { look = event.detail; paint(); refill("look"); refill("sizes") })

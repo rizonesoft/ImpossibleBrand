@@ -2,7 +2,7 @@ form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 
 label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--quiet) }
 form input,form select { font-weight: 400; font-size: 15px }
 label.search { flex: 1 1 260px; max-width: 460px }
-output { margin-left: auto; align-self: center; color: var(--quiet); font-variant-numeric: tabular-nums }
+output { margin-left: auto; display: flex; align-items: center; min-height: 44px; color: var(--quiet); font-variant-numeric: tabular-nums }
 h2 { font-size: 22px; margin: 32px 0 14px; letter-spacing: -.01em }
 h2 span { font-size: 15px; font-weight: 400; color: var(--quiet); margin-left: 6px }
 main ul { display: grid; grid-template-columns: repeat(auto-fill,minmax(172px,1fr)); gap: 12px }
@@ -13,17 +13,19 @@ li:target,li:focus { outline: 3px solid var(--accent); outline-offset: 2px }
 .icon .art img:only-child,.cursor .art img:only-child { grid-column: 1 }
 .wallpaper .art,.identity .art { background: #f3f3f3 }
 .wallpaper .art img { width: 100%; height: 100%; object-fit: cover }
-.identity .art img { width: auto; height: auto; max-width: 88%; max-height: 80px }
+.identity .art img { width: auto; height: auto; max-width: 100%; max-height: 96px }
 .identity .night { background: #202020 }
 h3 { font-size: 15px; line-height: 1.35 }
 h3 a { color: inherit; text-decoration: none; display: block; padding-block: 2px }
 h3 a:hover { text-decoration: underline }
 code { display: block; font: 12.5px/1.5 ui-monospace,monospace; color: var(--quiet) }
 .sizes { font-size: 13px; color: var(--quiet); margin-top: 6px }
-.sizes a { display: inline-block; padding: 3px 2px; min-width: 24px }
+.links { display: grid; grid-template-columns: repeat(5,1fr); align-items: center }
+.links span { font-size: 11.5px }
+.links a { min-height: 28px; display: grid; align-items: center }
 .take { display: flex; gap: 18px; margin-top: 4px; font-weight: 600; font-size: 14px }
 .take a { min-height: 32px; display: inline-flex; align-items: center }
 #empty { text-align: center; padding: 64px 0 }
 #empty button { margin-top: 14px }
-@media (max-width:560px) { main ul { grid-template-columns: repeat(2,minmax(0,1fr)) } form label:not(.search) { flex: 1 1 130px } select { width: 100% } output { width: 100% } .bar nav a { margin: 0 16px 0 0 } }
+@media (max-width:560px) { main ul { grid-template-columns: repeat(2,minmax(0,1fr)) } form label:not(.search) { flex: 1 1 130px } select { width: 100% } output { width: 100%; min-height: 0 } .links a { min-height: 36px } .bar nav { order: 3; flex-basis: 100% } .bar nav a { margin: 0 20px 0 0; font-size: 14px } }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
