@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "recycle_bin_full",
-    "light": "recycle_bin_full"
+    "dark": "recycle_bin_empty",
+    "light": "recycle_bin_empty"
   },
   "judged": {
     "cohesion": {
@@ -34,9 +34,9 @@
     }
   },
   "name": "file_recovery",
-  "sheet_pixels": "176df078f86fe561afd27d99cd60b5457c239b3aa5503286a989df76b377d8fa",
+  "sheet_pixels": "ead09d4f127965600d67549e8943de786ddb62d33e99e3f21ec71049456ef0a1",
   "sources": {
-    "icons/src/file_recovery.16.svg": "1cbcfaad6dcebeb13eb2e5ed24b120d67924445491ef4f8bfdfcd82871db01b1",
+    "icons/src/file_recovery.16.svg": "0ea7b47e30659de3d88333c8c82407f92a5c65c11fb030fe0cb24c4cca99dec5",
     "icons/src/file_recovery.24.svg": "296304e816cc9457caddb2aeb08bdb2c4f810c0d0f82643e120656ea72fcd601",
     "icons/src/file_recovery.svg": "fbb9be34814b0788c47fd8255cd799720263f3a6417b718e9d80c85f51df49c7"
   }

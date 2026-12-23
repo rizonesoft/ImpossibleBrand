@@ -36,7 +36,9 @@ December 2026 inspection after `11cf232`. I compared all 88 small drawings again
 
 23 December 2026 inspection (D06 T03, repairs after the first review). The drives, pages, gears, windows and USB sticks now keep one shape at the small sizes too. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: computer_management, drive_removable, drive_system, services, terminal.
 
-Measurement SHA-256 `690a5c3f0e6e9bea828ec6f4d9c5ceec8ac7c429afedcb36a7e85f6fa1b43a87`
+23 December 2026 inspection (D06 T03 §7, repair after the completion review). The green badge of File Recovery is back in its own place at 16 px, and its white ring now separates it from the bin only. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: file_recovery.
+
+Measurement SHA-256 `b11c2dd9b7e3cebb7fb8beb061aa572f68ab3d66130071b1d38448c9fabe15db`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 
@@ -91,7 +93,7 @@ At OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625`, `scripts/convert-icons.sh` map
 - file_image | 16 px | light pass | dark pass | Green hills and blue sky stay inside the lower part of the page.
 - file_package | 16 px | light pass | dark pass | Green arrow points down onto the tan box with its two faces distinct.
 - file_pdf | 16 px | light pass | dark pass | White P and D retain counters on the red band across the page.
-- file_recovery | 16 px | light pass | dark pass | Green circular badge sits clear of the pale bin mouth.
+- file_recovery | 16 px | light pass | dark pass | Green badge stands at the lower right of the glass bin, whole and clear of the edge.
 - file_video | 16 px | light pass | dark pass | White play triangle remains centred in the blue film panel.
 - folder_closed | 16 px | light pass | dark pass | Flat gold front and pale paper stripe keep the closed profile.
 - folder_desktop | 16 px | light pass | dark pass | Blue monitor stands inside the gold front with the tab clear.
