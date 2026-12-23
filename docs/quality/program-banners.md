@@ -22,3 +22,23 @@ Every icon is the approved drawing of this repository, drawn from its source fil
 Looked at again on 2026-12-23 after all text moved to Plus Jakarta Sans: every line fits beside its icon, and no picture holds another font.
 
 Read back on 2026-12-23 at 01:38 SAST: the canvas "Impossible Brand" (version 1797982463-f4d9) and the progress page (version 1797982459-12c0) hold ten banners each, light and dark of Calculator, Minesweeper, Sudoku, Screensavers and Iodine. Each file there has the SHA-256 of the picture of commit 9ce2e10, scaled to 1440 x 405 by Pillow 13.0.0.
+
+Read back on 2026-12-23 at 04:35 SAST, the icon of Iodine on the same versions of both pages, against commit 74420225f5a5 by SHA-256. All five are equal:
+
+| Page | File | SHA-256 starts with |
+| --- | --- | --- |
+| Canvas | `icon/icon.svg` | `f2b7c45f681d0044` |
+| Canvas | `icon/icon-small.svg` | `f73d4a17df449d10` |
+| Progress page | `png/icon-16.png` | `45e2e76f1afe0530` |
+| Progress page | `png/icon-24.png` | `0b8f41ef569b1587` |
+| Progress page | `png/icon-48.png` | `e10b9bd5cc44be36` |
+
+## The icon of Iodine beside the icon of Impossible Fonts
+
+Compared on 2026-12-23 with `identity/impossible-fonts/png/` of [rizonesoft/ImpossibleFonts](https://github.com/rizonesoft/ImpossibleFonts) at commit 0fa778d4, at actual size and enlarged on #F3F3F3 and #202020. Both have a rounded square that fills the icon, one colour that runs from light at the top to dark at the bottom, a darker lower edge, and a white sign with one cyan part. The banners share the glass panel, the two fonts and the cards.
+
+| Size | Light | Dark |
+| --- | --- | --- |
+| 16 px | Pass. The house, its roof and its door read, and purple tells it from the blue Aa | Pass. Same reading, with the edge of the square clear of the ground |
+| 24 px | Pass. The point of the roof is on the centre line and the eaves are level | Pass. The white sign is as heavy as the Aa |
+| 48 px | Pass. The house has the size of the Aa in its square, and the door stays cyan | Pass. The lower edge stays visible, as on Fonts |
