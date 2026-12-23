@@ -49,6 +49,8 @@ One number at a time, in the operator's order: 1, 2, 3, 6, 5, 7, 8, 9, 10, 11, t
 
 ## 1. Folder drawing
 
+> **Started:** 2026-12-23T08:02:49Z
+
 Operator number S1. PICK: the shared folder that `parts/folder.py` draws. Reference: folder_closed, folder_documents, file_explorer. Change: `app_zip`, `obbrowse`, `windows_tools`. Put each glyph on the shared folder body and drop the grey outline and the shadow under it. `icons/apps/zip.24.svg` has a folder of its own: move it to the shared small folder. D06 T02 §15 already moved obbrowse and windows_tools, so confirm those two and redraw zip.
 
 **Phase:** 7
@@ -80,6 +82,8 @@ Operator number S1. PICK: the shared folder that `parts/folder.py` draws. Refere
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 2. Monitor drawing
+
+> **Started:** 2026-12-23T08:02:49Z
 
 Operator number S2. PICK: the dark monitor with the chrome stand. Reference: settings_system, system_information, computer_management, device_manager, resource_monitor, settings_personalization, app_screensavers, app_remotedesktop, app_onscreenkeyboard. Change: `computer`, `network`, `network_computer`. Keep the blue wallpaper with its light streak, so This PC stays distinct from Settings System. Redraw the 16 and 24 px drawings of all three with the dark bezel.
 
@@ -114,6 +118,8 @@ Operator number S2. PICK: the dark monitor with the chrome stand. Reference: set
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 3. Drive drawing
+
+> **Started:** 2026-12-23T08:02:49Z
 
 Operator number S3. PICK: the light silver drive with the top highlight and the shadow under it. Reference: disk_management, optimize_drives, snapshot_manager, app_diskmap. Change: `drive_system`, `drive_fixed`, `drive_network`, `drive_optical`. Each keeps its own detail: the logo, the network tree, the disc.
 
@@ -150,6 +156,8 @@ Operator number S3. PICK: the light silver drive with the top highlight and the 
 
 ## 4. Page drawing
 
+> **Started:** 2026-12-23T08:02:49Z
+
 Operator number S4. PICK: the page with the small fold, the fine edge and the shadow under it. Reference: event_viewer, app_colophon, app_wordpad. Change: `file_default`, `file_archive`, `file_image`, `text_file`, `dll_default`, `file_audio`, `file_calendar`, `file_code`, `file_disk_image`, `file_document`, `file_email`, `file_font`, `file_package`, `file_pdf`, `file_video`. file_archive keeps its manila paints. This is the largest number, 15 icons, so it is built last.
 
 **Phase:** 7
@@ -184,6 +192,8 @@ Operator number S4. PICK: the page with the small fold, the fine edge and the sh
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py tests/test_approved.py tests/test_seed_identity.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 5. Window drawing
+
+> **Started:** 2026-12-23T08:02:49Z
 
 Operator number S5. PICK: the window with the fine edge and the shadow under it. Reference: services, task_scheduler, settings_apps, task_manager, app_stillframe. Change: `exe_default`, `terminal`, `control_panel`, `app_ssh`. exe_default keeps its three title bar dots. Terminal keeps its title band, and app_ssh takes the window of Terminal, so both show the same terminal. The brief also names app_ssh as a reference for the edge and shadow.
 
@@ -220,6 +230,8 @@ Operator number S5. PICK: the window with the fine edge and the shadow under it.
 
 ## 6. USB stick drawing
 
+> **Started:** 2026-12-23T08:02:49Z
+
 Operator number S6. PICK: the stick with the metal plug, the highlight and the shadow. Reference: device_generic, app_imprint. Change: `drive_removable`. Keep the stick lying on its side.
 
 **Phase:** 7
@@ -253,6 +265,8 @@ Operator number S6. PICK: the stick with the metal plug, the highlight and the s
 
 ## 7. Recycle bin drawing
 
+> **Started:** 2026-12-23T08:02:49Z
+
 Operator number S7. PICK: the glass bin. Reference: recycle_bin_empty, recycle_bin_full (`parts/bin.py`). Change: `file_recovery`. file_recovery has a flat bin of its own. Give it the glass bin and keep the green restore badge.
 
 **Phase:** 7
@@ -284,6 +298,8 @@ Operator number S7. PICK: the glass bin. Reference: recycle_bin_empty, recycle_b
 
 ## 8. Gear drawing
 
+> **Started:** 2026-12-23T08:02:49Z
+
 Operator number S8. PICK: the upright gear with flared teeth. Reference: settings, dll_default (`parts/mark.py`, kind `gear`). Change: `services`, `computer_management`, `windows_tools`. The badge gear in these three has block teeth and is tilted. Use the flared tooth shape in the dark slate paint of the badge. dll_default shows that the shape holds at badge size.
 
 **Phase:** 7
@@ -314,6 +330,8 @@ Operator number S8. PICK: the upright gear with flared teeth. Reference: setting
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
 
 ## 9. Picture drawing
+
+> **Started:** 2026-12-23T08:02:49Z
 
 Operator number S9. PICK: the picture with rolling hills and a sun. Reference: app_photos, gallery, app_stillframe. Change: `file_image`, `app_wordpad`. Both have pointed peaks now; in app_wordpad it is the small picture inside the page. The white glyph on folder_pictures and app_iconeditor is folder glyph language and stays. The brief says app gallery; the family is the system icon `icons/src/gallery.svg`.
 
@@ -350,6 +368,8 @@ Operator number S9. PICK: the picture with rolling hills and a sun. Reference: a
 
 ## 10. Diagonal resize cursors
 
+> **Started:** 2026-12-23T08:02:49Z
+
 Operator number S10. PICK: the slim shaft of `ew-resize`, `ns-resize` and `move`. Change: `nesw-resize` and `nwse-resize` in `cursors/windows-11/src/` and `cursors/mac/src/`, whose shaft is thicker. Redraw them as the ew-resize arrow turned 45 degrees. Keep the colours, edge and shadow of each theme, and keep the click point. The Adwaita cursors stay as they are.
 
 **Phase:** 7
@@ -378,6 +398,8 @@ Operator number S10. PICK: the slim shaft of `ew-resize`, `ns-resize` and `move`
 **Test checkpoint:** `python3 tools/check.py && python3 tools/pack.py check && python3 tools/cursor_quality.py windows-11 --check && python3 tools/cursor_quality.py mac --check && python3 -m pytest -q tests/test_cursor_render.py tests/test_cursor_names.py tests/test_pack.py` exits 0, the before sheet shows the thick shaft, and the after sheet the slim one beside `ew-resize` on four grounds.
 
 ## 11. Shield drawing
+
+> **Started:** 2026-12-23T08:02:49Z
 
 Operator number S11. PICK: the shield with the centre fold. Reference: security. Change: `settings_privacy_security`. It has a light streak instead of the fold. Draw the same body, then its white check on top.
 
