@@ -6888,6 +6888,538 @@
     },
     {
       "kind": "identity",
+      "name": "programs/cursors/banner-dark.png",
+      "requested_by": [],
+      "sha256": "900f9d62627be96e749e2f3ca10c1dc396b35de55b39f94aecb6a55563e1548e",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/cursors/banner-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/banner-light.png",
+      "requested_by": [],
+      "sha256": "25ba8dc325d0eb89334f2587f76fa8e8b9b580b73256e1cefe8bb86305a84ed9",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/cursors/banner-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/icon.ico",
+      "requested_by": [],
+      "sha256": "7d93b70dac33726d24eb3398d7921916dd00ece09715913f04c73b18ddd16678",
+      "sizes": [
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        96,
+        128,
+        256
+      ],
+      "source": "identity/programs/cursors/icon.ico",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/icon/icon-small.svg",
+      "requested_by": [],
+      "sha256": "28f6cc7ab4c3f63e517463c531db12fdf3bd6ab612d47f22b480b379cec796d4",
+      "sizes": [],
+      "source": "identity/programs/cursors/icon/icon-small.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/icon/icon.svg",
+      "requested_by": [],
+      "sha256": "19cbba190b54f146993ff49f44cc8199b0d99b000dfe6a26d9dde6d1488c9002",
+      "sizes": [],
+      "source": "identity/programs/cursors/icon/icon.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-128.png",
+      "requested_by": [],
+      "sha256": "f6766406f4499836d2f6cfe0194d5fe5148d2dcddd56936286f8df1636bacfe4",
+      "sizes": [
+        128,
+        128
+      ],
+      "source": "identity/programs/cursors/png/icon-128.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-16.png",
+      "requested_by": [],
+      "sha256": "fa829433f4e11a4c2339df1b606773776c4a4f4f9163fb36cb4ef85d29a81ffc",
+      "sizes": [
+        16,
+        16
+      ],
+      "source": "identity/programs/cursors/png/icon-16.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-20.png",
+      "requested_by": [],
+      "sha256": "bc7807ec94166842e89b33ad33b1e35d5275462edb2d7ea598f8131cbd2015f2",
+      "sizes": [
+        20,
+        20
+      ],
+      "source": "identity/programs/cursors/png/icon-20.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-24.png",
+      "requested_by": [],
+      "sha256": "690f02bfd30b6e121eaf57803dc5a89234ba741a72dd900d5328babf2313b319",
+      "sizes": [
+        24,
+        24
+      ],
+      "source": "identity/programs/cursors/png/icon-24.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-256.png",
+      "requested_by": [],
+      "sha256": "b6c8942fed5ede551362957fe18fa3a9ae421a3a3ec9f9fc5554d2e37d0c3183",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/cursors/png/icon-256.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-32.png",
+      "requested_by": [],
+      "sha256": "31cec256c4446f5e86f2200559457bb4b528c4dd12108c7d6616f5fb309afc05",
+      "sizes": [
+        32,
+        32
+      ],
+      "source": "identity/programs/cursors/png/icon-32.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-48.png",
+      "requested_by": [],
+      "sha256": "56dc07c156d1a7702adbddcefada1bc144478c6961484d00c8459b5231c55fab",
+      "sizes": [
+        48,
+        48
+      ],
+      "source": "identity/programs/cursors/png/icon-48.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/png/icon-64.png",
+      "requested_by": [],
+      "sha256": "a29a80a39871f1b14185cd2a1aa4d96cc20dda346801cdc97de6ddfbcc4972e0",
+      "sizes": [
+        64,
+        64
+      ],
+      "source": "identity/programs/cursors/png/icon-64.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/arrow.png",
+      "requested_by": [],
+      "sha256": "b9e3ebee6427c1435edb7e7ec674aec4d97dea47323bb4ce1e059a7ba8794dce",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/arrow.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/grab.png",
+      "requested_by": [],
+      "sha256": "91930699a0c25b8ccc128da7c8082306b28f4bc24d64d03c650066db1f43053d",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/grab.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/hand.png",
+      "requested_by": [],
+      "sha256": "d1e741d5ef18ac33e0ab1844190e83b8400a217aa6605818a9e647aa40e16e35",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/hand.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/mac-arrow.png",
+      "requested_by": [],
+      "sha256": "f9d343ee717b04dadf106cb0be2ad38f1e761f3dcbb98465b3a6c237c41b7e62",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/mac-arrow.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/mac-copy.png",
+      "requested_by": [],
+      "sha256": "58df912b886b10ad0db278c4c82107871433747f1158f2f1383c8384d3d26fa1",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/mac-copy.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/mac-hand.png",
+      "requested_by": [],
+      "sha256": "af4dffbaadbca741991d835294a695e553b1db8d4e3bbfa0b1524ad58ed22dbd",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/mac-hand.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/mac-wait.png",
+      "requested_by": [],
+      "sha256": "e3f86c28fc7ff813022fb1ea7e3c6e3b5afa89bb53ca93779498c4f753fdcf24",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/mac-wait.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/scenes/not-allowed.png",
+      "requested_by": [],
+      "sha256": "6c9593a495523d391c424cd6d4de8380c89d3a8a40f20aa6547fc74451b4882c",
+      "sizes": [
+        208,
+        208
+      ],
+      "source": "identity/programs/cursors/scenes/not-allowed.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/cursors/social-preview.png",
+      "requested_by": [],
+      "sha256": "e9e7effb793b3a68da8e6ad5c12fdc7421141cf277ec82a1de8dfe11ff132c55",
+      "sizes": [
+        1280,
+        640
+      ],
+      "source": "identity/programs/cursors/social-preview.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/banner-dark.png",
+      "requested_by": [],
+      "sha256": "4808febc764cbecbd3396ac9d4501f85c76d6023668fd18de0a12878b7075850",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/icons/banner-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/banner-light.png",
+      "requested_by": [],
+      "sha256": "cba5e9f20554f949d713e65dba2c56310369eb92d2a34fbbe72eec4dd3ba801b",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/icons/banner-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/icon.ico",
+      "requested_by": [],
+      "sha256": "55b7963eaceae78b7be41e878892a90fe2672792d8afd24933c70b12297d7f3d",
+      "sizes": [
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        96,
+        128,
+        256
+      ],
+      "source": "identity/programs/icons/icon.ico",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/icon/icon-small.svg",
+      "requested_by": [],
+      "sha256": "37207cd5ad079a073f970f8b300d957abf2dca2d4b7ba50dff949affdb38b02c",
+      "sizes": [],
+      "source": "identity/programs/icons/icon/icon-small.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/icon/icon.svg",
+      "requested_by": [],
+      "sha256": "7ec83b37fadea385580bd7e04e60e1df447bedc299eb38a71e9eaebdda8713c1",
+      "sizes": [],
+      "source": "identity/programs/icons/icon/icon.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-128.png",
+      "requested_by": [],
+      "sha256": "b8fb3adea9e299b6609815e40f0c684543e8e83406109812588b1edd829ddcb8",
+      "sizes": [
+        128,
+        128
+      ],
+      "source": "identity/programs/icons/png/icon-128.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-16.png",
+      "requested_by": [],
+      "sha256": "681cf5e73fa73c8b5f2a977bc2f7da75796ae698754d042334cd74b7d9c2ef43",
+      "sizes": [
+        16,
+        16
+      ],
+      "source": "identity/programs/icons/png/icon-16.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-20.png",
+      "requested_by": [],
+      "sha256": "aff9aec28ea7eb2955fd5b885ab4250f034931a4d2e1628f449f001e94440a6f",
+      "sizes": [
+        20,
+        20
+      ],
+      "source": "identity/programs/icons/png/icon-20.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-24.png",
+      "requested_by": [],
+      "sha256": "165aa2e83aa0ba45642a84230736a6617c7e88aed35cc8b9834777e89b4a107b",
+      "sizes": [
+        24,
+        24
+      ],
+      "source": "identity/programs/icons/png/icon-24.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-256.png",
+      "requested_by": [],
+      "sha256": "a27f358da348ab9de90093897a18f034d9a7d8772704605d875becf37378fbc7",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/png/icon-256.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-32.png",
+      "requested_by": [],
+      "sha256": "9a6632427b05076222265d3016cc8afb4382318730044ec75e4a2a37137c4179",
+      "sizes": [
+        32,
+        32
+      ],
+      "source": "identity/programs/icons/png/icon-32.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-48.png",
+      "requested_by": [],
+      "sha256": "a5fa58a443d171cb30f4798d2bcde86312535f3ea12b8655a4aa26b99fdb206b",
+      "sizes": [
+        48,
+        48
+      ],
+      "source": "identity/programs/icons/png/icon-48.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/png/icon-64.png",
+      "requested_by": [],
+      "sha256": "ec80bc508ffc5161159b1125f9c61d89fc92f04e72be3a802593c86bb9a36198",
+      "sizes": [
+        64,
+        64
+      ],
+      "source": "identity/programs/icons/png/icon-64.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/browser.png",
+      "requested_by": [],
+      "sha256": "3e214cd05eb5427c17844306d90d7250a2670f32e99c5fcf7d9f165df4511896",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/browser.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/calendar.png",
+      "requested_by": [],
+      "sha256": "c4524a1ab802c2a041eb66813f3920d580fb940a24b0c03b0bc097f3308a1010",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/calendar.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/camera.png",
+      "requested_by": [],
+      "sha256": "12258a9e70a4f860fa46c34d15bd05266ab6c67e463e630648d150784bace552",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/camera.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/folder_closed.png",
+      "requested_by": [],
+      "sha256": "b6273ac8b0b27ed664b041696e3bd0f5840f584cf85f77bb91a36df57d3b11e6",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/folder_closed.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/mail.png",
+      "requested_by": [],
+      "sha256": "2048ddb6af255807f996990e7b788fbdd0f72b19c0e235a65a58331f66eb7a87",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/mail.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/paint.png",
+      "requested_by": [],
+      "sha256": "47cecdb7770fd09d4994f637eadf52991dfe176c6e8fae66ffee1f48aed3ad40",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/paint.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/settings.png",
+      "requested_by": [],
+      "sha256": "a3dd6e24946d6a8065b36e1d1bd063667d2c327d36a63330b88dddb53e6eac8e",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/settings.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/scenes/weather.png",
+      "requested_by": [],
+      "sha256": "f20c9ea7f415a68390466c06b968d0c71f268b2ed04aa6e11df8f7e123219692",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/icons/scenes/weather.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/icons/social-preview.png",
+      "requested_by": [],
+      "sha256": "eefcfd87da09495e9540eb8f3ead1acf55fd57a571afcd55aeb5aeb8aab48cea",
+      "sizes": [
+        1280,
+        640
+      ],
+      "source": "identity/programs/icons/social-preview.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
       "name": "programs/iodine/banner-dark.png",
       "requested_by": [],
       "sha256": "cb20807528184d3b66402f15a85f212b5f1a03b737062a23f0b94e7de85f70cc",
@@ -7337,6 +7869,248 @@
     },
     {
       "kind": "identity",
+      "name": "programs/sounds/banner-dark.png",
+      "requested_by": [],
+      "sha256": "48c4abfe1399dd293c8b8b0fc61318052afc4567c51f6105ee21959d1e22de31",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/sounds/banner-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/banner-light.png",
+      "requested_by": [],
+      "sha256": "5303000b04518b3915fd9dd8466614b25ec80f942680b8351b1047504d2d417e",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/sounds/banner-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/icon.ico",
+      "requested_by": [],
+      "sha256": "8dbd1fac05c0250979135a4d07f460f2c5d5beb335d7042b673d9040ba8b3b17",
+      "sizes": [
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        96,
+        128,
+        256
+      ],
+      "source": "identity/programs/sounds/icon.ico",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/icon/icon-small.svg",
+      "requested_by": [],
+      "sha256": "013b93139cbdedad438b13c4cb5fb54201752c6f796e38ac8d836d189c70f182",
+      "sizes": [],
+      "source": "identity/programs/sounds/icon/icon-small.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/icon/icon.svg",
+      "requested_by": [],
+      "sha256": "f5841608d6f0d7861f8fa1c8805291707083c990d899298c20ba7cbb74ee5337",
+      "sizes": [],
+      "source": "identity/programs/sounds/icon/icon.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-128.png",
+      "requested_by": [],
+      "sha256": "86044fb3f3ff8e5f879afdbf0127a60f533c65c43dde6c57ba17f22ba62874d6",
+      "sizes": [
+        128,
+        128
+      ],
+      "source": "identity/programs/sounds/png/icon-128.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-16.png",
+      "requested_by": [],
+      "sha256": "97a656d6e4f02cfdac4bb59d2a7d4e79ba2a6c32877a8fc70b371bc92d934119",
+      "sizes": [
+        16,
+        16
+      ],
+      "source": "identity/programs/sounds/png/icon-16.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-20.png",
+      "requested_by": [],
+      "sha256": "d39a87900e1492a8c7a0867082bf16a4f272b7b87686196a4e186922dd12db3e",
+      "sizes": [
+        20,
+        20
+      ],
+      "source": "identity/programs/sounds/png/icon-20.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-24.png",
+      "requested_by": [],
+      "sha256": "9739f39be020e9b48e68d278c38941e57e5942530ddd3874935047b8d13add8d",
+      "sizes": [
+        24,
+        24
+      ],
+      "source": "identity/programs/sounds/png/icon-24.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-256.png",
+      "requested_by": [],
+      "sha256": "2f0f604db5dccf84905a684d8f2a68a2c8cddd33ae26e776bbc151aff1e4c556",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/sounds/png/icon-256.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-32.png",
+      "requested_by": [],
+      "sha256": "a7693942b39c8b379e4af619c413611245bf8c668e97977eefee451283c1027f",
+      "sizes": [
+        32,
+        32
+      ],
+      "source": "identity/programs/sounds/png/icon-32.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-48.png",
+      "requested_by": [],
+      "sha256": "6d9b55d898b68286b0d642bea5a081ee27eabaa5eca2a220c6c884ad6fa894fc",
+      "sizes": [
+        48,
+        48
+      ],
+      "source": "identity/programs/sounds/png/icon-48.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/png/icon-64.png",
+      "requested_by": [],
+      "sha256": "a7bc786202f16767f5820e64f640344fa471a266cfc4e9c47bdad1a7d60df45d",
+      "sizes": [
+        64,
+        64
+      ],
+      "source": "identity/programs/sounds/png/icon-64.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/scenes/endless-rise-notify.png",
+      "requested_by": [],
+      "sha256": "6f8b889608b44c5faee1ec3edff3f784f08d9b691d2e357ffbc4542a4259898d",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/sounds/scenes/endless-rise-notify.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/scenes/endless-rise-startup.png",
+      "requested_by": [],
+      "sha256": "603c933dc03bcd417a7f0707b5d74a4b5719a8afdf27aa204115f4e78324b8e5",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/sounds/scenes/endless-rise-startup.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/scenes/four-notes-notify.png",
+      "requested_by": [],
+      "sha256": "c61a5cae5b60e76f9886804cd210e5c59ba2f4803ef5ac8b18a959e24a7172e6",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/sounds/scenes/four-notes-notify.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/scenes/four-notes-startup.png",
+      "requested_by": [],
+      "sha256": "34442b82d238146620cbb02faff0bd1c781e2050a57fe784e1304dc9b854ce4f",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/sounds/scenes/four-notes-startup.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/scenes/silk-notify.png",
+      "requested_by": [],
+      "sha256": "773bace8290c9eea885e936359520758cfa25cff14160ea1ae0620296301925b",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/sounds/scenes/silk-notify.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/scenes/silk-startup.png",
+      "requested_by": [],
+      "sha256": "b2ee88422bf0d6784f4394a7965b289200040d3c7a8e9ba0bbcec9641c2feb99",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/sounds/scenes/silk-startup.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/sounds/social-preview.png",
+      "requested_by": [],
+      "sha256": "1c8b77c02c7402696c70293ae6f0c6fb3af60b45bdad5a6fabd68ae1900cdc93",
+      "sizes": [
+        1280,
+        640
+      ],
+      "source": "identity/programs/sounds/social-preview.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
       "name": "programs/sudoku/banner-dark.png",
       "requested_by": [],
       "sha256": "0dfa596e6f6465f19f1a71db11add30f6c7df70f61b378b511f1cbe44f32e0f9",
@@ -7369,6 +8143,248 @@
         640
       ],
       "source": "identity/programs/sudoku/social-preview.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/banner-dark.png",
+      "requested_by": [],
+      "sha256": "2fdde14f8bd8e8fdf48a654089236b2fa05d235398a38d1e33838ff3a768648c",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/wallpapers/banner-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/banner-light.png",
+      "requested_by": [],
+      "sha256": "5cd6fae90047d8f818e85fa8bee4abb618a3ba6b47b71d6ea9507b13f939c279",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/programs/wallpapers/banner-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/icon.ico",
+      "requested_by": [],
+      "sha256": "32386f2ad16d5ff2ce9cd33345be3544c3be7b8e2c8bd8d8f6375e26aa4c2373",
+      "sizes": [
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        96,
+        128,
+        256
+      ],
+      "source": "identity/programs/wallpapers/icon.ico",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/icon/icon-small.svg",
+      "requested_by": [],
+      "sha256": "fae484752ab3bd3b13359dca88b91d85578e944746b079d3202262808454a319",
+      "sizes": [],
+      "source": "identity/programs/wallpapers/icon/icon-small.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/icon/icon.svg",
+      "requested_by": [],
+      "sha256": "558e77e6fc431ca0cc28c0f18f3d29c6ae54e268acd5db573ce1e4f523cc9c93",
+      "sizes": [],
+      "source": "identity/programs/wallpapers/icon/icon.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-128.png",
+      "requested_by": [],
+      "sha256": "6cbf74fa13c7a090cfb59cdda36fb431d8f05a7d87f773a437d24f8ca0209f89",
+      "sizes": [
+        128,
+        128
+      ],
+      "source": "identity/programs/wallpapers/png/icon-128.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-16.png",
+      "requested_by": [],
+      "sha256": "fb3f40edf9e2868fd0303e1dfffc255a11a17c7bfde8ccf4d6bb28c4cdb4411d",
+      "sizes": [
+        16,
+        16
+      ],
+      "source": "identity/programs/wallpapers/png/icon-16.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-20.png",
+      "requested_by": [],
+      "sha256": "d647486e5dfb8b03eabfeb2359b1c6791f3eea7bb89d97a19661047c76a094b6",
+      "sizes": [
+        20,
+        20
+      ],
+      "source": "identity/programs/wallpapers/png/icon-20.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-24.png",
+      "requested_by": [],
+      "sha256": "ba5dc36cb14ac40a1020ace712b77c8c64c5897bf5b9e06575aed7ec23b1e0c6",
+      "sizes": [
+        24,
+        24
+      ],
+      "source": "identity/programs/wallpapers/png/icon-24.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-256.png",
+      "requested_by": [],
+      "sha256": "398e3b5e770d3469519a583226006f8a36b9fdccca80a396d6bc8a1a340c8a20",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/programs/wallpapers/png/icon-256.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-32.png",
+      "requested_by": [],
+      "sha256": "589958febc2fe15cce2bf423a58b10f0a571ee7dc66c1ee7d4f32504237cc6f9",
+      "sizes": [
+        32,
+        32
+      ],
+      "source": "identity/programs/wallpapers/png/icon-32.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-48.png",
+      "requested_by": [],
+      "sha256": "af0557cb87d9c9830d9f7d8ceab014b87207a6c0dfd02472b367b02129acf0ff",
+      "sizes": [
+        48,
+        48
+      ],
+      "source": "identity/programs/wallpapers/png/icon-48.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/png/icon-64.png",
+      "requested_by": [],
+      "sha256": "bfecd9eb13eac948425b786a1e65d5cd92eca26679baf993d46a328a22204b97",
+      "sizes": [
+        64,
+        64
+      ],
+      "source": "identity/programs/wallpapers/png/icon-64.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/scenes/faultline-light.png",
+      "requested_by": [],
+      "sha256": "ba164805a8630f48a48825db73c3d8369a00afade7e006ea50161cedfa3c0057",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/wallpapers/scenes/faultline-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/scenes/silk-dark.png",
+      "requested_by": [],
+      "sha256": "aa06d707bd7d3cab6ffa468898d217c28c32b72d81edf1244572139600ce1b60",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/wallpapers/scenes/silk-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/scenes/silk-light.png",
+      "requested_by": [],
+      "sha256": "7f0dba8e5ada3972c83e8d0862fb36f624226dfbff1e41650b7a9d1df2d3bc4b",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/wallpapers/scenes/silk-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/scenes/strata-light.png",
+      "requested_by": [],
+      "sha256": "6a9eebbddd08cf4da2bbc983f7c96729867889a1ca7f15cad67bb43e91b498c2",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/wallpapers/scenes/strata-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/scenes/tideglass-dark.png",
+      "requested_by": [],
+      "sha256": "b1e68dc0d84352fd5b6cea6bfdf2e73d3d38f061c6b29a5bea3967713f819667",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/wallpapers/scenes/tideglass-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/scenes/vesper-dark.png",
+      "requested_by": [],
+      "sha256": "c8a0e8a098afc705cc149dd11a2ef7cc8ea1c1dcecf8f954ef32002d2bd24438",
+      "sizes": [
+        468,
+        264
+      ],
+      "source": "identity/programs/wallpapers/scenes/vesper-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "programs/wallpapers/social-preview.png",
+      "requested_by": [],
+      "sha256": "cca782a4d291ef5877c5958d65adae7959f25aa4b10e3da6e8ba0cab99548c82",
+      "sizes": [
+        1280,
+        640
+      ],
+      "source": "identity/programs/wallpapers/social-preview.png",
       "status": "generated"
     },
     {
