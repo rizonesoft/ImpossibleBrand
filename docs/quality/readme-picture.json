@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "1ddd52a90d54b5b226d79477b67fe6e286b4a498df748620931dfdcb93442d0b",
-  "showcase-dark.webp": "aa9ede472031a2b93013f68a7b0b5429b1bef505143bde19856190e41fb9ad3a"
+  "showcase-light.webp": "2e6e4219ccd83f1dc671187d6fb84428aceebff667e57756818988cb0ab6c87b",
+  "showcase-dark.webp": "7f81cb945fa83d179eb209874225f67a80660e9bf4c9893e3a6be25e1a07d19b"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -40,7 +40,7 @@
   "icons/color/96/file_image.png": "9369f5a0defaf498e62cbe10fef5b93ed718e7c9bc8355100f71e9a61f1035fb",
   "icons/color/96/file_package.png": "0f3bf80c061b6673b9f5623b1b6ebd36a5889eec21cffd9b04b73fe20d215506",
   "icons/color/96/file_pdf.png": "6924fe7777b6d891e3b880c6c238cec7b18b2f8d204722f5a5844fd2b874c13f",
-  "icons/color/96/file_recovery.png": "746cce2bf8b27c15d0737775812180005514608f056abde80ebcea0ad3cbfce6",
+  "icons/color/96/file_recovery.png": "b6284d50b1f67c60f22ea9615f6e06facce6e74831bb303d4df09d06cbdc0394",
   "icons/color/96/file_video.png": "b6849a2305bc92d4f04577e5c364eaa722771641f653174dda7b137c564e617e",
   "icons/color/96/folder_closed.png": "9d12b7cac8ab8b137f4dbafeb7ddc6bef69764179bcacaa6eabf49b6667a3688",
   "icons/color/96/folder_desktop.png": "0f2c68007e34cde4569f33664f7010a2d2adef6f1f253cddf80c81aa6788f595",

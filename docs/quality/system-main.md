@@ -18,7 +18,9 @@ December 2026 inspection after `11cf232`. I inspected all 88 strips at seven siz
 
 23 December 2026 inspection (D06 T03 §5). One drawing of the window for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: control_panel, exe_default, terminal.
 
-Measurement SHA-256 `2115bf9abdf33dc793bd8e5e59e2bdc5bab4c88585907813310ddbd738dbc73a`
+23 December 2026 inspection (D06 T03 §7). One drawing of the recycle bin for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: file_recovery.
+
+Measurement SHA-256 `1973e2da8a3a1d8439325bdcbb99123bcf7c6123ca65c87302f9258bbb07f47e`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 

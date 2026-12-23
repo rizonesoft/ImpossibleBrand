@@ -1,11 +1,11 @@
 {
   "closest": {
-    "dark": "device_mouse",
-    "light": "device_mouse"
+    "dark": "recycle_bin_full",
+    "light": "recycle_bin_full"
   },
   "judged": {
     "cohesion": {
-      "reason": "The bin matches both Recycle Bin states.",
+      "reason": "The glass bin is the one of Recycle Bin, with its elliptical rim and tapered sides.",
       "status": "pass"
     },
     "corners": {
@@ -17,11 +17,11 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The bright rim sits above the shaded glass.",
+      "reason": "The open rim is dark inside, and light falls down the glass at both sides.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green arrow beside the bin fills 38 by 37 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the green arrow beside the bin fills 40 by 37 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "file_recovery",
-  "sheet_pixels": "182660769bd4547076d6b03fed0f77bc52bdb99c81d44212f0b494bb2a7a3b7b",
+  "sheet_pixels": "0e072223ab9b1ddc5501193528a7902bd9ef0399772a9e1694e7812ab537e355",
   "sources": {
-    "icons/src/file_recovery.16.svg": "b101f336d18f5e0eb3e9528cd977445f941c92e302385852fdbfb4d89f4ff2f1",
-    "icons/src/file_recovery.24.svg": "8e91f424b19c329020d4e212fda410a5094fecde3522b5fe15331a84b63d15e7",
-    "icons/src/file_recovery.svg": "c5d0c0725eda2aad345bc532b582622d5cfbcae8f18fd3ecef6e28cffb5f709c"
+    "icons/src/file_recovery.16.svg": "1cbcfaad6dcebeb13eb2e5ed24b120d67924445491ef4f8bfdfcd82871db01b1",
+    "icons/src/file_recovery.24.svg": "296304e816cc9457caddb2aeb08bdb2c4f810c0d0f82643e120656ea72fcd601",
+    "icons/src/file_recovery.svg": "fbb9be34814b0788c47fd8255cd799720263f3a6417b718e9d80c85f51df49c7"
   }
 }
