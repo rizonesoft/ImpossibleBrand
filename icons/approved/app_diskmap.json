@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_solitaire",
-    "light": "task_scheduler"
+    "dark": "drive_optical",
+    "light": "drive_optical"
   },
   "judged": {
     "cohesion": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "app_diskmap",
-  "sheet_pixels": "79c274def4af1163b7de1fc9e265c7f4246e4a4c624d57265dd0d48cd69f4b60",
+  "sheet_pixels": "ccaefbe3150c9dfc88e2611cd6444949a20adeba57f914df9f99cb717b191fa4",
   "sources": {
-    "icons/apps/diskmap.16.svg": "e67a993342541b0b49ced5e60bfea36fab79db2f1a0268a78ca5fcbcb19541a8",
-    "icons/apps/diskmap.24.svg": "b1dd722725ca4d54593729e3ee60ec7da46201bd17de8323799f0c9a4b27d311",
+    "icons/apps/diskmap.16.svg": "346fbd5b9c589c8a10f0516483df56a4ce6fdfcd6618a2686a71654bf4785128",
+    "icons/apps/diskmap.24.svg": "a08f92d56f620768b013effdaabcbab82c8e518914db590df74bf15505b0a9cf",
     "icons/apps/diskmap.svg": "34ffa78e31f3d4e47f57c8380bacfc88b878b5bf28c2e78ce8a4f1b3d707eb05"
   }
 }

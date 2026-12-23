@@ -12,7 +12,9 @@ December 2026 inspection after `11cf232`. I inspected all 88 strips at seven siz
 
 23 December 2026 inspection (D06 T03 §2). One drawing of the monitor for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: computer, network, network_computer.
 
-Measurement SHA-256 `c7b599673c96835451fcad0a8df192909188833af932cb293f5702e86ce2b801`
+23 December 2026 inspection (D06 T03 §3). One drawing of the drive for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: drive_fixed, drive_network, drive_optical, drive_system.
+
+Measurement SHA-256 `c85f3143caa835e5890a7369ad838c5c95614454248510a5b0f2ab23b7f3a417`
 
 Run `python3 tools/icon_quality.py system-main --check --sheets "$scratch"` and open the 22 numbered pages per ground at 100 percent. Sizes increase left to right. I inspected each strip on #F3F3F3 and #202020. Each pass with ok covers definition, alignment, visual weight, spacing, contrast, clipping, identity, gradients, seams, overshoot and silhouette. Pending lists the failed aspects and reserves the repair for the named owner. A source defect can remain visible at only some sizes. I flag all sizes affected by that source pending reinspection, except where exact grid alignment prevents a seam.
 
@@ -93,10 +95,10 @@ The separate `system-main-inspections.csv` records SHA-256 of the measurement di
 - disk_management | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Purple segment stays between blue and green as the case brightens upward
 - dll_default | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Gear teeth clear both sides of the page below the fold
 - dll_default | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | The pale page shows through the circular hub
-- drive_fixed | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Dark horizontal recess contains the green light at its right end
+- drive_fixed | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Grey slot at the left and green light at the right of the lower face
 - drive_fixed | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Bright casing retains even rounded corners and a darker lower face
 - drive_network | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Three blue nodes hang below a single grey rail
-- drive_network | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green light stays visible at the right of the dark slot
+- drive_network | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Green light stays visible at the right of the slot
 - drive_optical | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Silver disc rises above the case with a clear white hub
 - drive_optical | dark | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Cyan arc clears the slim second slot
 - drive_removable | light | 32 pass ok, 48 pass ok, 64 pass ok, 72 pass ok, 96 pass ok, 128 pass ok, 256 pass ok | Two square contacts stay apart on the silver tip at right

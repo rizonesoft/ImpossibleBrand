@@ -12,7 +12,9 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 23 December 2026 inspection (D06 T03 §2). One drawing of the monitor for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. No view of this group changed.
 
-Measurement SHA-256 `d37ce2fe6671f5d23f39aea4600efbac7b072e023523e9b15f6092616cfa576c`
+23 December 2026 inspection (D06 T03 §3). One drawing of the drive for every icon that shows it. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: diskmap.
+
+Measurement SHA-256 `e25977b6e9f8ff3ee925c8170f02e52e9c33e8ef999de2089809c962e76f6f47`
 
 ## Replay
 

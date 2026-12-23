@@ -1,7 +1,7 @@
 {
  "pictures": {
-  "showcase-light.webp": "63c95355547164be31c0e14cb18f75d070e5eecf0ad124fb880369b7d834cfb4",
-  "showcase-dark.webp": "4947331214f7a9ef809d31debdd0adb143ed71a61c5ae94dc122b794554f9f59"
+  "showcase-light.webp": "a7f142b1222dae38a0b06d67938abc107567a679829637c558a186b66d7aa466",
+  "showcase-dark.webp": "f74273b6db557c7ccd1f88787038cda51b098418649f43fb6fe72d1643385045"
  },
  "sources": {
   "tools/readme_picture.py": "4cc637cd0e5bbd9f618a095c4bf388a5690524d61964bf897501efaaed97283a",
@@ -20,11 +20,11 @@
   "icons/color/96/device_speakers.png": "d1ffb05a092d6364f8f0ee730022a95770a8d5f3a5d442e4989b266857055b91",
   "icons/color/96/disk_management.png": "9b3c9130476f8c26c2f8339aa15a3c6ac28e9ae8cd7a217e42ee4e6d6f57e233",
   "icons/color/96/dll_default.png": "e6c3d5653123d7ebd5faf7469f475d498466553493f03d49e2a600e01bb38da6",
-  "icons/color/96/drive_fixed.png": "02affb209da4dffc0ada92d9e2c51a36a622eed97911ff7162d9495ba2c77a0d",
-  "icons/color/96/drive_network.png": "9bbc29849d1839a9559959ea32008a78b619bf8b087a2f5e40ccd33b6036dc86",
-  "icons/color/96/drive_optical.png": "f46218740cbc1a968c79544515c90e772b0fb4cb2c42845a4f89a533df2b34fc",
+  "icons/color/96/drive_fixed.png": "2f4398b902532c06677ac8cfa808282483fb512387423a8d55d82148f24b812c",
+  "icons/color/96/drive_network.png": "2605b5e45dd22b42f6e051376642bc9052867269ef7f941951b577688835b3b0",
+  "icons/color/96/drive_optical.png": "d9d759afdc46b9c6a4922d75373ffc05e28349c401c2e9f22e908076af624913",
   "icons/color/96/drive_removable.png": "a650e7bdd1bfe76adac8a45e27a648d462d9f56124ac74182ed73ca20fb39f17",
-  "icons/color/96/drive_system.png": "3ff75011841ea108d0976d935bf56e50eee44bc63f946106e8fac2fa6aa9fb8e",
+  "icons/color/96/drive_system.png": "eb3fa531101953e1046f788c29fd5b4f890a3fdf7b08b4e507cd4d91f1ae89f3",
   "icons/color/96/event_viewer.png": "fd2ca8752fb88328c780761f05e6280c7cbf93daf225a65f5275ca807508f2f6",
   "icons/color/96/exe_default.png": "b41704a7b8bff07567900de4ea9578cba6487be56cd052299dce8f03cf76fca1",
   "icons/color/96/file_archive.png": "4e1cfcd4bf52bb8f99800e3fe3d443f32d2304d66e777aa8a8ade0945a64c180",

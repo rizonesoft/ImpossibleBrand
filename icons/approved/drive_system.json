@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_mail",
-    "light": "device_scanner"
+    "dark": "drive_network",
+    "light": "drive_network"
   },
   "judged": {
     "cohesion": {
@@ -17,11 +17,11 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The silver case darkens from lid to slot.",
+      "reason": "The silver case has a white upper edge and darkens to its foot, with a soft shadow under it.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The offset detail balances the larger form at 24 px. At 48 px the blue logo on the drive fills 40 by 24 px.",
+      "reason": "The offset detail balances the larger form at 24 px. At 48 px the blue logo on the drive fills 40 by 25 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_system",
-  "sheet_pixels": "d8d2719922cc28e230733de44874e67c77f98d41e90cb6d74d317fec40fdff62",
+  "sheet_pixels": "2d14cd73c884ca1600d0e28430878d2b31baf8aa1ccf8b2644125d464ef79ab5",
   "sources": {
-    "icons/src/drive_system.16.svg": "5bd7832d7955434690f1347321b8b01125aa718445c583f82f1ad9ad177d92c3",
-    "icons/src/drive_system.24.svg": "96f1e0b59e122fd2d9867549c08ecba5f506f81aa9cc2c2ffe9867b65f87a58d",
-    "icons/src/drive_system.svg": "c39bf7802a442ebb52b8d4d772dcfc09b032cefd620e61a1a024cc20fd9490aa"
+    "icons/src/drive_system.16.svg": "173f13f530243915cc5ab800ae4081f4789db591360c972772a5ca0f6844b3fe",
+    "icons/src/drive_system.24.svg": "713d88db1299eb29b044b8554e966e28556a8747f95cfadaf1761dbe7433d0f1",
+    "icons/src/drive_system.svg": "0d7e8d2dd3b505e6fc1d9a83620795649e5563f32dab9f302b0c14263fd7ac2c"
   }
 }

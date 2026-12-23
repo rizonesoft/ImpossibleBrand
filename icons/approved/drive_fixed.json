@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "optimize_drives",
-    "light": "device_printer"
+    "light": "optimize_drives"
   },
   "judged": {
     "cohesion": {
@@ -13,15 +13,15 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Green dot stays apart from the long dark slot on the plain drive. Dark slot spans pale face on dark at 24 px.",
+      "reason": "Green dot stays apart from the slot on the plain drive. Grey slot reads on the pale face on dark at 24 px.",
       "status": "pass"
     },
     "light": {
-      "reason": "The silver case darkens from lid to slot.",
+      "reason": "The silver case has a white upper edge and darkens to its foot, with a soft shadow under it.",
       "status": "pass"
     },
     "optical_size": {
-      "reason": "The silhouette stays centred at 24 px. At 48 px the plain case and slot fills 40 by 24 px.",
+      "reason": "The silhouette stays centred at 24 px. At 48 px the plain case and slot fills 40 by 25 px.",
       "status": "pass"
     },
     "recognition": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_fixed",
-  "sheet_pixels": "9df78a7e08fc8ce0482708a0509788fb3969c47a69794c8a5b4a854879d45959",
+  "sheet_pixels": "de5dde17cddcf930be49806d2852ef53a2656f446762afedca81ed6acb158e3a",
   "sources": {
-    "icons/src/drive_fixed.16.svg": "f8f11e4ad2ebfd8cf69a1ead6bbc04c1dbc9b497c58e912dd6b2cfba7732be8e",
-    "icons/src/drive_fixed.24.svg": "07a3db199def0179445347fa6373fe8bff9c1510613cc7e318acc2e9ded86881",
-    "icons/src/drive_fixed.svg": "e9e77f0677534300e5413138ffe30003960b9a86bab628c3d6d56b3c2726b876"
+    "icons/src/drive_fixed.16.svg": "d8df3c940b91029ddcbf83d57902a40d124031e0adcc888ae08b918e2d3e4d01",
+    "icons/src/drive_fixed.24.svg": "90ac18cbba1af68d87afef3427c26d29ba07041cccded9a32c8312d486d66041",
+    "icons/src/drive_fixed.svg": "b98260240d368980c8e5e14de7c3a2b2ddec66e73b66574e8f5b71903563b266"
   }
 }

@@ -17,7 +17,7 @@
       "status": "pass"
     },
     "light": {
-      "reason": "The silver case darkens from lid to slot.",
+      "reason": "The silver case has a white upper edge and darkens to its foot, with a soft shadow under it.",
       "status": "pass"
     },
     "optical_size": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_optical",
-  "sheet_pixels": "a5059219feba4183bd31b74a797d981a8abbcda6dea15048e90c9c3aee1f4568",
+  "sheet_pixels": "b9bd2df1b22b11016ee2125f228618b484009af8c4e2677b7b9a8ecc72a0a4e0",
   "sources": {
-    "icons/src/drive_optical.16.svg": "074fd64c83c833d5e7b217dabea24d5f8901e123b173a05072532f00360dd34a",
-    "icons/src/drive_optical.24.svg": "c2c23f89b227236a1f45a39b3221249021ed039a90f3b16cdb9cb8e7cb4331a5",
-    "icons/src/drive_optical.svg": "8e97eb1639d643dd4f7a34919ed34eff6b38f3a2c235fad23372f8d3b8cecb40"
+    "icons/src/drive_optical.16.svg": "3eb38dc1c9d0c4416218c53f7317be7574037a14e335955ab811566e92c990f6",
+    "icons/src/drive_optical.24.svg": "11c4e31f38399fd8d34fdf25a0c2d1649215472bb937206e28437da726f308bc",
+    "icons/src/drive_optical.svg": "db557e423cc33822012850c975df8c652e66b4fe0e8d48159c462fd559a7c8c7"
   }
 }

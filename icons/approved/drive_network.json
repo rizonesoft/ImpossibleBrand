@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "device_keyboard",
-    "light": "device_keyboard"
+    "dark": "drive_system",
+    "light": "drive_system"
   },
   "judged": {
     "cohesion": {
@@ -13,11 +13,11 @@
       "status": "pass"
     },
     "legibility": {
-      "reason": "Three blue endpoints hang below the drive on a crisp horizontal rail. Blue dots visible below slot on dark at 24 px.",
+      "reason": "Three blue endpoints hang below the drive on a crisp horizontal rail. Blue dots stay clear of each other on dark at 24 px.",
       "status": "pass"
     },
     "light": {
-      "reason": "The silver case darkens from lid to slot.",
+      "reason": "The silver case has a white upper edge and darkens to its foot, with a soft shadow under it.",
       "status": "pass"
     },
     "optical_size": {
@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_network",
-  "sheet_pixels": "131db8a14c4f539ed5be5745bc1529988f1b5c96e7c47b73a59970b45533c167",
+  "sheet_pixels": "329977d61ea445fa459b6c0aefdda2415cbaba7ae75d27ac386042bb661331a5",
   "sources": {
-    "icons/src/drive_network.16.svg": "a49b9ad96cb4fcf8f693725fa78b7cf4f7227f94110b30c47dfd0d5ae7d613e9",
-    "icons/src/drive_network.24.svg": "551621af8e5eb59160f09687e5b9fd1788c502a53305660265a1f28c0d332951",
-    "icons/src/drive_network.svg": "1749ef4b61c718b06803bc1171d9351056504572b5661fcfd01bb5e261902404"
+    "icons/src/drive_network.16.svg": "1f688ea08b29f8281f98b583b2621c4aa26a2a75121b4f075b7896c697242032",
+    "icons/src/drive_network.24.svg": "e138a0b1645ebf504259bf3610ed70c5eb77317986dd4ba6616bcae4a38436be",
+    "icons/src/drive_network.svg": "3977414dbf7673ef2c278817ff515805447e9adc22c084c52de05ddac013d744"
   }
 }

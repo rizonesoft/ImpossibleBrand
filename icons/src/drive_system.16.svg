@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="drive_system-16-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100"/><stop offset="1" stop-color="palette:neutral.532"/></linearGradient></defs>
 <rect x="3" y="9" width="42" height="30" rx="3" fill="url(#drive_system-16-g1)"/>
+<rect x="4.5" y="10.5" width="39" height="27" rx="1.5" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3"/>
 <path d="M9 33H30V36H9Z" fill="palette:drive.system.edge"/>
 <path d="M36 33H39V36H36Z" fill="palette:drive.led"/>
 <g transform="translate(-9 -6)">
