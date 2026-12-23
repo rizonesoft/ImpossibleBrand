@@ -42,3 +42,5 @@ Compared on 2026-12-23 with `identity/impossible-fonts/png/` of [rizonesoft/Impo
 | 16 px | Pass. The house, its roof and its door read, and purple tells it from the blue Aa | Pass. Same reading, with the edge of the square clear of the ground |
 | 24 px | Pass. The point of the roof is on the centre line and the eaves are level | Pass. The white sign is as heavy as the Aa |
 | 48 px | Pass. The house has the size of the Aa in its square, and the door stays cyan | Pass. The lower edge stays visible, as on Fonts |
+
+Impossible Iodine was asked to take the set at 74420225f5a580e91412c47cd288c8ae827f2911 (Heliograph 1797992891115568-744a65). A second message, 1797993295259839-a3a9e1, names every file, because the first left out that both SVG files are in `icon/`: `identity/programs/iodine/icon/icon.svg` and `identity/programs/iodine/icon/icon-small.svg`.
