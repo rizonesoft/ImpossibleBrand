@@ -4,9 +4,9 @@
  "shipped": {
   "icons": 4601131,
   "cursors": 93978204,
-  "identity": 20987756,
+  "identity": 36524916,
   "wallpapers": 9162212,
-  "all": 129436343
+  "all": 145008004
  },
  "main": {
   "bytes": 7261,
@@ -119,6 +119,20 @@
    "to": 142379978,
    "reason": "The first list left out twelve files that a release holds, such as design/apps.json. No file grew.",
    "commit": "d4468d3ecaea09c169f308c0944fc05986fb0134"
+  },
+  {
+   "limit": "shipped.identity",
+   "from": 23086532,
+   "to": 40177408,
+   "reason": "Icons, Cursors, Wallpapers and Sounds become products of their own (operator, 2026-12-23), and each gets an icon, banners and scenes like the other members of the family. The art that moves to them leaves this pack later.",
+   "commit": "5d06961c1f882575b7e402614f87227865ca02f7"
+  },
+  {
+   "limit": "shipped.all",
+   "from": 142379978,
+   "to": 159508805,
+   "reason": "Icons, Cursors, Wallpapers and Sounds become products of their own (operator, 2026-12-23), and each gets an icon, banners and scenes like the other members of the family. The art that moves to them leaves this pack later.",
+   "commit": "5d06961c1f882575b7e402614f87227865ca02f7"
   }
  ]
 }

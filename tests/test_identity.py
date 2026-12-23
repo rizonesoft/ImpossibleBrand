@@ -111,7 +111,7 @@ def test_a_failed_render_leaves_the_old_pictures(tmp_path, monkeypatch, failed):
 
 
 def test_the_programs_are_there():
-    assert set(FACTS) == {'calculator', 'minesweeper', 'sudoku', 'screensavers', 'iodine'}
+    assert set(FACTS) == {'calculator', 'minesweeper', 'sudoku', 'screensavers', 'iodine', 'icons', 'cursors', 'wallpapers', 'sounds'}
 
 
 @pytest.mark.parametrize('name', ['icon/icon.svg', 'icon/icon-small.svg', 'symbols/Home.svg'])

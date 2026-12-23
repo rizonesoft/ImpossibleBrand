@@ -92,7 +92,7 @@ Then run `python3 tools/consumers.py behind --ask`. It compares the icons and ba
 | [`identity/`](identity/) | The logo, wordmarks and their sources, logo PNGs, boot shortcuts and the desktop preview |
 | [`wallpapers/`](wallpapers/) | Five 2560 x 1440 JPEG wallpaper pairs, with Silk Dark as the default |
 | [`identity/impossible-brand/`](identity/impossible-brand/) | This repository's own icon, banners and social preview; `python3 tools/identity.py` renders them |
-| [`identity/programs/`](identity/programs/) | The banners of five programs (see [their guide](docs/program-banners.md)) |
+| [`identity/programs/`](identity/programs/) | The banners of nine programs (see [their guide](docs/program-banners.md)) |
 | [`design/family.json`](design/family.json) | The projects and programs linked above and on the website; `python3 tools/repository.py` writes the links here, `--links` asks each address and `--about` sets the About box from [`design/repository.json`](design/repository.json) |
 | [`docs/images/`](docs/images/) | The picture of the whole set at the top of this page; `python3 tools/readme_picture.py` draws it from the pack |
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |

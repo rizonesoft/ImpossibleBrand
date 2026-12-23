@@ -12,6 +12,10 @@ The files are in [`identity/programs/`](../identity/programs/). Each program has
 | [`sudoku/`](../identity/programs/sudoku/) | `icons/apps/sudoku.svg` | One row of a puzzle with the chosen cell |
 | [`screensavers/`](../identity/programs/screensavers/) | `icons/apps/screensavers.svg` | The six scenes |
 | [`iodine/`](../identity/programs/iodine/) | [`iodine/icon/icon.svg`](../identity/programs/iodine/icon/icon.svg), with its PNG sizes and `icon.ico` | Fifteen cards with a symbol, its name and its code point |
+| [`icons/`](../identity/programs/icons/) | [`icons/icon/icon.svg`](../identity/programs/icons/icon/icon.svg), with its PNG sizes and `icon.ico` | Eight of the colour icons |
+| [`cursors/`](../identity/programs/cursors/) | [`cursors/icon/icon.svg`](../identity/programs/cursors/icon/icon.svg), with its PNG sizes and `icon.ico` | Four Windows cursors and four Mac cursors |
+| [`wallpapers/`](../identity/programs/wallpapers/) | [`wallpapers/icon/icon.svg`](../identity/programs/wallpapers/icon/icon.svg), with its PNG sizes and `icon.ico` | Six of the ten wallpapers |
+| [`sounds/`](../identity/programs/sounds/) | [`sounds/icon/icon.svg`](../identity/programs/sounds/icon/icon.svg), with its PNG sizes and `icon.ico` | The startup and the notification sound of each set, drawn from the sound itself |
 
 The six scenes are parts of `design/frames/<name>-38.png` of [rizonesoft/Screensavers](https://github.com/rizonesoft/Screensavers) at commit b6cd83f, scaled to 192 x 108. The keys, tiles and cells are drawn in the colours of each program's own design.
 
