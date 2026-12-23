@@ -186,7 +186,9 @@ The gallery shows the icons alone. The site also has to show the cursors, wallpa
 **Job:** find any asset, see it at its true size, and take it with its licence.
 **Treatment:** one card for each asset, grouped by kind, with a preview, its sizes, its licence and a download.
 **Chrome:** search, filter by kind, filter by cursor theme, light and dark, reset, count of results.
-**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; visitors with a current Chromium, Firefox or Safari, on a phone, by keyboard, with a screen reader or with JavaScript off; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, and the page loads nothing from another host.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; visitors with a current Chromium, Firefox or Safari, on a phone, by keyboard, with a screen reader or with JavaScript off; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; a run may stop at any point, and a disk may be full; input is this repository, the Python packages that `.github/workflows/pages.yml` pins, and in the browser the address, the fields and `localStorage`, whose text is data and never markup. The page loads nothing from another host.
+
+**Corrected 2026-12-23:** the copy of the pack is made when the site is published and is not committed, because 77 MB would be stored twice. `tools/showcase.py --out FOLDER` makes the whole site with `pack/` in it, and `.github/workflows/pages.yml` publishes that folder. The script of the page is `tools/site/list.js`, beside its templates.
 
 **Build order:**
 
@@ -194,11 +196,12 @@ The gallery shows the icons alone. The site also has to show the cursors, wallpa
 2. Add search, filters and downloads. Done when: each works by keyboard and touch.
 3. Prove it. Done when: a missing asset and an extra card each fail the check.
 
-- [ ] Write `tools/showcase.py`, which makes `site/assets.html` from `pack/manifest.json`. Done when: the set of cards equals the set of assets in both directions, and a planted asset without a card, or a card without an asset, stops it. Cheaper substitute: a typed list or count.
+- [ ] Write `tools/showcase.py`, which makes `site/assets.html` from `pack/manifest.json`. Done when: the set of cards equals the set of assets in both directions, a planted asset without a card, or a card without an asset, stops it, and a run that fails leaves the old page. Cheaper substitute: a typed list or count.
 - [ ] Give each card in `site/assets.html` an address of kind, theme and name. Done when: opening the address of one icon, cursor, wallpaper and identity file shows that card in view and focused. Cheaper substitute: one address for each kind.
-- [ ] Show previews from files in `site/pack/`, copied by `tools/showcase.py` with the digests of the manifest: icons at 16 to 256 px, cursors at their sizes with the hot spot, wallpapers as small copies. Done when: a changed copy fails `tools/check.py`, and the first view loads no full wallpaper. Cheaper substitute: every file in the page.
-- [ ] Add search, the two filters, reset and the count in `tools/showcase.js`. Done when: a browser test finds one asset of each kind by name, and an empty result offers to clear the filters. Cheaper substitute: the search of the browser.
+- [ ] Show previews from files in `pack/` beside the page, made by `tools/showcase.py --out FOLDER`: each file of the manifest with its digest, icons at 16 to 256 px, cursors with their hot spot, wallpapers as small copies. Done when: a source that differs from the manifest stops the run, `tools/check.py` names an old page, every file that a page names is in the folder, and the first view loads no full wallpaper. Cheaper substitute: every file in the page.
+- [ ] Add search, the two filters, reset and the count in `tools/site/list.js`. Done when: a browser test finds one asset of each kind by name, the choice stays in the address, a wrong value in the address shows the whole list, and an empty result offers to clear the filters. Cheaper substitute: the search of the browser.
 - [ ] Link the download and the licence of each asset in `site/assets.html`. Done when: each link answers in a local server with the bytes of the manifest digest, and each cursor theme names its own licence. Cheaper substitute: one link to the repository.
+- [ ] Publish the folder of `tools/showcase.py --out` in `.github/workflows/pages.yml`, with pinned packages. Done when: `tests/test_pages.py` holds that the published folder is the one that was made, and after the push the live page has the bytes of `site/assets.html` and one file of each kind has the digest of the manifest. Cheaper substitute: a second copy in the repository.
 - [ ] Keep `site/icons.html` at its address, link it from the list, and name the list in `site/index.html`. Done when: both addresses answer and each links the other. Cheaper substitute: a page that replaces the gallery.
 - [ ] Test the page in `tests/test_showcase.py`: light, dark, 320 px wide, keyboard alone, labels for a screen reader, no JavaScript, reduced motion, and no request to another host. Done when: each test fails without its rule. Cheaper substitute: a test that the file exists.
 - [ ] Commit: `site: list every asset of the pack`
@@ -216,7 +219,9 @@ The first page of https://brand.impossibleos.co shows the art at work: an Imposs
 **Job:** try the art before taking it: change the ground, move the cursors, open the folders, compare the sizes.
 **Treatment:** one desktop with taskbar and windows, light and dark, and the list of assets below it.
 **Chrome:** wallpaper choice, light and dark, cursor theme, folder windows, icon size.
-**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; visitors with a current Chromium, Firefox or Safari, on a phone, by keyboard, with a screen reader or with JavaScript off; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; input is this repository, and the page loads nothing from another host.
+**Threat model:** Linux and WSL with Python 3.12 or newer, Pillow, rsvg-convert and Playwright Chromium, and Ubuntu on GitHub; visitors with a current Chromium, Firefox or Safari, on a phone, by keyboard, with a screen reader or with JavaScript off; one writer in the main checkout, checked with `git status` before staging; tracked regular files only; a run may stop at any point, and a disk may be full; input is this repository, the Python packages that `.github/workflows/pages.yml` pins, and in the browser the address, the fields and `localStorage`, whose text is data and never markup. The page loads nothing from another host.
+
+**Corrected 2026-12-23:** the script of the desktop is `tools/site/desktop.js`, beside its templates. The list below the desktop is the one of section 5, from the same template. A browser shows only the first picture of a moving cursor, so its pad carries the moving picture instead.
 
 **Build order:**
 
@@ -225,9 +230,10 @@ The first page of https://brand.impossibleos.co shows the art at work: an Imposs
 3. Prove it. Done when: every asset that the desktop shows is one of the manifest.
 
 - [ ] Draw the desktop in `site/index.html` with `tools/showcase.py`: wallpaper, desktop icons, taskbar and window frames. Done when: light and dark both read, and the first view loads one wallpaper at the size of the screen. Cheaper substitute: a screenshot.
-- [ ] Let the visitor choose each wallpaper of the manifest and light or dark in `tools/desktop.js`. Done when: each choice shows the right file of its pair, and a reload keeps the choice. Cheaper substitute: the two pictures of Silk.
-- [ ] Use the real cursors in `tools/desktop.js`, each role of the chosen theme on a thing that calls for it. Done when: every role in the manifest has a place where it shows with its own hot spot, animated roles stand still under reduced motion, and a touch screen shows the same roles as pictures. Cheaper substitute: three common cursors.
+- [ ] Let the visitor choose each wallpaper of the manifest and light or dark in `tools/site/desktop.js`. Done when: each choice shows the right file of its pair, a reload keeps the choice, and a wrong or missing saved choice gives Silk in the look of the system. Cheaper substitute: the two pictures of Silk.
+- [ ] Use the real cursors in `tools/site/desktop.js`, each role of the chosen theme on a thing that calls for it. Done when: every role in the manifest has a place where it shows with its own hot spot, animated roles stand still under reduced motion, and a touch screen shows the same roles as pictures. Cheaper substitute: three common cursors.
 - [ ] Open folders on the desktop that hold every icon of the manifest, by category. Done when: the icons in the folders equal the icons of the manifest, and each leads to its address in the list. Cheaper substitute: a few chosen icons.
+- [ ] Move, size, fill and close the windows of `tools/site/desktop.js`, and search the icons in its start menu. Done when: a window cannot be lost outside the desktop, Escape closes it and gives the focus back, and on a phone a window fills the desktop. Cheaper substitute: windows that stand still.
 - [ ] Compare one icon from 16 to 256 px in a window of the desktop. Done when: each size shows its own file at true device pixels, also at a screen scale of 1.5 and 2. Cheaper substitute: one file stretched.
 - [ ] Test the desktop in `tests/test_showcase.py`: each control by mouse, touch and keyboard, focus in opened windows, 320 px wide, no JavaScript, and a slow line. Done when: each test fails without its rule. Cheaper substitute: a test in one wide window.
 - [ ] Tell `impossible/watcher` through Heliograph when the page is live, with its address. Done when: `helio` shows the message as sent, after the live bytes equal `site/`. Cheaper substitute: a note in the run file.
