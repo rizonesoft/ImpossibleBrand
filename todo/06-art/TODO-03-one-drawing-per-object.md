@@ -35,12 +35,12 @@ One number at a time, in the operator's order: 1, 2, 3, 6, 5, 7, 8, 9, 10, 11, t
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Folder drawing | D06 T02 §17 | [ ] |
-| 2 | §2 | Monitor drawing | §1 | [ ] |
-| 3 | §3 | Drive drawing | §2 | [ ] |
+| 1 | §1 | Folder drawing | D06 T02 §17 | [x] |
+| 2 | §2 | Monitor drawing | §1 | [x] |
+| 3 | §3 | Drive drawing | §2 | [x] |
 | 4 | §4 | Page drawing | §11 | [ ] |
-| 5 | §5 | Window drawing | §6 | [ ] |
-| 6 | §6 | USB stick drawing | §3 | [ ] |
+| 5 | §5 | Window drawing | §6 | [x] |
+| 6 | §6 | USB stick drawing | §3 | [x] |
 | 7 | §7 | Recycle bin drawing | §5 | [ ] |
 | 8 | §8 | Gear drawing | §7 | [ ] |
 | 9 | §9 | Picture drawing | §8 | [ ] |
@@ -77,9 +77,12 @@ Operator number S1. PICK: the shared folder that `parts/folder.py` draws. Refere
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `app_zip`. Cheaper substitute: rendering by hand.
 - [x] Run `python3 tools/approved.py <art commit> zip`, and list with `git diff <parent> <art commit>` each path that changed in `icons/apps/zip*.svg`. Done when: the first exits 0, so the exports, the catalogue and the gallery agree with the sources, and the second shows no change outside the object. Cheaper substitute: skipping the app checkpoint.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one folder drawing (S1)`
+- [x] Commit: `art: one folder drawing (S1)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §1 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s1.json`
 
 ## 2. Monitor drawing
 
@@ -113,9 +116,12 @@ Operator number S2. PICK: the dark monitor with the chrome stand. Reference: set
 - [x] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `computer`, `network`, `network_computer`, `resource_monitor`, `settings_personalization` and `system_information`. Cheaper substitute: rendering by hand.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one monitor drawing (S2)`
+- [x] Commit: `art: one monitor drawing (S2)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §2 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s2.json`
 
 ## 3. Drive drawing
 
@@ -150,9 +156,12 @@ Operator number S3. PICK: the light silver drive with the top highlight and the 
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `drive_system`, `drive_fixed`, `drive_network`, `drive_optical` and `app_diskmap`. Cheaper substitute: rendering by hand.
 - [x] Run `python3 tools/approved.py <art commit> diskmap`, and list with `git diff <parent> <art commit>` each path that changed in `icons/apps/diskmap*.svg`. Done when: the first exits 0, so the exports, the catalogue and the gallery agree with the sources, and the second shows no change outside the object. Cheaper substitute: skipping the app checkpoint.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one drive drawing (S3)`
+- [x] Commit: `art: one drive drawing (S3)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §3 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s3.json`
 
 ## 4. Page drawing
 
@@ -224,9 +233,12 @@ Operator number S5. PICK: the window with the fine edge and the shadow under it.
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `exe_default`, `terminal`, `control_panel` and `app_ssh`. Cheaper substitute: rendering by hand.
 - [x] Run `python3 tools/approved.py <art commit> ssh`, and list with `git diff <parent> <art commit>` each path that changed in `icons/apps/ssh*.svg`. Done when: the first exits 0, so the exports, the catalogue and the gallery agree with the sources, and the second shows no change outside the object. Cheaper substitute: skipping the app checkpoint.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one window drawing (S5)`
+- [x] Commit: `art: one window drawing (S5)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §5 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s5.json`
 
 ## 6. USB stick drawing
 
@@ -259,9 +271,12 @@ Operator number S6. PICK: the stick with the metal plug, the highlight and the s
 - [x] Refresh `docs/quality/` with `tools/icon_quality.py` for all four groups. Done when: each `--check --release` exits 0. Cheaper substitute: deleting the evidence.
 - [x] Run `tools/icon_engine.py build`, `tools/pack.py build` and `tools/check.py`. Done when: all exit 0 and `git diff --name-only <parent> <art commit> -- icons parts` names no source and no export of a family outside `drive_removable`. Cheaper substitute: rendering by hand.
 - [x] Save an after sheet beside the before sheet and list the changed files in the run file under `docs/phase-runs/`. Done when: the entry names both sheets and anything that could not match, with the reason. Cheaper substitute: a prose claim.
-- [ ] Commit: `art: one usb stick drawing (S6)`
+- [x] Commit: `art: one usb stick drawing (S6)`
 
 **Test checkpoint:** `python3 tools/palette.py lint && python3 tools/check_icons.py && python3 tools/consistency.py && python3 tools/check.py && python3 tools/icon_quality.py apps --check --release && python3 tools/icon_quality.py system-16 --check --release && python3 tools/icon_quality.py system-24 --check --release && python3 tools/icon_quality.py system-main --check --release && python3 -m pytest -q tests/test_icon_quality.py tests/test_consistency.py` exits 0, the before sheet shows the old drawing, and the after sheet shows the PICK beside its reference at 16, 24, 32, 48 and 256 px on both grounds.
+
+> **Verified:** 2026-12-23 | §6 | 463c6327cbe069ac248bced3257c7d953224cbd3
+> **Review:** `docs/reviews/d06-t03-s6.json`
 
 ## 7. Recycle bin drawing
 

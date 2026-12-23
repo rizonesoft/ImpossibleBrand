@@ -142,11 +142,11 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T01 §2  | Selected wallpaper pairs wired                   | designs-wallpapers   | 3     |
 | [x]    | D06 T01 §3  | Wallpaper default in the manifest                | none                 | 4     |
 | [ ]    | D06 T01 §4  | Fonts folder icon                                | none                 | 14    |
-| [ ]    | D06 T03 §1  | Folder drawing                                   | none                 | 11    |
-| [ ]    | D06 T03 §2  | Monitor drawing                                  | none                 | 12    |
-| [ ]    | D06 T03 §3  | Drive drawing                                    | none                 | 13    |
-| [ ]    | D06 T03 §6  | USB stick drawing                                | none                 | 11    |
-| [ ]    | D06 T03 §5  | Window drawing                                   | none                 | 13    |
+| [x]    | D06 T03 §1  | Folder drawing                                   | none                 | 11    |
+| [x]    | D06 T03 §2  | Monitor drawing                                  | none                 | 12    |
+| [x]    | D06 T03 §3  | Drive drawing                                    | none                 | 13    |
+| [x]    | D06 T03 §6  | USB stick drawing                                | none                 | 11    |
+| [x]    | D06 T03 §5  | Window drawing                                   | none                 | 13    |
 | [ ]    | D06 T03 §7  | Recycle bin drawing                              | none                 | 10    |
 | [ ]    | D06 T03 §8  | Gear drawing                                     | none                 | 10    |
 | [ ]    | D06 T03 §9  | Picture drawing                                  | none                 | 13    |
@@ -155,6 +155,6 @@ Sections: 16 | Checklist items: 157
 | [ ]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [ ]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 86/107 verified sections, 1 withdrawn, 5 ready to run now.
+Progress: 91/107 verified sections, 1 withdrawn, 5 ready to run now.
 
-Checklist: 758/804 items completed (includes Commit items).
+Checklist: 763/804 items completed (includes Commit items).
