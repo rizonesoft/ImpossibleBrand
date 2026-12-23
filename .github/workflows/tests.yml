@@ -85,7 +85,7 @@ jobs:
           runuser -u tester -- env HOME=/home/tester python3 -m playwright install chromium
           python3 -m pip list --disable-pip-version-check | grep -iE '^(markdown-it-py|numpy|pillow|playwright|pytest|pyyaml|uv) '
           runuser -u tester -- sh -c 'ls ~/.cache/ms-playwright; helio version'
-          rsvg-convert --version | grep -q '^rsvg-convert version 2\.61\.3$'
+          rsvg-convert --version | grep '^rsvg-convert version 2\.61\.3$'
           test "$(runuser -u tester -- id -u)" != 0
       - name: Run shard ${{ matrix.shard }}
         id: shard
