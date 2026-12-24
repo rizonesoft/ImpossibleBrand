@@ -378,7 +378,7 @@ if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.stdin.read())
     assert {key.rsplit('-', 1)[0] for key in first} == {f'art-chess-{target}', f'art-sudoku-{target}'} and len(first) == 2
     for key, text in first.items():
         name = key.split('-')[1]
-        assert text.startswith(f'impossible/{name}\n') and f'at {target}' in text and f'- icons/color/64/{name}.png to identity/icon-64.png' in text and '256' not in text
+        assert text.startswith(f'impossible/{name}\n') and f'at {target}' in text and [line for line in text.splitlines() if line.startswith('- ')] == [f'- icons/color/64/{name}.png to identity/icon-64.png']
     # Another file that falls behind the same commit is a request of its own.
     with monkeypatch.context() as other:
         other.setattr(sys.modules['consumers'], 'behind', lambda root: [(dict(name='Chess'), f'icon-{n}.png', 'behind', target) for n in (64, 256)])

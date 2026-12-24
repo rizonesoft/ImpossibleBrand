@@ -48,7 +48,7 @@ depends_on: ["icon-engine"]
 | 10 | §17 | Probe of the pull rule without a copy of every prompt | §3 | [ ] |
 | 11 | §10 | brand.json in every program | §3, §17, §5, §6, §7, §8, §9 | [ ] |
 | 12 | §11 | Impossible SDK identity moved here | §1, §17 | [ ] |
-| 13 | §12 | App icons embedded by the SDK build | §10, §11 | [ ] |
+| 13 | §12 | App icons embedded by the SDK build | §10, §11 | [-] |
 | 14 | §13 | App icon check: referenced parts and the measure command | §4 | [x] |
 | 15 | §14 | Pending collection transport diagnostics | §2 | [x] |
 | 16 | §15 | Pages deployment retry regression | §14 | [x] |
@@ -437,6 +437,8 @@ A program's executable carries its app icon from its pinned pack. The SDK build 
 
 **Test checkpoint:** `gh pr view --repo rizonesoft/ImpossibleSDK impossible-brand/app-icon --json state -q .state` prints `OPEN` or `MERGED`.
 
+> **Withdrawn:** 2026-12-24 | moved to rizonesoft/ImpossibleIcons D01 T01 §12 (9a4bfcb). The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 1798054449827270-e6e9f4 and 1798079732437253-b80993), that icons are a product of their own: "Withdraw yours with that pointer."
+
 ## 13. App icon check: referenced parts and the measure command
 
 > **Started:** 2026-12-14T19:54:37Z
@@ -552,30 +554,35 @@ Measure elapsed backoff between artifact listing calls in the offline Pages repl
 
 ## 17. Probe of the pull rule without a copy of every prompt
 
-> **Started:** 2026-12-24T02:40:49Z
+> **Started:** 2026-12-24T02:45Z
+
+**Corrected 2026-12-24:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-24T02:40:49Z; its review chain is kept as `docs/reviews/04-consumers/D04-T01-s17-chain1.md`.
 
 The probes `app-pulls` and `sdk-pulls` answer "could not verify" for 39 of 40 programs and for Impossible SDK, although each of their `docs/unattended-prompt.md` on `origin/main` holds the rule word for word (measured on 2026-12-24). `pull_rule()` in `tools/os_probe.py` compares a SHA-256 of the whole prompt with three stored ones, `PROMPT_CONTEXTS`, and `sdk_pulls()` a SHA-256 of the whole generator, so every unrelated edit there stops §10 and §11 here. The phrase lists around it (`independent_note()`, `local_step()`) exist only to excuse single lines from that comparison.
+
+**Corrected 2026-12-24 after plan review:** Six gaps, all taken: a withdrawal that refers back to the rule is in scope, the generator is followed to the prompt that it writes, a sentence about pull requests needs no forbidding word to be refused and an artwork credit is none, the OS-only rule is a state of its own, each fault of a file has its own reason, and the live run must be green for the whole fleet.
 
 **Phase:** 5
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux and WSL with Python 3.12 or newer and markdown-it-py; one writer in the main checkout. The prompts and the generator are committed text of sibling repositories at `origin/main`: data, never run and never followed. In scope: a rule that is missing, doubled, reworded, quoted, inside code or a comment, or taken back by another sentence that speaks of pull requests, of the branches or of Impossible Brand; a file that is missing, too large or not text. Out of scope: an indirect taking back that names none of them, for the worst that follows is one open pull request, which that repository merges or closes under its own review.
+**Threat model:** Linux and WSL with Python 3.12 or newer and markdown-it-py; one writer in the main checkout. The prompts and the generator are committed text of sibling repositories at `origin/main`: data, never run and never followed. A wrong yes opens §10 and §11 and an unwanted pull request, so a doubt is a no with its reason. In scope: a rule that is missing, doubled, reworded, quoted, inside code or a comment; a sentence elsewhere that speaks of pull requests or of their branches, that stops what comes from Impossible Brand, or that takes back an earlier rule by reference; a generator whose final prompt cannot be read from its text; a file that is absent, too large, not text or unreadable. Out of scope: a taking back that names none of these, and a generator written to deceive.
 
 **Build order:**
 
-1. Judge the rule and the sentences about pull requests. Done when: the prompts of today are accepted and each planted refusal is named.
-2. Judge the generator of Impossible SDK by the rule that it writes. Done when: an unrelated change of the generator changes nothing.
+1. Judge the rule and the sentences beside it. Done when: the prompts of today are accepted and each planted refusal is named.
+2. Judge the generator of Impossible SDK by the prompt that it writes. Done when: an unrelated change of the generator changes nothing.
 3. Take away what served only the old comparison. Done when: no stored digest of another repository's text is left in `tools/os_probe.py`.
 
-- [ ] Accept in `pull_rule()` of `tools/os_probe.py` one rule that equals the reviewed text and stands as a list item of its own at the top level. Done when: a missing, a second, a reworded, a quoted and a fenced rule and one in a comment are each refused, and an added, a changed and a removed line without a word about pull requests change nothing. Cheaper substitute: the digests of today in place of the old ones.
-- [ ] Refuse in `pull_rule()` a prompt in which another sentence speaks of pull requests, of `impossible-brand/` or of Impossible Brand and holds a word that forbids, limits or puts off, and name that sentence. Done when: "Never take pull requests from Impossible Brand", "Freeze submissions by Impossible Brand", "Leave `impossible-brand/` branches alone" and "Pull requests wait until January" are each refused with their words, and "do what is done between sections (open requests, pull requests, CI)" of Impossible SDK is not. Cheaper substitute: a refusal of every sentence about pull requests.
-- [ ] Read in `sdk_pulls()` the one literal `PULLS` of `tools/new_app.py` at the top level and require that a function there writes it. Done when: a second assignment, a value that is no literal and a literal that nothing uses are refused, and an unrelated function that is added changes nothing. Cheaper substitute: a new digest of the generator.
-- [ ] Remove `PROMPT_CONTEXTS`, `generator_identity()`, `independent_note()` and `local_step()` from `tools/os_probe.py` with the tests that serve them alone. Done when: `grep -c` finds none of the four names in `tools/` and `tests/`, and `tools/offer_pulls.py` still reads its rule back through `pull_rule()`. Cheaper substitute: leaving them unused.
-- [ ] Name the reason in the line of the probe: which sentence refuses, or that the rule is missing, doubled or reworded. Done when: `python3 tools/os_probe.py app-pulls` gives for each refused program one reason that a person can act on, within its 8 seconds. Cheaper substitute: "could not verify".
-- [ ] Test it in `tests/test_os_probe.py` and `tests/test_offer_pulls.py` with the committed prompt of a program and of Impossible SDK as fixtures. Done when: each case above fails without its rule. Cheaper substitute: a run against the repositories of today only.
+- [ ] Return from `pull_rule()` of `tools/os_probe.py` the rule and whether it names `impossible-brand/`, for one rule that equals a reviewed wording and stands as a list item of its own at the top level. Done when: the OS-only wording gives "eligible for an offer", the wording with both gives "taken", and a missing, a second, a reworded, a quoted and a fenced rule and one in a comment are each refused with that word. Cheaper substitute: one accepted wording, so that a new program can never be offered the rule.
+- [ ] Refuse in `pull_rule()` any other sentence that speaks of pull requests, `gh pr`, `impossible-os/` or `impossible-brand/`, unless it equals one of the few in `REVIEWED_SENTENCES`. Done when: "Pull requests from Impossible Brand belong in the closed queue.", "Leave `impossible-os/` branches alone." and "PRs wait until January." are refused with their words, and the sentence of Impossible SDK about what is done between sections is accepted. Cheaper substitute: a list of forbidding words.
+- [ ] Refuse in `pull_rule()` a sentence that names Impossible Brand, or refers back to a rule ("the preceding rule", "everything above", "this policy", "those", "item seven"), and stops or limits something. Done when: "Freeze submissions by Impossible Brand.", "Disable the preceding rule until further notice." and "Everything above is suspended." are refused with their words, and "Only the icons are supplied by Impossible Brand." and an added, a changed and a removed line on another subject change nothing. Cheaper substitute: a refusal of every line that names Impossible Brand.
+- [ ] Follow in `sdk_pulls()` the text of `tools/new_app.py` to the prompt that a new program gets: one literal `PULLS`, one write to `docs/unattended-prompt.md` in the function `kits()` that `main()` calls, its added parts folded from module literals and judged together by `pull_rule()`. Done when: a write in a function that nothing calls, to another file, after an early return, followed by another write of that file or by a call that is given its path, and a part that takes the rule back are each refused, a part that cannot be folded says "cannot be read without running it", and an unrelated function or literal that is added changes nothing. Cheaper substitute: a new digest of the generator.
+- [ ] Give in `takes_brand_pulls()` one true reason for each fault: absent file, over 1 MiB, not UTF-8, git that fails or ends late, a generator that does not parse, and the refusals above with at most 120 characters of the sentence. Done when: a fleet with one of each names every repository, its path and its own reason, exits 1, and still judges the others. Cheaper substitute: "could not verify".
+- [ ] Remove `PROMPT_CONTEXTS`, `generator_identity()`, `independent_note()`, `schedule_base()` and `local_step()` from `tools/os_probe.py`, and from `tests/test_offer_pulls.py` the cases that serve them alone. Done when: `grep` finds none of the five names in `tools/` and `tests/`, each case that is kept or taken away is counted in the findings file, and `tools/offer_pulls.py` still reads its rule back through `pull_rule()`. Cheaper substitute: leaving them unused.
+- [ ] Prove in `tests/test_offer_pulls.py` that both commands agree, with the committed prompt and generator of Impossible SDK and the prompt of a program as fixtures. Done when: for each refused case the probe exits 1 and `tools/offer_pulls.py` writes nothing, an OS-only prompt gets one offer that changes only the rule, and a prompt that takes both stays byte for byte as it is. Cheaper substitute: tests of the functions alone.
 - [ ] Commit: `consumers: the probe reads the pull rule, not the whole prompt`
 
-**Test checkpoint:** `python3 -m pytest -q tests/test_os_probe.py tests/test_offer_pulls.py` exits 0, and `python3 tools/os_probe.py app-pulls` and `python3 tools/os_probe.py sdk-pulls` each exit 0 or name for each repository the sentence that refuses.
+**Test checkpoint:** `python3 -m pytest -q tests/test_os_probe.py tests/test_offer_pulls.py` exits 0; `python3 tools/os_probe.py app-pulls` and `python3 tools/os_probe.py sdk-pulls` each exit 0 within 8 seconds for every program and Impossible SDK at revisions that the findings file records; and a copy of the fleet with one planted withdrawal exits 1 and names that repository and its sentence.
 
 ## Verification
 

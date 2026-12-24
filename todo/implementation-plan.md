@@ -94,7 +94,7 @@ Sections: 5 | Checklist items: 31
 
 ### Phase 5: Programs and SDK
 
-Sections: 19 | Checklist items: 147
+Sections: 19 | Checklist items: 148
 
 | Status | Reference   | Deliverable                                              | Needs               | Items |
 | ------ | ----------- | -------------------------------------------------------- | ------------------- | ----- |
@@ -107,10 +107,10 @@ Sections: 19 | Checklist items: 147
 | [x]    | D04 T01 §7  | App icons: games                                         | designs-apps        | 7     |
 | [x]    | D04 T01 §8  | App icons: internet and messages                         | designs-apps        | 11    |
 | [x]    | D04 T01 §9  | App icons: desktop utilities and system tools            | designs-apps        | 13    |
-| [ ]    | D04 T01 §17 | Probe of the pull rule without a copy of every prompt    | none                | 7     |
+| [ ]    | D04 T01 §17 | Probe of the pull rule without a copy of every prompt    | none                | 8     |
 | [ ]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand     | 6     |
 | [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand     | 6     |
-| [ ]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand     | 5     |
+| [-]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand     | 5     |
 | [x]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none                | 4     |
 | [x]    | D04 T01 §14 | Pending collection transport diagnostics                 | none                | 6     |
 | [x]    | D04 T01 §15 | Pages deployment retry regression                        | none                | 6     |
@@ -159,6 +159,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 99/111 verified sections, 1 withdrawn, 2 ready to run now.
+Progress: 99/111 verified sections, 2 withdrawn, 2 ready to run now.
 
-Checklist: 785/829 items completed (includes Commit items).
+Checklist: 785/830 items completed (includes Commit items).
