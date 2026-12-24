@@ -47,7 +47,7 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 7 | §7 | Rows of the family map and stale guides | §3 | [x] |
 | 8 | §8 | Entrance to the family, and a record of the live website | §7 | [x] |
 | 9 | §9 | Pictures of the screensavers from their own website | §8 | [x] |
-| 10 | §11 | Owner of the art in each row of the consumers | §9 | [ ] |
+| 10 | §11 | Owner of the art in each row of the consumers | §9 | [x] |
 | 11 | §10 | Brand without the art that moved | §8, §9, §11 | [ ] |
 
 ## 1. Banners for the first four programs
@@ -433,9 +433,12 @@ Oliver Grant asks (Heliograph 1798109338110943-9ce682, 2026-12-24) for the first
 - [x] Take the icons out of `art()` in `tools/consumers.py`, so that `behind` compares and asks for the banners and the social picture alone. Done when: an older icon in a program is no line of `behind` here, and `python3 tools/consumers.py behind` of Impossible Icons names it there. Cheaper substitute: two repositories that ask for one file. **Corrected 2026-12-24 after plan review:** the request says banners, no longer icon, `icon.ico` or shortcut, and the tests of an older, changed, missing or unreachable copy go over to banners and keep their exit codes.
 - [x] Cover the four in `tests/test_consumers.py`. Done when: a program with each wording in use today, one with no sentence, one without an icon, a switch, Impossible OS before and after a pin, and a banner that is behind each have a case that fails without its line of code. Cheaper substitute: a test of the count.
 - [x] Refresh `consumers.json`, say in `README.md` who asks for an icon now, and answer Oliver Grant with the list. Done when: the answer names who has switched and who has not, from the committed rows. Cheaper substitute: the list of this section.
-- [ ] Commit: `consumers: each row names the owner of its art`
+- [x] Commit: `consumers: each row names the owner of its art`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_consumers.py tests/test_os_probe.py tests/test_requests.py tests/test_app_rules.py` exits 0, and `python3 tools/consumers.py refresh` run twice changes nothing the second time.
+
+> **Verified:** 2026-12-24 | §11 | a38d21d569c16763a16d34930e6f6c7900c1644e
+> **Review:** `docs/reviews/d04-t02-s11.json`
 
 ## Verification
 
