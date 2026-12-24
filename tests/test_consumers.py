@@ -362,7 +362,7 @@ def test_each_kind_of_the_os_has_its_own_source(brand):
 
 @pytest.mark.parametrize('name, path, text', [
     ('OS', 'todo/imports.json', '{'), ('OS', 'todo/imports.json', '[]'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "a"}}}'),
-    ('OS', 'todo/imports.json', ' ' * (1024 * 1024 + 1)), ('Browser', 'identity/README.md', b'\xff icon'), ('Browser', 'identity/README.md', None), ('Browser', 'identity/README.md', 'lost'),
+    ('OS', 'todo/imports.json', '{"sources": {}}' + ' ' * 1024 * 1024), ('Browser', 'identity/README.md', b'\xff icon'), ('Browser', 'identity/README.md', None), ('Browser', 'identity/README.md', 'lost'),
 ], ids=['no-json', 'no-object', 'no-repository', 'too-large', 'no-utf-8', 'a-link', 'lost'])
 def test_what_cannot_be_read_is_never_an_absence(brand, name, path, text):
     folder = sibling(brand, 'Browser').parent / name
