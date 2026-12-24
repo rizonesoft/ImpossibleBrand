@@ -36,8 +36,9 @@ import urllib.error
 from urllib.parse import quote, unquote
 
 if __package__:
-    from . import repository
+    from . import program_banners, repository
 else:
+    import program_banners
     import repository
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,16 +125,22 @@ def outside():
 
 
 def borrowed():
-    """The scenes of Screensavers and the symbols of Impossible SDK, against the main branch of their repositories."""
+    """The scenes of Screensavers and the symbols of Impossible SDK, against the website of the one and the main branch of the other."""
+    address = "https://screensavers.impossibleos.co/site.json"
+    try:
+        for key, name, entry, _ in program_banners.news(program_banners.programs(lost=True)):
+            yield Fault(f"identity/programs/{key}/scenes/{name}.png", f"is not the picture {entry['address']} of today (python3 tools/program_banners.py --scenes)", "make")
+    except repository.Silent as error:
+        yield Fault(address, f"does not answer: {error}", "wait")
+    except ValueError as error:
+        yield Fault(address, str(error), "person")
     guide = (ROOT / "docs/program-banners.md").read_text(encoding="utf-8")
     asked = []
-    for name, wanted in re.findall(r"^\| (\w+) \| [^|]+ \| `(\w{64})` \|$", guide, re.M):
-        asked.append((f"{RAW}Screensavers/HEAD/design/frames/{name}-38.png", wanted))
     symbols = re.findall(r"^\| (\w+) \| (\w+) \| (U\+\w+) \| `(\w{64})` \|$", guide, re.M)
     for name, style, _, wanted in symbols:
         asked.append((f"{RAW}ImpossibleSDK/HEAD/icons/{style.lower()}/{name}.20.svg", wanted))
-    if len(asked) != 21:
-        raise ValueError("docs/program-banners.md: six scenes and fifteen symbols are listed there")
+    if len(asked) != 15:
+        raise ValueError("docs/program-banners.md: fifteen symbols are listed there")
     until = time.monotonic() + LOOK
     with ThreadPoolExecutor(8) as pool:
         yield from filter(None, pool.map(lambda one: different(*one, "person", until), asked))

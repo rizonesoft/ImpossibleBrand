@@ -7763,7 +7763,7 @@
       "kind": "identity",
       "name": "programs/screensavers/banner-dark.png",
       "requested_by": [],
-      "sha256": "900ae7bd3afdd9db7e543828344f468043dc8bf9dfab99a7ab4119ba777c83e1",
+      "sha256": "ffb4b0bf4859dfb6f656677affdd19f25b24077b36dcd0329d26ea4f82a0e8c6",
       "sizes": [
         2560,
         720
@@ -7775,7 +7775,7 @@
       "kind": "identity",
       "name": "programs/screensavers/banner-light.png",
       "requested_by": [],
-      "sha256": "7dc84311e81181b914b5380645ef10cc98503d73dfdac595b180796a4138f1e5",
+      "sha256": "6fd25d2dae3e4347d959f9bd5260bf38a24b0091a24477cd6fa15061aad9e41f",
       "sizes": [
         2560,
         720
@@ -7787,7 +7787,7 @@
       "kind": "identity",
       "name": "programs/screensavers/scenes/aurora.png",
       "requested_by": [],
-      "sha256": "d57d49e845115e3404f04a1023e877d3cbf71eefb5797d8eef8fc63407072cb5",
+      "sha256": "8a15bdf851ba6cf1c63ef6f4dcf6d90f1ae83c8436d3c671e2d9928a6c5753d5",
       "sizes": [
         192,
         108
@@ -7799,7 +7799,7 @@
       "kind": "identity",
       "name": "programs/screensavers/scenes/clock.png",
       "requested_by": [],
-      "sha256": "b20d47052906c2e7fae6c7a2de34d99ab9c9498c2a674398b10893dcee594c82",
+      "sha256": "dead0f261898330f067c266785da5ff61e5e5dcf4344a40d52e64ebfab8320ad",
       "sizes": [
         192,
         108
@@ -7811,7 +7811,7 @@
       "kind": "identity",
       "name": "programs/screensavers/scenes/drift.png",
       "requested_by": [],
-      "sha256": "f121d2dc72e86b8d3a89b7bc938a2df368938070cf6bcdea5724880f64a6e702",
+      "sha256": "1a54bdf0f46eeb0c0825932e6e8d637a18af12dcdfe058159ed4097d4d05cbcd",
       "sizes": [
         192,
         108
@@ -7823,7 +7823,7 @@
       "kind": "identity",
       "name": "programs/screensavers/scenes/glyphfall.png",
       "requested_by": [],
-      "sha256": "93c57ade2508e8f0e9c748103dc2d05a9b6faeac91a6fa5215bf3de3103b2d37",
+      "sha256": "24d9603d23596ba3362b87abfa565b8629bf4744671c00654cdd80ef3db21141",
       "sizes": [
         192,
         108
@@ -7835,7 +7835,7 @@
       "kind": "identity",
       "name": "programs/screensavers/scenes/silk.png",
       "requested_by": [],
-      "sha256": "2fc1a7f6c96afb0563032b1c1fc0a908a20c3f8bb459534747310dc0c8755409",
+      "sha256": "88dc8aa463e0eb87cd7affb714240dadcc3c9b57a9a60461f0fdd410ae357c89",
       "sizes": [
         192,
         108
@@ -7847,7 +7847,7 @@
       "kind": "identity",
       "name": "programs/screensavers/scenes/starfield.png",
       "requested_by": [],
-      "sha256": "006c7efb9c3d43479301f79cd7d096bdaca532dd31eda9c151c28c46113546db",
+      "sha256": "1dbb095660a95a698aa6f4c1fe861525ca08294ffeb0fb2d4f6cf081dc32ba41",
       "sizes": [
         192,
         108
@@ -7859,7 +7859,7 @@
       "kind": "identity",
       "name": "programs/screensavers/social-preview.png",
       "requested_by": [],
-      "sha256": "bf141010521335dc18472836ca320d9136ed157eafc7e73e4171e19729a9b04b",
+      "sha256": "1ee058f9bf2b455591bf7dbd1141fbc754c976511b43632fd6997640308de246",
       "sizes": [
         1280,
         640

@@ -21,7 +21,15 @@
   "name": "Screensavers",
   "line": "Six living scenes: Silk, Aurora, Drift, Starfield, Glyphfall and Clock.",
   "icon": "screensavers",
-  "strip": [["silk", "scene"], ["aurora", "scene"], ["drift", "scene"], ["starfield", "scene"], ["glyphfall", "scene"], ["clock", "scene"]]
+  "strip": [["silk", "scene"], ["aurora", "scene"], ["drift", "scene"], ["starfield", "scene"], ["glyphfall", "scene"], ["clock", "scene"]],
+  "scenes": {
+   "silk": {"address": "https://screensavers.impossibleos.co/stills/silk.jpg"},
+   "aurora": {"address": "https://screensavers.impossibleos.co/stills/aurora.jpg"},
+   "drift": {"address": "https://screensavers.impossibleos.co/stills/drift.jpg"},
+   "starfield": {"address": "https://screensavers.impossibleos.co/stills/starfield.jpg"},
+   "glyphfall": {"address": "https://screensavers.impossibleos.co/stills/glyphfall.jpg", "part": [0, 0, 480, 270]},
+   "clock": {"address": "https://screensavers.impossibleos.co/stills/clock.jpg", "part": [240, 20, 640, 360]}
+  }
  },
  "iodine": {
   "name": "Iodine",

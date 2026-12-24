@@ -249,14 +249,16 @@ def test_a_silent_link_is_told_from_a_dead_one(monkeypatch):
 
 @pytest.mark.parametrize('answer', [b'[{}]', b'<html>', b'[1]'])
 def test_another_form_of_the_symbol_list_is_a_fault(monkeypatch, answer):
+    monkeypatch.setattr(drift.program_banners, 'news', lambda _: ())
     monkeypatch.setattr(drift, 'different', lambda *_: None)
     monkeypatch.setattr(repository, 'fetch', lambda _: answer)
     (fault,) = drift.borrowed()
     assert fault.place.endswith('icons/index.json') and fault.repair == 'person'
 
 
-@pytest.mark.parametrize('changed', [None, 'Screensavers/HEAD/design/frames/drift-38.png', 'ImpossibleSDK/HEAD/icons/accent/Mail.20.svg', 'ImpossibleSDK/HEAD/icons/index.json'])
+@pytest.mark.parametrize('changed', [None, 'ImpossibleSDK/HEAD/icons/accent/Mail.20.svg', 'ImpossibleSDK/HEAD/icons/index.json'])
 def test_a_borrowed_picture_that_changed_there_is_named(monkeypatch, changed):
+    monkeypatch.setattr(drift.program_banners, 'news', lambda _: ())
     import re
     guide = (drift.ROOT / 'docs/program-banners.md').read_text()
     points = re.findall(r'^\| (\w+) \| \w+ \| (U\+\w+) \| `', guide, re.M)
@@ -268,7 +270,7 @@ def test_a_borrowed_picture_that_changed_there_is_named(monkeypatch, changed):
     listed = dict(re.findall(r'^\| (\w+) \| .*`(\w{64})` \|$', guide, re.M))
     monkeypatch.setattr(repository, 'fetch', fetch)
     monkeypatch.setattr(drift, 'published', fetch)
-    monkeypatch.setattr(drift, 'digest', lambda data: 'other' if changed and data.decode().endswith(changed) else listed[re.search(r'/([A-Za-z]+)(?:-38\.png|\.20\.svg)$', data.decode())[1]])
+    monkeypatch.setattr(drift, 'digest', lambda data: 'other' if changed and data.decode().endswith(changed) else listed[re.search(r'/([A-Za-z]+)\.20\.svg$', data.decode())[1]])
     found = list(drift.borrowed())
     if not changed:
         assert not found

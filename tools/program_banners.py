@@ -6,6 +6,9 @@ its own design. A program without an icon in icons/apps keeps one beside its ban
 For each this writes identity/programs/<program>/banner-light.png, banner-dark.png and social-preview.png, in the style and
 with the renderer of tools/identity.py. docs/quality/program-banners.json keeps the hash of every picture and of all it was
 drawn from; --check compares them and draws nothing.
+
+--scenes first takes the pictures that the website of a program publishes and its facts name, where one is new, and builds the
+pack after the banners. All of them are checked before a file changes. Look at the banners before they are published.
 """
 import argparse
 from hashlib import sha256
@@ -18,12 +21,13 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, PngImagePlugin
 
 if __package__:
-    from . import identity as art
+    from . import identity as art, repository
 else:
     import identity as art
+    import repository
 
 PROGRAMS = art.ROOT / "identity" / "programs"
 RECORD = art.ROOT / "docs" / "quality" / "program-banners.json"
@@ -81,13 +85,113 @@ def cards(fact):
     return fact["strip"][0][1].startswith("card")
 
 
-def programs():
-    """The facts of every program banner, checked: a name, a line, an approved icon and a strip of known pieces."""
+def published(key, fact):
+    """The checked `scenes` of a program: by name the address of its picture on the website of the program, and the part of it."""
+    shown = {text for text, look in fact["strip"] if look == "scene"}
+    for name in sorted(shown ^ set(fact["scenes"])):
+        raise ValueError(f"{key}: the scene {name} has no address" if name in shown else f"{key}: no piece of the strip shows the scene {name}")
+    for name, entry in fact["scenes"].items():
+        if not isinstance(entry, dict) or not {"address"} <= set(entry) <= {"address", "part"}:
+            raise ValueError(f"{key}: the scene {name} needs an address, and may have a part")
+        if not re.fullmatch(rf"https://{key}\.impossibleos\.co/stills/[a-z0-9-]+\.jpg", str(entry["address"])):
+            raise ValueError(f"{key}: the scene {name} is not one of https://{key}.impossibleos.co/stills/")
+        x, y, w, h = part = entry.get("part", [0, 0, *STILL]) if len(entry.get("part", "part")) == 4 else [-1] * 4
+        if not all(type(v) is int for v in part) or min(x, y) < 0 or x + w > STILL[0] or y + h > STILL[1] or w < SCENE[0] or w * SCENE[1] != h * SCENE[0]:
+            raise ValueError(f"{key}: the part {entry['part']} of the scene {name} is not inside {STILL[0]} x {STILL[1]} with the shape of a scene")
+    return fact["scenes"]
+
+
+def origin(entry, digest):
+    """What a scene says of itself: the address and the digest of its picture, and the part of it that it shows."""
+    return " ".join([entry["address"], digest, ",".join(map(str, entry.get("part", [0, 0, *STILL])))])
+
+
+def said(path):
+    """The origin that a scene file names, or nothing where the file is lost, broken or without one."""
+    try:
+        with Image.open(path, formats=["PNG"]) as image:
+            image.load()
+            return image.text.get("Source", "") if image.size == SCENE else ""
+    except (OSError, SyntaxError, ValueError):
+        return ""
+
+
+def scene(data, entry, digest):
+    """The PNG of a scene, cut from its picture, with its origin inside: no stopped run can leave the one without the other."""
+    with Image.open(io.BytesIO(data), formats=["JPEG"]) as image:
+        if image.size != STILL:
+            raise ValueError(f"is {image.width} x {image.height}, not {STILL[0]} x {STILL[1]}")
+        x, y, w, h = entry.get("part", [0, 0, *STILL])
+        small = image.convert("RGB").crop((x, y, x + w, y + h)).resize(SCENE, Image.Resampling.LANCZOS)
+    text, out = PngImagePlugin.PngInfo(), io.BytesIO()
+    text.add_text("Source", origin(entry, digest))
+    small.save(out, "PNG", optimize=True, pnginfo=text)
+    return out.getvalue()
+
+
+def cut_wrong(facts):
+    """The scenes that are lost, or that show another picture or part than their facts name. Nobody is asked."""
+    return [f"{key}/{name}" for key, fact in facts.items() for name, entry in fact.get("scenes", {}).items()
+            if said(PROGRAMS / key / "scenes" / f"{name}.png").split(" ")[::2] != origin(entry, "x").split(" ")[::2]]
+
+
+def news(facts):
+    """Every scene whose picture is another one on the website now: its program, name, entry and published digest."""
+    for key, fact in facts.items():
+        if "scenes" not in fact:
+            continue
+        place = f"https://{key}.impossibleos.co/site.json"
+        try:
+            listed = json.loads(repository.fetch(place))
+            files = listed["files"] if listed["repository"] == f"rizonesoft/{fact['name']}" else None
+        except repository.Silent:
+            raise
+        except (ValueError, KeyError, TypeError) as error:
+            raise ValueError(f"{place}: is not the list of a website: {error!r}") from None
+        if not isinstance(files, dict):
+            raise ValueError(f"{place}: is not the list of rizonesoft/{fact['name']}")
+        for name, entry in fact["scenes"].items():
+            digest = files.get(entry["address"].split("/", 3)[3])
+            if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+                raise ValueError(f"{place}: names no digest for the scene {name}")
+            if said(PROGRAMS / key / "scenes" / f"{name}.png") != origin(entry, digest):
+                yield key, name, entry, digest
+
+
+def take(facts):
+    """Replace each scene that is new on its website, once all of them are fetched, checked and cut."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for key, name, entry, digest in list(news(facts)):
+            try:
+                data = repository.fetch(entry["address"])
+                if sha256(data).hexdigest() != digest:
+                    raise ValueError("is not the picture that site.json names; a publication may be under way")
+                made = scene(data, entry, digest)
+            except (OSError, SyntaxError, ValueError) as error:
+                raise ValueError(f"{key}: the scene {name}, {entry['address']}: {error}") from None
+            file = Path(tmp) / key / "scenes" / f"{name}.png"
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(made)
+            print(f"new: {key}/{name}")
+        art.publish(Path(tmp), PROGRAMS)
+
+
+def build_pack():
+    if __package__:
+        from . import pack
+    else:
+        import pack
+    pack.pack(art.ROOT, True)
+
+
+def programs(lost=False):
+    """The facts of every program banner, checked: a name, a line, an approved icon and a strip of known pieces.
+    With LOST a scene may be missing whose address is known."""
     facts = json.loads(FACTS.read_bytes())
     for key, fact in facts.items():
         if not re.fullmatch("[a-z][a-z0-9-]*", key):
             raise ValueError(f"{key}: a program is named in small letters, digits and hyphens")
-        if set(fact) - {"symbols"} != {"name", "line", "icon", "strip"} or not all(fact.values()):
+        if set(fact) - {"symbols", "scenes"} != {"name", "line", "icon", "strip"} or not all(fact.values()):
             raise ValueError(f"{key}: needs a name, a line, an icon and a strip")
         if not picture(fact).is_file():
             raise ValueError(f"{key}: unknown icon {fact['icon']}")
@@ -109,11 +213,14 @@ def programs():
                 symbol(drawing)
                 if sha256(drawing.read_bytes()).hexdigest() != fact.get("symbols", {}).get(drawing.stem):
                     raise ValueError(f"{key}: {drawing.name} is not the drawing whose digest the facts name")
-            if look in PICTURES and not (PROGRAMS / key / "scenes" / f"{text}.png").is_file():
+            if look in PICTURES and not (lost and text in fact.get("scenes", {})) and not (PROGRAMS / key / "scenes" / f"{text}.png").is_file():
                 raise ValueError(f"{key}: unknown scene {text}")
+        if "scenes" in fact:
+            published(key, fact)
     return facts
 
 
+STILL, SCENE = (960, 540), (192, 108)  # a picture on the website of a program, and what is made of it
 LOOKS = {"key", "function", "operator", "equals", "covered", "open", "hexagon", "cell", "chosen", "filled", "scene", "art", "card"}
 
 # A scene fills its frame like a small screen; a piece of art stands free on the ground, whole.
@@ -240,9 +347,20 @@ def draw(key, fact, folder):
 def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("program", nargs="*")
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="name what is out of date and draw nothing")
+    mode.add_argument("--scenes", action="store_true", help="take the new pictures of the websites, draw what shows them and build the pack")
     options = parser.parse_args(arguments)
-    facts = programs()
+    if options.scenes and options.program:
+        parser.error("--scenes takes no program")
+    facts = programs(lost=options.scenes)
+    if options.scenes:
+        try:
+            take(facts)
+        except ValueError as error:
+            raise SystemExit(f"error: {error}") from None
+    elif cut := cut_wrong(facts):
+        raise SystemExit(f"error: {', '.join(cut)}: not cut from the picture that the facts name; run python3 tools/program_banners.py --scenes")
     unknown = set(options.program) - set(facts)
     if unknown:
         raise SystemExit(f"error: no such program: {', '.join(sorted(unknown))}")
@@ -266,6 +384,8 @@ def main(arguments=None):
         written = Path(tmp) / "record.json"
         written.write_text(json.dumps(record, indent=1) + "\n")
         art.publish(fresh, PROGRAMS, [(written, RECORD)])
+    if options.scenes:
+        build_pack()
 
 
 if __name__ == "__main__":

@@ -274,8 +274,11 @@ def validate(path, size, mode):
 def publish(folder, home=None, last=()):
     """Install every file of folder in home, then the pairs (new file, its place) of last. A failure puts all of them back."""
     home = home or HERE
-    # Stage both the new bytes and recovery links before touching any live path.
-    tmp = Path(tempfile.mkdtemp(dir=home.parent))
+    # Stage both the new bytes and recovery links before touching any live path. A killed run leaves them behind, so
+    # they stand in build/, on the same disk: beside the art they would be files that the pack does not know.
+    stage = ROOT / 'build' if home.resolve().is_relative_to(ROOT) else home.parent
+    stage.mkdir(exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(dir=stage, prefix='publish-'))
     changes = []
     installed = []
     try:

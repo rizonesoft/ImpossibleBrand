@@ -13,13 +13,15 @@ Looked at on 2026-12-22, the banners at 800 px on GitHub's white page (#FFFFFF) 
 | Sudoku, light | Pass. One row of nine cells with the chosen cell in blue |
 | Sudoku, dark | Pass. The chosen cell and the entered digit are told apart by colour and ground |
 | Sudoku, social | Pass. The box lines of the row stay visible |
-| Screensavers, light | Pass. Six scenes in the order of the line, each the pinned frame |
+| Screensavers, light | Pass. Six scenes in the order of the line, each the picture of the saver |
 | Screensavers, dark | Pass. Starfield and Glyphfall are dark scenes, and their pale edge keeps them apart |
 | Screensavers, social | Pass. Clock is the smallest scene and its dial still reads |
 
 Every icon is the approved drawing of this repository, drawn from its source file by the tool.
 
 Looked at again on 2026-12-23 after all text moved to Plus Jakarta Sans: every line fits beside its icon, and no picture holds another font.
+
+Looked at again on 2026-12-24, both banners at 1280 px and the social preview at full size, after the six scenes became the pictures that the website of Screensavers publishes. Silk, Aurora, Drift, Starfield, Glyphfall and Clock stand in the order of the line, none is clipped, and each is told apart from its neighbour on the light and on the dark ground. Starfield is the darkest of them now: its stars are small at this size, and its pale edge keeps it apart from the dark ground.
 
 Read back on 2026-12-23 at 01:38 SAST: the canvas "Impossible Brand" (version 1797982463-f4d9) and the progress page (version 1797982459-12c0) hold ten banners each, light and dark of Calculator, Minesweeper, Sudoku, Screensavers and Iodine. Each file there has the SHA-256 of the picture of commit 9ce2e10, scaled to 1440 x 405 by Pillow 13.0.0.
 

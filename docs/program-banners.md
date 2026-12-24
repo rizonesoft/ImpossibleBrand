@@ -1,4 +1,4 @@
-<!-- page: sources=design/program-banners.json,tools/program_banners.py reviewed=2026-12-23 seen=3cfd1d889c4b -->
+<!-- page: sources=design/program-banners.json,tools/program_banners.py reviewed=2026-12-24 seen=2c206b92a474 -->
 # Banners of the programs
 
 The files are in [`identity/programs/`](../identity/programs/). Each program has `banner-light.png` and `banner-dark.png` (2560 x 720) for its README and `social-preview.png` (1280 x 640) for GitHub.
@@ -17,16 +17,19 @@ The files are in [`identity/programs/`](../identity/programs/). Each program has
 | [`wallpapers/`](../identity/programs/wallpapers/) | [`wallpapers/icon/icon.svg`](../identity/programs/wallpapers/icon/icon.svg), with its PNG sizes and `icon.ico` | Six of the ten wallpapers |
 | [`sounds/`](../identity/programs/sounds/) | [`sounds/icon/icon.svg`](../identity/programs/sounds/icon/icon.svg), with its PNG sizes and `icon.ico` | The startup and the notification sound of each set, drawn from the sound itself |
 
-The six scenes are parts of `design/frames/<name>-38.png` of [rizonesoft/Screensavers](https://github.com/rizonesoft/Screensavers) at commit b6cd83f, scaled to 192 x 108. The keys, tiles and cells are drawn in the colours of each program's own design.
+The keys, tiles and cells are drawn in the colours of each program's own design.
 
-| Scene | Part of the frame | SHA-256 of the frame |
-| --- | --- | --- |
-| silk | whole | `a225a5dbb424fab23f09d1e61a293cb57130c59670de43838b7a1ae984d9c015` |
-| aurora | whole | `f10771c10ee8e4e697caea8df5e9a524b28f28535ae15c7a90f39daee5f01e9f` |
-| drift | whole | `e20d4ed27fe42eb68aabe558a57fd8db4bf2038d60a76340a9c6d013f973e51a` |
-| starfield | whole | `7b833d2c67962a86c824fa29d057df1441c8881a28ff3b04d169393ad06ccb41` |
-| glyphfall | left upper quarter | `2013094f0a29775aecd30dca996783a237ee8a87b1e4affabb50f7d38ea3962c` |
-| clock | 640 x 360 from 240, 20 | `eca16fa56098b04bc46cb34a4e018700c4d4234fe75040bef8e5de60d30c74d4` |
+## A new look of a saver
+
+The six scenes are the pictures that [the website of Screensavers](https://screensavers.impossibleos.co) publishes as `stills/<name>.jpg`, scaled to 192 x 108. `scenes` in the facts gives each its address, and Glyphfall and Clock a part of the picture, as left, top, width and height. Each scene file says in its text `Source` which picture it was cut from: the address, the SHA-256 of the picture and the part.
+
+When a saver gets a new look, the check of every six hours opens an issue that names it. Then:
+
+1. Run `python3 tools/program_banners.py --scenes`. It compares the scenes with `site.json` of that website, takes the pictures that are new, draws the banners and the social preview, and builds the pack. All pictures are checked before a file changes. When it stops, run it again.
+2. Look at both banners and the social preview, and write what you saw in [`docs/quality/program-banners.md`](quality/program-banners.md).
+3. Commit and publish as always, and then run `python3 tools/consumers.py behind --ask`, so that Screensavers takes the new banners.
+
+## The symbols of Iodine
 
 The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) at commit 1756caaa, which Iodine shows. The code points are the ones of `icons/index.json` there. The social preview shows the first five.
 
