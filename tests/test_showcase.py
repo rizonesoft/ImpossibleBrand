@@ -425,6 +425,7 @@ CONTRAST = '''e => {
     for (let below = e; below; below = below.parentElement) {
         const style = getComputedStyle(below)
         if (style.opacity !== "1" || style.filter !== "none" || style.mixBlendMode !== "normal") throw new Error("a faded or blended text")
+        if (!solid && style.backgroundImage !== "none") throw new Error("a text on a picture")
         if (!solid) layers.unshift(style.backgroundColor)
         solid ||= style.backgroundColor.startsWith("rgb(")
     }
@@ -443,12 +444,13 @@ CONTRAST = '''e => {
     ('color: #000', 20.9, 21), ('color: rgb(0 0 0 / 10%)', 1.2, 1.3), ('color: color-mix(in srgb, #000 10%, transparent)', 1.2, 1.3),
     ('color: #767676', 4.5, 4.6), ('color: #000; background: rgb(0 0 0 / 50%)', 5.2, 5.4),
     ('color: #000; opacity: .1', None, None), ('color: #000; filter: opacity(10%)', None, None),
-    ('color: #000; background: #fff"><section style="opacity: .1"><p style="background: #fff', None, None)])
+    ('color: #000; background: #fff"><section style="opacity: .1"><p style="background: #fff', None, None),
+    ('color: #767676; background: linear-gradient(#767676, #767676) #fff', None, None)])
 def test_a_contrast_is_that_of_the_painted_colours(browser, style, least, most):
     page = browser.new_page()
     page.set_content(f'<body style="background: #fff"><p style="{style}">Text')
     if least is None:
-        with pytest.raises(Error, match='a faded or blended text'):
+        with pytest.raises(Error, match='a faded or blended text|a text on a picture'):
             page.locator('p').last.evaluate(CONTRAST)
     else:
         assert least <= page.locator('p').evaluate(CONTRAST) <= most

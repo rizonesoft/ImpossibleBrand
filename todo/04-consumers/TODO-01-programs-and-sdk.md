@@ -45,7 +45,7 @@ depends_on: ["icon-engine"]
 | 7 | §7 | App icons: games | §4 | [x] |
 | 8 | §8 | App icons: internet and messages | §4 | [x] |
 | 9 | §9 | App icons: desktop utilities and system tools | §4 | [x] |
-| 10 | §17 | Probe of the pull rule without a copy of every prompt | §3 | [ ] |
+| 10 | §17 | Probe of the pull rule without a copy of every prompt | §3 | [x] |
 | 11 | §10 | brand.json in every program | §3, §17, §5, §6, §7, §8, §9 | [-] |
 | 12 | §11 | Impossible SDK identity moved here | §1, §17 | [ ] |
 | 13 | §12 | App icons embedded by the SDK build | §10, §11 | [-] |
@@ -396,26 +396,30 @@ Each program gets one pull request from `impossible-brand/brand-json` adding `br
 
 ## 11. Impossible SDK identity moved here
 
-Impossible SDK's identity images (`brand/icon/*.svg`, its PNGs, `icon.ico`, wordmarks, banners, badge and social preview, MIT) become pack assets here, with their MIT notice, and the SDK is offered a pull request that reads them from its pinned pack. Fonts stay inputs from where they are, and the WinUI comparison stays in the SDK.
+The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, PNGs, `icon.ico`, wordmarks, banners, badges and social preview, MIT) is kept here as every other identity is, in `identity/sdk/`, and the SDK takes its `brand/` from there as a copy.
+
+**Corrected 2026-12-24 before the work:** The plan was to pin a pack with `brand.json` and to render the small sizes with `icon_engine.py`. The family has a better way since: a `copy` row in `site/family.json` of the SDK, which its own workflow keeps in step, as for Iodine, Icons, Cursors, Wallpapers and Sounds. The pictures are taken byte for byte, the small sizes with their own drawings among them, so nothing is rendered again here.
 
 **Phase:** 5
 **Needs:** sdk-pulls-brand
 **Surface:** no
-**Threat model:** Read only the committed SDK tree at the selected revision. Reject paths escaping the identity directory, preserve existing local work and verify licence and file integrity before opening the SDK pull request.
+**Threat model:** Read only the committed tree of the SDK at one commit, never its working folder, where its own run may work. A file that is no ordinary file, or a path outside `brand/`, is refused. Nothing in the SDK is written but the branch of the pull request, from a worktree outside both folders. Until the SDK merged it, its own `brand/` stays the source of its README and website, so an open pull request breaks nothing.
 
 **Build order:**
 
-1. Copy the SDK identity from the SDK's `origin/main` into `identity/sdk/` with `identity/sdk/LICENSE`. Done when: the files match the SDK commit byte for byte.
-2. Offer the SDK one pull request from `impossible-brand/sdk-identity`. Done when: it is open.
+1. Copy the identity. Done when: `identity/sdk/` equals `brand/` of the SDK commit byte for byte, with licence, credit and pack entry.
+2. Publish it. Done when: `origin/main` holds it, since the row of the SDK is read from there.
+3. Offer the SDK the change. Done when: one pull request from `impossible-brand/sdk-identity` is open.
 
-- [ ] Copy `brand/` from the SDK's `origin/main` with `git show`, never its working tree, into `identity/sdk/`. Done when: every file matches and the SDK commit is recorded in `identity/sdk/SOURCE`. Cheaper substitute: reading the SDK folder while its run works.
-- [ ] Add the SDK's MIT licence as `identity/sdk/LICENSE` and a row to `CREDITS.md`. Done when: both exist. Cheaper substitute: none.
-- [ ] Keep the SDK's per-size drawings (16, 20, 24, 32) as per-size overrides. Done when: `icon_engine.py build` renders each at its size. Cheaper substitute: one source.
-- [ ] Open the SDK pull request adding `brand.json` and changing `tools/brand.py` to read the identity from the pinned pack, leaving fonts and the WinUI comparison as they are. Done when: the pull request diff touches only those. Cheaper substitute: deleting the SDK's `brand/` before it has merged the change.
-- [ ] Write `tests/test_sdk_identity.py`. Done when: `python3 -m pytest tests/test_sdk_identity.py -q` passes and fails when one file differs from the SDK commit.
+- [ ] Copy the 22 pictures of `brand/` at the SDK's `origin/main` from Git into `identity/sdk/`, in the same folders. Done when: each blob has the same ID as there. Cheaper substitute: a copy of the working folder.
+- [ ] Record the commit and the SHA-256 of each file in `docs/quality/sdk-identity.json`. Done when: the record names 22 files and one commit. Cheaper substitute: the commit alone.
+- [ ] Keep the MIT notice of the SDK as `identity/sdk/LICENSE`, name it in `CREDITS.md` and in the sentence there about `identity/`, and give the pictures their status in `pack/identity.json`. Done when: `python3 tools/pack.py check` exits 0, the pack lists the 22 pictures, and no text calls them GPL. Cheaper substitute: the row in `CREDITS.md` alone.
+- [ ] Say in `docs/program-banners.md` where the identity of the SDK stands and that `tools/brand.py` of the SDK draws it. Done when: the guide names both. Cheaper substitute: a comment in the test.
+- [ ] Write `tests/test_sdk_identity.py`. Done when: it passes, and fails for a changed byte, a missing file and one too many. Cheaper substitute: a count of files.
+- [ ] Open the pull request of the SDK. In `site/family.json` the folder `brand/icon` is no longer owned there, the SDK takes `identity/sdk` as `brand`, and Impossible OS takes `sdk.svg` from here. `tools/brand.py` gets `--brand`, the checkout of this repository whose `identity/sdk/` it reads and writes; the fonts and the comparison with WinUI stay as they are. Done when: the tests of the SDK pass in the worktree, `family_sync.py status` there says "in step" for both rows, and the diff touches only those files and `brand/README.md`. Cheaper substitute: deleting `brand/` in the SDK.
 - [ ] Commit: `identity: Impossible SDK's identity`
 
-**Test checkpoint:** `python3 -m pytest tests/test_sdk_identity.py -q` exits 0.
+**Test checkpoint:** `python3 -m pytest tests/test_sdk_identity.py -q` and `python3 tools/pack.py check` exit 0, and `gh pr view --repo rizonesoft/ImpossibleSDK impossible-brand/sdk-identity --json state -q .state` prints `OPEN` or `MERGED`.
 
 ## 12. App icons embedded by the SDK build
 
@@ -590,9 +594,12 @@ The probes `app-pulls` and `sdk-pulls` answer "could not verify" for 39 of 40 pr
 - [x] Print in `tools/offer_pulls.py` the reason of a refusal of the rule in place of the name of its exception, and refuse to edit a `PULLS` that spans lines. Done when: a withdrawn rule and a split OS-only literal each give the repository, the path and the reason, exit 1 and leave no branch. Cheaper substitute: "failed: ValueError".
 - [x] Remove `PROMPT_CONTEXTS`, `generator_identity()`, `independent_note()`, `schedule_base()` and `local_step()` from `tools/os_probe.py`, and from `tests/test_offer_pulls.py` the cases that serve them alone. Done when: `grep` finds none of the five names in `tools/` and `tests/`, each case that is kept or taken away is counted in the findings file, and `tools/offer_pulls.py` still reads its rule back through `pull_rule()`. Cheaper substitute: leaving them unused.
 - [x] Prove in `tests/test_offer_pulls.py` that both commands agree, with the committed prompt and generator of Impossible SDK and the prompt of a program as fixtures. Done when: for each refused case the probe exits 1, `tools/offer_pulls.py` exits 1 and writes nothing, and both print the repository, the path and the same reason, an OS-only prompt gets one offer that changes only the rule, and a prompt that takes both stays byte for byte as it is. Cheaper substitute: tests of the functions alone.
-- [ ] Commit: `consumers: the probe reads the pull rule, not the whole prompt`
+- [x] Commit: `consumers: the probe reads the pull rule, not the whole prompt`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_os_probe.py tests/test_offer_pulls.py` exits 0; `python3 tools/os_probe.py app-pulls` and `python3 tools/os_probe.py sdk-pulls` each exit 0 within 8 seconds for every program and Impossible SDK at revisions that the findings file records; and a copy of the fleet with one planted withdrawal exits 1 and names that repository and its sentence.
+
+> **Verified:** 2026-12-24 | §17 | 22290bf25bdb5d3224c48be22635275075439810
+> **Review:** `docs/reviews/d04-t01-s17.json`
 
 ## Verification
 
