@@ -285,8 +285,11 @@ def publish(folder, home=None, last=()):
     try:
         files = [(source,home/source.relative_to(folder)) for source in sorted(folder.rglob('*')) if source.is_file()]
         for source,dest in [*files,*last]:
-            if dest.is_file() and dest.read_bytes() == source.read_bytes():
-                continue
+            try:
+                if dest.is_file() and dest.read_bytes() == source.read_bytes():
+                    continue
+            except PermissionError:
+                pass  # whoever may not read the old file cannot keep it: the new one takes its place
             dest.parent.mkdir(parents=True,exist_ok=True)
             staged = tmp/f'new-{len(changes)}'
             backup = tmp/f'old-{len(changes)}'

@@ -71,6 +71,11 @@ def files(root):
     return {path: path.read_bytes() for name in KEPT for path in ([root / name] if (root / name).is_file() else (root / name).rglob('*')) if path.is_file()}
 
 
+def written(root):
+    """Which file stands at each path and when it was written, so that the same bytes written again are seen too."""
+    return {path: (path.stat().st_ino, path.stat().st_mtime_ns) for path in files(root)}
+
+
 class Site:
     """The website of Screensavers: the pictures of today by their own digest, until a test publishes others."""
 
@@ -191,12 +196,26 @@ def test_a_new_look_reaches_every_picture_the_record_and_the_pack(site):
     digest = sha256((home / 'scenes/drift.png').read_bytes()).hexdigest()
     assert record['sources']['identity/programs/screensavers/scenes/drift.png'] == digest
     site.current()
-    after, asked = files(site.root), len(site.asked)
-    assert not site.run().returncode and files(site.root) == after and site.asked[asked:] == ['/site.json']
+    after, asked = written(site.root), len(site.asked)
+    assert not site.run().returncode and written(site.root) == after and site.asked[asked:] == ['/site.json']
     # The next publication goes the same way.
     site.publish('drift', jpeg(MAGENTA))
     assert site.run().stdout == 'new: screensavers/drift\n'
     assert block(home / 'banner-dark.png', GREEN)[0] is None and block(home / 'banner-dark.png', MAGENTA)[1] > .97
+
+
+def test_a_scene_that_cannot_be_read_is_made_again(site):
+    """Its text cannot say where it came from, so its picture is fetched, and the new file takes the place of the old one."""
+    site.publish('drift', jpeg(GREEN))
+    path = site.root / 'identity/programs/screensavers/scenes/drift.png'
+    path.chmod(0)
+    try:
+        done = site.run()
+        assert not done.returncode, done.stderr
+        assert done.stdout == 'new: screensavers/drift\n' and covers(path, GREEN)
+    finally:
+        path.chmod(0o644)
+    site.current()
 
 
 @pytest.mark.parametrize('kill, left', [(1, 'one new, one old'), (2, 'both new'), ('pack', 'both new')])
