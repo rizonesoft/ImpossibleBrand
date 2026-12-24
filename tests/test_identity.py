@@ -110,6 +110,39 @@ def test_a_failed_render_leaves_the_old_pictures(tmp_path, monkeypatch, failed):
     assert snapshot(home) == before
 
 
+@pytest.mark.parametrize('fails', [None, 'a.png', 'b.png'])
+def test_a_file_of_another_account_is_replaced_or_put_back(tmp_path, monkeypatch, fails):
+    """Linux refuses a hard link to it, and maybe its bytes; whoever may write in its folder may still replace it."""
+    new, home = tmp_path / 'new', tmp_path / 'live/home'
+    for folder, text in ((new, 'new'), (home, 'old')):
+        folder.mkdir(parents=True)
+        for name in ('a.png', 'b.png'):
+            (folder / name).write_text(text)
+    (new / 'c.png').write_text('new')
+    (home / 'a.png').chmod(0)
+
+    def link(*_):
+        raise PermissionError(1, 'Operation not permitted')
+    monkeypatch.setattr(art.os, 'link', link)
+    real = Path.replace
+
+    def replace(path, target):
+        if Path(target).name == fails:
+            raise OSError('Input/output error')
+        return real(path, target)
+    monkeypatch.setattr(Path, 'replace', replace)
+    if fails:
+        with pytest.raises(OSError, match='Input/output error'):
+            art.publish(new, home)
+    else:
+        art.publish(new, home)
+        assert (home / 'a.png').stat().st_mode & 0o777
+    (home / 'a.png').chmod(0o644)
+    assert {path.name: path.read_text() for path in home.iterdir()} == (
+        {'a.png': 'old', 'b.png': 'old'} if fails else dict.fromkeys(('a.png', 'b.png', 'c.png'), 'new'))
+    assert list(home.parent.iterdir()) == [home]
+
+
 def test_the_programs_are_there():
     assert set(FACTS) == {'calculator', 'minesweeper', 'sudoku', 'screensavers', 'iodine', 'icons', 'cursors', 'wallpapers', 'sounds'}
 

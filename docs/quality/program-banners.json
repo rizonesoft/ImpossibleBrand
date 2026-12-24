@@ -2,7 +2,7 @@
  "calculator": {
   "facts": "637ebfd5a1e51355c88c645da213c06fcae49297dec9656657cc44b6c235ba3a",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -17,7 +17,7 @@
  "minesweeper": {
   "facts": "10fa10add7df01b0044f2b9b9a54a7e4f31fea8049cc2618e20d0eebdbd82a0e",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "icons/apps/minesweeper.svg": "5a6c43f0f7a998caa37d3edb0717be60d00360f2658db735f82f29d9ba0f0d2a",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -32,7 +32,7 @@
  "sudoku": {
   "facts": "8575652e12f8281a3dff9a5ff73e60c66c11d6655f7a3f86a95b8c36d7061071",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -47,7 +47,7 @@
  "screensavers": {
   "facts": "987fd5d77f342e242369135db8a5e5035f45e8e61592275045c891a1a554fd09",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "icons/apps/screensavers.svg": "a4f11e368449ddb34fb0bf8136bc5cd1b63c3472aa03364363bcc4a28c347a7e",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -68,7 +68,7 @@
  "iodine": {
   "facts": "b25a77f7381c1b8f12f38ab2cb553cdad651bc7ff6269cf662dfa326c542f968",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "identity/programs/iodine/icon/icon.svg": "f2b7c45f681d004467ea05499e3a8f047ff95b165b40ae60c0b85bbd512a7db0",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -109,7 +109,7 @@
  "icons": {
   "facts": "a2c24a696d79a75f9d66e0ec33468221a985a4617ba0646187557a8efbada0cf",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "identity/programs/icons/icon/icon.svg": "7ec83b37fadea385580bd7e04e60e1df447bedc299eb38a71e9eaebdda8713c1",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -143,7 +143,7 @@
  "cursors": {
   "facts": "19aa949335eda7d748004ce29416d2261c26385a85d68c831eb185d277876700",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "identity/programs/cursors/icon/icon.svg": "19cbba190b54f146993ff49f44cc8199b0d99b000dfe6a26d9dde6d1488c9002",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -177,7 +177,7 @@
  "wallpapers": {
   "facts": "a216526f1fc51a3b95a8329a9ba4ff3bbd6dea0a6e9f03cb0ea775811fe1bb72",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "identity/programs/wallpapers/icon/icon.svg": "558e77e6fc431ca0cc28c0f18f3d29c6ae54e268acd5db573ce1e4f523cc9c93",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
@@ -209,7 +209,7 @@
  "sounds": {
   "facts": "b001f4a1d0676d9c7fdc4bdc823b45b5d0b0911783e20f906fcc9935e2636366",
   "sources": {
-   "tools/identity.py": "9b0d802c81ab4df62f262d9a60198d67aed4c54844f28adb84e2b538b575a0a5",
+   "tools/identity.py": "586f4c02f661d3536a9fce3f6076e00216a0288a48ca05c25c7742b490ba897d",
    "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
    "identity/programs/sounds/icon/icon.svg": "f5841608d6f0d7861f8fa1c8805291707083c990d899298c20ba7cbb74ee5337",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",

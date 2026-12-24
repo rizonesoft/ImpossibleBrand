@@ -295,11 +295,19 @@ def publish(folder, home=None, last=()):
             backup = tmp/f'old-{len(changes)}'
             shutil.copyfile(source,staged)
             if dest.exists():
-                os.link(dest,backup)
+                try:
+                    os.link(dest,backup)
+                except PermissionError:
+                    pass  # Linux links no file of another account; it is moved below, which its folder allows
             changes.append((dest,staged,backup))
         for dest,staged,backup in changes:
+            moved = dest.exists() and not backup.exists()
+            if moved:
+                os.replace(dest,backup)
+                installed.append((dest,backup))
             staged.replace(dest)
-            installed.append((dest,backup))
+            if not moved:
+                installed.append((dest,backup))
     except BaseException:
         try:
             for dest,backup in reversed(installed):
