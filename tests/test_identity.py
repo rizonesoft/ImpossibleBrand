@@ -2,6 +2,7 @@
 from hashlib import sha256
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -112,7 +113,8 @@ def test_a_failed_render_leaves_the_old_pictures(tmp_path, monkeypatch, failed):
 
 @pytest.mark.parametrize('fails', [None, 'a.png', 'b.png'])
 def test_a_file_of_another_account_is_replaced_or_put_back(tmp_path, monkeypatch, fails):
-    """Linux refuses a hard link to it, and maybe its bytes; whoever may write in its folder may still replace it."""
+    """Linux refuses a hard link to it, and maybe its bytes; whoever may write in its folder may still replace it.
+    Both files are there and whole after every step, so a run that is killed at any of them leaves no gap."""
     new, home = tmp_path / 'new', tmp_path / 'live/home'
     for folder, text in ((new, 'new'), (home, 'old')):
         folder.mkdir(parents=True)
@@ -124,19 +126,26 @@ def test_a_file_of_another_account_is_replaced_or_put_back(tmp_path, monkeypatch
     def link(*_):
         raise PermissionError(1, 'Operation not permitted')
     monkeypatch.setattr(art.os, 'link', link)
-    real = Path.replace
+    steps = []
 
-    def replace(path, target):
-        if Path(target).name == fails:
-            raise OSError('Input/output error')
-        return real(path, target)
-    monkeypatch.setattr(Path, 'replace', replace)
+    def watched(real):
+        def step(one, other):
+            if Path(other).name == fails and real is not put_back:
+                raise OSError('Input/output error')
+            real(one, other)
+            steps.append(Path(other).name)
+            assert {name: (home / name).stat().st_size for name in ('a.png', 'b.png')} == {'a.png': 3, 'b.png': 3}
+        return step
+    put_back = os.replace
+    for owner, name in ((art, 'exchange'), (art.os, 'replace')):
+        monkeypatch.setattr(owner, name, watched(getattr(owner, name)))
     if fails:
         with pytest.raises(OSError, match='Input/output error'):
             art.publish(new, home)
     else:
         art.publish(new, home)
         assert (home / 'a.png').stat().st_mode & 0o777
+    assert steps == {None: ['a.png', 'b.png', 'c.png'], 'a.png': [], 'b.png': ['a.png', 'a.png']}[fails]
     (home / 'a.png').chmod(0o644)
     assert {path.name: path.read_text() for path in home.iterdir()} == (
         {'a.png': 'old', 'b.png': 'old'} if fails else dict.fromkeys(('a.png', 'b.png', 'c.png'), 'new'))

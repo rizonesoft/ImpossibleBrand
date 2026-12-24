@@ -15,6 +15,7 @@ rendering, as Impossible SDK's banners are.
 """
 import argparse
 import base64
+import ctypes
 import glob
 from hashlib import sha256
 from html import escape
@@ -272,6 +273,14 @@ def validate(path, size, mode):
                     raise ValueError(f'{path.name}: incomplete region {box}')
 
 
+def exchange(one, other):
+    """Two files of one disk change places in one step, so neither is ever missing (renameat2 of Linux)."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.renameat2(-100, os.fsencode(one), -100, os.fsencode(other), 2):  # AT_FDCWD twice, RENAME_EXCHANGE
+        number = ctypes.get_errno()
+        raise OSError(number, os.strerror(number), str(other))
+
+
 def publish(folder, home=None, last=()):
     """Install every file of folder in home, then the pairs (new file, its place) of last. A failure puts all of them back."""
     home = home or HERE
@@ -298,16 +307,14 @@ def publish(folder, home=None, last=()):
                 try:
                     os.link(dest,backup)
                 except PermissionError:
-                    pass  # Linux links no file of another account; it is moved below, which its folder allows
+                    backup = staged  # Linux links no file of another account; it changes places below, which its folder allows
             changes.append((dest,staged,backup))
         for dest,staged,backup in changes:
-            moved = dest.exists() and not backup.exists()
-            if moved:
-                os.replace(dest,backup)
-                installed.append((dest,backup))
-            staged.replace(dest)
-            if not moved:
-                installed.append((dest,backup))
+            if backup == staged:
+                exchange(staged,dest)
+            else:
+                staged.replace(dest)
+            installed.append((dest,backup))
     except BaseException:
         try:
             for dest,backup in reversed(installed):
