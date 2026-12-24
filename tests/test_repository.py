@@ -454,11 +454,13 @@ def test_each_number_of_the_table_follows_its_source(tmp_path, monkeypatch, path
     assert page.read_text() == README.replace(before, after)
 
 
+# The website of a program is the one of design/family.json, so the list below agrees with it when a program gets one.
+SITES = {e['repository'].split('/')[1]: e['address'] for e in json.loads((ROOT / 'design/family.json').read_bytes())['programs'] if not e['address'].startswith('https://github.com/')}
 SDK = {'members': [
     *(dict(name=name, short=short, kind='family', site=f'https://{host}impossibleos.co/', repository='https://github.com/rizonesoft/' + repository_)
       for name, short, host, repository_ in (('Impossible OS', 'OS', '', 'impossible-os'), ('Impossible SDK', 'SDK', 'sdk.', 'ImpossibleSDK'), ('Impossible Brand', 'Brand', 'brand.', 'ImpossibleBrand'),
                                              ('Impossible Fonts', 'Fonts', 'fonts.', 'ImpossibleFonts'), ('Impossible Iodine', 'Iodine', 'iodine.', 'Iodine'))),
-    *(dict(name=name, short=name, kind='program', site=None, repository='https://github.com/rizonesoft/' + name) for name in ('Calculator', 'Minesweeper', 'Sudoku', 'Screensavers')),
+    *(dict(name=name, short=name, kind='program', site=SITES.get(name), repository='https://github.com/rizonesoft/' + name) for name in ('Calculator', 'Minesweeper', 'Sudoku', 'Screensavers')),
     *(dict(name='Impossible ' + short, short=short, kind='family', site=f'https://{short.lower()}.impossibleos.co/', repository='https://github.com/rizonesoft/Impossible' + short) for short in ('Icons', 'Cursors', 'Wallpapers', 'Sounds'))]}
 
 
@@ -480,12 +482,12 @@ def test_the_list_of_impossible_sdk_is_taken_by_repository(taken):
     before = path.read_bytes()
     assert go(SDK) == [] and path.read_bytes() == before
     listed = json.loads(json.dumps(SDK))
-    listed['members'][5]['site'] = 'https://calculator.impossibleos.co/'
+    listed['members'][5]['site'] = 'https://new.impossibleos.co/'
     listed['members'].append(dict(name='Chess', short='Chess', kind='program', site=None, repository='https://github.com/rizonesoft/Chess'))
     assert go(listed) == ['Calculator', 'Chess']
     programs = {e['repository']: e['address'] for e in json.loads(path.read_bytes())['programs']}
     assert list(programs) == [f'rizonesoft/{n}' for n in ('Calculator', 'Chess', 'Command', 'Heliograph', 'Minesweeper', 'Screensavers', 'Sudoku')]
-    assert programs['rizonesoft/Calculator'] == 'https://calculator.impossibleos.co/' and programs['rizonesoft/Chess'] == 'https://github.com/rizonesoft/Chess'
+    assert programs['rizonesoft/Calculator'] == 'https://new.impossibleos.co/' and programs['rizonesoft/Chess'] == 'https://github.com/rizonesoft/Chess'
     after = path.read_bytes()
     assert go(listed) == [] and path.read_bytes() == after
 
