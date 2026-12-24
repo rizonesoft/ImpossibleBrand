@@ -10,7 +10,7 @@ import textwrap
 import unittest
 import unittest.mock
 
-SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "codex-runner.sh"
+SCRIPT = pathlib.Path(__file__).resolve().parents[2] / "scripts/codex-runner.sh"
 
 # Answers has-session and kill-session the way tmux does for the state in FAKE_TMUX, and logs every call.
 FAKE_TMUX = textwrap.dedent('''\

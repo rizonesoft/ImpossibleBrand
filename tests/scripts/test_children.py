@@ -159,12 +159,12 @@ def test_the_ends_of_a_command_are_told_as_subprocess_tells_them(tmp_path):
     assert len(list(Path('/proc/self/fd').iterdir())) == before
 
 
-@pytest.mark.parametrize('name', ['scripts/prove.py', 'scripts/test_shards.py', 'scripts/tests/test_prove.py',
-                                  'scripts/tests/test_test_shards.py'])
+@pytest.mark.parametrize('name', ['scripts/prove.py', 'scripts/test_shards.py', 'tests/scripts/test_prove.py',
+                                  'tests/scripts/test_test_shards.py'])
 def test_the_proof_starts_commands_only_through_this_module(name):
     tree = ast.parse((ROOT / name).read_text(encoding='utf-8'))
     started = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Attribute)
                and isinstance(node.value, ast.Name) and node.value.id in ('subprocess', 'os')
                and node.attr in ('run', 'Popen', 'call', 'check_call', 'check_output', 'system', 'popen')]
     assert started == []
-    assert '/tests/' in name or 'children.stop_on_signals()' in (ROOT / name).read_text(encoding='utf-8').splitlines()[-2]
+    assert Path(name).parent != Path('scripts') or 'children.stop_on_signals()' in (ROOT / name).read_text(encoding='utf-8').splitlines()[-2]

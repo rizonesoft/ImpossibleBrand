@@ -112,13 +112,13 @@ def test_clean_and_interrupted_preflight(repo):
     for resume in (False, True):
         out = checks(repo, 'brand-check', resume=resume)
         assert ('PASS git-clean' if resume else 'FAIL git-clean') in out
-        assert f'FAIL check brand-check: exit 1: {STALE}' in out, out
+        assert f'FAIL check brand-check: exit 1, full output in build/preflight/brand-check.log: {STALE}' in out, out
         assert manifest.read_bytes() == stale
     git(repo, 'config', '--unset', 'core.hooksPath')
     commit_files(repo, {})
     out = checks(repo, 'icons', 'brand-check')
     assert 'PASS git-clean' in out and 'PASS check icons' in out, out
-    assert f'FAIL check brand-check: exit 1: {STALE}' in out, out
+    assert f'FAIL check brand-check: exit 1, full output in build/preflight/brand-check.log: {STALE}' in out, out
 
 
 def test_fetch_preflight(world):

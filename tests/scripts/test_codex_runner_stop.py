@@ -11,7 +11,7 @@ import pytest
 
 @pytest.fixture
 def stop(monkeypatch, capsys):
-    path = Path(__file__).parents[1] / "codex-campaign-hook.py"
+    path = Path(__file__).resolve().parents[2] / "scripts" / "codex-campaign-hook.py"
     spec = importlib.util.spec_from_file_location("runner_hook", path)
     hook = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hook)

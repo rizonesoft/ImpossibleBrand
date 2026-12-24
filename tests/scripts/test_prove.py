@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'prove.py'
+SCRIPT = Path(__file__).resolve().parents[2] / 'scripts/prove.py'
 spec = importlib.util.spec_from_file_location('prove', SCRIPT)
 prove = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prove)
