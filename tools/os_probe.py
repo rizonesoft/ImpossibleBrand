@@ -417,33 +417,34 @@ MAX_PROMPT = 1024 * 1024
 # The only other sentences about pull requests that were read and found to leave the rule alone.
 REVIEWED_SENTENCES = frozenset((
     "After each batch lands green, do what is done between sections (open requests, pull requests, CI), then draw the next batch.",
+    "another agent uses the cheaper subagents its own CLI offers, or none: searches over many files, long logs, test runs and git surveys.",
 ))
 TITLE = "Unattended run"
 OFFERS = re.compile(r"\bpull[- ]requests?\b|\bPRs?\b|\bgh pr\b|impossible-(?:os|brand)/", re.I)
-# Work that others send here, by any name, whoever they are. A word that is a verb too ("what the CLI offers") counts
-# where it stands as a noun: first in the sentence, or after a word that a noun follows.
-_BEFORE = (r"(?:^|\b(?:the|all|any|no|more|new|such|these|those|their|other|every|each|further|future|outside|external|of|for|from|with|without"
-           r"|accept|consider|take|decline|refuse|reject|ignore|freeze|pause|suspend|disable|stop|block|leave|close) )")
-INCOMING = re.compile(rf"\b(?:contributions?|submissions?|proposals?|deliver(?:y|ies)|intake|incoming"
-                      rf"|(?:outside|external) (?:\w+ )?(?:work|processing|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories))\b"
-                      rf"|{_BEFORE}(?:patches|offers|imports|pulls)\b", re.I)
+# Work that others send here, by any name, whoever they are. "Offers", "imports" and "pulls" are verbs too: they are left
+# out where an object follows, as in "imports its fonts".
+INCOMING = re.compile(r"\b(?:contributions?|submissions?|proposals?|patch(?:es)?|deliver(?:y|ies)|intake|incoming"
+                      r"|(?:outside|external) (?:\w+ )?(?:work|processing|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories)"
+                      r"|(?:offers?|imports?|pulls)(?! (?:a|an|the|its|their|every|each|this|that|you|us)\b))\b", re.I)
 BRAND = re.compile(r"\bbrand\b", re.I)
 # A credit for art, and nothing else: none of these words can stop anything.
 CREDIT = re.compile(r"(?:(?:a|all|an|and|are|by|for|from|in|is|its|of|on|only|our|the|this|to|was|were|with|impossible|brand"
                     r"|art|artwork|banners?|colou?rs?|drawings?|icons?|logos?|pictures?|wallpapers?|cursors?|apps?|programs?|screens?|windows?"
                     r"|comes?|courtesy|creat(?:es?|ed)|design(?:s|ed)?|draws?|drawn|gives?|given|made|makes?|offer(?:s|ed)?|provide[sd]?|suppl(?:y|ies|ied)|system|thanks)[,.:]?(?: |$))+", re.I)
-# A reference to an earlier rule, which can stand for the pull rule.
+# A reference to an earlier rule, which can stand for the pull rule. What the sentence does with it is not asked. A pronoun
+# is one that no noun follows: the sentence ends there, or goes on with one of the few words that can stand behind a pronoun.
 _RULES = r"(?:rules?|polic(?:y|ies)|instructions?|permissions?|invitations?|items?|bullets?|points?|lines?)"
+_ALONE = (r"(?=\W*$|\s*[^\w\s]|\s+(?:is|are|was|were|be|been|do|does|did|has|have|had|may|might|must|can|cannot|could|will|would|shall|should|need|no|not|never|now"
+          r"|for|from|until|till|unless|while|when|whenever|where|because|since|after|before|during|if|as|at|on|by|to|with|without|and|or|but|so|then|than"
+          r"|above|again|already|also|anymore|any|altogether|entirely|completely|here|instead|later|today|tonight|tomorrow|too|once|forever|\w+ly)\b)")
 BACK = re.compile(rf"\b(?:above|preceding|previous|earlier|foregoing|this|that|these|those) (?:\w+ ){{0,2}}{_RULES}\b"
                   rf"|\b{_RULES} (?:above|before|\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"
-                  rf"|^(?:(?:the|all) )?{_RULES}\b|^(?:those|these|them)(?: (?:are|were|is|was|do|have|may|must|can|will|should|need|stay|wait|no|not)\b|$)"
-                  rf"|\beverything (?:above|before|earlier|preceding|so far)\b|^everything (?:is|was|has|must|may|can|will|should|stays?|waits?)\b"
+                  rf"|^(?:(?:the|all) )?{_RULES}\b|\b(?:everything|all) (?:above|before|earlier|preceding|foregoing|so far)\b"
                   rf"|\btheir (?:requests?|work|files)\b"
-                  # A sentence that ends in "those" or "these", or that is a verb and a pronoun alone, names what stands before it.
-                  rf"|\b(?:those|these)\W*$|^(?:\w+ ){{1,2}}them\W*$"
-                  # Of "everything", "it", "this" and "that" only the verb tells whether the rule may be meant.
-                  rf"|\b(?:ignore|disregard|forget|skip|drop|cancel|void|suspend|revoke|rescind|withdraw|undo|stop|disable|discard|delete|remove"
-                  rf"|retire|reverse|repeal|annul|bypass|omit) (?:it|this|that|them|all|everything)\W*$", re.I)
+                  rf"|\b(?:those|these){_ALONE}|^(?:\w+ ){{0,2}}them{_ALONE}"
+                  # "It", "this", "that" and "everything" mostly mean something else, so there the verb has to say so.
+                  rf"|\b(?:ignore|disregard|forget|skip|drop|cancel|void|suspend|revoke|rescind|withdraw|undo|stop|disable|discard|retire|reverse"
+                  rf"|repeal|annul|bypass|omit) (?:it|this|that|them|all|everything){_ALONE}", re.I)
 
 
 class Refused(ValueError):
