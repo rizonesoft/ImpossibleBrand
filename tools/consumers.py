@@ -37,7 +37,8 @@ RETIRED_PROGRAMS = {
 BRAND = 'rizonesoft/ImpossibleBrand'
 # Where the OS keeps each kind of art. Its source in todo/imports.json is impossible-<kind>.
 KINDS = {'icons': 'resources/icons', 'cursors': 'resources/cursors', 'wallpapers': 'resources/backgrounds'}
-ICON = re.compile(r'\bicon\b[^\n]*? copied from \[?(?:rizonesoft/)?Impossible ?(Brand|Icons)\b')
+SENTENCES = re.compile(r'[.!?]\s+|\n\s*\n')
+SOURCE = re.compile(r'\[?(?:rizonesoft/)?Impossible ?(Brand|Icons)\b')
 ORIGIN = re.compile(
     r'(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)rizonesoft/([\w.-]+?)(?:\.git)?/?',
     re.ASCII | re.IGNORECASE,
@@ -62,31 +63,42 @@ class Main:
             raise ValueError(f'{self.folder.name}: cannot read origin/main or its {path}')
         return data
 
-    def has(self, path):
-        return self.git(path, 'ls-tree', '-z', self.commit, '--', path)
+    def entry(self, path, folder=False):
+        """The entry of an ordinary file, or of a folder, or None where the commit has none. Any other thing at that path is an error."""
+        entry = self.git(path, 'ls-tree', '-z', self.commit, '--', path)
+        if entry and not entry.startswith((b'040000 tree ',) if folder else (b'100644 blob ', b'100755 blob ')):
+            raise ValueError(f"{self.folder.name}: {path} must be {'a folder' if folder else 'an ordinary file'}")
+        return entry or None
 
     def read(self, path):
         """The bytes, or None where the commit has no such file. Whatever cannot be read is an error and never an absence."""
-        entry = self.has(path)
+        entry = self.entry(path)
         if not entry:
             return None
-        if not entry.startswith((b'100644 blob ', b'100755 blob ')):
-            raise ValueError(f'{self.folder.name}: {path} must be an ordinary file')
         oid = entry.split()[2].decode()
         if int(self.git(path, 'cat-file', '-s', oid)) > 1024 * 1024:
             raise ValueError(f'{self.folder.name}: {path} too large (1 MiB limit)')
         return self.git(path, 'cat-file', 'blob', oid)
 
 
+def icon_source(text):
+    """The repository in the sentence that says from where the icon is copied, or None. A sentence that speaks of banners too is not taken."""
+    for sentence in SENTENCES.split(text):
+        what, copied, source = ' '.join(sentence.split()).partition(' copied from ')
+        if copied and 'icon' in re.findall(r'\w+', what.lower()) and 'banner' not in what.lower() and (named := SOURCE.match(source)):
+            return f'rizonesoft/Impossible{named[1]}'
+    return None
+
+
 def program_art(main):
     """The repository that identity/README.md names for the icon: None when there is an icon and no such sentence."""
-    if not any(main.has(f'identity/icon-{size}.png') for size in (256, 64)):
+    if not any([main.entry(f'identity/icon-{size}.png') for size in (256, 64)]):
         return {}
     try:
-        named = ICON.search((main.read('identity/README.md') or b'').decode())
+        text = (main.read('identity/README.md') or b'').decode()
     except UnicodeDecodeError:
         raise ValueError(f'{main.folder.name}: identity/README.md is not UTF-8') from None
-    return {'icons': f'rizonesoft/Impossible{named[1]}' if named else None}
+    return {'icons': icon_source(text)}
 
 
 def os_art(main):
@@ -94,12 +106,18 @@ def os_art(main):
     path = 'todo/imports.json'
     data = main.read(path)
     try:
-        sources = {} if data is None else json.loads(data)['sources']
-        pinned = {kind: 'rizonesoft/' + sources[f'impossible-{kind}']['repository'] for kind in KINDS
-                  if f'impossible-{kind}' in sources and sources[f'impossible-{kind}']['commit'] is not None}
-    except (ValueError, KeyError, TypeError, RecursionError):
+        pinned, sources = {}, {} if data is None else json.loads(data)['sources']
+        for kind in KINDS:
+            if (source := sources.get(f'impossible-{kind}', ...)) is ...:
+                continue
+            commit, name = source['commit'], source['repository']
+            if not re.fullmatch(r'[\w-][\w.-]*', name, re.ASCII) or commit is not None and not re.fullmatch('[0-9a-f]{40}', commit):
+                raise ValueError
+            if commit:
+                pinned[kind] = f'rizonesoft/{name}'
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         raise ValueError(f'{main.folder.name}: invalid {path}') from None
-    return {kind: pinned.get(kind, BRAND) for kind, place in KINDS.items() if kind in pinned or main.has(place)}
+    return {kind: pinned.get(kind, BRAND) for kind, place in KINDS.items() if main.entry(place, folder=True) or kind in pinned}
 
 
 def committed_app(main):
@@ -262,7 +280,10 @@ def behind(root=ROOT):
 def ask(root, entry, files):
     """Whether it was asked, and what to say of it. One request for one state of the art. Heliograph drops a second one with the same key."""
     folder = root.parent / entry['name']
-    conf = subprocess.run(['git', '-C', folder, 'show', 'refs/remotes/origin/main:helio.conf'], capture_output=True, text=True).stdout
+    try:
+        conf = (Main(folder, probe.Clock(30)).read('helio.conf') or b'').decode()
+    except (ValueError, probe.NotMet) as error:
+        return False, f"{entry['name']}: not asked: helio.conf cannot be read ({error})"
     facts = dict(re.findall(r'^(project|lane): *([a-z0-9-]+)$', conf, re.M))
     if len(facts) != 2:
         return False, f"{entry['name']}: no lane in helio.conf, so nobody was asked"

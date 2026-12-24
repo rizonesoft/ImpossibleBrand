@@ -3,6 +3,7 @@
 import json
 import shutil
 import sys
+import time
 
 import pytest
 from gitfixtures import (
@@ -161,7 +162,7 @@ def check_inventory(data):
         assert entry | {'art': {}} == record(entry['name'], kind)
     assert all(record(name) in [entry | {'art': {}} for entry in programs] for name in PROGRAMS)
     owners = {'rizonesoft/Impossible' + name for name in ('Brand', 'Icons', 'Cursors', 'Wallpapers')}
-    assert all(set(entry['art']) <= {'icons', 'cursors', 'wallpapers'} and set(entry['art'].values()) <= owners for entry in data['consumers'])
+    assert all(set(entry['art']) <= {'icons', 'cursors', 'wallpapers'} and set(entry['art'].values()) <= owners | {None} for entry in data['consumers'])
 
 
 @pytest.mark.parametrize('name', ['OS', 'SDK', 'Browser'])
@@ -317,6 +318,10 @@ def on_main(folder, files):
     ("The program's icon, `icon-256.png` and `icon-64.png`, copied from [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons).", 'Icons'),
     ("The program's icon, copied from [rizonesoft/ImpossibleIcons](https://github.com/rizonesoft/ImpossibleIcons).\n\nThe banners are copied from [Impossible Brand](https://a.example).", 'Icons'),
     ('The banners are copied from Impossible Brand.', None),
+    ('The icon is local. The banner is copied from Impossible Brand.', None),
+    ('The icon is local, and the banner is copied from Impossible Brand.', None),
+    ("The program's icon,\ncopied from\nImpossible Icons.", 'Icons'),
+    ('The iconic frame is copied from Impossible Brand.', None),
     (None, None),
 ])
 def test_the_owner_of_an_icon_is_the_one_that_its_text_names(brand, text, owner):
@@ -361,18 +366,20 @@ def test_each_kind_of_the_os_has_its_own_source(brand):
 
 
 @pytest.mark.parametrize('name, path, text', [
-    ('OS', 'todo/imports.json', '{'), ('OS', 'todo/imports.json', '[]'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "a"}}}'),
+    ('OS', 'todo/imports.json', '{"sources": []}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": null}}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": false, "repository": "ImpossibleIcons"}}}'),
+    ('OS', 'todo/imports.json', json.dumps({'sources': {'impossible-icons': {'commit': 'a' * 40, 'repository': ''}}})), ('Browser', 'identity/icon-64.png', None),
+    ('OS', 'resources/icons', None), ('OS', 'todo/imports.json', '{'), ('OS', 'todo/imports.json', '[]'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "a"}}}'),
     ('OS', 'todo/imports.json', '{"sources": {}}' + ' ' * 1024 * 1024), ('Browser', 'identity/README.md', b'\xff icon'), ('Browser', 'identity/README.md', None), ('Browser', 'identity/README.md', 'lost'),
-], ids=['no-json', 'no-object', 'no-repository', 'too-large', 'no-utf-8', 'a-link', 'lost'])
+], ids=['a-list', 'a-null', 'no-commit', 'no-name', 'a-linked-icon', 'a-linked-folder', 'no-json', 'no-object', 'no-repository', 'too-large', 'no-utf-8', 'a-link', 'lost'])
 def test_what_cannot_be_read_is_never_an_absence(brand, name, path, text):
     folder = sibling(brand, 'Browser').parent / name
-    on_main(folder, {'identity/icon-64.png': 'icon', 'resources/icons/a.png': 'x', path: 'The icon, copied from Impossible Brand.' if name == 'Browser' else '{"sources": {}}'})
+    on_main(folder, {'identity/icon-64.png': 'icon', 'resources/cursors/a': 'x', path if '.' in path else path + '/a': 'The icon, copied from Impossible Brand.' if name == 'Browser' else '{"sources": {}}'})
     before = refresh(brand)
     if text == 'lost':  # as in a partial clone
         oid = git(folder, 'rev-parse', f'HEAD:{path}').strip()
         (folder / '.git/objects' / oid[:2] / oid[2:]).unlink()
     else:
-        (folder / path).unlink()
+        shutil.rmtree(folder / path) if (folder / path).is_dir() else (folder / path).unlink()
         if text is None:
             (folder / path).symlink_to('elsewhere')
         else:
@@ -386,7 +393,10 @@ def test_what_cannot_be_read_is_never_an_absence(brand, name, path, text):
 
 
 def test_refresh_names_who_still_takes_art_from_here(brand):
-    said = lambda: run_tree([sys.executable, '-B', 'tools/consumers.py', 'refresh'], cwd=brand)[1]
+    def said():
+        code, out, err = run_tree([sys.executable, '-B', 'tools/consumers.py', 'refresh'], cwd=brand)
+        assert (code, err) == (0, '')
+        return out
     text = 'The icon, copied from Impossible {}.'.format
     for name, words in dict(Browser=text('Icons'), Chess=text('Brand'), Mail='', Zip=None).items():
         on_main(sibling(brand, name), {} if words is None else {'identity/icon-64.png': 'icon', 'identity/README.md': words})
@@ -527,3 +537,27 @@ def test_an_older_icon_is_the_matter_of_impossible_icons(art, capsys):
     push(brand, {'icons/color/64/chess.png': 'new'})
     push(brand.parent / 'Chess', {'identity/icon-64.png': 'old'})
     assert report(asking=True) == 0 and capsys.readouterr().out == 'every copy that a program took is in step\n'
+
+
+def test_a_long_text_takes_no_long_time():
+    from consumers import icon_source
+
+    started = time.monotonic()
+    assert icon_source('icon ' * 200_000) is None and icon_source('icon copied from ' * 60_000) is None
+    assert time.monotonic() - started < 5
+
+
+def test_a_lane_that_cannot_be_read_hides_no_other(art, capsys, tmp_path, monkeypatch):
+    brand, push, report = art
+    helio = tmp_path / 'bin/helio'
+    helio.parent.mkdir()
+    helio.write_text('#!/bin/sh\ncat > /dev/null\n')
+    helio.chmod(0o755)
+    monkeypatch.setenv('PATH', f"{helio.parent}:{__import__('os').environ['PATH']}")
+    push(brand, {f'identity/programs/{name}/banner-light.png': 'new' for name in ('chess', 'sudoku')})
+    (brand.parent / 'Chess/helio.conf').write_bytes(b'project: \xff\n')
+    git(brand.parent / 'Chess', 'add', '-A')
+    push(brand.parent / 'Chess', {'other': ''})
+    assert report(asking=True) == 1
+    said = capsys.readouterr().out
+    assert 'Chess: not asked: helio.conf cannot be read' in said and 'Sudoku: asked' in said
