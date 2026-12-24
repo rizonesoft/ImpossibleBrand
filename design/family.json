@@ -14,7 +14,7 @@
   {"name": "Command", "address": "https://github.com/rizonesoft/Command", "repository": "rizonesoft/Command"},
   {"name": "Heliograph", "address": "https://github.com/rizonesoft/Heliograph", "repository": "rizonesoft/Heliograph"},
   {"name": "Minesweeper", "address": "https://github.com/rizonesoft/Minesweeper", "repository": "rizonesoft/Minesweeper"},
-  {"name": "Screensavers", "address": "https://github.com/rizonesoft/Screensavers", "repository": "rizonesoft/Screensavers"},
+  {"name": "Screensavers", "address": "https://screensavers.impossibleos.co/", "repository": "rizonesoft/Screensavers"},
   {"name": "Sudoku", "address": "https://github.com/rizonesoft/Sudoku", "repository": "rizonesoft/Sudoku"}
  ]
 }

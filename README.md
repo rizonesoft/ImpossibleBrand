@@ -15,7 +15,7 @@
 <!-- made:family -->
 [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Fonts](https://fonts.impossibleos.co/) · [Impossible Iodine](https://iodine.impossibleos.co/) · [Impossible Icons](https://icons.impossibleos.co/) · [Impossible Cursors](https://cursors.impossibleos.co/) · [Impossible Wallpapers](https://wallpapers.impossibleos.co/) · [Impossible Sounds](https://sounds.impossibleos.co/)
 
-Programs: [Calculator](https://github.com/rizonesoft/Calculator) · [Command](https://github.com/rizonesoft/Command) · [Heliograph](https://github.com/rizonesoft/Heliograph) · [Minesweeper](https://github.com/rizonesoft/Minesweeper) · [Screensavers](https://github.com/rizonesoft/Screensavers) · [Sudoku](https://github.com/rizonesoft/Sudoku)
+Programs: [Calculator](https://github.com/rizonesoft/Calculator) · [Command](https://github.com/rizonesoft/Command) · [Heliograph](https://github.com/rizonesoft/Heliograph) · [Minesweeper](https://github.com/rizonesoft/Minesweeper) · [Screensavers](https://screensavers.impossibleos.co/) · [Sudoku](https://github.com/rizonesoft/Sudoku)
 <!-- /made:family -->
 
 The entrance to the art of [Impossible OS](https://github.com/rizonesoft/impossible-os) and its programs. The logo, the banners, the colours and the drawing rules are made here. Icons, cursors, wallpapers and sounds are [products of their own](#where-is-new-art-drawn), and this repository still holds a copy of the first three. Everything is drawn to [one standard](docs/icons.md), so that a folder in the file manager and the icon of a game look like one family.
