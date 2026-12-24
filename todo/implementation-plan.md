@@ -115,7 +115,7 @@ Sections: 19 | Checklist items: 155
 | [x]    | D04 T01 §14 | Pending collection transport diagnostics                 | none                | 6     |
 | [x]    | D04 T01 §15 | Pages deployment retry regression                        | none                | 6     |
 | [x]    | D04 T01 §16 | Pages retry timing across split delays                   | none                | 5     |
-| [ ]    | D04 T02 §9  | Pictures of the screensavers from their own website      | none                | 9     |
+| [x]    | D04 T02 §9  | Pictures of the screensavers from their own website      | none                | 9     |
 | [ ]    | D04 T02 §10 | Brand without the art that moved                         | art-owners-switched | 5     |
 
 ### Phase 6: Cursors
@@ -159,6 +159,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 105/111 verified sections, 3 withdrawn, 2 ready to run now.
+Progress: 106/111 verified sections, 3 withdrawn, 2 ready to run now.
 
-Checklist: 814/837 items completed (includes Commit items).
+Checklist: 815/837 items completed (includes Commit items).

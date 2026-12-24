@@ -46,7 +46,7 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [x] |
 | 7 | §7 | Rows of the family map and stale guides | §3 | [x] |
 | 8 | §8 | Entrance to the family, and a record of the live website | §7 | [x] |
-| 9 | §9 | Pictures of the screensavers from their own website | §8 | [ ] |
+| 9 | §9 | Pictures of the screensavers from their own website | §8 | [x] |
 | 10 | §10 | Brand without the art that moved | §8, §9 | [ ] |
 
 ## 1. Banners for the first four programs
@@ -373,9 +373,12 @@ The operator said on 2026-12-23, relayed by Oliver Grant (Heliograph 17980580767
 - [x] Compare the scenes with the published digests in `savers()` of `tools/repo_drift.py`, a check beside `borrowed()`, in place of the comparison with `design/frames/`. Done when: a changed picture is named with its saver and with `python3 tools/program_banners.py --scenes`, a silent website is a fault that waits and never counts as equal, and the comparison of the fifteen symbols of Iodine stays as it is. Cheaper substitute: a comparison of dates.
 - [x] Take the six pictures with the new command, look at both banners and the social picture, and put in `docs/program-banners.md` the way a new look comes here in place of the table of frames. Done when: `python3 tools/program_banners.py --check` and `python3 tools/pack.py check` exit 0, what was looked at is in `docs/quality/program-banners.md`, and the guide and the checks of today name `stills/` and no longer `design/frames/`. Cheaper substitute: the table with new digests.
 - [x] Tell the takers of the changed banners with `python3 tools/consumers.py behind --ask`, once the commit of this section is on main and published. Done when: `origin/main` holds the new banners, and Screensavers got one request that names the files and that commit. Cheaper substitute: a release note.
-- [ ] Commit: `banners: the scenes of Screensavers follow its website`
+- [x] Commit: `banners: the scenes of Screensavers follow its website`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_scenes.py tests/test_identity.py tests/test_repo_drift.py` exits 0, `python3 tools/program_banners.py --scenes` run twice changes nothing the second time, and `python3 tools/repo_drift.py --check` names no scene.
+
+> **Verified:** 2026-12-24 | §9 | 7c7668df3ec834c7dca4ce2e1d58c0fc186e5ecd
+> **Review:** `docs/reviews/d04-t02-s9.json`
 
 ## 10. Brand without the art that moved
 
