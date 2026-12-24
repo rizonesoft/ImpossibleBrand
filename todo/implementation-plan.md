@@ -108,7 +108,7 @@ Sections: 19 | Checklist items: 150
 | [x]    | D04 T01 §8  | App icons: internet and messages                         | designs-apps        | 11    |
 | [x]    | D04 T01 §9  | App icons: desktop utilities and system tools            | designs-apps        | 13    |
 | [ ]    | D04 T01 §17 | Probe of the pull rule without a copy of every prompt    | none                | 10    |
-| [ ]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand     | 6     |
+| [-]    | D04 T01 §10 | brand.json in every program                              | app-pulls-brand     | 6     |
 | [ ]    | D04 T01 §11 | Impossible SDK identity moved here                       | sdk-pulls-brand     | 6     |
 | [-]    | D04 T01 §12 | App icons embedded by the SDK build                      | sdk-pulls-brand     | 5     |
 | [x]    | D04 T01 §13 | App icon check: referenced parts and the measure command | none                | 4     |
@@ -159,6 +159,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 103/111 verified sections, 2 withdrawn, 2 ready to run now.
+Progress: 103/111 verified sections, 3 withdrawn, 2 ready to run now.
 
 Checklist: 798/832 items completed (includes Commit items).

@@ -46,7 +46,7 @@ depends_on: ["icon-engine"]
 | 8 | §8 | App icons: internet and messages | §4 | [x] |
 | 9 | §9 | App icons: desktop utilities and system tools | §4 | [x] |
 | 10 | §17 | Probe of the pull rule without a copy of every prompt | §3 | [ ] |
-| 11 | §10 | brand.json in every program | §3, §17, §5, §6, §7, §8, §9 | [ ] |
+| 11 | §10 | brand.json in every program | §3, §17, §5, §6, §7, §8, §9 | [-] |
 | 12 | §11 | Impossible SDK identity moved here | §1, §17 | [ ] |
 | 13 | §12 | App icons embedded by the SDK build | §10, §11 | [-] |
 | 14 | §13 | App icon check: referenced parts and the measure command | §4 | [x] |
@@ -391,6 +391,8 @@ Each program gets one pull request from `impossible-brand/brand-json` adding `br
 - [ ] Commit: `consumers: brand.json for every program`
 
 **Test checkpoint:** `python3 -m pytest tests/test_offer_pin.py -q` exits 0, and `gh pr list --repo rizonesoft/Calculator --head impossible-brand/brand-json` shows one pull request after a real run.
+
+> **Withdrawn:** 2026-12-24 | moved to rizonesoft/ImpossibleIcons D01 T01 §5 and §12 (aeb819c). The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 1798054449827270-e6e9f4 and 1798085934229507-940622), that icons are a product of their own: "Withdraw D04 T01 §10 with a pointer to both."
 
 ## 11. Impossible SDK identity moved here
 
