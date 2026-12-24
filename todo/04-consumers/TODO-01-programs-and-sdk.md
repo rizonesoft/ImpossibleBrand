@@ -396,11 +396,17 @@ Each program gets one pull request from `impossible-brand/brand-json` adding `br
 
 ## 11. Impossible SDK identity moved here
 
+> **Started:** 2026-12-24T06:52Z
+
+**Corrected 2026-12-24:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-24T06:30Z; its review chain is kept as `docs/reviews/04-consumers/D04-T01-s11-chain1.md`.
+
 The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, PNGs, `icon.ico`, wordmarks, banners, badges and social preview, MIT) is kept here as every other identity is, in `identity/sdk/`, and the SDK takes its `brand/` from there as a copy.
 
 **Corrected 2026-12-24 before the work:** The plan was to pin a pack with `brand.json` and to render the small sizes with `icon_engine.py`. The family has a better way since: a `copy` row in `site/family.json` of the SDK, which its own workflow keeps in step, as for Iodine, Icons, Cursors, Wallpapers and Sounds. The pictures are taken byte for byte, the small sizes with their own drawings among them, so nothing is rendered again here.
 
 **Corrected 2026-12-24 after plan review:** Six findings. The SDK keeps its `brand/README.md` and its own licence, so it takes two folders and eight single files, not the whole folder. A row follows the main branch of this repository and pins nothing: to go back to an older look, the commit is reverted here, and the next sync carries it. The design document and the goal above say so now. The notice is no picture of the pack; the website names it at each of the 22. `tools/brand.py` draws all pictures in a folder of its own before it replaces one, and refuses a checkout that is not this repository. The offer names the published commit of this repository, and its checkpoint compares the head of the pull request with the commit that was tested. The record names the import; a later redraw makes a new record.
+
+**Corrected 2026-12-24:** The build began between d20dbc8 (06:28Z) and f074109 (06:37Z) without its `Started:` line. The line was written afterwards, before the re-plan, with an instant between the two.
 
 **Phase:** 5
 **Needs:** sdk-pulls-brand
