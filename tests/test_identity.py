@@ -47,7 +47,7 @@ def test_sizes(key):
 def test_a_change_without_a_new_render_is_found(family, monkeypatch, change):
     monkeypatch.setattr(banners, 'PROGRAMS', family)
     monkeypatch.setattr(banners.art, 'ROOT', family.parent)
-    monkeypatch.setattr(banners, 'programs', lambda: json.loads(banners.FACTS.read_bytes()))
+    monkeypatch.setattr(banners, 'programs', lambda lost=False: json.loads(banners.FACTS.read_bytes()))
     for key, fact in FACTS.items():
         for path in banners.sources(key, fact):
             path.parent.mkdir(parents=True, exist_ok=True)
