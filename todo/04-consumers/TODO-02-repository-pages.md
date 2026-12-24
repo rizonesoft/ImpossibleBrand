@@ -345,26 +345,30 @@ The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 17980544
 
 ## 9. Pictures of the screensavers from their own website
 
-The operator said on 2026-12-23, relayed by Oliver Grant (Heliograph 1798058076795603-d71894), that the pictures of the savers may stay for now, and that each new look must follow in every repository that shows it. The banners of Screensavers hold six scenes, taken by hand from `design/frames/` of rizonesoft/Screensavers at one commit. Impossible Screensavers will publish one ready picture of each saver at a fixed address, with its digest in its `site.json`.
+The operator said on 2026-12-23, relayed by Oliver Grant (Heliograph 1798058076795603-d71894), that the pictures of the savers may stay for now, and that each new look must follow in every repository that shows it. The banners of Screensavers hold six scenes, taken by hand from `design/frames/` of rizonesoft/Screensavers at one commit.
+
+**Corrected 2026-12-24:** the pictures are there, so the section waits for nobody. https://screensavers.impossibleos.co/ publishes `stills/<saver>.jpg`, one JPEG of 960 x 540 for each saver, and names its SHA-256 in `site.json` beside the repository and the commit (Heliograph 1798083476526315-a14f13; read on 2026-12-24, all six fit their digest). They show the same moment as the frames that were taken by hand. Two scenes are a part of the picture, as before: Glyphfall its left upper quarter and Clock 640 x 360 from 240, 20.
 
 **Phase:** 5
-**Needs:** saver-pictures
+**Needs:** none
 **Surface:** no
-**Threat model:** Linux with Python 3.12 or newer, Pillow and Playwright Chromium; one writer in the main checkout; the pictures and the list come from the website of Screensavers and are data: only its own host is asked, an answer has a limit in size and time, a picture must have the digest that `site.json` names and be a PNG of a known size before a file here changes, and every file is replaced in one step, so that a stopped run leaves each file old or new and the next run finishes the rest.
+**Threat model:** Linux with Python 3.12 or newer, Pillow and Playwright Chromium; one writer in the main checkout. The list and the pictures come from the website of Screensavers and are data: only its own host is asked, an answer has a limit in size and time, and a picture must have the digest that `site.json` names and be a JPEG of 960 x 540 before a file here changes. Every file is replaced in one step, so that a run that fails or is killed leaves each file old or new, and the next run finishes the rest. The website may publish between two answers: then a digest does not fit, nothing changes here and the next run takes the new one. Out of scope: a website of Screensavers that lies about its own pictures.
 
 **Build order:**
 
-1. Name the addresses. Done when: each scene has one address in the facts of the banner.
+1. Name the addresses. Done when: each scene of Screensavers has one address, and its part of the picture, in the facts of the banner.
 2. See a new picture. Done when: the drift check names the saver whose picture changed.
-3. Take it and draw the banners again. Done when: one command brings scenes, banners, social picture, guide and pack to the new look.
+3. Take it and draw the banners again. Done when: one command brings scenes, banners, social picture, record and pack to the new look.
 
-- [ ] Give each scene of Screensavers its address in `design/program-banners.json`, checked by `programs()` of `tools/program_banners.py`. Done when: a scene without an address, with another host or without a digest in the `site.json` of that host is refused by name. Cheaper substitute: the commit in the guide.
-- [ ] Compare the scenes with the published digests in `borrowed()` of `tools/repo_drift.py`, in place of the comparison with `design/frames/`. Done when: a changed picture is named with its saver and the command that takes it, and a silent website counts as unknown and never as equal. Cheaper substitute: a comparison of dates.
-- [ ] Add `--scenes` to `tools/program_banners.py`: take each changed picture, scale it to 192 x 108 as the scenes are now, and draw the banners and the social picture again. Done when: a wrong digest, a wrong size and a stop between two files each leave whole files, and a second run finishes and then changes nothing. Cheaper substitute: scenes that are replaced without new banners.
-- [ ] Tell the takers of the changed banners with `python3 tools/consumers.py behind --ask` after the release. Done when: Screensavers gets one request that names the files and the commit. Cheaper substitute: a release note.
+- [ ] Give each scene of Screensavers its address and its part of the picture under `scenes` in `design/program-banners.json`, checked by `programs()` of `tools/program_banners.py`. Done when: a scene without an address, an address of another host or outside `stills/`, an entry that no piece of the strip shows, and a part that is not inside 960 x 540 with the shape of a scene are each refused by name. Cheaper substitute: the commit in the guide.
+- [ ] Write in each scene file, as a text of the PNG, the SHA-256 of the picture that it was made from, with `scene()` in `tools/program_banners.py`. Done when: the picture and its origin are one file, so that no stopped run can leave the one new and the other old, and a scene of `identity/programs/screensavers/scenes/` without that text counts as old. Cheaper substitute: a list of digests beside the pictures.
+- [ ] Add `--scenes` to `tools/program_banners.py`: read `site.json`, take each picture whose digest is not the one in its scene, cut it, scale it to 192 x 108, and then draw the banners and the social picture and build the pack again. Done when: a list without a saver, a list of another repository, a wrong digest, a wrong size, a file that is no JPEG and a website that does not answer each end with the name of the saver or the address, exit 1 and change no file; a run killed between two files leaves whole files; and a second run finishes and a third changes nothing. Cheaper substitute: scenes that are replaced without new banners.
+- [ ] Compare the scenes with the published digests in `borrowed()` of `tools/repo_drift.py`, in place of the comparison with `design/frames/`. Done when: a changed picture is named with its saver and with `python3 tools/program_banners.py --scenes`, a silent website is a fault that waits and never counts as equal, and the comparison of the fifteen symbols of Iodine stays as it is. Cheaper substitute: a comparison of dates.
+- [ ] Take the six pictures with the new command, look at both banners and the social picture, and put in `docs/program-banners.md` the way a new look comes here in place of the table of frames. Done when: `python3 tools/program_banners.py --check` and `python3 tools/pack.py check` exit 0, the record of what was looked at is in `docs/quality/program-banners.md`, and no text here names `design/frames/` as the source. Cheaper substitute: the table with new digests.
+- [ ] Tell the takers of the changed banners with `python3 tools/consumers.py behind --ask` after the publication. Done when: Screensavers gets one request that names the files and the commit, or the command says that nobody is behind. Cheaper substitute: a release note.
 - [ ] Commit: `banners: the scenes of Screensavers follow its website`
 
-**Test checkpoint:** `python3 -m pytest -q tests/test_identity.py tests/test_repo_drift.py` exits 0 and `python3 tools/repo_drift.py --check` names no scene.
+**Test checkpoint:** `python3 -m pytest -q tests/test_identity.py tests/test_repo_drift.py` exits 0, `python3 tools/program_banners.py --scenes` run twice changes nothing the second time, and `python3 tools/repo_drift.py --check` names no scene.
 
 ## 10. Brand without the art that moved
 
