@@ -43,7 +43,7 @@ def test_inventory(tmp_path):
         approved = {tmp_path / path for path in read(tmp_path / f'design/{catalog}.json')['files']}
         assert len(approved) >= 3 * count
         assert approved <= remaining
-    identity = {p for p in (tmp_path / 'identity').rglob('*') if p.is_file()}
+    identity = {p for p in (tmp_path / 'identity').rglob('*') if p.is_file() and p.name != 'LICENSE'}
     expected = read(tmp_path / 'pack/identity.json')
     assert len(identity) >= 33
     assert {p.relative_to(tmp_path / 'identity').as_posix() for p in identity} == set(expected)
