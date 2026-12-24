@@ -20,8 +20,8 @@ import time
 SCHEMA_VERSION = 1
 PROFILE = ".conclave/unattended.json"
 AGENTS = ("claude", "codex", "agy")
-# Each agent's own effort values: Claude Code `--effort`, Codex `model_reasoning_effort`, Antigravity `--effort`
-# (`agy --help`, 1.5.5: low|medium|high|xhigh|max; D02 T02 §6).
+# Each agent's own effort values: Claude Code `--effort`, Codex `model_reasoning_effort`, and Antigravity's model-name
+# suffix `-<effort>` (`agy models`, 1.5.20: agy rejects `--effort` for suffixed models; D02 T02 §6).
 EFFORTS = {"claude": ("low", "medium", "high", "xhigh", "max"), "codex": ("minimal", "low", "medium", "high", "xhigh"),
            "agy": ("low", "medium", "high", "xhigh", "max")}
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{1,40}")
@@ -29,8 +29,10 @@ WHOLE = ("min_disk_gb", "min_ram_gb", "tick_seconds", "idle_minutes", "stall_hou
 KEYS = {"schema_version", "name", "agent", "model", "effort", "prompt_file", "branch", "skip_permissions", "tools",
         "preflight", *WHOLE}
 MUST_SET = ("name", "model", "effort")
-# Optional: the other agents this profile can start the run on (`start --agent`), each with its own model and effort.
-OPTIONAL = ("runners",)
+# Optional: the other agents this profile can start the run on (`start --agent`), each with its own model and effort,
+# and `stall_minutes` (default 8) for a live `agy` dirty-tree stall nudge.
+OPTIONAL = ("runners", "stall_minutes")
+DEFAULT_STALL_MINUTES = 8
 RUNNER_KEYS = {"model", "effort"}
 
 
@@ -44,6 +46,18 @@ class ProfileError(ValueError):
     """A run profile the launcher cannot run, named with the file and the key."""
 
 
+MODEL_ID_RE = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9._:/@+\[\]-]{0,127}\Z")
+MODEL_CONTEXT_SUFFIX = re.compile(r"\[[0-9]+[kKmM]\]\Z")
+MODEL_ALIASES = frozenset({
+    "opus", "sonnet", "haiku", "claude", "gemini", "agy", "codex",
+    "gpt", "o1", "o3", "o4", "default", "auto", "latest",
+})
+# Claude Code's own names for the newest model of a tier. A claude runner may name one, so a new model needs no edit in
+# any project: `resolve_model` turns it into the exact id when a run starts, and only that id is launched and recorded.
+CLAUDE_TIERS = ("opus", "sonnet", "haiku", "fable")
+MODEL_MOVING_SUFFIXES = ("-latest", ":latest", "/latest", "-current", "-default", "-auto")
+
+
 def is_agy_orchestrator(model: object) -> bool:
     """Antigravity Orchestrator models manage effort internally across phases and reject `--effort`."""
     return (isinstance(model, str) and not any(c.isspace() for c in model) and "\0" not in model
@@ -51,15 +65,51 @@ def is_agy_orchestrator(model: object) -> bool:
                  or (model.startswith("gemini-pro-orchestrator-") and model != "gemini-pro-orchestrator-")))
 
 
-def load_profile(root) -> dict:
-    """The run profile, every key checked: a fault names `.conclave/unattended.json` and the key, never a default."""
+def is_claude_tier(agent: object, model: object) -> bool:
+    """A claude runner that names a tier (`opus`), not an exact model: it runs on the newest model of that tier."""
+    return agent == "claude" and model in CLAUDE_TIERS
+
+
+def of_tier(tier: str, model: object) -> bool:
+    """Whether an exact id belongs to a tier: `claude-opus-5-6` is an `opus`."""
+    return isinstance(model, str) and bool(re.fullmatch(rf"claude-{tier}-[0-9]+(-[0-9]+)*(\[[0-9]+[kKmM]\])?", model))
+
+
+def resolve_model(tier: str) -> str:
+    """The exact model the installed Claude Code runs for a tier, from the model its answer to one short prompt was
+    billed to: the CLI has no command that names it, and the answer changes with the CLI's version. Raises ProfileError
+    when it cannot be told, so no run is ever recorded under a moving name."""
+    def fault(what: str) -> ProfileError:
+        return ProfileError(f"which model '{tier}' is cannot be told ({what}); check 'claude -p --model {tier}', or name "
+                            f"an exact model id in {PROFILE}")
+
+    try:
+        done = subprocess.run(["claude", "-p", "--safe-mode", "--model", tier, "--effort", "low", "--tools", "",
+                               "--no-session-persistence", "--output-format", "json", "Reply OK"],
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=90, cwd=tempfile.gettempdir(), creationflags=windowless())
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise fault(str(exc)) from None
+    try:
+        answer = json.loads(done.stdout)
+        found = [name for name in answer["modelUsage"] if of_tier(tier, name)]
+    except (ValueError, KeyError, TypeError):
+        raise fault(f"exit {done.returncode}, no usable answer") from None
+    if done.returncode != 0 or answer.get("is_error") or len(found) != 1:
+        raise fault(f"exit {done.returncode}, models {', '.join(answer['modelUsage']) or 'none'}")
+    return found[0]
+
+
+def load_profile(root, *, strict_model: bool = True) -> dict:
+    """The run profile, every key checked: a fault names `.conclave/unattended.json` and the key, never a default.
+    `strict_model=False` allows supervising or stopping an already-marked pre-upgrade run whose profile used an alias."""
     root = Path(root)
     path = root / PROFILE
 
     def fault(key: str, what: str) -> ProfileError:
         return ProfileError(f"{PROFILE}: {key}: {what}")
 
-    def check_model(where: str, model: object) -> str:
+    def check_model(where: str, agent: str, model: object) -> str:
         if isinstance(model, str) and "\0" in model:
             raise fault(where, "must not contain a NUL character")
         if not isinstance(model, str) or not model.strip():
@@ -68,6 +118,15 @@ def load_profile(root) -> dict:
             raise fault(where, "must not contain whitespace")
         if model == "gemini-pro-orchestrator-":
             raise fault(where, "gemini-pro-orchestrator- needs a non-empty suffix")
+        if strict_model and not is_claude_tier(agent, model):
+            if not MODEL_ID_RE.fullmatch(model):
+                raise fault(where, f"must be an ASCII model id of at most 128 characters (got {model!r})")
+            base = MODEL_CONTEXT_SUFFIX.sub("", model)
+            low = base.lower()
+            if (not base or "[" in base or "]" in base or low in MODEL_ALIASES
+                    or any(low.endswith(sfx) for sfx in MODEL_MOVING_SUFFIXES)
+                    or not ("-" in base or any(c.isdigit() for c in base))):
+                raise fault(where, f"must be an exact non-moving model id, not alias/selector {model!r}")
         return model
 
     def check_effort(where: str, agent: str, model: str, effort: object) -> None:
@@ -83,6 +142,11 @@ def load_profile(root) -> dict:
                 if effort is not None:
                     raise fault(where, "must be a non-empty string")
             raise fault(where, f"must be one of {', '.join(efforts)} for {agent}")
+        if agent == "agy" and not (model.endswith(f"-{effort}") and len(model) > len(effort) + 1):
+            raise fault(
+                where,
+                f"does not match model {model!r} (Antigravity carries the effort in the model name, e.g. ...-{effort})",
+            )
 
     try:
         data = json.loads(path.read_bytes().decode("utf-8"))
@@ -107,7 +171,7 @@ def load_profile(root) -> dict:
     must_set = ("name", "model") if orchestrator_intent else MUST_SET
     unset = [key for key in must_set if data[key] is None]
     if unset:
-        raise fault(unset[0], f"is null in the template; set {', '.join(unset)} for this project")
+        raise fault(unset[0], f"is null in the profile; set {', '.join(unset)} for this project")
     # A NUL cannot reach a program's arguments or a file name: refuse it here, not as a ValueError at launch.
     for key in ("model", "effort", "branch", "prompt_file"):
         if isinstance(data[key], str) and "\0" in data[key]:
@@ -116,7 +180,7 @@ def load_profile(root) -> dict:
         raise fault("name", "must match [a-z0-9][a-z0-9-]{1,40}")
     if data["agent"] not in AGENTS:
         raise fault("agent", f"must be one of {', '.join(AGENTS)}")
-    check_model("model", data["model"])
+    check_model("model", data["agent"], data["model"])
     check_effort("effort", data["agent"], data["model"], data["effort"])
     if not isinstance(data["branch"], str) or not data["branch"].strip():
         raise fault("branch", "must be a non-empty string")
@@ -126,6 +190,10 @@ def load_profile(root) -> dict:
         value = data[key]
         if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
             raise fault(key, "must be a whole number above 0")
+    if "stall_minutes" in data:
+        stall_val = data["stall_minutes"]
+        if isinstance(stall_val, bool) or not isinstance(stall_val, int) or stall_val <= 0:
+            raise fault("stall_minutes", "must be a whole number above 0")
     tools = data["tools"]
     if not isinstance(tools, list) or not all(isinstance(t, str) and t and "\0" not in t for t in tools):
         raise fault("tools", "must be a list of command names")
@@ -154,7 +222,7 @@ def load_profile(root) -> dict:
             raise fault(where, "is the profile's own agent, whose model and effort are the profile's")
         if not isinstance(runner, dict) or set(runner) != RUNNER_KEYS:
             raise fault(where, "needs exactly model and effort")
-        model = check_model(f"{where}.model", runner["model"])
+        model = check_model(f"{where}.model", agent, runner["model"])
         check_effort(f"{where}.effort", agent, model, runner["effort"])
     if not isinstance(data["preflight"], list):
         raise fault("preflight", "must be a list of checks")
@@ -407,10 +475,11 @@ def write_atomic(path: Path, text: str) -> None:
 
 def write_claim(root, session: str, pid: int, agent: str, tmux_session: str, started: str | None = None) -> dict:
     """Write `build/unattended-launch.json` naming the run this launch started (the agent's session id, the tmux
-    session the launcher started it in, `<name>-run` in §5, the pid, the agent and the UTC start), through a
-    temporary file and os.replace, and return it. A launch writes it while holding `launch_lock`."""
+    session the launcher started it in, `<name>-run` in §5, the pid, the agent, the UTC start and the tmux socket),
+    through a temporary file and os.replace, and return it. A launch writes it while holding `launch_lock`."""
     claim = {"session": session, "tmux_session": tmux_session, "pid": pid, "agent": agent,
-             "started": started or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+             "started": started or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "tmux_socket": tmux_socket_path()}
     write_atomic(Path(root) / CLAIM, json.dumps(claim, indent=2) + "\n")
     return claim
 
@@ -442,7 +511,8 @@ def tmux_socket_path(environ=None) -> str:
     """The socket `tmux -L TMUX_SOCKET` uses, resolved as tmux resolves it: the real path of $TMUX_TMPDIR (or /tmp),
     then tmux-<uid>/<label>. $TMUX does not apply to a server named with -L."""
     environ = os.environ if environ is None else environ
-    return os.path.join(os.path.realpath(environ.get("TMUX_TMPDIR") or "/tmp"), f"tmux-{os.getuid()}", TMUX_SOCKET)
+    uid = os.getuid() if hasattr(os, "getuid") else 0
+    return os.path.join(os.path.realpath(environ.get("TMUX_TMPDIR") or "/tmp"), f"tmux-{uid}", TMUX_SOCKET)
 
 
 def tmux_session_exists(name: str) -> bool | None:
@@ -561,6 +631,10 @@ def read_claim(root, session_exists=tmux_session_exists) -> tuple[dict | None, b
         return claim, False, f"{CLAIM} lacks {', '.join(missing)}: stale"
     if not isinstance(claim["tmux_session"], str) or not claim["tmux_session"]:
         return claim, False, f"{CLAIM} names no tmux session: stale"
+    if claim.get("tmux_socket") != tmux_socket_path():
+        return claim, None, (f"session {claim['session']} in tmux session {claim['tmux_session']} lives on another "
+                             f"tmux server ({claim.get('tmux_socket') or 'the default one, from an older kit'}): "
+                             "whether it is live cannot be told")
     exists = session_exists(claim["tmux_session"])
     if exists is None:
         return claim, None, (f"whether tmux session {claim['tmux_session']} of session {claim['session']} is live "
