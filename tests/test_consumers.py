@@ -366,7 +366,7 @@ def test_each_kind_of_the_os_has_its_own_source(brand):
 
 
 @pytest.mark.parametrize('name, path, text', [
-    ('OS', 'todo/imports.json', '{"sources": []}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": null}}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": false, "repository": "ImpossibleIcons"}}}'),
+    ('OS', 'todo/imports.json', '{"sources": []}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": null}}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "main", "repository": "ImpossibleIcons"}}}'),
     ('OS', 'todo/imports.json', json.dumps({'sources': {'impossible-icons': {'commit': 'a' * 40, 'repository': ''}}})), ('Browser', 'identity/icon-64.png', None),
     ('OS', 'resources/icons', None), ('OS', 'todo/imports.json', '{'), ('OS', 'todo/imports.json', '[]'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "a"}}}'),
     ('OS', 'todo/imports.json', '{"sources": {}}' + ' ' * 1024 * 1024), ('Browser', 'identity/README.md', b'\xff icon'), ('Browser', 'identity/README.md', None), ('Browser', 'identity/README.md', 'lost'),
