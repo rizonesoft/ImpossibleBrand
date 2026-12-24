@@ -45,7 +45,7 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 5 | §6 | A desktop one can touch | §5 | [x] |
 | 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [x] |
 | 7 | §7 | Rows of the family map and stale guides | §3 | [x] |
-| 8 | §8 | Entrance to the family, and a record of the live website | §7 | [ ] |
+| 8 | §8 | Entrance to the family, and a record of the live website | §7 | [x] |
 | 9 | §9 | Pictures of the screensavers from their own website | §8 | [ ] |
 | 10 | §10 | Brand without the art that moved | §8, §9 | [ ] |
 
@@ -339,9 +339,12 @@ The operator decided on 2026-12-23, relayed by Oliver Grant (Heliograph 17980544
 - [x] Add the row of products to `tools/site/index.html`, made by `tools/showcase.py` from `design/family.json`, `design/program-banners.json` and `identity/programs/<product>/png/`: every project that has an icon there. Done when: `tests/test_showcase.py` finds one card for each such project with its name, its line, its address and an icon that loads, sharp at a screen scale of 1 and 2; each card is one link whose address is that of the same project in `design/family.json`, and Enter on it goes there; the cards stand under the counts, in one column on a phone and beside each other on a desktop; nothing overflows at 320 px; and the text keeps a contrast of 4.5 to 1 in light and dark. Cheaper substitute: five cards typed into the page.
 - [x] Add `--commit SHA` to `tools/showcase.py --out`: `site.json` with the repository, the commit and the SHA-256 of every published file but itself, and in the footer of the first page a link to that commit. Done when: the digests equal the files of the folder, no file is left out, a word that is not a full commit is refused before anything is written, `--commit` without `--out` is refused, the tracked `site/` holds no commit, and the finished folder passes the reading that Impossible SDK does (`live` in `tools/family_sync.py`): the footer link to this repository with the commit of the record, and `files` as an object from path to digest. A wrong repository, another commit, a missing file and a wrong digest each fail that reading. Cheaper substitute: a commit without digests.
 - [x] Pass the commit in `.github/workflows/pages.yml` and in `website()` of `tools/repo_drift.py`. Done when: `tests/test_pages.py` fails when the workflow passes anything but `$GITHUB_SHA`, a server with an old first page beside the new record and one with an old record beside the new page each make `--live` fail by name, `--live` compares `site.json` and the first page too, and passes on the published commit. Cheaper substitute: a live check that skips the two files.
-- [ ] Commit: `site: an entrance to the family, and a record of what is live`
+- [x] Commit: `site: an entrance to the family, and a record of what is live`
 
 **Test checkpoint:** with Pillow, NumPy, markdown-it-py, and Playwright with its Chromium (Firefox and WebKit for `SHOWCASE_BROWSER`), `python3 -m pytest -q tests/test_showcase.py tests/test_pages.py tests/test_repository.py tests/test_requests.py tests/test_repo_drift.py` exits 0, and after the publication `python3 tools/repo_drift.py --live` exits 0 and `https://brand.impossibleos.co/site.json` names the commit of main.
+
+> **Verified:** 2026-12-24 | §8 | d20dbc83ef336a09fca59a8ff9ad4da363097112
+> **Review:** `docs/reviews/d04-t02-s8.json`
 
 ## 9. Pictures of the screensavers from their own website
 

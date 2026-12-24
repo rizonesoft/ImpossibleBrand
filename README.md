@@ -1,4 +1,4 @@
-<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-24 seen=571c22b52fec -->
+<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-24 seen=d7a22ac605d6 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-brand/banner-light.png">
@@ -104,6 +104,7 @@ Then run `python3 tools/consumers.py behind --ask`. It compares the icons and ba
 | [`wallpapers/`](wallpapers/) | Five 2560 x 1440 JPEG wallpaper pairs, with Silk Dark as the default |
 | [`identity/impossible-brand/`](identity/impossible-brand/) | This repository's own icon, banners and social preview; `python3 tools/identity.py` renders them |
 | [`identity/programs/`](identity/programs/) | The banners of nine programs (see [their guide](docs/program-banners.md)) |
+| [`identity/sdk/`](identity/sdk/) | The icon, banners, wordmarks and badges of Impossible SDK, under MIT (see [the guide](docs/program-banners.md#the-identity-of-impossible-sdk)) |
 | [`design/family.json`](design/family.json) | The projects and programs linked above and on the website; `python3 tools/repository.py` writes the links here, `--links` asks each address and `--about` sets the About box from [`design/repository.json`](design/repository.json) |
 | [`docs/images/`](docs/images/) | The picture of the whole set at the top of this page; `python3 tools/readme_picture.py` draws it from the pack |
 | [`docs/icons.md`](docs/icons.md) | The art rules: grid, palette, light, small-size rules and the icon set |
@@ -219,7 +220,7 @@ The art was seeded from Impossible OS at commit `75c468c32`. Until the OS import
 
 ## Licence
 
-GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). Third-party art keeps its own licence, listed in [CREDITS.md](CREDITS.md).
+GPL-3.0-only, like Impossible OS ([LICENSE](LICENSE)). The identity of Impossible SDK is [MIT](identity/sdk/LICENSE). Third-party art keeps its own licence, listed in [CREDITS.md](CREDITS.md).
 
 ## How do I run the full suite?
 

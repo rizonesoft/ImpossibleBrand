@@ -50,3 +50,7 @@ The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [ri
 | Cloud | Filled | U+E753 | `ed271c39836b8ab91b6482eeaf73c4a2e1ba1767881de7740e3f47e79ea8fda8` |
 | Game | Regular | U+E7FC | `53d3c3742a65f7f05667b4e574e8a357afd4a4c2a26100606c9ce37b6b63396c` |
 | Download | Accent | U+E896 | `6ce0debaa51e8e1875b340234d88d76e9f7fddbe4fd443f3bdb1c80414a28d4e` |
+
+## The identity of Impossible SDK
+
+The 22 pictures in [`identity/sdk/`](../identity/sdk/) came from `brand/` of [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) byte for byte, with their MIT notice. [`docs/quality/sdk-identity.json`](quality/sdk-identity.json) names the commit and the digest of each. They are not drawn by the tool above: `python3 tools/brand.py --brand <this checkout>` of the SDK draws the PNGs, the wordmarks, the banners and the badges from the drawings in `icon/`, and the SDK takes them back as a copy, like every other taker. To go back to an older look, revert the commit here.

@@ -129,12 +129,17 @@ def inventory(root, sizes, errors=None, *, before_categories=False, status=None)
 
     for orphan in sorted(fingerprints):
         report(f'orphan fingerprint: {orphan}')
+    yield from identities(root)
 
+
+def identities(root):
+    """Every picture of identity/, each with the status that pack/identity.json gives it."""
     identity = root / 'identity'
     statuses = read(root / 'pack/identity.json')
     if not isinstance(statuses, dict):
         raise TypeError('pack/identity.json must map identity paths to statuses')
-    paths = {p.relative_to(identity).as_posix(): p for p in identity.rglob('*') if p.is_file()}
+    # A LICENSE is no picture: it is the notice of the pictures beside it, where theirs is another than that of the pack.
+    paths = {p.relative_to(identity).as_posix(): p for p in identity.rglob('*') if p.is_file() and p.name != 'LICENSE'}
     if not paths or paths.keys() != statuses.keys():
         raise ValueError(f'identity inventory mismatch: {sorted(paths.keys() ^ statuses.keys())}')
     for key, path in paths.items():

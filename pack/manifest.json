@@ -8389,6 +8389,257 @@
     },
     {
       "kind": "identity",
+      "name": "sdk/badge-dark.png",
+      "requested_by": [],
+      "sha256": "023080dc299428dd819d6d2875b88b6b3a28166a02166881d7f2593e3ac5305f",
+      "sizes": [
+        404,
+        72
+      ],
+      "source": "identity/sdk/badge-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/badge-light.png",
+      "requested_by": [],
+      "sha256": "a9c9b346a3a981465b2b050e6d0eead32b2679ea5df533afb56e597158f9536e",
+      "sizes": [
+        404,
+        72
+      ],
+      "source": "identity/sdk/badge-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/banner-dark.png",
+      "requested_by": [],
+      "sha256": "46776a1bbc6eeba2d31e99abfc27bf9ce25cab79506faf1dc6f46a9adb52efe9",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/sdk/banner-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/banner-light.png",
+      "requested_by": [],
+      "sha256": "7e98d8b16e1112efe8094fdba7e98563e2ce7bebf2604349a3cb03760f2eba9f",
+      "sizes": [
+        2560,
+        720
+      ],
+      "source": "identity/sdk/banner-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon.ico",
+      "requested_by": [],
+      "sha256": "44b17d4de738850c219c944e989bb7649fcf89d68e65befedd4b559320bcd61c",
+      "sizes": [
+        16,
+        20,
+        24,
+        32,
+        48,
+        64,
+        256
+      ],
+      "source": "identity/sdk/icon.ico",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon/glyph.svg",
+      "requested_by": [],
+      "sha256": "f4ee308b259b05e1e377fe505434d08ab2b5ff0598bcacfc3c2569fb02d88067",
+      "sizes": [],
+      "source": "identity/sdk/icon/glyph.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon/icon-16.svg",
+      "requested_by": [],
+      "sha256": "e51329bc655c3f6634a3cc62719b858439df1a1b17d87fe965fdbac345e1b3d8",
+      "sizes": [],
+      "source": "identity/sdk/icon/icon-16.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon/icon-20.svg",
+      "requested_by": [],
+      "sha256": "c5b53cb90c849ad92055ec3cb01ca3fcadc6a16144687b5baa579dd69fd70460",
+      "sizes": [],
+      "source": "identity/sdk/icon/icon-20.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon/icon-24.svg",
+      "requested_by": [],
+      "sha256": "bc1ed5643f03a4b94edcb7b1bff63635b3c2efd8c3508c46f7a3c16b1e4cccd9",
+      "sizes": [],
+      "source": "identity/sdk/icon/icon-24.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon/icon-32.svg",
+      "requested_by": [],
+      "sha256": "4f9882ae17f3e5f322fdd332644b89ccde02378b84825e3341c63344fd878d64",
+      "sizes": [],
+      "source": "identity/sdk/icon/icon-32.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/icon/icon.svg",
+      "requested_by": [],
+      "sha256": "4ccfb1097d0134d1b6cbe70b7c0835550701ed4fc3efed9b1c5bf72ea4432457",
+      "sizes": [],
+      "source": "identity/sdk/icon/icon.svg",
+      "status": "hand-authored"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-128.png",
+      "requested_by": [],
+      "sha256": "4264212117f19493e3cd53ee72919c16892dd8d95e4491658df16c9d0243f067",
+      "sizes": [
+        128,
+        128
+      ],
+      "source": "identity/sdk/png/icon-128.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-16.png",
+      "requested_by": [],
+      "sha256": "3329f6957b1f3eeb9732d6ca46ab588598867568c3206d1cd20c296fc1e79a66",
+      "sizes": [
+        16,
+        16
+      ],
+      "source": "identity/sdk/png/icon-16.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-20.png",
+      "requested_by": [],
+      "sha256": "941c90dfd1e7673a8156f585722cc495c83aded3f866918283a8fd34330f5cf1",
+      "sizes": [
+        20,
+        20
+      ],
+      "source": "identity/sdk/png/icon-20.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-24.png",
+      "requested_by": [],
+      "sha256": "70f0f63fe329b85e985277929a1ed1e3e0c3caf179f30b7927709b56f2620c2a",
+      "sizes": [
+        24,
+        24
+      ],
+      "source": "identity/sdk/png/icon-24.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-256.png",
+      "requested_by": [],
+      "sha256": "6323adb25b0574d81d0de2fc9a8babd825c6af708999dc7a29ab631a10bc0bf2",
+      "sizes": [
+        256,
+        256
+      ],
+      "source": "identity/sdk/png/icon-256.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-32.png",
+      "requested_by": [],
+      "sha256": "93f455c2fee27bf6c99db45b2cfc362234eee70145084e4bfc63ed9c22d9d980",
+      "sizes": [
+        32,
+        32
+      ],
+      "source": "identity/sdk/png/icon-32.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-48.png",
+      "requested_by": [],
+      "sha256": "bc6352a020e16f186d6356f1bd57063a844a71e46724ccc3652fb1889b18ea95",
+      "sizes": [
+        48,
+        48
+      ],
+      "source": "identity/sdk/png/icon-48.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/png/icon-64.png",
+      "requested_by": [],
+      "sha256": "63dfae4580584e69a40b0ddffbc206497385be4ee70523352b197220e5d2c9bc",
+      "sizes": [
+        64,
+        64
+      ],
+      "source": "identity/sdk/png/icon-64.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/social-preview.png",
+      "requested_by": [],
+      "sha256": "4fc252e06d0acb5eba04e6cbfdd368f073c4c1e6e9ac627568bcc5a7495fa895",
+      "sizes": [
+        1280,
+        640
+      ],
+      "source": "identity/sdk/social-preview.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/wordmark-dark.png",
+      "requested_by": [],
+      "sha256": "3a1fa9d63c8b3af4c4b66de2b84bdbf34a4fe184b8ce558b0f81830917679d54",
+      "sizes": [
+        1448,
+        230
+      ],
+      "source": "identity/sdk/wordmark-dark.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
+      "name": "sdk/wordmark-light.png",
+      "requested_by": [],
+      "sha256": "f799e275b2dbe4f06b3ab116e409c7441c5f35cb7632f81504d7b5813d6ab911",
+      "sizes": [
+        1448,
+        230
+      ],
+      "source": "identity/sdk/wordmark-light.png",
+      "status": "generated"
+    },
+    {
+      "kind": "identity",
       "name": "shortcuts/boot-tcg.ico",
       "requested_by": [],
       "sha256": "a3f79125053d80a2219ad45281e50acf275e19e97e6840df966e2c8cb9dbf901",

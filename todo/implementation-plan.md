@@ -48,7 +48,7 @@ Sections: 38 | Checklist items: 256
 | [x]    | D04 T02 §6  | A desktop one can touch                                  | none        | 9     |
 | [x]    | D04 T02 §3  | Drift check and repair for every asset                   | none        | 10    |
 | [x]    | D04 T02 §7  | Rows of the family map and stale guides                  | none        | 7     |
-| [ ]    | D04 T02 §8  | Entrance to the family, and a record of the live website | none        | 8     |
+| [x]    | D04 T02 §8  | Entrance to the family, and a record of the live website | none        | 8     |
 | [-]    | D06 T02 §18 | Front view for Registry Editor and Installer             | none        | 5     |
 
 ### Phase 3: Engine
@@ -159,6 +159,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 104/111 verified sections, 3 withdrawn, 2 ready to run now.
+Progress: 105/111 verified sections, 3 withdrawn, 2 ready to run now.
 
-Checklist: 799/837 items completed (includes Commit items).
+Checklist: 800/837 items completed (includes Commit items).

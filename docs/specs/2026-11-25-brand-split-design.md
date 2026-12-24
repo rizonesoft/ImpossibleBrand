@@ -133,7 +133,7 @@ Updated 2026-12-14. The shipped pack supersedes the proposed Linux move. Windows
 | 6. Cursors | Three themes: our own Windows 11 style set, drawn in session, replaces Adwaita as the default; our own Mac style set; Adwaita kept as the Linux style. Every drawn theme covers every cursor name in the contract |
 | 7. System icons and wallpapers | The OS shell's colour system icons, designed ahead in session, and the five wallpaper pairs are wired, validated, rendered and listed in the pack |
 
-**Phase 5 ownership.** The run wires the 40 approved Brand app icons from the pack. Heliograph keeps its own Handoff icon and native drawings in `brand/icon/`. Impossible SDK's identity images (`brand/`, MIT, notice kept) move here and `tools/brand.py` reads them from its pinned pack. Fonts stay inputs from where they live now, and the WinUI comparison stays in the SDK's reference workflow.
+**Phase 5 ownership.** The run wires the 40 approved Brand app icons from the pack. Heliograph keeps its own Handoff icon and native drawings in `brand/icon/`. Impossible SDK's identity images (`brand/`, MIT, notice kept) move here and `tools/brand.py` reads them from its pinned pack. (Changed on 2026-12-24: they stand in `identity/sdk/`, the SDK takes them as a copy through `site/family.json`, and it needs no `brand.json` for them.) Fonts stay inputs from where they live now, and the WinUI comparison stays in the SDK's reference workflow.
 
 ### Phase 4 switch-over
 

@@ -9,7 +9,7 @@ depends_on: ["icon-engine"]
 
 # TODO-01 -- Programs and SDK
 
-> **Goal:** Every program repository and Impossible SDK pin the brand pack in `brand.json`, 40 programs use their approved app icons from the pack and Heliograph keeps Handoff in its own repository, requests from every consumer are collected here automatically, and Impossible SDK's identity images live here.
+> **Goal:** The programs and Impossible SDK take their art as copies that `site/family.json` of the SDK lists and its workflow keeps in step, Heliograph keeps Handoff in its own repository, requests from every consumer are collected here automatically, and Impossible SDK's identity images live here. (Until 2026-12-24 the goal was a pin in `brand.json`; app icons belong to Impossible Icons since §10 and §12 were withdrawn.)
 
 > **Current state:** Measured 2026-11-25. 41 program repositories sit beside this one in `~/ImpossibleOS/`, each with an `app.json`; 40 have no app icon, and Heliograph keeps the one it already has (its own `brand/`, with 16, 20, 24 and 32 px drawings), which this repository records and does not redraw: Browser, Calculator, Calendar, CharacterMap, Chat, Chess, Clock, Colophon, ColorPicker, Command, Compare, DiskMap, FTP, Fonts, Heliograph, IconEditor, Imprint, Magnifier, Mail, MediaPlayer, Minesweeper, Music, NewsReader, Nibble, Notepad, OnScreenKeyboard, Paint, Perihelion, Photos, RemoteDesktop, Rename, SSH, Screensavers, Solitaire, SoundRecorder, StickyNotes, Stillframe, Sudoku, Weather, WordPad and Zip. Their unattended runs merge only pull requests from branches named `impossible-os/...` (the `PULLS` rule Impossible SDK's `tools/new_app.py` writes into each `docs/unattended-prompt.md`), so a pull request from this repository is not taken yet. Impossible SDK keeps its own identity in `brand/` (MIT) rendered by its `tools/brand.py`, and its own run is often live: it is never edited from here.
 
@@ -26,9 +26,9 @@ depends_on: ["icon-engine"]
 ## Outcome
 
 - `python3 tools/requests.py collect` files every new request from every consumer as one section here, and a second run with the same inputs changes nothing.
-- Every program repository's `main` holds `brand.json`. The pack supplies 40 promoted app icons. Heliograph keeps Handoff in its own `brand/icon/` directory.
+- The 22 pictures of Impossible SDK's identity stand in `identity/sdk/`, and the SDK was offered to take them from here. The app icons of the programs come from Impossible Icons. Heliograph keeps Handoff in its own `brand/icon/` directory.
 
-**Adjacency:** list=applicable @ D04 T01 §1; document=not-applicable (no document is produced); settings=not-applicable (consumers are listed in data, not tuned); reporting=applicable @ D04 T01 §2; notifications=not-applicable (requests are committed files read on a schedule); permissions=applicable @ D04 T01 §3; audit=applicable @ D04 T01 §2; exchange=applicable @ D04 T01 §10; reverse=applicable @ D04 T01 §10
+**Adjacency:** list=applicable @ D04 T01 §1; document=not-applicable (no document is produced); settings=not-applicable (consumers are listed in data, not tuned); reporting=applicable @ D04 T01 §2; notifications=not-applicable (requests are committed files read on a schedule); permissions=applicable @ D04 T01 §3; audit=applicable @ D04 T01 §2; exchange=applicable @ D04 T01 §11; reverse=applicable @ D04 T01 §11
 
 **Adjacency rationale:** `consumers.json` is the list of who pins the pack (§1). Collect reports what it filed and keeps every requester on the asset, which is the audit trail (§2). Each program decides whether to take this repository's pull requests, which is the permission boundary (§3). The `brand.json` pull requests are the exchange, and a pin can always move back to an earlier commit, the reverse (§10).
 
@@ -400,10 +400,12 @@ The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, 
 
 **Corrected 2026-12-24 before the work:** The plan was to pin a pack with `brand.json` and to render the small sizes with `icon_engine.py`. The family has a better way since: a `copy` row in `site/family.json` of the SDK, which its own workflow keeps in step, as for Iodine, Icons, Cursors, Wallpapers and Sounds. The pictures are taken byte for byte, the small sizes with their own drawings among them, so nothing is rendered again here.
 
+**Corrected 2026-12-24 after plan review:** Six findings. The SDK keeps its `brand/README.md` and its own licence, so it takes two folders and eight single files, not the whole folder. A row follows the main branch of this repository and pins nothing: to go back to an older look, the commit is reverted here, and the next sync carries it. The design document and the goal above say so now. The notice is no picture of the pack; the website names it at each of the 22. `tools/brand.py` draws all pictures in a folder of its own before it replaces one, and refuses a checkout that is not this repository. The offer names the published commit of this repository, and its checkpoint compares the head of the pull request with the commit that was tested. The record names the import; a later redraw makes a new record.
+
 **Phase:** 5
 **Needs:** sdk-pulls-brand
 **Surface:** no
-**Threat model:** Read only the committed tree of the SDK at one commit, never its working folder, where its own run may work. A file that is no ordinary file, or a path outside `brand/`, is refused. Nothing in the SDK is written but the branch of the pull request, from a worktree outside both folders. Until the SDK merged it, its own `brand/` stays the source of its README and website, so an open pull request breaks nothing.
+**Threat model:** Read only the committed tree of the SDK at one commit, never its working folder, where its own run may work. A file that is no ordinary file, or a path outside `brand/` other than the root `LICENSE`, is refused. `tools/brand.py` writes in a checkout of this repository: a wrong folder is refused before the first write, and a failed render leaves every picture as it was. Nothing in the SDK is written but the branch of the pull request, from a worktree outside both folders. Until the SDK merged it, its own `brand/` stays the source of its README and website, so an open pull request breaks nothing.
 
 **Build order:**
 
@@ -413,13 +415,13 @@ The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, 
 
 - [ ] Copy the 22 pictures of `brand/` at the SDK's `origin/main` from Git into `identity/sdk/`, in the same folders. Done when: each blob has the same ID as there. Cheaper substitute: a copy of the working folder.
 - [ ] Record the commit and the SHA-256 of each file in `docs/quality/sdk-identity.json`. Done when: the record names 22 files and one commit. Cheaper substitute: the commit alone.
-- [ ] Keep the MIT notice of the SDK as `identity/sdk/LICENSE`, name it in `CREDITS.md` and in the sentence there about `identity/`, and give the pictures their status in `pack/identity.json`. Done when: `python3 tools/pack.py check` exits 0, the pack lists the 22 pictures, and no text calls them GPL. Cheaper substitute: the row in `CREDITS.md` alone.
+- [ ] Keep the MIT notice of the SDK as `identity/sdk/LICENSE`, name it in `CREDITS.md`, `README.md` and at each of the pictures on the website, and give the pictures their status in `pack/identity.json`. Done when: `python3 tools/pack.py check` exits 0, the pack lists the 22 pictures and not the notice, and no text calls them GPL. Cheaper substitute: the row in `CREDITS.md` alone.
 - [ ] Say in `docs/program-banners.md` where the identity of the SDK stands and that `tools/brand.py` of the SDK draws it. Done when: the guide names both. Cheaper substitute: a comment in the test.
 - [ ] Write `tests/test_sdk_identity.py`. Done when: it passes, and fails for a changed byte, a missing file and one too many. Cheaper substitute: a count of files.
-- [ ] Open the pull request of the SDK. In `site/family.json` the folder `brand/icon` is no longer owned there, the SDK takes `identity/sdk` as `brand`, and Impossible OS takes `sdk.svg` from here. `tools/brand.py` gets `--brand`, the checkout of this repository whose `identity/sdk/` it reads and writes; the fonts and the comparison with WinUI stay as they are. Done when: the tests of the SDK pass in the worktree, `family_sync.py status` there says "in step" for both rows, and the diff touches only those files and `brand/README.md`. Cheaper substitute: deleting `brand/` in the SDK.
+- [ ] Open the pull request of the SDK. In `site/family.json` the folder `brand/icon` is no longer owned there, the SDK takes `icon/`, `png/` and the eight single files of `identity/sdk/` as its `brand/`, and Impossible OS takes `sdk.svg` from here. `tools/brand.py` gets `--brand`, the checkout of this repository whose `identity/sdk/` it reads and writes; the fonts and the comparison with WinUI stay as they are. Done when: the tests of the SDK pass in the worktree, among them a wrong folder and a render that fails after the first picture; its check of the family says "in step" for each new row against the published commit of this repository, twice; `brand/` there is untouched but for its `README.md`; and the text of the pull request names both commits. Cheaper substitute: deleting `brand/` in the SDK.
 - [ ] Commit: `identity: Impossible SDK's identity`
 
-**Test checkpoint:** `python3 -m pytest tests/test_sdk_identity.py -q` and `python3 tools/pack.py check` exit 0, and `gh pr view --repo rizonesoft/ImpossibleSDK impossible-brand/sdk-identity --json state -q .state` prints `OPEN` or `MERGED`.
+**Test checkpoint:** `python3 -m pytest tests/test_sdk_identity.py -q` and `python3 tools/pack.py check` exit 0, and `gh pr view --repo rizonesoft/ImpossibleSDK impossible-brand/sdk-identity --json state,headRefOid,baseRefName` names `OPEN` or `MERGED`, `main` and the commit that was tested.
 
 ## 12. App icons embedded by the SDK build
 

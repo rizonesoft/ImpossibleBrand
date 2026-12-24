@@ -42,6 +42,11 @@ def words(name):
     return text[:1].upper() + text[1:]
 
 
+def notice(source):
+    """The licence of a file: the notice that stands nearest above it."""
+    return next(path.as_posix() for folder in Path(source).parents if (ROOT / (path := folder / "LICENSE")).is_file())
+
+
 def assets():
     """The assets of the manifest in the order of the page, each with its title, address and licence."""
     manifest = json.loads((ROOT / "pack/manifest.json").read_bytes())
@@ -55,7 +60,7 @@ def assets():
         group = records[item["name"]]["category"] if kind == "icon" else theme or kind
         found.append(dict(item, group=group, title=records[item["name"]]["label"] if kind == "icon" else words(Path(item["name"].removeprefix("programs/")).with_suffix("").as_posix() if kind == "identity" else item["name"]),
                           address=re.sub(r"[^A-Za-z0-9_-]+", "-", "-".join(filter(None, (kind, theme, item["name"])))),
-                          licence=licences.get(theme, "LICENSE")))
+                          licence=licences.get(theme) or notice(item["source"])))
     order = [*FOLDERS, *THEMES, *KINDS]
     found.sort(key=lambda a: (list(KINDS).index(a["kind"]), order.index(a["group"]), a["name"]))
     if len({a["address"] for a in found}) != len(found):

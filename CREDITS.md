@@ -1,10 +1,11 @@
 # Credits
 
-The art in `icons/`, `identity/` and `wallpapers/` is original Impossible OS artwork under GPL-3.0-only ([LICENSE](LICENSE)). Third-party art is listed here with its licence.
+The art in `icons/`, `identity/` and `wallpapers/` is original Impossible OS artwork under GPL-3.0-only ([LICENSE](LICENSE)), except the identity of Impossible SDK in `identity/sdk/`, which is MIT. Third-party art is listed here with its licence.
 
 | What | Where | From | Licence |
 | --- | --- | --- | --- |
 | Adwaita cursor theme | `cursors/` | GNOME [adwaita-icon-theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme), by the GNOME Project (<http://www.gnome.org>) | LGPL-3.0 or CC BY-SA 3.0 US, see [cursors/COPYING](cursors/COPYING) |
+| Identity of Impossible SDK | `identity/sdk/` | [Impossible SDK](https://github.com/rizonesoft/ImpossibleSDK), `brand/` at commit cc977be4, Copyright (c) 2026 Rizonesoft | MIT, see [identity/sdk/LICENSE](identity/sdk/LICENSE) |
 | Inter Bold digit outlines (the launcher icons' number pill) | `scripts/campaign-icon.py` | [Inter](https://github.com/rsms/inter), Copyright 2020 The Inter Project Authors, by way of Impossible OS's `resources/fonts/` | SIL OFL 1.1, see [scripts/licenses/LICENSE-Inter](scripts/licenses/LICENSE-Inter) |
 
 Brand adjusted only the vertical click coordinates in Adwaita `copy` and `no-drop`. The upstream image pixels and licence notice are unchanged.
