@@ -101,6 +101,15 @@ def test_offline_no_changes(family,monkeypatch):
     assert snapshot(family) == before
 
 
+def test_a_record_of_other_sources_is_named(monkeypatch):
+    """An edit of a source, of this tool among them, makes the pictures old, and the drift check runs this before a proof does."""
+    art.main(['--check'])
+    monkeypatch.setattr(art,'pending',lambda: ['icon.ico','banner-dark.png'])
+    monkeypatch.setattr(art,'generate',pytest.fail)
+    with pytest.raises(SystemExit,match='icon.ico, banner-dark.png.*brand_quality.py --render'):
+        art.main(['--check'])
+
+
 @pytest.mark.parametrize('failure',['copy','replace'])
 def test_publish_failure(family,monkeypatch,failure):
     staging = family.parent/'new'

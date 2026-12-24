@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render this repository's own identity from its sources: python3 tools/identity.py
+"""Render this repository's own identity from its sources: python3 tools/identity.py [--check]
 
 identity/impossible-brand/icon/ holds the sources: icon.svg for frames above 64 pixels and icon-small.svg, a bolder
 drawing with three larger paints, for 64 and below. This writes, beside them:
@@ -13,6 +13,7 @@ Needs Pillow, Python Playwright, rsvg-convert and a Chromium (CHROME, or Playwri
 banners are this repository's own; the wordmark's font (Plus Jakarta Sans, OFL) is read from Google Fonts while
 rendering, as Impossible SDK's banners are.
 """
+import argparse
 import base64
 import glob
 from hashlib import sha256
@@ -310,11 +311,18 @@ def publish(folder, home=None, last=()):
     shutil.rmtree(tmp)
 
 
-def main():
+def main(arguments=()):
+    parser = argparse.ArgumentParser(description="Render this repository's own identity from its sources")
+    parser.add_argument('--check',action='store_true',help='write nothing, and exit 1 when a picture is not made from its sources of today')
+    if parser.parse_args(arguments).check:
+        if old := pending():
+            raise SystemExit(f"docs/quality/brand.json does not fit the sources of {', '.join(old)}; after this command, "
+                             'python3 tools/brand_quality.py --render makes the record')
+        return
     with tempfile.TemporaryDirectory() as tmp:
         generate(Path(tmp), pending())
         publish(Path(tmp))
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

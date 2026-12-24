@@ -107,7 +107,7 @@ def made():
             yield Fault("design/family.json", f"differs from the list of Impossible SDK in {name} (python3 tools/repository.py --family, then python3 tools/repository.py)", "make")
     except ValueError as error:
         yield Fault("design/family.json", str(error), "wait" if isinstance(error, repository.Silent) else "person")
-    for tool, place in (("repository.py", "README.md"), ("readme_picture.py", "docs/images"), ("showcase.py", "site"), ("program_banners.py", "identity/programs")):
+    for tool, place in (("repository.py", "README.md"), ("readme_picture.py", "docs/images"), ("showcase.py", "site"), ("program_banners.py", "identity/programs"), ("identity.py", "identity/impossible-brand")):
         done = subprocess.run([sys.executable, "-B", f"tools/{tool}", "--check"], cwd=ROOT, capture_output=True, text=True)
         if done.returncode:
             yield Fault(place, f"{done.stderr.strip() or f'its check stopped with exit code {done.returncode}'} (python3 tools/{tool})", "make")
