@@ -53,4 +53,10 @@ The symbols in `identity/programs/iodine/symbols/` are the 20 px drawings of [ri
 
 ## The identity of Impossible SDK
 
-The 22 pictures in [`identity/sdk/`](../identity/sdk/) came from `brand/` of [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) byte for byte, with their MIT notice. [`docs/quality/sdk-identity.json`](quality/sdk-identity.json) names the commit and the digest of each. They are not drawn by the tool above: `python3 tools/brand.py --brand <this checkout>` of the SDK draws the PNGs, the wordmarks, the banners and the badges from the drawings in `icon/`, and the SDK takes them back as a copy, like every other taker. To go back to an older look, revert the commit here.
+The 22 pictures in [`identity/sdk/`](../identity/sdk/) came from `brand/` of [rizonesoft/ImpossibleSDK](https://github.com/rizonesoft/ImpossibleSDK) byte for byte, with their MIT notice. [`docs/quality/sdk-identity.json`](quality/sdk-identity.json) names the commit and the digest of each. They are not drawn by the tool above. To draw them again:
+
+1. Change a drawing in `identity/sdk/icon/`. It may hold shapes and gradients of its own and nothing else.
+2. In a built checkout of the SDK, with `rsvg-convert`, ImageMagick and Chromium, run `python3 tools/brand.py --os <checkout of Impossible OS> --brand <this checkout>`. It draws all PNGs, the icon file, the wordmarks, the banners and the badges, and puts them here only when each one is ready.
+3. Run `python3 tools/pack.py build` and `python3 tools/showcase.py` here, and commit. The manifest of the pack holds the digest of each new picture; the record of 2026-12-24 stays as it is, since it tells what came from the SDK.
+
+The SDK and Impossible OS take the pictures as copies, like every other taker. To go back to an older look, revert the commit here.

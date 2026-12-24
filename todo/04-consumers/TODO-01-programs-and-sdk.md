@@ -408,6 +408,8 @@ The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, 
 
 **Corrected 2026-12-24:** The build began between d20dbc8 (06:28Z) and f074109 (06:37Z) without its `Started:` line. The line was written afterwards, before the re-plan, with an instant between the two.
 
+**Corrected 2026-12-24 after the second plan review:** Ten findings, the threat model as it was. "Leaves every picture as it was" covers the exchange too: the tool puts the whole folder in place with two moves, takes the first back when the second fails, and the next run ends what a killed one left. A link anywhere in the folder is refused, and so is a drawing with more than shapes and gradients. The record belongs to the commit that took the pictures in, so a redraw leaves it true and needs only the manifest of the pack. The way out and back was run with the real rows and the real repair between throwaway repositories.
+
 **Phase:** 5
 **Needs:** sdk-pulls-brand
 **Surface:** no
@@ -415,16 +417,16 @@ The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, 
 
 **Build order:**
 
-1. Copy the identity. Done when: `identity/sdk/` equals `brand/` of the SDK commit byte for byte, with licence, credit and pack entry.
+1. Copy the identity. Done when: the 22 pictures in `identity/sdk/` equal those in `brand/` of the SDK commit byte for byte, and its `LICENSE` equals the root one, with licence, credit and pack entry.
 2. Publish it. Done when: `origin/main` holds it, since the row of the SDK is read from there.
-3. Offer the SDK the change. Done when: one pull request from `impossible-brand/sdk-identity` is open.
+3. Offer the SDK the change. Done when: one pull request from `impossible-brand/sdk-identity` is open or merged.
 
 - [ ] Copy the 22 pictures of `brand/` at the SDK's `origin/main` from Git into `identity/sdk/`, in the same folders. Done when: each blob has the same ID as there. Cheaper substitute: a copy of the working folder.
 - [ ] Record the commit and the SHA-256 of each file in `docs/quality/sdk-identity.json`. Done when: the record names 22 files and one commit. Cheaper substitute: the commit alone.
 - [ ] Keep the MIT notice of the SDK as `identity/sdk/LICENSE`, name it in `CREDITS.md`, `README.md` and at each of the pictures on the website, and give the pictures their status in `pack/identity.json`. Done when: `python3 tools/pack.py check` exits 0, the pack lists the 22 pictures and not the notice, and no text calls them GPL. Cheaper substitute: the row in `CREDITS.md` alone.
 - [ ] Say in `docs/program-banners.md` where the identity of the SDK stands and that `tools/brand.py` of the SDK draws it. Done when: the guide names both. Cheaper substitute: a comment in the test.
-- [ ] Write `tests/test_sdk_identity.py`. Done when: it passes, and fails for a changed byte, a missing file and one too many. Cheaper substitute: a count of files.
-- [ ] Open the pull request of the SDK. In `site/family.json` the folder `brand/icon` is no longer owned there, the SDK takes `icon/`, `png/` and the eight single files of `identity/sdk/` as its `brand/`, and Impossible OS takes `sdk.svg` from here. `tools/brand.py` gets `--brand`, the checkout of this repository whose `identity/sdk/` it reads and writes; the fonts and the comparison with WinUI stay as they are. Done when: the tests of the SDK pass in the worktree, among them a wrong folder and a render that fails after the first picture; its check of the family says "in step" for each new row against the published commit of this repository, twice; `brand/` there is untouched but for its `README.md`; and the text of the pull request names both commits. Cheaper substitute: deleting `brand/` in the SDK.
+- [ ] Write `tests/test_sdk_identity.py`. Done when: it passes, and fails for a changed byte, a missing file, one too many, another commit in the record, a changed notice and a card without its licence. Cheaper substitute: a count of files.
+- [ ] Open the pull request of the SDK. In `site/family.json` the folder `brand/icon` is no longer owned there, the SDK takes `icon/`, `png/` and the eight single files of `identity/sdk/` as its `brand/`, and Impossible OS takes `sdk.svg` from here. `tools/brand.py` gets `--brand`, the checkout of this repository whose `identity/sdk/` it reads and writes; the fonts and the comparison with WinUI stay as they are. Done when: the tests of the SDK pass in the worktree, among them a wrong folder, a link, a drawing with a script, a render that fails after the first picture and an exchange that is stopped; one real run with a changed drawing changes the pictures made from it; its check of the family says "in step" for each new row against the published commit of this repository, twice; `brand/` there is untouched but for its `README.md`; `brand/` at its `origin/main` still equals the import when the offer is made; and the text of the pull request names both commits. Cheaper substitute: deleting `brand/` in the SDK.
 - [ ] Commit: `identity: Impossible SDK's identity`
 
 **Test checkpoint:** `python3 -m pytest tests/test_sdk_identity.py -q` and `python3 tools/pack.py check` exit 0, and `gh pr view --repo rizonesoft/ImpossibleSDK impossible-brand/sdk-identity --json state,headRefOid,baseRefName` names `OPEN` or `MERGED`, `main` and the commit that was tested.
