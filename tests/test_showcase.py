@@ -131,10 +131,10 @@ def test_a_stopped_copy_leaves_no_website(tmp_path, monkeypatch):
         showcase.main(['--out', str(tmp_path / 'out')])
 
 
-@pytest.mark.parametrize('when', ['before', 'after'])
+@pytest.mark.parametrize('when', ['unmarked', 'before', 'cleaning', 'after'])
 def test_a_killed_copy_is_taken_away_by_the_next(tmp_path, monkeypatch, when):
-    """The process ends without any clean-up, with half a copy or right after the folder got its name."""
-    others = [tmp_path / name for name in ('out.old', '.out', '.other.unfinished-1', '.out.unfinished-backup')]
+    """The process ends before the folder is marked, with half a copy, during its own clean-up, or right after the folder got its name."""
+    others = [tmp_path / name for name in ('out.old', '.out', '.other.unfinished-1', '.out.unfinished-backup', '.out.unfinished-somebody')]
     for other in others:
         other.mkdir()
         (other / 'index.html').write_text('of somebody')
@@ -146,7 +146,10 @@ def copy(folder, _):
     folder.mkdir(parents=True)
     (folder / 'half').write_bytes(b'x' * 9999)
     if {when!r} == 'before': os._exit(9)
+    if {when!r} == 'cleaning': raise OSError('full')
 showcase.copy = copy
+if {when!r} == 'unmarked': Path.touch = lambda *_: os._exit(9)
+if {when!r} == 'cleaning': Path.rmdir = lambda *_: os._exit(9)
 real = Path.rename
 Path.rename = lambda *arguments: (real(*arguments), os._exit(9))
 showcase.main(['--out', {str(tmp_path / 'out')!r}])"""
@@ -414,17 +417,24 @@ def test_search_and_filters(visit, path):
     assert page.locator('#filters [type=reset]').is_disabled()
 
 
+# The contrast of a text with the ground that is painted behind it, which must hide what is below it.
+CONTRAST = '''e => {
+    const light = colour => { const [r, g, b] = colour.match(/[\\d.]+/g).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
+    let ground = e
+    while (getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)") ground = ground.parentElement
+    const painted = getComputedStyle(ground).backgroundColor
+    if (!painted.startsWith("rgb(")) throw new Error("not a solid ground: " + painted)
+    const [a, b] = [getComputedStyle(e).color, painted].map(light).sort((a, b) => b - a)
+    return (a + .05) / (b + .05)}'''
+
+
 @pytest.mark.parametrize('path', ['', 'assets.html'])
 @pytest.mark.parametrize('theme', ['light', 'dark'])
 @pytest.mark.parametrize('width', [320, 768, 1440])
 def test_it_fits_and_reads(visit, path, theme, width):
     page = visit(path, viewport=dict(width=width, height=800), color_scheme=theme)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    contrast = page.locator('h1').evaluate('''e => {
-        const light = colour => { const [r, g, b] = colour.match(/[\\d.]+/g).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
-        const [a, b] = [getComputedStyle(e).color, getComputedStyle(document.body).backgroundColor].map(light).sort((a, b) => b - a)
-        return (a + .05) / (b + .05)}''')
-    assert contrast > 7
+    assert page.locator('h1').evaluate(CONTRAST) > 7
     background = page.evaluate('getComputedStyle(document.body).backgroundColor')
     page.locator('#look').click()
     assert page.evaluate('getComputedStyle(document.body).backgroundColor') != background
@@ -586,6 +596,48 @@ def test_each_cursor_role_has_a_pad_with_its_own_click_point(visit, site, theme)
         assert pads.locator(f'[data-role="{role}"] img').get_attribute('src').endswith(f'{theme}/{role}.webp')
         with Image.open(site[0] / f'pack/previews/{theme}/{role}.webp') as moving:
             assert moving.n_frames == len(roles[role])
+
+
+def test_the_moving_cursor_goes_with_its_pad(visit):
+    """The mouse stands still, and what is under it goes away or is covered."""
+    page = visit()
+    moving, pads = page.locator('#moving'), window(page, 'Cursors')
+
+    def hover():
+        page.locator('.taskbar [data-view=cursors]').click()
+        pads.locator('[data-role=wait]').scroll_into_view_if_needed()
+        pads.locator('[data-role=wait]').hover()
+        moving.wait_for(state='visible')
+    hover()
+    page.keyboard.press('Escape')
+    pads.wait_for(state='detached')
+    moving.wait_for(state='hidden', timeout=2000)
+    hover()
+    page.locator('.taskbar [data-view=look]').evaluate('e => e.click()')
+    window(page, 'Personalise').evaluate('e => { e.style.left = e.style.top = 0; e.style.width = e.style.height = "100%" }')
+    moving.wait_for(state='hidden', timeout=2000)
+
+
+def test_a_button_of_the_taskbar_brings_its_window_to_the_front_and_then_closes_it(visit):
+    page = visit()
+    button = page.locator('.taskbar [data-view=explorer]')
+    page.locator('.taskbar [data-view=cursors]').click()
+    button.click()
+    assert page.locator('.window.active').get_attribute('aria-label') == 'File Explorer'
+    button.click()
+    assert window(page, 'File Explorer').count() == 0 and window(page, 'Cursors').count() == 1
+
+
+def test_the_start_menu_stays_above_the_windows(visit):
+    page = visit()
+    page.locator('.taskbar [data-view=cursors]').click()
+    window(page, 'Cursors').evaluate('''cursors => {
+        const files = document.querySelector('.window[aria-label="File Explorer"]')
+        for (let i = 0; i < 500; i++) for (const win of [cursors, files]) win.dispatchEvent(new PointerEvent("pointerdown"))
+        files.querySelector("[data-act=full]").click()}''')
+    assert page.locator('.window.active').get_attribute('aria-label') == 'File Explorer'
+    page.locator('[data-start]').click(timeout=3000)
+    page.locator('#desk input[type=search]').click(timeout=3000)
 
 
 def test_the_controls_of_the_desktop_wear_the_role_that_they_call_for(visit):
@@ -951,6 +1003,14 @@ def test_each_product_has_its_card(visit):
     phone = visit(viewport=dict(width=390, height=844)).locator('main .family li')
     boxes = [card.bounding_box() for card in phone.all()]
     assert len({box['x'] for box in boxes}) == 1 and all(a['y'] + a['height'] <= b['y'] for a, b in zip(boxes, boxes[1:]))
+
+
+@pytest.mark.parametrize('theme', ['light', 'dark'])
+def test_the_text_of_each_product_can_be_read(visit, theme):
+    page = visit(color_scheme=theme)
+    texts = page.locator('main .family li :is(b, span)')
+    assert texts.count() == 2 * page.locator('main .family li').count() > 0
+    assert all(text.evaluate(CONTRAST) >= 4.5 for text in texts.all())
 
 
 @pytest.mark.parametrize('name', showcase.PAGES)

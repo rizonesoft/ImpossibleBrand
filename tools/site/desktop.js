@@ -1,6 +1,6 @@
 const data = JSON.parse(document.querySelector("#data").textContent), desk = document.querySelector("#desk")
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 760px)")
-let look = "light", ground = "", state = saved(), top = 10, folder = "folder", icon = data.icons.folder.find(i => i[0] === "folder_closed") || data.icons.folder[0]
+let look = "light", ground = "", state = saved(), folder = "folder", icon = data.icons.folder.find(i => i[0] === "folder_closed") || data.icons.folder[0]
 if (!data.wallpapers.includes(state.wallpaper)) state.wallpaper = data.wallpapers[0]
 if (!Object.keys(data.themes).includes(state.cursors)) state.cursors = Object.keys(data.themes)[0]
 function keep(change) {
@@ -47,15 +47,20 @@ function cursors() {
 }
 // A browser shows only the first picture of a moving cursor. Its pad carries the moving one instead.
 const moving = el("img", { id: "moving", alt: "", hidden: true })
-desk.addEventListener("pointermove", event => {
-  const role = event.pointerType === "mouse" && !calm.matches && event.target.closest?.("[data-moves]")?.dataset.role
+let mouse = null, next = 0
+// While it shows, each frame looks at what is under the mouse, for a window can close, scroll or be covered while the mouse stands still.
+function follow() {
+  cancelAnimationFrame(next)
+  const role = mouse && !calm.matches && document.elementFromPoint(mouse.x, mouse.y)?.closest("#desk [data-moves]")?.dataset.role
   moving.hidden = !role
   if (!role) return
   const [x, y] = data.cursors[state.cursors][role], box = desk.getBoundingClientRect(), src = `pack/previews/${state.cursors}/${role}.webp`
   if (!moving.src.endsWith(src)) moving.src = src
-  moving.style.transform = `translate(${event.clientX - box.left - x}px, ${event.clientY - box.top - y}px)`
-})
-desk.addEventListener("pointerleave", () => { moving.hidden = true })
+  moving.style.transform = `translate(${mouse.x - box.left - x}px, ${mouse.y - box.top - y}px)`
+  next = requestAnimationFrame(follow)
+}
+desk.addEventListener("pointermove", event => { mouse = event.pointerType === "mouse" ? { x: event.clientX, y: event.clientY } : null; follow() })
+desk.addEventListener("pointerleave", () => { mouse = null; follow() })
 
 // The windows
 const views = {
@@ -66,8 +71,9 @@ const views = {
 }
 const open = {}
 function raise(win) {
-  win.style.zIndex = ++top
-  for (const each of desk.querySelectorAll(".window")) each.classList.toggle("active", each === win)
+  // Counted afresh each time, so that no number ever reaches that of the start menu and the taskbar.
+  const others = [...desk.querySelectorAll(".window")].filter(each => each !== win).sort((a, b) => a.style.zIndex - b.style.zIndex)
+  ;[...others, win].forEach((each, i) => { each.style.zIndex = 10 + i; each.classList.toggle("active", each === win) })
 }
 function marks() { for (const button of desk.querySelectorAll(".taskbar [data-view]")) button.setAttribute("aria-expanded", !!open[button.dataset.view]) }
 function close(name) {
@@ -223,7 +229,7 @@ function menu(on) {
 desk.addEventListener("pointerdown", event => { if (start && !event.target.closest(".start, [data-start]")) menu(false) })
 
 const shortcut = (name, label, act) => el("button", { type: "button", "data-shortcut": label, click: act }, picture(name, 48), label)
-const task = (view, name) => el("button", { type: "button", "data-view": view, "aria-expanded": "false", "aria-label": views[view].title, click: () => open[view] && +open[view].win.style.zIndex === top ? close(view) : show(view) }, picture(name, 24))
+const task = (view, name) => el("button", { type: "button", "data-view": view, "aria-expanded": "false", "aria-label": views[view].title, click: () => open[view]?.win.classList.contains("active") ? close(view) : show(view) }, picture(name, 24))
 const clock = el("time")
 const tick = () => { const now = new Date(); clock.replaceChildren(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), el("br"), now.toLocaleDateString()) }
 desk.replaceChildren(wall,

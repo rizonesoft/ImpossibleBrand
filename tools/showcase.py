@@ -274,6 +274,17 @@ def publish(site, made):
             raise OSError(ctypes.get_errno(), f"{site} did not get its new pages: {os.strerror(ctypes.get_errno())}")
 
 
+MARK = ".made-by-showcase"
+
+
+def discard(draft):
+    """Take away an unfinished folder in an order in which a stop at any point leaves it marked or empty, so that the next run knows it."""
+    if (draft / "site").exists():
+        shutil.rmtree(draft / "site")
+    (draft / MARK).unlink(missing_ok=True)
+    draft.rmdir()
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
@@ -291,15 +302,17 @@ def main(arguments=None):
             raise SystemExit(f"error: stale website: {', '.join(old)}; run python3 tools/showcase.py")
         return
     if options.out:
-        unfinished, mine = f".{options.out.name}.unfinished-", ".made-by-showcase"
-        for mark in options.out.parent.glob(f"{glob.escape(unfinished)}*/{mine}"):  # left by a run that was killed; a folder without the mark is somebody's
-            shutil.rmtree(mark.parent)
+        unfinished = f".{options.out.name}.unfinished-"
+        for left in options.out.parent.glob(f"{glob.escape(unfinished)}*"):  # by a run that was killed; a folder with files and without the mark is somebody's
+            if re.fullmatch("[a-z0-9_]{8}", left.name.removeprefix(unfinished)) and left.is_dir() and not left.is_symlink() and ((left / MARK).is_file() or not any(left.iterdir())):
+                discard(left)
         if options.out.exists():
             raise SystemExit(f"error: {options.out} exists")
         options.out.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix=unfinished, dir=options.out.parent) as draft:
-            (Path(draft) / mine).touch()
-            whole = Path(draft) / "site"
+        draft = Path(tempfile.mkdtemp(prefix=unfinished, dir=options.out.parent))
+        try:
+            (draft / MARK).touch()
+            whole = draft / "site"
             copy(whole / "pack", found)
             for page in site.glob("*.html"):
                 shutil.copyfile(page, whole / page.name)
@@ -308,6 +321,8 @@ def main(arguments=None):
             if options.commit:
                 record(whole, options.commit)
             whole.rename(options.out)  # the folder gets its name when it is whole
+        finally:
+            discard(draft)
         return
     publish(site, {name: text.encode() for name, text in made.items()})
 
