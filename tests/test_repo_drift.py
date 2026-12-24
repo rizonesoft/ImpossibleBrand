@@ -249,7 +249,6 @@ def test_a_silent_link_is_told_from_a_dead_one(monkeypatch):
 
 @pytest.mark.parametrize('answer', [b'[{}]', b'<html>', b'[1]'])
 def test_another_form_of_the_symbol_list_is_a_fault(monkeypatch, answer):
-    monkeypatch.setattr(drift.program_banners, 'news', lambda _: ())
     monkeypatch.setattr(drift, 'different', lambda *_: None)
     monkeypatch.setattr(repository, 'fetch', lambda _: answer)
     (fault,) = drift.borrowed()
@@ -258,7 +257,6 @@ def test_another_form_of_the_symbol_list_is_a_fault(monkeypatch, answer):
 
 @pytest.mark.parametrize('changed', [None, 'ImpossibleSDK/HEAD/icons/accent/Mail.20.svg', 'ImpossibleSDK/HEAD/icons/index.json'])
 def test_a_borrowed_picture_that_changed_there_is_named(monkeypatch, changed):
-    monkeypatch.setattr(drift.program_banners, 'news', lambda _: ())
     import re
     guide = (drift.ROOT / 'docs/program-banners.md').read_text()
     points = re.findall(r'^\| (\w+) \| \w+ \| (U\+\w+) \| `', guide, re.M)

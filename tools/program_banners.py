@@ -86,19 +86,25 @@ def cards(fact):
 
 
 def published(key, fact):
-    """The checked `scenes` of a program: by name the address of its picture on the website of the program, and the part of it."""
+    """Check the `scenes` of a program: by name the address of its picture on the website of the program, and the part of it."""
     shown = {text for text, look in fact["strip"] if look == "scene"}
-    for name in sorted(shown ^ set(fact["scenes"])):
+    if not isinstance(fact.get("scenes", {}), dict):
+        raise ValueError(f"{key}: scenes is no list of names")
+    if not all(re.fullmatch("[a-z0-9-]+", name) for name in shown):  # it is the name of a file too
+        raise ValueError(f"{key}: a scene has a name of small letters, digits and hyphens")
+    if "scenes" not in fact:  # pictures of this repository, unless one of them says that it came from a website
+        shown = {name for name in shown if said(PROGRAMS / key / "scenes" / f"{name}.png")}
+    for name in sorted(shown ^ set(fact.get("scenes", {}))):
         raise ValueError(f"{key}: the scene {name} has no address" if name in shown else f"{key}: no piece of the strip shows the scene {name}")
-    for name, entry in fact["scenes"].items():
+    for name, entry in fact.get("scenes", {}).items():
         if not isinstance(entry, dict) or not {"address"} <= set(entry) <= {"address", "part"}:
             raise ValueError(f"{key}: the scene {name} needs an address, and may have a part")
         if not re.fullmatch(rf"https://{key}\.impossibleos\.co/stills/[a-z0-9-]+\.jpg", str(entry["address"])):
             raise ValueError(f"{key}: the scene {name} is not one of https://{key}.impossibleos.co/stills/")
-        x, y, w, h = part = entry.get("part", [0, 0, *STILL]) if len(entry.get("part", "part")) == 4 else [-1] * 4
-        if not all(type(v) is int for v in part) or min(x, y) < 0 or x + w > STILL[0] or y + h > STILL[1] or w < SCENE[0] or w * SCENE[1] != h * SCENE[0]:
+        part = entry.get("part", [0, 0, *STILL])
+        x, y, w, h = part = part if isinstance(part, list) and len(part) == 4 and all(type(v) is int for v in part) else [-1] * 4
+        if min(x, y) < 0 or x + w > STILL[0] or y + h > STILL[1] or w < SCENE[0] or w * SCENE[1] != h * SCENE[0]:
             raise ValueError(f"{key}: the part {entry['part']} of the scene {name} is not inside {STILL[0]} x {STILL[1]} with the shape of a scene")
-    return fact["scenes"]
 
 
 def origin(entry, digest):
@@ -215,8 +221,7 @@ def programs(lost=False):
                     raise ValueError(f"{key}: {drawing.name} is not the drawing whose digest the facts name")
             if look in PICTURES and not (lost and text in fact.get("scenes", {})) and not (PROGRAMS / key / "scenes" / f"{text}.png").is_file():
                 raise ValueError(f"{key}: unknown scene {text}")
-        if "scenes" in fact:
-            published(key, fact)
+        published(key, fact)
     return facts
 
 
@@ -372,11 +377,20 @@ def main(arguments=None):
     lost = [key for key in wrong if key not in facts and any((PROGRAMS / key / name).exists() for name in art.PROMOS)]
     if lost:
         raise SystemExit(f"error: {', '.join(lost)}: pictures without facts; restore the facts, or delete identity/programs/{lost[0]}")
+    due = options.program or [key for key in wrong if key in facts]
+    if due or wrong:
+        redraw(facts, due)
+    if options.scenes:
+        build_pack()
+
+
+def redraw(facts, due):
+    """Draw the pictures of the programs DUE and publish them with the record."""
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp) / "programs"
         fresh.mkdir()
         saved = json.loads(RECORD.read_bytes()) if RECORD.is_file() else {}
-        for key in options.program or [key for key in wrong if key in facts]:
+        for key in due:
             draw(key, facts[key], fresh / key)
             saved[key] = entry(key, facts[key], fresh / key)
         record = {key: saved[key] for key in facts if key in saved}
@@ -384,8 +398,6 @@ def main(arguments=None):
         written = Path(tmp) / "record.json"
         written.write_text(json.dumps(record, indent=1) + "\n")
         art.publish(fresh, PROGRAMS, [(written, RECORD)])
-    if options.scenes:
-        build_pack()
 
 
 if __name__ == "__main__":

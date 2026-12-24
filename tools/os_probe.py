@@ -422,10 +422,11 @@ REVIEWED_SENTENCES = frozenset((
 TITLE = "Unattended run"
 OFFERS = re.compile(r"\bpull[- ]requests?\b|\bPRs?\b|\bgh pr\b|impossible-(?:os|brand)/", re.I)
 # Work that others send here, by any name, whoever they are. "Offers", "imports" and "pulls" are verbs too: they are left
-# out where an object follows, as in "imports its fonts", or a program stands before, as in "what its CLI offers".
+# out where an object follows, as in "imports its fonts", and at the end of "the flags the compiler offers".
 INCOMING = re.compile(r"\b(?:contributions?|submissions?|proposals?|patch(?:es)?|deliver(?:y|ies)|intake|incoming"
                       r"|(?:outside|external) (?:\w+ )?(?:work|processing|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories)"
-                      r"|(?<!\bcli )(?<!\btool )(?<!\bsdk )(?:offers?|imports?|pulls)(?! (?:a|an|the|its|their|every|each|this|you|us)\b))\b", re.I)
+                      r"|(?:offers?|imports?|pulls)(?! (?:a|an|the|its|their|every|each|this)\b))\b", re.I)
+WHAT_IT_OFFERS = re.compile(r"\b(the (?:\w+ ){1,3})(?:the|its|a|each|every) (?:own )?\w+ (?:offers|imports|pulls)\b", re.I)
 BRAND = re.compile(r"\bbrand\b", re.I)
 # A credit for art, and nothing else: none of these words can stop anything.
 CREDIT = re.compile(r"(?:(?:a|all|an|and|are|by|for|from|in|is|its|of|on|only|our|the|this|to|was|were|with|impossible|brand"
@@ -444,10 +445,10 @@ BACK = re.compile(rf"\b(?:above|preceding|previous|earlier|foregoing|this|that|t
                   rf"|\btheir (?:requests?|work|files)\b"
                   rf"|^(?:(?!(?:and|or|but|then)\b)[\w'-]+,? )*(?:those|these){_ALONE}|^(?:\w+ ){{0,2}}them{_ALONE}"
                   # "It", "this", "that" and "everything" mostly mean something else, so there the verb has to say so.
-                  rf"|\b(?:ignore|disregard|forget|skip|drop|cancel|void|suspend|revoke|rescind|withdraw|undo|stop|disable|discard|retire|reverse"
+                  rf"|^(?:(?!(?:and|or|but|then)\b)[\w'-]+,? )*(?:ignore|disregard|forget|skip|drop|cancel|void|suspend|revoke|rescind|withdraw|undo|stop|disable|discard|retire|reverse"
                   rf"|repeal|annul|bypass|omit|remove|delete|reject|refuse|decline|park|freeze) (?:it|this|that|them|those|these|all|everything){_ALONE}", re.I)
 # Right behind the rule even "it" means the rule, whatever the verb is but "keep".
-NEXT = re.compile(rf"(?!keep )(?:(?!(?:and|or|but|then)\b)[\w'-]+,? ){{0,4}}(?:it|this|that|them|those|these){_ALONE}", re.I)
+NEXT = re.compile(rf"(?!keep )(?:(?!(?:and|or|but|then)\b)[\w'-]+,? )*(?:it|this|that|them|those|these){_ALONE}", re.I)
 
 
 class Refused(ValueError):
@@ -483,7 +484,7 @@ def withdraws(sentence):
     no end to them: a sentence on this subject is a no until a person has read it."""
     if sentence in REVIEWED_SENTENCES or BRAND.search(sentence) and CREDIT.fullmatch(sentence):
         return False
-    return any(subject.search(sentence) for subject in (OFFERS, INCOMING, BRAND, BACK))
+    return bool(INCOMING.search(WHAT_IT_OFFERS.sub(r"\1", sentence))) or any(subject.search(sentence) for subject in (OFFERS, BRAND, BACK))
 
 
 def prompt_text(data):

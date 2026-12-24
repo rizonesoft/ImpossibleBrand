@@ -16,6 +16,7 @@ import time
 from PIL import Image
 import pytest
 
+from scripts import children
 from tools import program_banners as banners, repo_drift as drift, repository
 
 FACTS = json.loads(banners.FACTS.read_bytes())
@@ -86,16 +87,18 @@ class Site:
 
     def run(self, *arguments, kill=None):
         env = dict(os.environ, SITE=self.address) | ({'KILL': str(kill)} if kill else {})
-        return subprocess.run([sys.executable, '-c', RUN, *(arguments or ['--scenes'])], cwd=self.root, env=env, capture_output=True, text=True, timeout=300)
+        return children.run([sys.executable, '-c', RUN, *(arguments or ['--scenes'])], cwd=self.root, env=env, timeout=300)
 
     def checks(self):
         """What the two checks that need no website say, run side by side."""
-        started = [subprocess.Popen([sys.executable, *command], cwd=self.root, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True)
-                   for command in (['tools/program_banners.py', '--check'], ['tools/pack.py', 'check'])]
-        return [(check.communicate(timeout=120)[1], check.returncode) for check in started]
+        return children.run([sys.executable, '-c', """if 1:
+            import subprocess, sys
+            both = [subprocess.Popen([sys.executable, *command]) for command in (['tools/program_banners.py', '--check'], ['tools/pack.py', 'check'])]
+            sys.exit(any([check.wait() for check in both]))"""], cwd=self.root, timeout=300)
 
     def current(self):
-        assert [code for _, code in self.checks()] == [0, 0]
+        done = self.checks()
+        assert not done.returncode, done.stderr
 
 
 @pytest.fixture
@@ -207,7 +210,7 @@ def test_a_killed_run_leaves_whole_files_and_the_next_one_finishes(site, kill, l
     assert len(new) == (1 if left.startswith('one') else 2)
     for name in SCENES:
         assert banners.said(home / f'scenes/{name}.png').split()[1] in (site.listed['files'][f'stills/{name}.jpg'], banners.said(banners.PROGRAMS / f'screensavers/scenes/{name}.png').split()[1])
-    assert any(code for _, code in site.checks()), 'the stopped run was not named'
+    assert site.checks().returncode, 'the stopped run was not named'
     assert set((site.root / 'identity').rglob('*')) == names, 'a file that nobody knows stands beside the art'
     done = site.run()
     assert not done.returncode, done.stderr
@@ -281,19 +284,35 @@ def broken(change):
 
 @pytest.mark.parametrize('change, reason', [
     (lambda s: s.pop('drift'), 'the scene drift has no address'),
+    (lambda s: s.clear(), 'screensavers: needs a name'),
     (lambda s: s.update(rain=s['drift']), 'no piece of the strip shows the scene rain'),
     (lambda s: s['drift'].pop('address'), 'the scene drift needs an address'),
     (lambda s: s['drift'].update(sha=1), 'the scene drift needs an address'),
     *[(lambda s, a=a: s['drift'].update(address=a), 'the scene drift is not one of') for a in (
         HOME + 'drift.jpg', HOME + 'stills/../drift.jpg', HOME.replace('https', 'http') + 'stills/drift.jpg', 'https://example.org/stills/drift.jpg', 'https://silk.impossibleos.co/stills/drift.jpg', 7)],
     *[(lambda s, p=p: s['clock'].update(part=p), 'of the scene clock is not inside') for p in (
-        [1, 0, 960, 540], [-1, 0, 640, 360], [0, 0, 640, 361], [0, 0, 160, 90], [0, 0, 640], [0, 0, 640, 360.0])],
+        [1, 0, 960, 540], [-1, 0, 640, 360], [0, 0, 640, 361], [0, 0, 160, 90], [0, 0, 640], [0, 0, 640, 360.0], None, 7, 'abcd', {})],
 ])
 def test_wrong_facts_of_a_scene_are_named(tmp_path, monkeypatch, change, reason):
     monkeypatch.setattr(banners, 'FACTS', tmp_path / 'facts.json')
     banners.FACTS.write_text(json.dumps(broken(change)))
     with pytest.raises(ValueError, match=reason):
         banners.programs()
+
+
+def test_no_scene_is_left_out_and_no_name_is_a_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(banners, 'FACTS', tmp_path / 'facts.json')
+    facts = broken(lambda _: None)
+    del facts['screensavers']['scenes']
+    banners.FACTS.write_text(json.dumps(facts))
+    with pytest.raises(ValueError, match='the scene aurora has no address'):
+        banners.programs()
+    for name in ('/tmp/drift', '../drift', 'Drift'):
+        facts = broken(lambda s, name=name: s.update({name: s.pop('drift')}))
+        facts['screensavers']['strip'] = [[name if text == 'drift' else text, look] for text, look in facts['screensavers']['strip']]
+        banners.FACTS.write_text(json.dumps(facts))
+        with pytest.raises(ValueError, match='a scene has a name of small letters'):
+            banners.programs(lost=True)
 
 
 @pytest.mark.parametrize('case', ['equal', 'changed', 'silent', 'wrong'])
@@ -304,16 +323,17 @@ def test_the_drift_check_names_the_saver(monkeypatch, case):
 
     def fetch(address):
         if address != HOME + 'site.json':
-            raise repository.Silent('the list of the symbols')
+            raise AssertionError(address)
         if case == 'silent':
             raise repository.Silent('timed out')
         return b'[]' if case == 'wrong' else json.dumps(listed).encode()
     monkeypatch.setattr(repository, 'fetch', fetch)
-    monkeypatch.setattr(drift, 'different', lambda *_: None)
-    found = [fault for fault in drift.borrowed() if 'icons/index.json' not in fault.place]
+    for name in ('assets', 'guides', 'made', 'outside', 'borrowed'):
+        monkeypatch.setattr(drift, name, lambda: ())
+    found = list(drift.everything())
     if case == 'equal':
         assert not found
         return
     (fault,) = found
-    assert (fault.place, fault.repair) == {'changed': ('identity/programs/screensavers/scenes/drift.png', 'make'), 'silent': (HOME + 'site.json', 'wait'), 'wrong': (HOME + 'site.json', 'person')}[case]
+    assert (fault.place, fault.repair) == {'changed': ('identity/programs/screensavers/scenes/drift.png', 'make'), 'silent': ('the pictures of the savers', 'wait'), 'wrong': (drift.SELF, 'person')}[case]  # a check that stopped closes no issue
     assert case != 'changed' or fault.text.endswith('(python3 tools/program_banners.py --scenes)')

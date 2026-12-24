@@ -124,16 +124,18 @@ def outside():
                 yield Fault(place, line, "wait" if line in silent or isinstance(error, (repository.Silent, repository.NoAnswer)) else "person")
 
 
-def borrowed():
-    """The scenes of Screensavers and the symbols of Impossible SDK, against the website of the one and the main branch of the other."""
-    address = "https://screensavers.impossibleos.co/site.json"
+def savers():
+    """The scenes of the banners against the pictures that the website of their program publishes. A list that cannot be
+    read stops this check, so that no issue about a saver is closed on its word."""
     try:
         for key, name, entry, _ in program_banners.news(program_banners.programs(lost=True)):
             yield Fault(f"identity/programs/{key}/scenes/{name}.png", f"is not the picture {entry['address']} of today (python3 tools/program_banners.py --scenes)", "make")
     except repository.Silent as error:
-        yield Fault(address, f"does not answer: {error}", "wait")
-    except ValueError as error:
-        yield Fault(address, str(error), "person")
+        yield Fault("the pictures of the savers", f"do not answer: {error}", "wait")
+
+
+def borrowed():
+    """The symbols of Impossible SDK, against its main branch."""
     guide = (ROOT / "docs/program-banners.md").read_text(encoding="utf-8")
     asked = []
     symbols = re.findall(r"^\| (\w+) \| (\w+) \| (U\+\w+) \| `(\w{64})` \|$", guide, re.M)
@@ -322,7 +324,7 @@ def superseded(faults):
 
 def everything():
     """Every check. One that stops is a fault itself, and the others go on."""
-    for check in (assets, guides, made, outside, borrowed):
+    for check in (assets, guides, made, outside, savers, borrowed):
         try:
             yield from check()
         except (Exception, SystemExit) as error:

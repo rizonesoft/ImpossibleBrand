@@ -418,16 +418,17 @@ def test_search_and_filters(visit, path):
 
 
 # The contrast of a text as the browser paints it on the first solid ground behind it, whatever the notation or the alpha
-# of its colour. What fades or blends the whole element cannot be judged so and is an error.
+# of its colour. What fades or blends the element, or anything that holds it, cannot be judged so and is an error.
 CONTRAST = '''e => {
     const layers = []
-    for (let below = e; ; below = below.parentElement) {
-        if (!below) throw new Error("no solid ground")
+    let solid = false
+    for (let below = e; below; below = below.parentElement) {
         const style = getComputedStyle(below)
         if (style.opacity !== "1" || style.filter !== "none" || style.mixBlendMode !== "normal") throw new Error("a faded or blended text")
-        layers.unshift(style.backgroundColor)
-        if (style.backgroundColor.startsWith("rgb(")) break
+        if (!solid) layers.unshift(style.backgroundColor)
+        solid ||= style.backgroundColor.startsWith("rgb(")
     }
+    if (!solid) throw new Error("no solid ground")
     const canvas = document.createElement("canvas").getContext("2d", {willReadFrequently: true})
     const paint = colours => {
         for (const colour of colours) { canvas.fillStyle = colour; canvas.fillRect(0, 0, 1, 1) }
@@ -441,13 +442,14 @@ CONTRAST = '''e => {
 @pytest.mark.parametrize('style, least, most', [
     ('color: #000', 20.9, 21), ('color: rgb(0 0 0 / 10%)', 1.2, 1.3), ('color: color-mix(in srgb, #000 10%, transparent)', 1.2, 1.3),
     ('color: #767676', 4.5, 4.6), ('color: #000; background: rgb(0 0 0 / 50%)', 5.2, 5.4),
-    ('color: #000; opacity: .1', None, None), ('color: #000; filter: opacity(10%)', None, None)])
+    ('color: #000; opacity: .1', None, None), ('color: #000; filter: opacity(10%)', None, None),
+    ('color: #000; background: #fff"><section style="opacity: .1"><p style="background: #fff', None, None)])
 def test_a_contrast_is_that_of_the_painted_colours(browser, style, least, most):
     page = browser.new_page()
     page.set_content(f'<body style="background: #fff"><p style="{style}">Text')
     if least is None:
         with pytest.raises(Error, match='a faded or blended text'):
-            page.locator('p').evaluate(CONTRAST)
+            page.locator('p').last.evaluate(CONTRAST)
     else:
         assert least <= page.locator('p').evaluate(CONTRAST) <= most
     page.close()
