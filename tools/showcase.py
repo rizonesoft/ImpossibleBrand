@@ -43,8 +43,8 @@ def words(name):
 
 
 def notice(source):
-    """The licence of a file: the notice that stands nearest above it."""
-    return next(path.as_posix() for folder in Path(source).parents if (ROOT / (path := folder / "LICENSE")).is_file())
+    """The licence of a file: the notice in the nearest folder above it that has one of its own, or else that of the pack."""
+    return next((path.as_posix() for folder in Path(source).parents if (ROOT / (path := folder / "LICENSE")).is_file()), "LICENSE")
 
 
 def assets():

@@ -282,7 +282,8 @@ def test_every_link_of_a_card_gives_the_file_of_the_manifest(site):
         for size, variant in asset.get('variants', {}).items():
             assert re.search(rf'href="pack/{re.escape(variant["source"])}" download aria-label="[^"]+, SVG drawn for {size} pixels"', cards[asset['address']])
             assert sha256((site[0] / 'pack' / variant['source']).read_bytes()).hexdigest() == variant['sha256']
-        assert links[-1] == 'pack/' + licences.get(asset.get('theme'), 'LICENSE')
+        own = 'identity/sdk/LICENSE' if asset['source'].startswith('identity/sdk/') else 'LICENSE'  # Impossible SDK's identity is MIT
+        assert links[-1] == 'pack/' + licences.get(asset.get('theme'), own)
         assert sha256((site[0] / 'pack' / asset['source']).read_bytes()).hexdigest() == asset['sha256']
         for link in links:
             assert (site[0] / link).read_bytes() == (ROOT / link.removeprefix('pack/')).read_bytes()
