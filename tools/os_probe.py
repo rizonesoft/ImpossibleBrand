@@ -24,20 +24,19 @@ import argparse
 import ast
 import ctypes
 import datetime
-import hashlib
 import io
 import json
 import multiprocessing
 import os
 import re
 import selectors
-import shlex
 import signal
 import subprocess
 import sys
 import tempfile
 import time
 import tomllib
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).parents[1]  # resolved inside the watchdog, never at import
@@ -54,6 +53,7 @@ GENERATOR = "tools/new_app.py"
 DEADLINE_SECONDS = 7.5  # the probe's own clock; the watchdog in main() ends the process at WATCHDOG_SECONDS
 WATCHDOG_SECONDS = 8.0
 CALL_SECONDS = 3.0
+READERS = 8
 FETCH_SECONDS = 20.0
 # Forget the calling checkout and object store. Keep command-scoped Git configuration
 # intact because it also carries transport restrictions, remote settings and mirror rules.
@@ -413,430 +413,203 @@ SDK_RULE = REVIEWED_RULE.replace("git pull --rebase origin main",
 MAX_PROMPT = 1024 * 1024
 
 
-# The three reviewed fleet prompts and the SDK template. Preserve the order
-# and wording of surrounding instructions, independent of blank lines.
-PROMPT_CONTEXTS = {
-    "07f7860c7adf2f4181c67aeb6c1979152e5b03ea89606bdca624a7bf092b63dd",  # Browser
-    "74099ef72ce99e23a1159a03da0b0ff531e07331763cb812b31e962ade646c4b",  # Heliograph
-    "ad6e01d908c9e96e5bee25419cc19a566c7e9e919ff8950ee5ee6e60d14d2b25",  # SDK
-    "ed5205dba950194cd4e643ad0f2a53d2cbb00a321d6c1d88bf23e0383324926a",  # SDK template
-    "ae40c1266880f9bffbfaab4f3296a15efa96651b72a6fcfe7c0510e8cce93cfc",  # SDK scaffold without a plan preamble
-}
+# The only other sentences about pull requests that were read and found to leave the rule alone.
+REVIEWED_SENTENCES = frozenset((
+    "After each batch lands green, do what is done between sections (open requests, pull requests, CI), then draw the next batch.",
+))
+TITLE = "Unattended run"
+OFFERS = re.compile(r"\bpull[- ]requests?\b|\bPRs?\b|\bgh pr\b|impossible-(?:os|brand)/", re.I)
+# Work that others send here, by any name, whoever they are.
+INCOMING = re.compile(r"\b(?:contributions?|submissions?|patch(?:es)?|offers?|proposals?|deliver(?:y|ies)|imports?|pulls|intake|incoming"
+                      r"|(?:outside|external) (?:\w+ )?(?:work|processing|offers|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories))\b", re.I)
+BRAND = re.compile(r"\bBrand\b")
+# A reference to an earlier rule, which can stand for the pull rule.
+_RULES = r"(?:rules?|polic(?:y|ies)|instructions?|permissions?|invitations?|items?|bullets?|points?|lines?)"
+BACK = re.compile(rf"\b(?:above|preceding|previous|earlier|foregoing|this|that|these|those) (?:\w+ ){{0,2}}{_RULES}\b"
+                  rf"|\b{_RULES} (?:above|before|\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"
+                  rf"|^(?:(?:the|all) )?(?:{_RULES}|those|these|them)\b|\beverything\b|\btheir (?:requests?|work|files)\b", re.I)
+# A word that stops or limits. A flag of a command, such as --no-edit, is none.
+STOP = re.compile(r"(?<![-\w])(?:never|not|no|cannot|without|except|until|unless|pending|void|obsolete|retired|off|hold|frozen"
+                  r"|\w+n't|only (?:consider|take|accept|allow)|(?:consider|take|accept|allow) only|opt(?:ed)?[- ]?out|(?:stop|freez|block|disallow|den[iy]|cancel|ignor|reject"
+                  r"|declin|disabl|withdr[ae]|refus|revok|suspend|forbid|prohibit|bann?|barr?(?:ed|ing)|halt|wait|skip|discard|bypass|shelv"
+                  r"|disregard|expir|limit|restrict|paus|postpon|clos(?:e|ing)|leave|defer|abandon|ceas|moratori|embargo|lockdown|exclud"
+                  r"|blacklist|divert|filter|waiv|permitted|quarantin|isolat|disconnect|unsubscrib)\w*)\b", re.I)
 
 
-def generator_identity(source):
-    """Compare parsed code without comments, line numbers or quote style."""
-    return hashlib.sha256(ast.unparse(ast.parse(source)).encode()).hexdigest()
+class Refused(ValueError):
+    """A consumer's text does not take the offer; the message is the reason that a person reads."""
 
 
-def independent_note(token):
-    """Recognize a single asset attribution or local build instruction."""
-    if not token.map or any(c.type not in (
-            "text", "strong_open", "strong_close", "em_open", "em_close",
-            "link_open", "link_close", "code_inline") for c in token.children):
-        return False
-    text = " ".join("".join(c.content for c in token.children).casefold().split()).rstrip(".!")
-    if re.search(r"[.!?;](?:\s|$)", text):
-        return False
-    if "brand" not in re.findall(r"[a-z]+", text):
-        # Validate all clauses. A known local step establishes nothing
-        # about a second operation or a condition attached to it.
-        if local_step(text):
-            return True
-        clauses = re.split(r"(?:,\s*(?:then )?| (?:and|then|or|while|&|plus) )", text)
-        return all(local_step(clause) for clause in clauses)
-    words = set(re.findall(r"[a-z]+", text))
-    # A decision, qualification or second directive requires inspection
-    # regardless of whether it mentions artwork, a tool or a failed build.
-    if words.intersection({
-        "request", "requests", "prs", "pr", "pull", "offers", "offer", "proposals", "submission",
-        "contributions", "changes", "patches", "submissions", "updates", "submitted", "incoming",
-        "permission", "policy", "instructions", "instruction", "rules", "rule", "above", "preceding",
-        "previous", "everything", "anything", "them", "those", "except", "never", "not", "work",
-        "skip", "discard", "freeze", "shelve", "bypass", "block", "disallow", "deny", "cancel",
-        "ignore", "reject", "decline", "disable", "withdraw", "refuse", "revoke", "suspend",
-        "accept", "merge", "review", "branches", "branch", "forbidden", "prohibited",
-        "no", "without", "stop", "ban", "halt", "pending", "hold", "wait", "but",
-    }):
-        return False
-    # "Only" can qualify the subject of a factual attribution, but
-    # restricting what a runner may take is not an attribution.
-    if "only" in words and not re.fullmatch(
-            r"only (?:the |our )?[\w &,-]+ (?:(?:are|were|is|was) [\w-]+|came|come|comes) (?:by|from) "
-            r"(?:impossible )?brand", text):
-        return False
-    if words.intersection({"take", "allow", "consider", "limit", "restrict", "receive", "process",
-                           "exclude", "include", "handle", "permit", "import", "admit", "grant"}):
-        return False
-    # Recognize a credit by its complete grammatical structure. The
-    # descriptions can name new kinds of art without a catalog change.
-    author = r"(?:impossible )?brand"
-    # A copyright or explicit credit states its own purpose. Bare "by"
-    # and "from" also occur in directives, so require a creative object.
-    def artwork(phrase, *, explicit=False):
-        # Parse each entire subject. No unaccounted prefix can be an
-        # instruction that ends with an asset name.
-        modifier = (r"(?:\w+(?:-\w+)+|the|our|only|all|these|this|new|custom|original|app|application|desktop|window|"
-                    r"startup|splash|system|visual|program|product|software|interface|ui|ux|icon|"
-                    r"menu|screen|background|launch|branding|default|mobile|web|site|project|"
-                    r"tactile|dimensional|skeuomorphic|haptic|physical|organic|mechanical|smooth|soft|hard|rough|"
-                    r"scalable|adaptive|responsive|flexible|interactive|animated|static|resizable|"
-                    r"pixelated|dithered|antialiased|aliased|rasterized|rasterised|vectorized|vectorised|"
-                    r"blurred|sharpened|posterized|posterised|stylized|silhouette|stencil|line|linework|outline|collage|cutout|cut|mosaic|isometric|"
-                    r"photographic|illustrative|painterly|retro|modern|vintage|cartoon|comic|"
-                    r"embossed|debossed|engraved|etched|carved|sculpted|beveled|bevelled|polished|"
-                    r"matte|glossy|metallic|frosted|textured|shaded|gradient|raised|inlaid|"
-                    r"rounded|round|square|circular|rectangular|angular|geometric|flat|outline|outlined|"
-                    r"solid|filled|layered|stylized|stylised|minimal|detailed|realistic|abstract|"
-                    r"neon|fluorescent|luminous|glowing|radiant|iridescent|prismatic|chromatic|"
-                    r"duotone|tritone|halftone|multitone|sepia|polychrome|monochrome|monochromatic|greyscale|grayscale|gr[ae]y|black|white|red|green|blue|"
-                    r"yellow|orange|purple|brown|pink|teal|cyan|magenta|violet|amber|colour|color|"
-                    r"colourful|colorful|light|dark|pastel|muted|bright|vibrant|transparent|opaque|"
-                    r"watercolou?r|ink|oil|charcoal|pencil|acrylic|digital|vector|pastel|gouache|"
-                    r"graphite|tempera|mixed|media|pixel|chalk|paper|wood|glass|metal|steel|"
-                    r"\w+(?:stone|wood|glass|metal|cloth|fiber|fibre|paper|leather)|bamboo|oak|pine|cedar|walnut|birch|maple|mahogany|cork|wooden|rattan|jute|hemp|"
-                    r"velvet|linen|cotton|satin|wool|felt|denim|canvas|suede|lace|woven|embroidered|"
-                    r"ivory|pearl|porcelain|marble|ebony|jade|onyx|sand|cream|beige|coral|indigo|"
-                    r"copper|brass|aluminium|aluminum|tin|platinum|chrome|iron|nickel|titanium|stone|clay|ceramic|fabric|silk|bronze|gold|silver|leather|wax|resin|"
-                    r"hand(?:drawn|painted|crafted|lettered|made|carved|cut|rendered|designed)?|digitally|manually|computer|stained|brushed|painted|drawn|illustrated|"
-                    r"rendered|designed|crafted|lettered|made|animated)")
-        medium = (r"(?:icons?|art(?:work)?s?|assets?|logos?|cursors?|banners?|wallpapers?|"
-                  r"pictograms?|graphics?|images?|illustrations?|designs?|identity|photography|photos?|"
-                  r"decorations?|drawings?|visuals?|paintings?|symbols?|animations?|textures?|vectors?|"
-                  r"lettering|soundscapes?|storyboards?|soundtracks?|sounds?|fonts?|colou?rs?|palettes?|"
-                  r"mosaics?|reliefs?|vignettes?|panoramas?|themes?|typography|portraits?|backgrounds?|murals?|studies|patterns?|sketches?|"
-                  r"badges?|buttons?|glyphs?|emblems?|pictures?|screens?|sprites?|branding|layouts?|"
-                  r"diagrams?|renders?|models?|maps?|mockups?|sequences?|flourishes|canvas|videos?|music|interface|ui)")
-        head = medium if explicit else r"[\w-]+"
-        return all(re.fullmatch(rf"(?:{modifier}[ -])*{head}", member)
-                   for member in re.split(r", (?:and )?| and | & ", phrase))
-
-    if words.intersection({"all", "any", "every"}) and text.split()[0] not in {"all", "only"}:
-        return False
-    if words.intersection({"processing", "handling", "intake", "deliveries", "material", "items", "until"}):
-        return False
-    copyright_mark = r"(?:copyright )?(?:©|\(c\)|copyright)(?: \d{4}(?:-\d{4})?)?"
-    copyright_note = re.fullmatch(rf"(?:([\w &,-]+) )?{copyright_mark} {author}", text)
-    if copyright_note:
-        return copyright_note[1] is None or artwork(copyright_note[1])
-    for form in (
-        rf"(?:credit(?:s)? to|thanks to) {author} for ([\w &,-]+)",
-        rf"([\w &,-]+)(?: courtesy of | thanks to | credit(?:s)?[: ]+){author}",
-    ):
-        credit = re.fullmatch(form, text)
-        if credit:
-            return artwork(credit[1])
-    label = re.fullmatch(rf"([\w &,-]+): {author}", text)
-    if label:
-        return artwork(label[1], explicit=True)
-    if words.intersection({"nothing", "none", "nobody", "neither", "everything", "anything"}):
-        return False
-    passive = re.fullmatch(
-        rf"(.+?) (?:(?:is|are|was|were|has been|have been) )?"
-        rf"(?:((?:created|designed|authored|commissioned|sourced|licensed|provided|supplied|drawn|"
-        rf"crafted|contributed|produced|painted|rendered|illustrated|developed|donated|adapted|"
-        rf"made|given|built|came|come|comes)) )?(by|from|via) {author}", text)
-    if passive:
-        return artwork(passive[1], explicit=passive[2] is None and passive[3] != "by")
-    active = re.fullmatch(rf"{author}(?: (?:supplies|provides|created|drew|designed|produced|made|"
-                          rf"contributed|authored)|['’]s) (.+)", text)
-    return bool(active and artwork(active[1]))
+def sentences(tokens, rule):
+    """The sentences of every block but the rule itself: what is quoted, fenced or commented counts too."""
+    for token in tokens:
+        if token.type not in ("inline", "html_block", "fence", "code_block") or token.map[0] == rule:
+            continue
+        # Markup inside a sentence must not hide its words. A link counts by its text, a comment by its words.
+        parts = [(c.content, c.type == "html_inline") if "break" not in c.type else (" ", False)
+                 for c in token.children or ()] or [(token.content, token.type == "html_block")]
+        text = "".join(re.sub(r"</?\w[^<>]*>", "", content) if html else content for content, html in parts)
+        yield from re.split(r"(?<=[.!?;])\s+", " ".join(text.split()))
 
 
-def schedule_base(clause):
-    """Consume a layer of recognized trailing calendar qualifications."""
-    weekday = r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?"
-    patterns = (
-        (r" at (?:(?:half|quarter|a quarter|five|ten|twenty|\d+ minutes?) (?:past|to|after) )?"
-         r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|midday|dawn|dusk|sunrise|sunset|breakfast|lunch|dinner|[a-z]+time|"
-         r"(?:[01]?\d|2[0-3])(?::[0-5]\d)?(?: ?[ap]m)?)"
-         r"(?: (?:[a-z_+-]+(?:/[\w+-]+)+|[a-z]{2,5}|local time|[a-z]+ (?:standard |daylight )?time|utc[+-]\d{1,2}))?$"),
-        r" (?:in the )?(?:morning|afternoon|evening|night)s?$",
-        (r" (?:during|within|outside) (?:normal |regular )?"
-         r"(?:working|office|business|work|operating|trading|peak|off-peak) hours$"),
-        rf" (?:on |from )?{weekday}(?: through | to | thru | ?- ?){weekday}$",
-        rf" on (?:{weekday}|weekday[s]?|weekend[s]?)$",
-        rf" (?:(?:on|every|each) )?{weekday}(?:(?:, (?:and )?| and | or ){weekday})+$",
-        (r" (?:(?:on )?(?:each |every )?(?:(?:other|first|second|third|fourth|last|"
-         r"two|three|four|five|six|seven|eight|nine|ten|\d+) )?)(?:monday|tuesday|wednesday|thursday|"
-         r"friday|saturday|sunday|weekday|weekend|day|week|month|quarter|year|fortnight|hour|minute|second|night)s?$"),
-        r" (?:hourly|daily|nightly|weekly|fortnightly|biweekly|monthly|bimonthly|quarterly|annually|semiannually|yearly|regularly|periodically)$",
-        (r" (?:before|after|on|at|during|prior to|following|for) (?:the |a |each |every )?"
-         r"(?:code |peer |pull request |pr )?(?:review|merge|merging|release|packaging|push|commit|build|change|deployment|startup)$"),
-    )
-    # Select the longest recognized suffix before considering the next
-    # one. In particular, business hours is a unit, not a bare interval.
-    return min((re.sub(pattern, "", clause) for pattern in patterns), key=len)
-
-
-def local_step(clause):
-    """Accept one local action with an optional scheduling phrase."""
-    # Intervals, days, hours and time zones may be in either order.
-    # Bound the work even for long repetitions of a schedule.
-    for _ in range(6):
-        base = schedule_base(clause)
-        if base == clause:
-            break
-        clause = base
-    # Interpret one pytest argument vector after all scheduling clauses.
-    # A leading dash always introduces an option, even before a slash.
-    invocation = re.fullmatch(r"(?:run|invoke|execute) (?:python3? -m )?pytest(?: (.+))?", clause)
-    if invocation:
-        args = shlex.split(invocation[1] or "")
-        # Directory names are open-ended. Check directives independently
-        # of punctuation, including slashes used as word separators.
-        for arg in args:
-            if arg.startswith("-"):
-                if not re.fullmatch(r"-q+|-v+|--quiet|--verbose", arg):
-                    return False
-                continue
-            if not re.fullmatch(r"[\w./][\w./ ,+@()\[\]-]*", arg):
-                return False
-            terms = set(re.findall(r"[a-z]+", arg))
-            if terms.intersection({
-                "ignore", "ignoring", "skip", "skipping", "waive", "waiving", "disregard", "disregarding",
-                "suppress", "suppressing", "bypass", "bypassing", "disable", "disabling", "omit", "omitting",
-                "pretend", "pretending", "accepting", "allowing", "forgoing", "treating", "avoiding",
-                "overriding", "excluding", "without", "except", "unless", "instead", "faking", "discarding",
-            }):
-                return False
-            if arg in {"no", "zero", "with", "off", "disabled", "only", "never", "none", "nothing",
-                       "failed", "using", "and", "or", "but"} or re.fullmatch(r"0+(?:\.0+)?", arg):
-                return False
+def withdraws(sentence):
+    """True when a sentence beside the rule may take it back: a doubt is a no."""
+    if OFFERS.search(sentence):
+        return sentence not in REVIEWED_SENTENCES
+    if BRAND.search(sentence) and INCOMING.search(sentence):
         return True
-    if re.search(r"(?:^|\s)-", clause):
-        return False
-    if re.search(r"\b(?:forks?|forked|forking|cross[- ]?(?:repo|repository)|(?:upstream|downstream)(?! (?:tests?|checks?|suites?)\b)|"
-                 r"remotes|clones?|outsiders?|repositories|repository|untrusted)\b", clause):
-        return False
-    if re.search(r"\b(?:zero|none|nil|null|no|0+(?:\.0+)?)\b", clause):
-        return False
-    # Local options are distinct from instruments. Only settings of the
-    # build or test process can carry a state in this grammar.
-    clause = re.sub(r" with (?:test )?(?:assertions?|validation) (?:enabled|turned on|on)$", "", clause)
-    clause = re.sub(r" with (?:warnings?|coverage|caching|cache|debugging|logging|tracing|"
-                    r"optimizations?|optimisations?|profiling|diagnostics?|parallelism|"
-                    r"parallel execution|verbose output|colou?r|networking|telemetry|sanitizers?) "
-                    r"(?:enabled|disabled|turned on|turned off|on|off)$", "", clause)
-    # Check the whole operation before interpreting any part as a tool
-    # name or a project target. A mode that disables intake is policy.
-    if re.search(r"\b(?:prs?|pulls?|requests?|offers?|proposals?|submissions?|contributions?|"
-                 r"patch(?:es)?|permissions?|admissions?|branches|intake|incoming|external|outside|policy|"
-                 r"rules?|invitations?|approvals?|merges?|reviews?|processing|disabled|off|"
-                 r"blocked|suspended|prohibited|forbidden|restricted|rejected|denied|banned)\b", clause):
-        return False
-    action = re.fullmatch(
-        r"(?:(?:please|always|first|finally) )?(?:re)?"
-        r"(run|invoke|execute|use|call|launch|start|build|compile|test|lint|format|configure|"
-        r"repeat|retry|keep running|continue running|rerun|attempt|"
-        r"generate|export|package|sign|assemble|install|deploy|publish|archive|verify|check|"
-        r"validate|scan|prepare|fetch|download|link|bundle|create|copy|clean|restore|typecheck|"
-        r"cache|update|refresh|produce|write|save|record|report|collect|upload|bootstrap|perform)"
-        r"(?: (.+))?", clause)
-    if not action:
-        return False
-    verb, target = action.groups()
-    if not target:
-        return verb in {"build", "compile", "test", "lint", "clean", "package", "deploy"}
+    return bool(STOP.search(sentence)) and any(p.search(sentence) for p in (INCOMING, BRAND, BACK))
 
-    # Classify build instruments positively. An arbitrary executable
-    # cannot establish that a test or a build takes place.
-    tool = (r"(?:pytest|unittest|ctest|jest|vitest|playwright|cypress|mocha|junit|xunit|nunit|"
-            r"phpunit|rspec|cargo|go|gradle|maven|mvn|dotnet|msbuild|xcodebuild|xcode|"
-            r"cmake|make|ninja|meson|clang|gcc|rustc|npm|pnpm|yarn|tox|nox|ruff|mypy|"
-            r"wix|signtool|jenkins|buildkite|circleci|appveyor|teamcity|travis|bazel|buck2?|pants|"
-            r"bazelisk|scons|ant|xunit|vstest|testng|karma|qunit|ava|jasmine|cucumber|"
-            r"visual studio(?: code)?|inno setup|github actions|android studio|"
-            r"azure devops|azure pipelines|gitlab ci|google cloud build|aws codebuild|"
-            r"bitbucket pipelines|travis ci|circle ci|jenkins pipelines|xcode cloud|gnu make|windows sdk|"
-            r"command prompt|docker compose|code signing tools)")
-    # Scope qualifiers, instruments and completion conditions to the object.
-    # Nothing after an arbitrary action is implicitly a local task.
-    target = re.sub(r" (?:before|after|during) (?:the )?(?:testing|archiving|compilation|"
-                    r"configuration|building|signing|deployment|packaging|installation)$", "", target)
-    target = re.sub(r" (?:once|twice|thrice|repeatedly|(?:one|two|three|four|five|six|seven|eight|nine|"
-                    r"ten|[0-9]+) times?)$", "", target)
-    target = re.sub(r" until (?:(?:they|it|all|the tests) )?(?:pass|passes|successful|succeeds?|green)$",
-                    "", target)
-    target = re.sub(rf" (?:using|with|via|through|in) {tool}$", "", target)
-    if verb in {"run", "invoke", "execute", "call", "launch", "use"} and re.fullmatch(
-            rf"(?:{tool}|[\w./-]+\.(?:sh|py|ps1|cmd|bat|js|mjs))", target):
-        return True
-    # The head noun can establish the local object even for newly named
-    # suites. Modifiers must belong to the noun phrase, not a second clause.
-    tests = re.fullmatch(r"([\w ,&-]+) (?:tests?|checks?|suites?)", target)
-    if tests:
-        # Require positive test categories. A fixture type (mock server)
-        # is a subject under test, not evidence that assertions are absent.
-        feature = re.fullmatch(
-            r"(?:the |our )?([\w-]+) (?:import|export|delivery|generation|conversion|preview|"
-            r"playback|editing|rendering|printing|sync|upload|download|backup|restore|search|"
-            r"installation|sharing|compression|decompression|indexing|processing)", tests[1])
-        if feature and feature[1] not in {"empty", "dummy", "mock", "skipped", "fake", "blank", "always-passing"}:
-            return True
-        categories = {
-            "the", "a", "our", "all", "and", "or", "full", "local", "remote", "upstream", "downstream",
-            "unit", "integration", "smoke", "functional", "acceptance", "regression", "system", "release",
-            "end-to-end", "e2e", "static", "automated", "manual", "fast", "slow", "stress", "performance",
-            "accessibility", "internationalization", "localization", "keyboard", "navigation", "color", "contrast",
-            "clipboard", "copy", "paste", "pasteboard", "drag", "drop", "input", "mouse", "touch",
-            "audio", "media", "text", "graphics", "editor", "file", "picker", "window", "layout", "printing",
-            "diskmap", "charactermap", "colorpicker", "iconeditor", "mediaplayer", "onscreenkeyboard",
-            "remotedesktop", "soundrecorder", "stickynotes", "stillframe",
-            "calculator", "calendar", "character", "map", "chat", "chess", "clock", "colophon", "command",
-            "compare", "disk", "ftp", "fonts", "heliograph", "icon", "imprint", "magnifier", "mail", "player",
-            "minesweeper", "music", "newsreader", "nibble", "notepad", "screen", "paint", "perihelion", "photos",
-            "desktop", "rename", "ssh", "screensavers", "solitaire", "sound", "recorder", "sticky", "notes",
-            "still", "frame", "sudoku", "weather", "wordpad", "zip", "sdk", "os",
-            "unicode", "ascii", "utf", "utf-8", "utf-16", "utf8", "normalization", "grapheme", "emoji",
-            "language", "locale", "internationalisation", "localisation", "bidi", "bidirectional", "string",
-            "serialization", "deserialization", "serialisation", "deserialisation", "roundtrip", "encoding",
-            "decoding", "parser", "parsing", "formatting", "conversion", "migration", "storage", "schema",
-            "validation", "authentication", "authorization", "routing", "transport", "protocol", "filesystem",
-            "concurrency", "parallelism", "parallel", "threading", "synchronization", "timing", "race",
-            "condition", "deadlock", "memory", "resource", "leak", "durability", "scalability", "reliability",
-            "security", "compatibility", "ui", "api", "server", "client", "network", "browser", "database",
-            "snapshot", "visual", "render", "rendering", "build", "test", "ci", "project", "code", "source",
-            "debug", "production", "native", "python", "generated", "platform", "package", "load", "sanity",
-        }
-        names = tests[1].replace(",", " ").replace("&", " ").split()
-        return all(word in categories or (word == "mock" and n + 1 < len(names)
-                                         and names[n + 1] in {"server", "client", "integration", "api", "network"})
-                   for n, word in enumerate(names))
-    qualifier = (r"(?:unit|integration|smoke|functional|acceptance|regression|system|release|"
-                 r"end-to-end|e2e|local|remote|static|full|all|automated|manual|fast|slow|"
-                 r"debug|production|native|python|project|build|test|ci|code|source|generated)")
-    artifact = (r"(?:tests?|suites?|checks?|files?|program|project|solution|app|application|"
-                r"installer|binaries|binary|executable|package|archive|build|compilation|"
-                r"generator|configuration|artifacts?|dependencies|scripts?|sources?|assets?|"
-                r"documentation|docs|coverage|report|results?|code|bundle|samples?|examples?)")
-    return bool(re.fullmatch(rf"(?:(?:the|a|our) )?(?:{qualifier}(?:, (?:and )?| and | or | ))*{artifact}", target))
+
+def prompt_text(data):
+    """The text of a committed file, or why it is none."""
+    try:
+        text = data.decode()
+    except UnicodeDecodeError:
+        raise Refused("is not UTF-8 text") from None
+    if "\0" in text:
+        raise Refused("holds a NUL byte, so it is no text")
+    return text
 
 
 def pull_rule(text):
-    """The reviewed invitation must be an operative top-level Markdown list item."""
+    """The one pull rule of a prompt and whether it names impossible-brand/, or Refused with the reason."""
     from markdown_it import MarkdownIt
 
     candidates = [(i, line) for i, line in enumerate(text.splitlines())
                   if RULE in line or line.startswith(PULL_SOURCE)]
-    if len(candidates) != 1:
-        raise ValueError("expected exactly one pull rule")
+    if not candidates:
+        raise Refused("has no pull rule")
+    if len(candidates) > 1:
+        raise Refused(f"has {len(candidates)} pull rules")
     i, line = candidates[0]
     tokens = MarkdownIt("commonmark").parse(text)
-    # A withdrawal can refer indirectly to any earlier instruction. Check
-    # the complete context instead of inferring consent from keywords.
-    # Compare the same policy projection for the reviewed baseline and its edits.
-    notes = set()
-    for token in tokens:
-        if token.type == "inline" and token.map and token.map[0] != i and independent_note(token):
-            notes.update(range(*token.map))
-    def reviewed(excluded):
-        context = ["PULLS" if n == i else raw.strip() for n, raw in enumerate(text.splitlines())
-                   if raw.strip() and n not in excluded]
-        if hashlib.sha256("\n".join(context).encode()).hexdigest() in PROMPT_CONTEXTS:
-            return True
-        if context and context[0].casefold() in ("# run", "# new", "# fixture", "# unattended run"):
-            context.pop(0)
-        if context and context[-1] in ("- End", "- Keep this too."):
-            context.pop()
-        return context == ["PULLS"] or hashlib.sha256("\n".join(context).encode()).hexdigest() in PROMPT_CONTEXTS
-
-    if not reviewed(notes):
-        raise ValueError("unverified surrounding instructions require inspection")
+    taken = {original.replace(OS_ONLY, BOTH).replace(OS_BRANCH, BOTH_BRANCHES) for original in (REVIEWED_RULE, SDK_RULE)}
+    if line.lstrip("> \t") not in taken | {REVIEWED_RULE, SDK_RULE}:
+        raise Refused("has a reworded pull rule")
     if not any(t.type == "inline" and t.level == 3 and t.map == [i, i + 1]
                and t.content == line[2:] and tokens[n-2].type == "list_item_open"
                for n, t in enumerate(tokens)):
-        raise ValueError("pull rule is not a standalone instruction")
-    for original in (REVIEWED_RULE, SDK_RULE):
-        if line == original:
-            return line, False
-        if line == original.replace(OS_ONLY, BOTH).replace(OS_BRANCH, BOTH_BRANCHES):
-            return line, True
-    raise ValueError("unrecognized pull rule")
+        raise Refused("has a pull rule that is no list item of its own (quoted, nested, fenced, continued or in a comment)")
+    heading = [tokens[n+1].content for n, t in enumerate(tokens) if t.type == "heading_open" and t.map[0] < i]
+    if heading not in ([], [TITLE]):
+        raise Refused(f"has its pull rule under the heading {heading[-1][:120]!r}")
+    for sentence in sentences(tokens, i):
+        if withdraws(sentence):
+            raise Refused(f"may take its pull rule back: {sentence[:120]!r}")
+    return line, line in taken
 
 
 def sdk_pulls(source):
-    """Read the literal appended by kits() without executing consumer code."""
-    tree = ast.parse(source)
-    (target,) = [node for node in ast.walk(tree) if isinstance(node, ast.Name)
-                 and node.id == "PULLS" and isinstance(node.ctx, ast.Store)]
-    (assignment,) = [node for node in tree.body if isinstance(node, ast.Assign) and node.targets == [target]]
-    match assignment.value:
+    """The line and the value of PULLS, the one literal that the SDK's generator adds to a new prompt.
+
+    What a new program gets in the end is not claimed: that program is judged by the prompt that it commits."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        raise Refused("does not parse") from None
+    names = [node for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id == "PULLS"]
+    stores = [node for node in names if not isinstance(node.ctx, ast.Load)]
+    values = [node.value for node in tree.body if isinstance(node, ast.Assign) and node.targets == stores]
+    if not values:
+        raise Refused("does not assign PULLS exactly once")
+    match values[0]:
         case ast.Constant(value=str() as literal):
             pass
         case _:
-            raise ValueError("expected a literal SDK prompt")
-    # A self-contained append recipe has no other statements or helper calls.
-    recipes = (
-        "def kits(prompt):\n    write(prompt, prompt.read_text() + PULLS)",
-        f"def kits(root):\n    prompt = root / {PROMPT!r}\n    write(prompt, prompt.read_text() + PULLS)",
-    )
-    if (len(tree.body) == 2 and tree.body[0] is assignment
-            and any(ast.dump(tree.body[1]) == ast.dump(ast.parse(recipe).body[0]) for recipe in recipes)):
-        return assignment.value.lineno, literal
-
-    # For a complete scaffold verify the whole generator exercised by the SDK
-    # smoke run (c93e08c), including helpers and the rest of the prompt.
-    line, opted_in = pull_rule(literal)
-    original = literal.replace(line, REVIEWED_RULE, 1) if opted_in else literal
-    segment = ast.get_source_segment(source, assignment)
-    if not segment or source.count(segment) != 1:
-        raise ValueError("ambiguous SDK prompt assignment")
-    canonical = source.replace(segment, "PULLS = " + repr(original), 1)
-    if generator_identity(canonical) != (
-            "0e0bec7d18b6deb9c6b836ac77684925524f30a0bf53d7ee991df9d606358e5d"):
-        raise ValueError("unverified SDK generator, inspect and test new_app.py --kits")
-    return assignment.value.lineno, literal
+            raise Refused("has a PULLS that is no literal")
+    if not any(isinstance(node, ast.Name) and node.id == "PULLS" for function in tree.body
+               if isinstance(function, ast.FunctionDef) for node in ast.walk(function)):
+        raise Refused("has a PULLS that no function reads")
+    return values[0].lineno, literal
 
 
-def prompt_blob(checkout, spec, clock):
-    code, size = run_git(["cat-file", "-s", spec], checkout, CALL_SECONDS, clock)
-    if code or int(size) > MAX_PROMPT:
-        return None
-    return show(checkout, spec, clock)
+def committed_text(checkout, row, clock):
+    """The text of one row of `git ls-tree -l`, read by its object, so that every file is of the same commit."""
+    if not row:
+        raise Refused("is absent")
+    mode, _, blob, size = row.split(b"\t")[0].split()
+    if mode not in (b"100644", b"100755"):
+        raise Refused("is no regular file")
+    if not size.isdigit():  # a partial clone, which a probe never fetches
+        raise Refused("cannot be read (its content is not in the checkout)")
+    if int(size) > MAX_PROMPT:
+        raise Refused("exceeds 1 MiB")
+    code, data = run_git(["cat-file", "blob", blob.decode()], checkout, CALL_SECONDS, clock)
+    if code:
+        raise Refused(f"cannot be read (git exit {code})")
+    return prompt_text(data)
 
 
-def takes_brand_pulls(entry, root, clock):
-    """None when the consumer's committed prompt takes impossible-brand/ pull requests, else the reason."""
+def takes_brand_pulls(entry, root, clock, accepted):
+    """None when the consumer's committed prompt takes impossible-brand/ pull requests, else the reason.
+
+    `accepted` collects the path and the object of each text that does, for most programs commit the same one."""
     target, reason = consumer_checkout(root, entry, clock)
     if reason:
         return reason
     checkout, _ = target
-    revision = "refs/remotes/origin/main"
-    if entry["kind"] == "sdk":
-        code, data = run_git(["rev-parse", "--verify", revision + "^{commit}"], checkout, CALL_SECONDS, clock)
-        if code:
-            return "no origin/main"
-        revision = data.decode().strip()
-    text = prompt_blob(checkout, f"{revision}:{PROMPT}", clock)
-    if text is None:
-        return f"origin/main has no {PROMPT}"
-    try:
-        if not pull_rule(text.decode())[1]:
-            return "its pull rule does not name impossible-brand/"
-        if entry["kind"] == "sdk":
-            source = prompt_blob(checkout, f"{revision}:{GENERATOR}", clock)
-            if not source or not pull_rule(sdk_pulls(source.decode())[1])[1]:
-                return "SDK generator does not emit the Brand pull rule"
-    except (ValueError, SyntaxError, RecursionError):
-        if BOTH not in text.decode(errors="replace"):
-            return "its pull rule does not name impossible-brand/"
-        return "could not verify the Brand pull rule"
+    paths = (PROMPT, GENERATOR) if entry["kind"] == "sdk" else (PROMPT,)
+    code, out = run_git(["ls-tree", "-l", "refs/remotes/origin/main", "--", *paths], checkout, CALL_SECONDS, clock)
+    if code:
+        return "no origin/main"
+    rows = {row.split(b"\t")[1].decode(errors="replace"): row for row in out.splitlines()}
+    for path in paths:
+        key = path, rows.get(path, b"").split(b"\t")[0]
+        if key in accepted:
+            continue
+        try:
+            text = committed_text(checkout, rows.get(path), clock)
+            if not pull_rule(sdk_pulls(text)[1] if path == GENERATOR else text)[1]:
+                return f"{path}: its pull rule does not name impossible-brand/"
+        except Refused as error:
+            return f"{path} {error}"
+        except RecursionError:
+            return f"{path} is nested too deeply"
+        accepted.add(key)
     return None
 
 
-def probe_pulls(root, kind, clock):
+def pulls_line(kind, names, judged):
+    """The line of the probe for the consumers judged so far; `judged` holds a reason or None by name."""
+    missing = [f"{name} ({judged[name]})" for name in names if judged.get(name)]
+    left = [name for name in names if name not in judged]
+    count = len(missing) + len(left)
+    if left:
+        more = f" and {len(left) - 1} more" if len(left) > 1 else ""
+        missing.append(f"deadline: the probe ran out of time before {left[0]}{more}")
+    if missing:
+        return f"not met: {count} of {len(names)}: " + ", ".join(missing)
+    return f"met: all {len(names)} {kind} consumers take impossible-brand/ pull requests"
+
+
+def probe_pulls(root, kind, clock, report=lambda line: None):
+    """Judge the consumers, READERS at a time, so that a slow one does not use up the time of the others.
+    `report` gets the line of what is judged so far, for a supervisor that may end this at any time."""
     chosen = [e for e in committed_consumers(root, clock) if e["kind"] == kind]
     if not chosen:
         raise NotMet(f"consumers.json lists no {kind}")
-    missing = []
-    for entry in chosen:
-        reason = takes_brand_pulls(entry, root, clock)
-        if reason:
-            missing.append(f"{entry['name']} ({reason})")
-    if missing:
-        raise NotMet(f"not met: {len(missing)} of {len(chosen)}: " + ", ".join(missing))
-    return f"met: all {len(chosen)} {kind} consumers take impossible-brand/ pull requests"
+    names, judged, accepted = [e["name"] for e in chosen], {}, set()
+
+    def judge(entry):
+        clock.check()
+        return takes_brand_pulls(entry, root, clock, accepted)
+
+    report(pulls_line(kind, names, judged))
+    with ThreadPoolExecutor(READERS) as readers:
+        jobs = {readers.submit(judge, entry): entry["name"] for entry in chosen}
+        for job in as_completed(jobs):
+            try:
+                judged[jobs[job]] = job.result()
+            except NotMet as error:
+                if clock.left() <= 0:
+                    continue  # not judged: the clock ends each of the others in the same way
+                judged[jobs[job]] = str(error)
+            report(pulls_line(kind, names, judged))
+    line = pulls_line(kind, names, judged)
+    if any(judged.values()) or len(judged) < len(names):
+        raise NotMet(line)
+    return line
 
 
 def safe_relative(name):
@@ -1011,7 +784,7 @@ def main(argv=None):
         return fetch(getattr(args, "root", ROOT).resolve())
     clock = Clock(DEADLINE_SECONDS)
 
-    def probe():
+    def probe(report):
         result = {}
         try:
             root = getattr(args, "root", ROOT).resolve()  # even resolving the path runs under the watchdog
@@ -1020,9 +793,9 @@ def main(argv=None):
             elif args.command == "contract":
                 result["line"] = probe_contract(root, clock)
             elif args.command == "app-pulls":
-                result["line"] = probe_pulls(root, "program", clock)
+                result["line"] = probe_pulls(root, "program", clock, report)
             elif args.command == "sdk-pulls":
-                result["line"] = probe_pulls(root, "sdk", clock)
+                result["line"] = probe_pulls(root, "sdk", clock, report)
             else:
                 result["line"] = probe_designs(root, args.set, clock)
             result["code"] = 0
@@ -1038,7 +811,28 @@ def main(argv=None):
 
 
 def supervise(action, deadline):
+    """Run `action(report)` in a child and end it at the deadline, printing then the last line that it reported."""
     cancelled = None
+    last = pending = b""
+    progress, reports = os.pipe()
+    os.set_blocking(progress, False)
+
+    def drain():
+        nonlocal last, pending
+        while True:
+            try:
+                chunk = os.read(progress, 65536)
+            except BlockingIOError:
+                return
+            if not chunk:
+                return
+            *lines, pending = (pending + chunk).split(b"\n")
+            last = lines[-1] if lines else last
+
+    def report(line):
+        data = " ".join(line.split()).encode() + b"\n"
+        while data:
+            data = data[os.write(reports, data):]
     signals = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
 
     def cancel(signum, frame):
@@ -1048,7 +842,7 @@ def supervise(action, deadline):
     def launch():
         for sig in signals:
             signal.signal(sig, signal.SIG_DFL)
-        action()
+        action(report)
 
     # A thread can launch another git between cleanup and exit. Stop the launcher first.
     # Linux PR_SET_CHILD_SUBREAPER adopts even a git that has not returned from Popen.
@@ -1065,6 +859,7 @@ def supervise(action, deadline):
             if remaining <= 0:
                 break
             worker.join(min(.05, remaining))
+            drain()
         expired = worker.is_alive()
     finally:
         if worker.pid is not None:
@@ -1072,12 +867,15 @@ def supervise(action, deadline):
                 worker.kill()
             worker.join()
             reap_descendants()
+        drain()
+        os.close(progress)
+        os.close(reports)
         for sig, handler in previous.items():
             signal.signal(sig, handler)
     if cancelled:
         return 128 + cancelled
     if expired:
-        print("deadline: the probe ran out of time")
+        print(last.decode() or "deadline: the probe ran out of time")
         return 1
     return worker.exitcode
 

@@ -44,8 +44,8 @@ Sections: 38 | Checklist items: 256
 | [x]    | D04 T02 §1  | Banners for the first four programs                      | none        | 9     |
 | [x]    | D04 T02 §4  | Icon and banners for Iodine                              | none        | 7     |
 | [x]    | D04 T02 §2  | README, address, badges and About box                    | none        | 10    |
-| [ ]    | D04 T02 §5  | Searchable list of every asset                           | none        | 10    |
-| [ ]    | D04 T02 §6  | A desktop one can touch                                  | none        | 9     |
+| [x]    | D04 T02 §5  | Searchable list of every asset                           | none        | 10    |
+| [x]    | D04 T02 §6  | A desktop one can touch                                  | none        | 9     |
 | [ ]    | D04 T02 §3  | Drift check and repair for every asset                   | none        | 10    |
 | [ ]    | D04 T02 §7  | Rows of the family map and stale guides                  | none        | 7     |
 | [ ]    | D04 T02 §8  | Entrance to the family, and a record of the live website | none        | 8     |
@@ -159,6 +159,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 99/111 verified sections, 2 withdrawn, 2 ready to run now.
+Progress: 101/111 verified sections, 2 withdrawn, 2 ready to run now.
 
-Checklist: 785/832 items completed (includes Commit items).
+Checklist: 796/832 items completed (includes Commit items).

@@ -456,4 +456,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(probe.supervise(main, 900))
+    sys.exit(probe.supervise(lambda report: main(), 900))

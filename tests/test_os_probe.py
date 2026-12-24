@@ -228,7 +228,7 @@ def test_sdk_pulls_wants_the_operative_rule_line(world):
     mention = RULE_OS + "- Pull requests from impossible-brand/ are planned.\n"
     write_consumers(world, [add_consumer(world, "ImpossibleSDK", "sdk", mention)])
     code, out = run_probe(world["brand"], "sdk-pulls")
-    assert code == 1 and "ImpossibleSDK (its pull rule does not name impossible-brand/)" in out
+    assert code == 1 and "ImpossibleSDK (docs/unattended-prompt.md may take its pull rule back: 'Pull requests from" in out
 
 
 def test_sdk_pulls_met_when_the_sdk_takes_brand_pulls(world):
@@ -260,7 +260,84 @@ def test_app_pulls_wants_the_operative_rule_line(world):
     entries = [add_consumer(world, "Calc", "program", RULE_BRAND), add_consumer(world, "Clock", "program", mention)]
     write_consumers(world, entries)
     code, out = run_probe(world["brand"], "app-pulls")
-    assert code == 1 and "Clock (its pull rule does not name impossible-brand/)" in out and "Calc" not in out
+    assert code == 1 and "Clock (docs/unattended-prompt.md may take its pull rule back: 'Pull requests from" in out and "Calc" not in out
+
+
+def test_each_fault_of_a_prompt_has_its_own_reason(world):
+    faults = {"Absent": (None, "docs/unattended-prompt.md is absent"),
+              "Large": (RULE_BRAND + "x" * 1024 * 1024, "docs/unattended-prompt.md exceeds 1 MiB"),
+              "Latin": (RULE_BRAND.encode() + b"\xe9", "docs/unattended-prompt.md is not UTF-8 text"),
+              "Nul": (RULE_BRAND + "a\0b\n", "docs/unattended-prompt.md holds a NUL byte"),
+              "Empty": ("# Unattended run\n", "docs/unattended-prompt.md has no pull rule"),
+              "Double": (RULE_BRAND * 2, "docs/unattended-prompt.md has 2 pull rules"),
+              "Reworded": (RULE_BRAND.replace("not from a fork", "from a fork"), "has a reworded pull rule"),
+              "Quoted": ("> " + RULE_BRAND, "has a pull rule that is no list item of its own (quoted, nested, fenced, continued or in a comment)"),
+              "Fenced": ("```\n" + RULE_BRAND + "```\n", "has a pull rule that is no list item of its own (quoted, nested, fenced, continued or in a comment)"),
+              "Continued": (RULE_BRAND + "More.\n", "has a pull rule that is no list item of its own"),
+              "Comment": ("<!--\n" + RULE_BRAND + "-->\n", "has a pull rule that is no list item of its own (quoted, nested, fenced, continued or in a comment)"),
+              "Retired": ("# Unattended run\n\n## Retired instructions\n\n" + RULE_BRAND,
+                          "has its pull rule under the heading 'Retired instructions'"),
+              "Revoked": ("# Revoked\n\n" + RULE_BRAND, "has its pull rule under the heading 'Revoked'"),
+              "Before": (RULE_OS, "docs/unattended-prompt.md: its pull rule does not name impossible-brand/")}
+    entries = []
+    for name, (text, _) in faults.items():
+        entries.append(add_consumer(world, name, "program", RULE_BRAND))
+        checkout = world["brand"].parent / name
+        file = checkout / "docs/unattended-prompt.md"
+        if text is None:
+            file.unlink()
+        else:
+            file.write_bytes(text if isinstance(text, bytes) else text.encode())
+        git(checkout, "commit", "-qam", "fault")
+        git(checkout, "update-ref", "refs/remotes/origin/main", "HEAD")
+    entries.append(add_consumer(world, "Good", "program", "# Unattended run\n\n" + RULE_BRAND + "\n## Later\n\nAnother subject.\n"))
+    write_consumers(world, entries)
+    code, out = run_probe(world["brand"], "app-pulls")
+    assert code == 1 and out.startswith(f"not met: {len(faults)} of {len(faults) + 1}: ") and "Good" not in out, out
+    for name, (_, reason) in faults.items():
+        assert reason in out.split(f"{name} (")[1].split("), ")[0], (name, out)
+
+
+@pytest.mark.parametrize("change, reason", [
+    (lambda code: code + "PULLS = 'other'\n", "does not assign PULLS exactly once"),
+    (lambda code: code.replace("PULLS = ", "PULLS = '' + "), "has a PULLS that is no literal"),
+    (lambda code: code.replace("+ PULLS", ""), "has a PULLS that no function reads"),
+    (lambda code: code.replace("- Between", "- After"), "has a reworded pull rule"),
+    (lambda code: code + "def (\n", "does not parse"),
+    (lambda code: code.replace("def kits", "OTHER = 'Pull requests wait.'\n\n\ndef helper():\n    return OTHER\n\n\ndef kits"), None),
+])
+def test_the_generator_is_judged_by_its_one_literal(world, change, reason):
+    entry = add_consumer(world, "SDK", "sdk", RULE_BRAND)
+    checkout = world["brand"].parent / "SDK"
+    file = checkout / "tools/new_app.py"
+    file.write_text(change(file.read_text()))
+    git(checkout, "commit", "-qam", "change")
+    git(checkout, "update-ref", "refs/remotes/origin/main", "HEAD")
+    write_consumers(world, [entry])
+    code, out = run_probe(world["brand"], "sdk-pulls")
+    assert (code, f"SDK (tools/new_app.py {reason}" in out) == ((1, True) if reason else (0, False)), out
+
+
+@pytest.mark.parametrize("seconds", ["7.5", "30"], ids=["clock", "watchdog"])
+def test_what_was_judged_survives_the_deadline(world, tmp_path, seconds):
+    entries = [add_consumer(world, "Calc", "program", RULE_BRAND + "\nFreeze submissions by Impossible Brand.\n")]
+    entries += [add_consumer(world, name, "program", RULE_BRAND) for name in ("Slow", "Later", "Last")]
+    entries.append(add_consumer(world, "Reworded", "program", RULE_BRAND.replace("not from a fork", "from a fork")))
+    write_consumers(world, entries)
+    tool = world["brand"] / "tools/os_probe.py"
+    text = tool.read_text()
+    # With a clock and a call that may both last longer, only the watchdog ends the probe.
+    for name, now in (("DEADLINE_SECONDS", "7.5"), ("CALL_SECONDS", "3.0")):
+        assert f"\n{name} = {now}" in text
+        text = text.replace(f"\n{name} = {now}", f"\n{name} = {seconds}")
+    tool.write_text(text)
+    env = fake_git(tmp_path, f'case "$2" in */Slow|*/Later|*/Last) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n')
+    start = time.monotonic()
+    code, out = run_probe(world["brand"], "app-pulls", env=env)
+    assert code == 1 and time.monotonic() - start < 15, out  # 8 seconds, and the start of Python on a busy machine
+    assert "Calc (docs/unattended-prompt.md may take its pull rule back: 'Freeze submissions by Impossible Brand.')" in out
+    assert "Reworded (docs/unattended-prompt.md has a reworded pull rule)" in out  # a slow one holds up nobody behind it
+    assert out.startswith("not met: 5 of 5: ") and out.endswith("deadline: the probe ran out of time before Slow and 2 more"), out
 
 
 def test_app_pulls_names_a_missing_checkout_and_a_wrong_origin(world):

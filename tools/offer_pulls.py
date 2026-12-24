@@ -147,7 +147,8 @@ def refs(folder):
 
 def source(folder, revision, path):
     entry = git(folder, 'ls-tree', revision, '--', path)
-    require(entry.startswith(('100644 blob ', '100755 blob ')), f'expected regular {path}')
+    require(entry, f'{path} is absent')
+    require(entry.startswith(('100644 blob ', '100755 blob ')), f'{path} is no regular file')
     require(
         int(git(folder, 'cat-file', '-s', f'{revision}:{path}')) <= probe.MAX_PROMPT,
         f'{path} exceeds 1 MiB',
@@ -156,7 +157,7 @@ def source(folder, revision, path):
 
 
 def edit(data, template=False):
-    text = data.decode()
+    text = probe.prompt_text(data)
     if template:
         number, value = probe.sdk_pulls(text)
         line, ready = probe.pull_rule(value)
@@ -171,7 +172,7 @@ def edit(data, template=False):
     rows = text.splitlines(keepends=True)
     index = number - 1 if template else next(i for i, row in enumerate(rows) if row.rstrip('\r\n') == line)
     old = rows[index]
-    require(old.count(probe.OS_ONLY) == old.count(probe.OS_BRANCH) == 1, 'ambiguous source')
+    require(old.count(probe.OS_ONLY) == old.count(probe.OS_BRANCH) == 1, 'has a PULLS that spans lines of source' if template else 'ambiguous source')
     rows[index] = old.replace(probe.OS_ONLY, probe.BOTH).replace(probe.OS_BRANCH, probe.BOTH_BRANCHES)
     updated = ''.join(rows)
     result = probe.sdk_pulls(updated)[1] if template else updated
@@ -183,7 +184,10 @@ def changes(folder, base, sdk):
     changeset = {}
     for path in [probe.PROMPT, probe.GENERATOR] if sdk else [probe.PROMPT]:
         before = source(folder, base, path)
-        after = edit(before, path == probe.GENERATOR)
+        try:
+            after = edit(before, path == probe.GENERATOR)
+        except (probe.Refused, OfferError) as error:
+            raise probe.Refused(f'{path} {error}') from None
         if after != before:
             changeset[path] = after
     return changeset
@@ -405,7 +409,7 @@ def main():
             RecursionError,
             subprocess.TimeoutExpired,
         ) as exc:
-            result = 'failed: ' + (str(exc) if isinstance(exc, OfferError) else type(exc).__name__)
+            result = 'failed: ' + (str(exc) if isinstance(exc, (OfferError, probe.Refused)) else type(exc).__name__)
             failed += 1
         print(entry['remote'], result, flush=True)
     return int(bool(failed))
@@ -422,4 +426,4 @@ if __name__ == '__main__':
     # The supervisor owns scratch so cancellation reaps the worker tree first.
     with tempfile.TemporaryDirectory(prefix='brand-offer-run-') as parent:
         tempfile.tempdir = parent
-        sys.exit(probe.supervise(worker, 3600))
+        sys.exit(probe.supervise(lambda report: worker(), 3600))

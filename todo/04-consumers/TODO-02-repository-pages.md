@@ -41,8 +41,8 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 1 | §1 | Banners for the first four programs | D06 T02 §17 | [x] |
 | 2 | §4 | Icon and banners for Iodine | §1 | [x] |
 | 3 | §2 | README, address, badges and About box | §1, §4 | [x] |
-| 4 | §5 | Searchable list of every asset | §2 | [ ] |
-| 5 | §6 | A desktop one can touch | §5 | [ ] |
+| 4 | §5 | Searchable list of every asset | §2 | [x] |
+| 5 | §6 | A desktop one can touch | §5 | [x] |
 | 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [ ] |
 | 7 | §7 | Rows of the family map and stale guides | §3 | [ ] |
 | 8 | §8 | Entrance to the family, and a record of the live website | §7 | [ ] |
@@ -228,9 +228,12 @@ The gallery shows the icons alone. The site also has to show the cursors, wallpa
 - [x] Keep `site/icons.html` at its address, link it from the list, and name the list in `site/index.html`. Done when: both addresses answer and each links the other. Cheaper substitute: a page that replaces the gallery.
 - [x] Add one button for light and dark in `tools/site/look.js`, for this page and the desktop. Done when: it follows the system until it is pressed, keeps the choice over a reload, follows the system again when it is pressed back, and works without storage. Cheaper substitute: the setting of the system alone.
 - [x] Test the page in `tests/test_showcase.py`: light, dark, 320 px wide, keyboard alone, labels for a screen reader, no JavaScript with every card, download and licence and without the dead form, reduced motion, and no request to another host. Done when: each test fails without its rule, and one run in Firefox and in WebKit is recorded in the review record. Cheaper substitute: a test that the file exists. **Corrected 2026-12-23:** the run in Firefox and in WebKit is the whole file with `SHOWCASE_BROWSER=firefox` and `SHOWCASE_BROWSER=webkit`, each without a failure, after `python3 -m playwright install firefox webkit`.
-- [ ] Commit: `site: list every asset of the pack`
+- [x] Commit: `site: list every asset of the pack`
 
 **Test checkpoint:** `python3 tools/showcase.py --check` exits 0, `python3 -m pytest -q tests/test_showcase.py tests/test_gallery.py tests/test_pages.py` exits 0 and `python3 tools/check.py` exits 0.
+
+> **Verified:** 2026-12-24 | §5 | ac277bb3b31c2f256d12e14655354fd790a916d2
+> **Review:** `docs/reviews/d04-t02-s5.json`
 
 ## 6. A desktop one can touch
 
@@ -265,9 +268,12 @@ The first page of https://brand.impossibleos.co shows the art at work: an Imposs
 - [x] Compare one icon from 16 to 256 px in a window of the desktop. Done when: each size shows its own file at true device pixels, also at a screen scale of 1.5 and 2. Cheaper substitute: one file stretched. **Corrected 2026-12-23:** both grounds and the file of each size are tried too.
 - [x] Test the desktop in `tests/test_showcase.py`: each control by mouse, touch and keyboard, focus in opened windows, 320 px wide, no JavaScript with a wallpaper and the list, names and states for a screen reader, and markup in the search. Done when: each test fails without its rule, and one run in Firefox and in WebKit is recorded in the review record. Cheaper substitute: a test in one wide window. **Corrected 2026-12-23:** the run in Firefox and in WebKit is the whole file with `SHOWCASE_BROWSER=firefox` and `SHOWCASE_BROWSER=webkit`, each without a failure.
 - [x] Tell `impossible/watcher` through Heliograph when the page is live, with its address. Done when: `helio` shows the message as sent, after the live pages equal `site/` and one file of each kind has the digest of the manifest. Cheaper substitute: a note in the run file. **Corrected 2026-12-23:** the order is: the commit, its proof and push by `scripts/prove.py`, the run of `.github/workflows/pages.yml` on that commit, the live comparison, the message. The stamp is a commit of its own after that.
-- [ ] Commit: `site: show the art on a desktop one can touch`
+- [x] Commit: `site: show the art on a desktop one can touch`
 
 **Test checkpoint:** `python3 tools/showcase.py --check` exits 0, `python3 -m pytest -q tests/test_showcase.py` exits 0 and `python3 tools/check.py` exits 0.
+
+> **Verified:** 2026-12-24 | §6 | 0e13dfed590f517d2ba65a0f7826ce939a465aab
+> **Review:** `docs/reviews/d04-t02-s6.json`
 
 ## 7. Rows of the family map and stale guides
 
