@@ -422,10 +422,10 @@ REVIEWED_SENTENCES = frozenset((
 TITLE = "Unattended run"
 OFFERS = re.compile(r"\bpull[- ]requests?\b|\bPRs?\b|\bgh pr\b|impossible-(?:os|brand)/", re.I)
 # Work that others send here, by any name, whoever they are. "Offers", "imports" and "pulls" are verbs too: they are left
-# out where an object follows, as in "imports its fonts".
+# out where an object follows, as in "imports its fonts", or a program stands before, as in "what its CLI offers".
 INCOMING = re.compile(r"\b(?:contributions?|submissions?|proposals?|patch(?:es)?|deliver(?:y|ies)|intake|incoming"
                       r"|(?:outside|external) (?:\w+ )?(?:work|processing|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories)"
-                      r"|(?:offers?|imports?|pulls)(?! (?:a|an|the|its|their|every|each|this|that|you|us)\b))\b", re.I)
+                      r"|(?<!\bcli )(?<!\btool )(?<!\bsdk )(?:offers?|imports?|pulls)(?! (?:a|an|the|its|their|every|each|this|you|us)\b))\b", re.I)
 BRAND = re.compile(r"\bbrand\b", re.I)
 # A credit for art, and nothing else: none of these words can stop anything.
 CREDIT = re.compile(r"(?:(?:a|all|an|and|are|by|for|from|in|is|its|of|on|only|our|the|this|to|was|were|with|impossible|brand"
@@ -433,6 +433,7 @@ CREDIT = re.compile(r"(?:(?:a|all|an|and|are|by|for|from|in|is|its|of|on|only|ou
                     r"|comes?|courtesy|creat(?:es?|ed)|design(?:s|ed)?|draws?|drawn|gives?|given|made|makes?|offer(?:s|ed)?|provide[sd]?|suppl(?:y|ies|ied)|system|thanks)[,.:]?(?: |$))+", re.I)
 # A reference to an earlier rule, which can stand for the pull rule. What the sentence does with it is not asked. A pronoun
 # is one that no noun follows: the sentence ends there, or goes on with one of the few words that can stand behind a pronoun.
+# After "and" it means what the first half of its sentence names ("archive logs and compress those").
 _RULES = r"(?:rules?|polic(?:y|ies)|instructions?|permissions?|invitations?|items?|bullets?|points?|lines?)"
 _ALONE = (r"(?=\W*$|\s*[^\w\s]|\s+(?:is|are|was|were|be|been|do|does|did|has|have|had|may|might|must|can|cannot|could|will|would|shall|should|need|no|not|never|now"
           r"|for|from|until|till|unless|while|when|whenever|where|because|since|after|before|during|if|as|at|on|by|to|with|without|and|or|but|so|then|than"
@@ -441,10 +442,12 @@ BACK = re.compile(rf"\b(?:above|preceding|previous|earlier|foregoing|this|that|t
                   rf"|\b{_RULES} (?:above|before|\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"
                   rf"|^(?:(?:the|all) )?{_RULES}\b|\b(?:everything|all) (?:above|before|earlier|preceding|foregoing|so far)\b"
                   rf"|\btheir (?:requests?|work|files)\b"
-                  rf"|\b(?:those|these){_ALONE}|^(?:\w+ ){{0,2}}them{_ALONE}"
+                  rf"|^(?:(?!(?:and|or|but|then)\b)[\w'-]+,? )*(?:those|these){_ALONE}|^(?:\w+ ){{0,2}}them{_ALONE}"
                   # "It", "this", "that" and "everything" mostly mean something else, so there the verb has to say so.
                   rf"|\b(?:ignore|disregard|forget|skip|drop|cancel|void|suspend|revoke|rescind|withdraw|undo|stop|disable|discard|retire|reverse"
-                  rf"|repeal|annul|bypass|omit) (?:it|this|that|them|all|everything){_ALONE}", re.I)
+                  rf"|repeal|annul|bypass|omit|remove|delete|reject|refuse|decline|park|freeze) (?:it|this|that|them|those|these|all|everything){_ALONE}", re.I)
+# Right behind the rule even "it" means the rule, whatever the verb is but "keep".
+NEXT = re.compile(rf"(?!keep )(?:(?!(?:and|or|but|then)\b)[\w'-]+,? ){{0,4}}(?:it|this|that|them|those|these){_ALONE}", re.I)
 
 
 class Refused(ValueError):
@@ -516,6 +519,10 @@ def pull_rule(text):
     heading = [(t.markup, t.level, tokens[n+1].content) for n, t in enumerate(tokens) if t.type == "heading_open" and t.map[0] < i]
     if heading not in ([], [("#", 0, TITLE)]):
         raise Refused(f"has its pull rule under the heading {heading[-1][2][:120]!r}")
+    behind = next((block for block in text.splitlines()[i + 1:] if block.strip()), "")
+    behind = re.split(r"(?<=[.!?;])\s", re.sub(r"^[ \t>]*(?:(?:[-*+]|\d+[.)]|#+)[ \t]+)*|[*_`]", "", behind))[0]
+    if NEXT.match(behind):
+        raise Refused(f"may take its pull rule back: {behind[:120]!r}")
     for sentence in sentences(tokens, text, i):
         if withdraws(sentence):
             raise Refused(f"may take its pull rule back: {sentence[:120]!r}")
