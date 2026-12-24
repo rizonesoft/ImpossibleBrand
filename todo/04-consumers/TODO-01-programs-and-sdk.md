@@ -30,7 +30,7 @@ depends_on: ["icon-engine"]
 
 **Adjacency:** list=applicable @ D04 T01 §1; document=not-applicable (no document is produced); settings=not-applicable (consumers are listed in data, not tuned); reporting=applicable @ D04 T01 §2; notifications=not-applicable (requests are committed files read on a schedule); permissions=applicable @ D04 T01 §3; audit=applicable @ D04 T01 §2; exchange=applicable @ D04 T01 §11; reverse=applicable @ D04 T01 §11
 
-**Adjacency rationale:** `consumers.json` is the list of who pins the pack (§1). Collect reports what it filed and keeps every requester on the asset, which is the audit trail (§2). Each program decides whether to take this repository's pull requests, which is the permission boundary (§3). The `brand.json` pull requests are the exchange, and a pin can always move back to an earlier commit, the reverse (§10).
+**Adjacency rationale:** `consumers.json` is the list of who pins the pack (§1). Collect reports what it filed and keeps every requester on the asset, which is the audit trail (§2). Each program decides whether to take this repository's pull requests, which is the permission boundary (§3). The copies that `site/family.json` of the SDK lists are the exchange, and a commit here that is reverted goes out the same way, the reverse (§11).
 
 ## Implementation Order
 
@@ -408,7 +408,7 @@ The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, 
 
 **Corrected 2026-12-24:** The build began between d20dbc8 (06:28Z) and f074109 (06:37Z) without its `Started:` line. The line was written afterwards, before the re-plan, with an instant between the two.
 
-**Corrected 2026-12-24 after the second plan review:** Ten findings, the threat model as it was. "Leaves every picture as it was" covers the exchange too: the tool puts the whole folder in place with two moves, takes the first back when the second fails, and the next run ends what a killed one left. A link anywhere in the folder is refused, and so is a drawing with more than shapes and gradients. The record belongs to the commit that took the pictures in, so a redraw leaves it true and needs only the manifest of the pack. The way out and back was run with the real rows and the real repair between throwaway repositories.
+**Corrected 2026-12-24 after the second plan review:** Ten findings, the threat model as it was. "Leaves every picture as it was" covers the exchange too: the tool exchanges the whole folder in one step, so it is never missing, and exchanges it back when anything after that fails or when somebody saved a file there while it drew. A link anywhere in the folder is refused, and so is a drawing with more than shapes and gradients. The record belongs to the commit that took the pictures in, so a redraw leaves it true and needs only the manifest of the pack. The way out and back was run with the real rows and the real repair between throwaway repositories.
 
 **Phase:** 5
 **Needs:** sdk-pulls-brand
