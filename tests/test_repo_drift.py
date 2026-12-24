@@ -333,12 +333,12 @@ def test_the_repair_waits_for_the_website_that_it_publishes(live, monkeypatch):
     def gh(*arguments):
         if arguments[0] == 'workflow':
             started.append(arguments)
-        return json.dumps(dict(sha='head'))
+        return json.dumps(dict(sha=COMMIT))
 
     def sleep(_):
         assert started, 'it waited before it started a publication'
         shutil.copyfile(folder / 'fresh/index.html', folder / 'live/index.html')
-    monkeypatch.setattr(drift, 'subprocess', types.SimpleNamespace(run=lambda *a, **k: made.append(a) or run(*a, **k), check_output=lambda *_, **__: 'head\n'))
+    monkeypatch.setattr(drift, 'subprocess', types.SimpleNamespace(run=lambda *a, **k: made.append(a) or run(*a, **k), check_output=lambda *_, **__: COMMIT + '\n'))
     monkeypatch.setattr(repository, 'gh', gh)
     monkeypatch.setattr(drift.time, 'sleep', sleep)
     assert drift.main(['--repair']) == 0
