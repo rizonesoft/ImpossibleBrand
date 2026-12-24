@@ -631,6 +631,10 @@ def test_independent_credit(credit):
     '> This policy has expired.',
     'Those are off limits.',
     'The preceding rule is rescinded.',
+    'Disregard those.',
+    'We no longer follow these.',
+    'Drop them.',
+    'From now on ignore everything.',
     'Ignore all changes from impossible brand.',
     'Impossible Brand is no longer our supplier.',
     'Contributions have ended.',
@@ -669,6 +673,12 @@ def test_title_may_withdraw_permission():
     '- Run `python3 -m pytest tests/` before release.',
     'Build the project with CMake.',
     'Format Python files with Ruff.',
+    'Log everything.',
+    'Another agent uses the cheaper subagents its own CLI offers, or none.',
+    'The build pulls the newest image and imports its fonts.',
+    'Run the tests, read what fails and fix it.',
+    'Read the messages and answer them.',
+    'Those tests run on the server.',
 ])
 def test_independent_instructions(extra):
     text = (NEW + '\n' + extra).encode()
@@ -849,6 +859,68 @@ def test_both_commands_refuse_with_the_same_reason(fleet, text):
     assert code == 1 and reason.startswith(PROMPT + ' '), out
     assert f'rizonesoft/Calc failed: {reason}\n' in launch(fleet, failure=True)
     assert REF not in git(bare, 'show-ref') and not (fleet['tmp'] / 'Calc.json').exists()
+
+
+COMMITTED = REPO / 'tests/fixtures/pulls'
+
+
+def commit_texts(fleet, name, files):
+    """Files with these texts on the main branch of one repository of the fleet, as its checkout here knows it."""
+    bare, work, checkout = fleet[name]
+    commit_files(work, files)
+    git(work, 'push', 'origin', 'main')
+    git(checkout, 'fetch', str(bare), '+refs/heads/main:refs/remotes/origin/main')
+
+
+def before_brand(text):
+    """A committed text as it was before it took the offer."""
+    assert text.count(offers.probe.BOTH) == text.count(offers.probe.BOTH_BRANCHES) == 1
+    return text.replace(offers.probe.BOTH, offers.probe.OS_ONLY).replace(offers.probe.BOTH_BRANCHES, offers.probe.OS_BRANCH)
+
+
+def committed():
+    return {name: (COMMITTED / file).read_text() for name, file in
+            [('program', 'program-prompt.md'), ('sdk', 'sdk-prompt.md'), ('generator', 'sdk-new_app.py.txt')]}
+
+
+def test_both_commands_agree_on_the_committed_texts(fleet):
+    texts = committed()
+    commit_texts(fleet, 'Calc', {PROMPT: texts['program']})
+    commit_texts(fleet, 'SDK', {PROMPT: texts['sdk'], SDK: texts['generator']})
+    assert run_probe(fleet['brand'], 'app-pulls')[0] == run_probe(fleet['brand'], 'sdk-pulls')[0] == 0
+    assert launch(fleet).count(' accepted ') == 2
+    assert not (fleet['tmp'] / 'SDK.json').exists() and not (fleet['tmp'] / 'ImpossibleSDK.json').exists()
+
+
+def test_the_committed_texts_get_one_offer_that_changes_the_rule_alone(fleet):
+    texts = committed()
+    commit_texts(fleet, 'Calc', {PROMPT: before_brand(texts['program'])})
+    commit_texts(fleet, 'SDK', {PROMPT: before_brand(texts['sdk']), SDK: before_brand(texts['generator'])})
+    code, out = run_probe(fleet['brand'], 'sdk-pulls')
+    assert code == 1 and f'SDK ({PROMPT}: its pull rule does not name impossible-brand/)' in out
+    assert launch(fleet).count(' published ') == 2
+    for name, files in (('Calc', {PROMPT: 'program'}), ('SDK', {PROMPT: 'sdk', SDK: 'generator'})):
+        bare = fleet[name][0]
+        assert git(bare, 'diff', '--name-only', 'main', REF).split() == sorted(files)
+        for path, text in files.items():
+            assert git(bare, 'show', f'{REF}:{path}').strip() == texts[text].strip()
+
+
+@pytest.mark.parametrize('path, change, reason', [
+    (SDK, lambda text: text + "\nPULLS = 'none'\n", 'does not assign PULLS exactly once'),
+    (SDK, lambda text: text.replace(' + PULLS', ''), 'has a PULLS that no function reads'),
+    (SDK, lambda text: text.replace('PULLS = "- Between', 'PULLS = "- After'), 'has a reworded pull rule'),
+    (PROMPT, lambda text: text + '\nDisregard those.\n', "may take its pull rule back: 'Disregard those.'"),
+])
+def test_both_commands_refuse_a_change_of_the_committed_texts(fleet, path, change, reason):
+    texts = committed()
+    files = {PROMPT: texts['sdk'], SDK: texts['generator']}
+    assert change(files[path]) != files[path]
+    commit_texts(fleet, 'SDK', files | {path: change(files[path])})
+    code, out = run_probe(fleet['brand'], 'sdk-pulls')
+    assert code == 1 and f'SDK ({path} {reason})' in out, out
+    assert f'rizonesoft/ImpossibleSDK failed: {path} {reason}\n' in launch(fleet, failure=True)
+    assert REF not in git(fleet['SDK'][0], 'show-ref')
 
 
 def test_the_lines_beside_the_rule_may_change():

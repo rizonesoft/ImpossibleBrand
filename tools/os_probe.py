@@ -51,8 +51,8 @@ BOTH = "Impossible OS or Impossible Brand opened here"
 OS_BRANCH = "`impossible-os/...`"
 BOTH_BRANCHES = OS_BRANCH + " or `impossible-brand/...`"
 GENERATOR = "tools/new_app.py"
-DEADLINE_SECONDS = 7.5  # the probe's own clock; the watchdog in main() ends the process at WATCHDOG_SECONDS
-WATCHDOG_SECONDS = 8.0
+DEADLINE_SECONDS = 7.0  # the probe's own clock; the watchdog in main() ends the process at WATCHDOG_SECONDS
+WATCHDOG_SECONDS = 7.5  # which leaves half a second of the 8 to end every git
 CALL_SECONDS = 3.0
 READERS = 8
 FETCH_SECONDS = 20.0
@@ -420,9 +420,13 @@ REVIEWED_SENTENCES = frozenset((
 ))
 TITLE = "Unattended run"
 OFFERS = re.compile(r"\bpull[- ]requests?\b|\bPRs?\b|\bgh pr\b|impossible-(?:os|brand)/", re.I)
-# Work that others send here, by any name, whoever they are.
-INCOMING = re.compile(r"\b(?:contributions?|submissions?|patch(?:es)?|offers?|proposals?|deliver(?:y|ies)|imports?|pulls|intake|incoming"
-                      r"|(?:outside|external) (?:\w+ )?(?:work|processing|offers|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories))\b", re.I)
+# Work that others send here, by any name, whoever they are. A word that is a verb too ("what the CLI offers") counts
+# where it stands as a noun: first in the sentence, or after a word that a noun follows.
+_BEFORE = (r"(?:^|\b(?:the|all|any|no|more|new|such|these|those|their|other|every|each|further|future|outside|external|of|for|from|with|without"
+           r"|accept|consider|take|decline|refuse|reject|ignore|freeze|pause|suspend|disable|stop|block|leave|close) )")
+INCOMING = re.compile(rf"\b(?:contributions?|submissions?|proposals?|deliver(?:y|ies)|intake|incoming"
+                      rf"|(?:outside|external) (?:\w+ )?(?:work|processing|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories))\b"
+                      rf"|{_BEFORE}(?:patches|offers|imports|pulls)\b", re.I)
 BRAND = re.compile(r"\bbrand\b", re.I)
 # A credit for art, and nothing else: none of these words can stop anything.
 CREDIT = re.compile(r"(?:(?:a|all|an|and|are|by|for|from|in|is|its|of|on|only|our|the|this|to|was|were|with|impossible|brand"
@@ -433,7 +437,13 @@ _RULES = r"(?:rules?|polic(?:y|ies)|instructions?|permissions?|invitations?|item
 BACK = re.compile(rf"\b(?:above|preceding|previous|earlier|foregoing|this|that|these|those) (?:\w+ ){{0,2}}{_RULES}\b"
                   rf"|\b{_RULES} (?:above|before|\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"
                   rf"|^(?:(?:the|all) )?{_RULES}\b|^(?:those|these|them)(?: (?:are|were|is|was|do|have|may|must|can|will|should|need|stay|wait|no|not)\b|$)"
-                  rf"|\beverything\b|\btheir (?:requests?|work|files)\b", re.I)
+                  rf"|\beverything (?:above|before|earlier|preceding|so far)\b|^everything (?:is|was|has|must|may|can|will|should|stays?|waits?)\b"
+                  rf"|\btheir (?:requests?|work|files)\b"
+                  # A sentence that ends in "those" or "these", or that is a verb and a pronoun alone, names what stands before it.
+                  rf"|\b(?:those|these)\W*$|^(?:\w+ ){{1,2}}them\W*$"
+                  # Of "everything", "it", "this" and "that" only the verb tells whether the rule may be meant.
+                  rf"|\b(?:ignore|disregard|forget|skip|drop|cancel|void|suspend|revoke|rescind|withdraw|undo|stop|disable|discard|delete|remove"
+                  rf"|retire|reverse|repeal|annul|bypass|omit) (?:it|this|that|them|all|everything)\W*$", re.I)
 
 
 class Refused(ValueError):

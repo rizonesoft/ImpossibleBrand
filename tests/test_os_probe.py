@@ -321,7 +321,7 @@ def test_the_generator_is_judged_by_its_one_literal(world, change, reason):
     assert (code, f"SDK (tools/new_app.py {reason}" in out) == ((1, True) if reason else (0, False)), out
 
 
-@pytest.mark.parametrize("seconds", ["7.5", "30"], ids=["clock", "watchdog"])
+@pytest.mark.parametrize("seconds", ["7.0", "30"], ids=["clock", "watchdog"])
 def test_what_was_judged_survives_the_deadline(world, tmp_path, seconds):
     entries = [add_consumer(world, "Calc", "program", RULE_BRAND + "\nFreeze submissions by Impossible Brand.\n")]
     entries += [add_consumer(world, name, "program", RULE_BRAND) for name in ("Slow", "Later", "Last")]
@@ -330,14 +330,16 @@ def test_what_was_judged_survives_the_deadline(world, tmp_path, seconds):
     tool = world["brand"] / "tools/os_probe.py"
     text = tool.read_text()
     # With a clock and a call that may both last longer, only the watchdog ends the probe.
-    for name, now in (("DEADLINE_SECONDS", "7.5"), ("CALL_SECONDS", "3.0")):
+    for name, now in (("DEADLINE_SECONDS", "7.0"), ("CALL_SECONDS", "3.0")):
         assert f"\n{name} = {now}" in text
         text = text.replace(f"\n{name} = {now}", f"\n{name} = {seconds}")
     tool.write_text(text)
-    first = tmp_path / "first"  # the first call of git, which the supervisor's clock is older than
-    env = fake_git(tmp_path, f'[ -e {first} ] || date +%s.%N > {first}\ncase "$2" in */Slow|*/Later|*/Last) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n')
-    code, out = run_probe(world["brand"], "app-pulls", env=env)
-    assert code == 1 and time.time() - float(first.read_text()) < 9.5, out  # 8 seconds, and the end of its processes
+    env = fake_git(tmp_path, f'case "$2" in */Slow|*/Later|*/Last) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n')
+    # The whole probe, from the call of main() until all of its processes have ended.
+    script = "import sys, time; sys.path.insert(0, 'tools'); import os_probe; s = time.monotonic(); c = os_probe.main(); print(time.monotonic() - s); sys.exit(c)"
+    code, out, _ = run_tree([sys.executable, "-c", script, "app-pulls"], env={**os.environ, **GIT_ENV, **env}, cwd=world["brand"], timeout=60)
+    out, seconds = out.strip().rsplit("\n", 1)
+    assert code == 1 and float(seconds) < 8, (seconds, out)
     assert "Calc (docs/unattended-prompt.md may take its pull rule back: 'Freeze submissions by Impossible Brand.')" in out
     assert "Reworded (docs/unattended-prompt.md has a reworded pull rule)" in out  # a slow one holds up nobody behind it
     assert out.startswith("not met: 5 of 5: ") and out.endswith("deadline: the probe ran out of time before Slow and 2 more"), out
