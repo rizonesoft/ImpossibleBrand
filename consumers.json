@@ -5,253 +5,375 @@
       "name": "Browser",
       "remote": "rizonesoft/Browser",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {}
     },
     {
       "name": "Calculator",
       "remote": "rizonesoft/Calculator",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Calendar",
       "remote": "rizonesoft/Calendar",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "CharacterMap",
       "remote": "rizonesoft/CharacterMap",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Chat",
       "remote": "rizonesoft/Chat",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Chess",
       "remote": "rizonesoft/Chess",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Clock",
       "remote": "rizonesoft/Clock",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Colophon",
       "remote": "rizonesoft/Colophon",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "ColorPicker",
       "remote": "rizonesoft/ColorPicker",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Command",
       "remote": "rizonesoft/Command",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Compare",
       "remote": "rizonesoft/Compare",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "DiskMap",
       "remote": "rizonesoft/DiskMap",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "FTP",
       "remote": "rizonesoft/FTP",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Heliograph",
       "remote": "rizonesoft/Heliograph",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {}
     },
     {
       "name": "IconEditor",
       "remote": "rizonesoft/IconEditor",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Imprint",
       "remote": "rizonesoft/Imprint",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Magnifier",
       "remote": "rizonesoft/Magnifier",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Mail",
       "remote": "rizonesoft/Mail",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "MediaPlayer",
       "remote": "rizonesoft/MediaPlayer",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Minesweeper",
       "remote": "rizonesoft/Minesweeper",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Music",
       "remote": "rizonesoft/Music",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "NewsReader",
       "remote": "rizonesoft/NewsReader",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Nibble",
       "remote": "rizonesoft/Nibble",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Notepad",
       "remote": "rizonesoft/Notepad",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "OS",
       "remote": "rizonesoft/impossible-os",
       "kind": "os",
-      "requests": "docs/design/brand-requests.json"
+      "requests": "docs/design/brand-requests.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleBrand",
+        "cursors": "rizonesoft/ImpossibleBrand",
+        "wallpapers": "rizonesoft/ImpossibleBrand"
+      }
     },
     {
       "name": "OnScreenKeyboard",
       "remote": "rizonesoft/OnScreenKeyboard",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Paint",
       "remote": "rizonesoft/Paint",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Perihelion",
       "remote": "rizonesoft/Perihelion",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Photos",
       "remote": "rizonesoft/Photos",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "RemoteDesktop",
       "remote": "rizonesoft/RemoteDesktop",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Rename",
       "remote": "rizonesoft/Rename",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "SDK",
       "remote": "rizonesoft/ImpossibleSDK",
       "kind": "sdk",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {}
     },
     {
       "name": "SSH",
       "remote": "rizonesoft/SSH",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Screensavers",
       "remote": "rizonesoft/Screensavers",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Solitaire",
       "remote": "rizonesoft/Solitaire",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "SoundRecorder",
       "remote": "rizonesoft/SoundRecorder",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "StickyNotes",
       "remote": "rizonesoft/StickyNotes",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Stillframe",
       "remote": "rizonesoft/Stillframe",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Sudoku",
       "remote": "rizonesoft/Sudoku",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Weather",
       "remote": "rizonesoft/Weather",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "WordPad",
       "remote": "rizonesoft/WordPad",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     },
     {
       "name": "Zip",
       "remote": "rizonesoft/Zip",
       "kind": "program",
-      "requests": "brand.json"
+      "requests": "brand.json",
+      "art": {
+        "icons": "rizonesoft/ImpossibleIcons"
+      }
     }
   ]
 }

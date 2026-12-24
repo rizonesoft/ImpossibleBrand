@@ -60,6 +60,9 @@ PROGRAMS = [
 ]
 
 
+LOOKS = ('light', 'dark')
+
+
 def record(name, kind='program'):
     repo = {'sdk': 'ImpossibleSDK', 'os': 'impossible-os'}.get(kind, name)
     return {
@@ -67,6 +70,7 @@ def record(name, kind='program'):
         'remote': f'rizonesoft/{repo}',
         'kind': kind,
         'requests': 'docs/design/brand-requests.json' if kind == 'os' else 'brand.json',
+        'art': {},
     }
 
 
@@ -154,8 +158,10 @@ def check_inventory(data):
     assert len({entry['remote'].lower() for entry in data['consumers']}) == len(names)
     for kind in ('os', 'sdk'):
         entry, = [row for row in data['consumers'] if row['kind'] == kind]
-        assert entry == record(entry['name'], kind)
-    assert all(record(name) in programs for name in PROGRAMS)
+        assert entry | {'art': {}} == record(entry['name'], kind)
+    assert all(record(name) in [entry | {'art': {}} for entry in programs] for name in PROGRAMS)
+    owners = {'rizonesoft/Impossible' + name for name in ('Brand', 'Icons', 'Cursors', 'Wallpapers')}
+    assert all(set(entry['art']) <= {'icons', 'cursors', 'wallpapers'} and set(entry['art'].values()) <= owners for entry in data['consumers'])
 
 
 @pytest.mark.parametrize('name', ['OS', 'SDK', 'Browser'])
@@ -294,6 +300,112 @@ def test_retired_programs(brand, name, repository):
     assert refresh(brand) == before
 
 
+def owned(root, name, art):
+    """The row that has another owner of its art than the fixture gives it."""
+    return next(entry['art'] for entry in json.loads(refresh(root))['consumers'] if entry['name'] == name) == art
+
+
+def on_main(folder, files):
+    if files:
+        commit_files(folder, files)
+    git(folder, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+
+
+@pytest.mark.parametrize('text, owner', [
+    ("The program's icon, copied from Impossible Brand (`app.png`). Change it there.", 'Brand'),
+    ("The program's icon, copied from [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons) (`icons/color/256/app.png`).", 'Icons'),
+    ("The program's icon, `icon-256.png` and `icon-64.png`, copied from [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons).", 'Icons'),
+    ("The program's icon, copied from [rizonesoft/ImpossibleIcons](https://github.com/rizonesoft/ImpossibleIcons).\n\nThe banners are copied from [Impossible Brand](https://a.example).", 'Icons'),
+    ('The banners are copied from Impossible Brand.', None),
+    (None, None),
+])
+def test_the_owner_of_an_icon_is_the_one_that_its_text_names(brand, text, owner):
+    app = sibling(brand, 'Browser')
+    files = {} if text is None else {'identity/README.md': '# Identity\n\n' + text}
+    on_main(app, files)
+    assert owned(brand, 'Browser', {})  # a program without an icon takes none
+    on_main(app, {'identity/icon-64.png': 'icon'})
+    assert owned(brand, 'Browser', {'icons': owner and f'rizonesoft/Impossible{owner}'})
+
+
+def test_a_program_that_switches_gets_its_new_owner(brand):
+    app = sibling(brand, 'Browser')
+    on_main(app, {'identity/icon-256.png': 'icon', 'identity/README.md': 'The icon, copied from Impossible Brand.'})
+    assert owned(brand, 'Browser', {'icons': 'rizonesoft/ImpossibleBrand'})
+    commit_files(brand, {})
+    on_main(app, {'identity/README.md': 'The icon, copied from Impossible Icons.'})
+    after = refresh(brand)
+    assert owned(brand, 'Browser', {'icons': 'rizonesoft/ImpossibleIcons'}) and refresh(brand) == after
+    for key, value in dict(remote='rizonesoft/Another', kind='sdk', requests='elsewhere.json').items():
+        rows = json.loads(after)
+        next(row for row in rows['consumers'] if row['name'] == 'Browser')[key] = value
+        (brand / 'consumers.json').write_text(json.dumps(rows))
+        commit_files(brand, {})
+        refresh(brand, 'missing or changed consumer')
+
+
+def test_each_kind_of_the_os_has_its_own_source(brand):
+    place = brand.parent / 'OS'
+    ours = dict.fromkeys(('icons', 'cursors', 'wallpapers'), 'rizonesoft/ImpossibleBrand')
+    on_main(place, {'resources/cursors/arrow': 'x'})
+    assert owned(brand, 'OS', {'cursors': 'rizonesoft/ImpossibleBrand'})
+    on_main(place, {'resources/icons/color/a.png': 'x', 'resources/backgrounds/a.jpg': 'x'})
+    assert owned(brand, 'OS', ours)
+    source = lambda name, commit: {'repository': name, 'kind': 'art', 'commit': commit}
+    on_main(place, {'todo/imports.json': json.dumps({'sources': {
+        'impossible-icons': source('ImpossibleIcons', 'a' * 40), 'impossible-cursors': source('ImpossibleCursors', None), 'impossible-sounds': source('ImpossibleSounds', 'b' * 40)}})})
+    assert owned(brand, 'OS', ours | {'icons': 'rizonesoft/ImpossibleIcons'})
+    on_main(place, {'todo/imports.json': json.dumps({'sources': {
+        f'impossible-{kind}': source('Impossible' + kind.title(), 'a' * 40) for kind in ours}})})
+    assert owned(brand, 'OS', {kind: 'rizonesoft/Impossible' + kind.title() for kind in ours})
+
+
+@pytest.mark.parametrize('name, path, text', [
+    ('OS', 'todo/imports.json', '{'), ('OS', 'todo/imports.json', '[]'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "a"}}}'),
+    ('OS', 'todo/imports.json', ' ' * (1024 * 1024 + 1)), ('Browser', 'identity/README.md', b'\xff icon'), ('Browser', 'identity/README.md', None), ('Browser', 'identity/README.md', 'lost'),
+], ids=['no-json', 'no-object', 'no-repository', 'too-large', 'no-utf-8', 'a-link', 'lost'])
+def test_what_cannot_be_read_is_never_an_absence(brand, name, path, text):
+    folder = sibling(brand, 'Browser').parent / name
+    on_main(folder, {'identity/icon-64.png': 'icon', 'resources/icons/a.png': 'x', path: 'The icon, copied from Impossible Brand.' if name == 'Browser' else '{"sources": {}}'})
+    before = refresh(brand)
+    if text == 'lost':  # as in a partial clone
+        oid = git(folder, 'rev-parse', f'HEAD:{path}').strip()
+        (folder / '.git/objects' / oid[:2] / oid[2:]).unlink()
+    else:
+        (folder / path).unlink()
+        if text is None:
+            (folder / path).symlink_to('elsewhere')
+        else:
+            (folder / path).write_bytes(text if isinstance(text, bytes) else text.encode())
+        git(folder, 'add', '-A')
+        git(folder, 'commit', '-q', '-m', 'broken')
+        on_main(folder, {})
+    code, _, err = run_tree([sys.executable, '-B', 'tools/consumers.py', 'refresh'], cwd=brand)
+    assert code == 1 and name in err and path in err and 'Traceback' not in err, err
+    assert (brand / 'consumers.json').read_bytes() == before
+
+
+def test_refresh_names_who_still_takes_art_from_here(brand):
+    said = lambda: run_tree([sys.executable, '-B', 'tools/consumers.py', 'refresh'], cwd=brand)[1]
+    text = 'The icon, copied from Impossible {}.'.format
+    for name, words in dict(Browser=text('Icons'), Chess=text('Brand'), Mail='', Zip=None).items():
+        on_main(sibling(brand, name), {} if words is None else {'identity/icon-64.png': 'icon', 'identity/README.md': words})
+    on_main(brand.parent / 'OS', {'resources/cursors/arrow': 'x', 'resources/backgrounds/a.jpg': 'x'})
+    lines = 'consumers.json: 6 consumers\nChess: icons still from Impossible Brand\nMail: icons names no source\nOS: cursors, wallpapers still from Impossible Brand\n'
+    assert said() == lines and said() == lines
+    for name in ('Chess', 'Mail'):
+        on_main(brand.parent / name, {'identity/README.md': text('Icons')})
+    pins = {f'impossible-{kind}': {'repository': 'Impossible' + kind.title(), 'commit': 'a' * 40} for kind in ('cursors', 'wallpapers')}
+    on_main(brand.parent / 'OS', {'todo/imports.json': json.dumps({'sources': pins})})
+    done = 'consumers.json: 6 consumers\nnobody takes icons, cursors or wallpapers from Impossible Brand\n'
+    assert said() == done and said() == done
+
+
+def test_a_key_that_is_newer_than_the_rules_here_is_no_fault(brand):
+    sibling(brand, 'Browser', app=json.dumps({'name': 'Browser', 'label': 'Browser', 'version': '0.0.0', 'tier': 1, 'opens': [], 'needs': [], 'limits': {}, 'page': {}}))
+    assert json.loads(refresh(brand)) == expected(['Browser'])
+
+
 @pytest.fixture
 def art(tmp_path, monkeypatch):
     """Brand and two programs, each with a remote, as real Git repositories."""
@@ -314,28 +426,26 @@ def art(tmp_path, monkeypatch):
         return git(folder, 'rev-parse', 'HEAD').strip()
     monkeypatch.setattr(consumers.probe, 'consumer_checkout', lambda root, entry: ((root.parent / entry['name'], ''), None) if (root.parent / entry['name']).is_dir() else (None, 'no checkout'))
     names = ['Chess', 'Sudoku']
-    brand = repository('Brand', {'consumers.json': json.dumps(expected(names))} | {f'icons/color/{n}/{name.lower()}.png': f'old {n} {name}' for n in (64, 256) for name in names})
+    brand = repository('Brand', {'consumers.json': json.dumps(expected(names))} | {f'identity/programs/{name.lower()}/banner-{look}.png': f'old {look} {name}' for look in LOOKS for name in names})
     for name in names:
-        repository(name, {f'identity/icon-{n}.png': f'old {n} {name}' for n in (64, 256)} | {'helio.conf': f'project: impossible\nlane: {name.lower()}\n'})
+        repository(name, {f'identity/banner-{look}.png': f'old {look} {name}' for look in LOOKS} | {'helio.conf': f'project: impossible\nlane: {name.lower()}\n'})
     return brand, push, lambda **options: consumers.report(brand, **options)
-
-
 def test_a_copy_is_in_step_behind_changed_missing_or_not_taken(art, capsys):
     brand, push, report = art
     old = git(brand, 'rev-parse', 'HEAD').strip()
     assert report() == 0 and capsys.readouterr().out == 'every copy that a program took is in step\n'
-    push(brand, {'icons/color/64/chess.png': 'new 64 Chess', 'identity/programs/sudoku/banner-light.png': 'banner'})
+    push(brand, {'identity/programs/chess/banner-light.png': 'new light Chess', 'identity/programs/sudoku/social-preview.png': 'picture'})
     assert report() == 1
-    assert capsys.readouterr().out.splitlines() == [f'behind: Chess identity/icon-64.png from {old[:8]}', 'not taken yet: Sudoku identity/banner-light.png identity/programs/sudoku/banner-light.png']
-    push(brand.parent / 'Chess', {'identity/icon-64.png': 'new 64 Chess'})
+    assert capsys.readouterr().out.splitlines() == [f'behind: Chess identity/banner-light.png from {old[:8]}', 'not taken yet: Sudoku identity/social-preview.png identity/programs/sudoku/social-preview.png']
+    push(brand.parent / 'Chess', {'identity/banner-light.png': 'new light Chess'})
     assert report() == 0
-    push(brand.parent / 'Chess', {'identity/icon-64.png': 'its own'})
-    git(brand.parent / 'Sudoku', 'rm', '-q', 'identity/icon-256.png')
+    push(brand.parent / 'Chess', {'identity/banner-light.png': 'its own'})
+    git(brand.parent / 'Sudoku', 'rm', '-q', 'identity/banner-dark.png')
     push(brand.parent / 'Sudoku', {'other': ''})
     capsys.readouterr()
     assert report() == 1
     said = capsys.readouterr().out
-    assert 'changed there: Chess identity/icon-64.png icons/color/64/chess.png' in said and 'missing: Sudoku identity/icon-256.png' in said
+    assert 'changed there: Chess identity/banner-light.png identity/programs/chess/banner-light.png' in said and 'missing: Sudoku identity/banner-dark.png' in said
 
 
 def test_an_old_main_and_a_missing_program_are_not_called_in_step(art, capsys):
@@ -348,7 +458,7 @@ def test_an_old_main_and_a_missing_program_are_not_called_in_step(art, capsys):
     assert report() == 3
     assert capsys.readouterr().out.splitlines() == ['unreachable: Chess identity its origin/main is not the newest commit, run git fetch there', 'unreachable: Sudoku identity no checkout']
     assert git(chess, 'rev-parse', 'refs/remotes/origin/main').strip() == before
-    push(brand, {'icons/color/64/chess.png': 'new'})
+    push(brand, {'identity/programs/chess/banner-light.png': 'new'})
     git(chess, 'fetch', '-q', 'origin', '+main:refs/remotes/origin/main')
     assert report() == 1
 
@@ -369,7 +479,7 @@ if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.stdin.read())
 """)
     helio.chmod(0o755)
     monkeypatch.setenv('PATH', f"{helio.parent}:{__import__('os').environ['PATH']}")
-    target = push(brand, {'icons/color/64/chess.png': 'new', 'icons/color/64/sudoku.png': 'new'})
+    target = push(brand, {'identity/programs/chess/banner-light.png': 'new', 'identity/programs/sudoku/banner-light.png': 'new'})
     (store / 'stop').touch()
     assert report(asking=True) == 1 and 'Sudoku: not asked: no store' in capsys.readouterr().out
     (store / 'stop').unlink()
@@ -378,15 +488,15 @@ if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.stdin.read())
     assert {key.rsplit('-', 1)[0] for key in first} == {f'art-chess-{target}', f'art-sudoku-{target}'} and len(first) == 2
     for key, text in first.items():
         name = key.split('-')[1]
-        assert text.startswith(f'impossible/{name}\n') and f'at {target}' in text and [line for line in text.splitlines() if line.startswith('- ')] == [f'- icons/color/64/{name}.png to identity/icon-64.png']
+        assert 'icon' not in text.lower() and text.startswith(f'impossible/{name}\n') and f'at {target}' in text and [line for line in text.splitlines() if line.startswith('- ')] == [f'- identity/programs/{name}/banner-light.png to identity/banner-light.png']
     # Another file that falls behind the same commit is a request of its own.
     with monkeypatch.context() as other:
-        other.setattr(sys.modules['consumers'], 'behind', lambda root: [(dict(name='Chess'), f'icon-{n}.png', 'behind', target) for n in (64, 256)])
+        other.setattr(sys.modules['consumers'], 'behind', lambda root: [(dict(name='Chess'), f'banner-{look}.png', 'behind', target) for look in LOOKS])
         report(asking=True)
     (more,) = {path.name for path in store.iterdir()} - set(first)
-    assert more.startswith(f'art-chess-{target}-') and 'identity/icon-256.png' in (store / more).read_text()
+    assert more.startswith(f'art-chess-{target}-') and 'identity/banner-dark.png' in (store / more).read_text()
     (store / more).unlink()
-    newer = push(brand, {'icons/color/64/chess.png': 'newer'})
+    newer = push(brand, {'identity/programs/chess/banner-light.png': 'newer'})
     push(brand.parent / 'Sudoku', {'helio.conf': 'project: impossible\n'})
     report(asking=True)
     (key,) = {path.name for path in store.iterdir()} - set(first)
@@ -396,7 +506,7 @@ if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.stdin.read())
 
 def test_one_program_that_does_not_answer_hides_no_other(art, capsys, monkeypatch):
     brand, push, report = art
-    push(brand, {'icons/color/64/sudoku.png': 'new'})
+    push(brand, {'identity/programs/sudoku/banner-light.png': 'new'})
     probe, real = sys.modules['consumers'].probe, sys.modules['consumers'].probe.run_git
 
     def slow(args, folder, *rest, **more):
@@ -407,6 +517,13 @@ def test_one_program_that_does_not_answer_hides_no_other(art, capsys, monkeypatc
     slow.name = 'Chess'
     assert report() == 1
     said = capsys.readouterr().out
-    assert 'unreachable: Chess identity its remote does not answer' in said and 'behind: Sudoku identity/icon-64.png' in said
+    assert 'unreachable: Chess identity its remote does not answer' in said and 'behind: Sudoku identity/banner-light.png' in said
     slow.name = 'Brand'
     assert report() == 3 and capsys.readouterr().out == 'unreachable: Brand origin/main its remote does not answer\n'
+
+
+def test_an_older_icon_is_the_matter_of_impossible_icons(art, capsys):
+    brand, push, report = art
+    push(brand, {'icons/color/64/chess.png': 'new'})
+    push(brand.parent / 'Chess', {'identity/icon-64.png': 'old'})
+    assert report(asking=True) == 0 and capsys.readouterr().out == 'every copy that a program took is in step\n'

@@ -1,9 +1,12 @@
 """Refresh the Brand registry offline from sibling origin/main commits, and report the copies of its art that fell behind.
 
   python3 tools/consumers.py refresh        write consumers.json
-  python3 tools/consumers.py behind         compare the art in identity/ of each program with this repository, both at
+  python3 tools/consumers.py behind         compare the banners in identity/ of each program with this repository, both at
                                             origin/main; exit code 1 when a copy is not in step, 3 when one is not known
   python3 tools/consumers.py behind --ask   the same, and one Heliograph request to each program that is behind
+
+A row says in "art" which repository its icons, cursors and wallpapers come from today, and refresh names each one that still
+takes them from here. The icons in identity/ are compared by the same tool of Impossible Icons.
 
 The rows of the public repositories stand in site/family.json of Impossible SDK, and its tools/family_sync.py looks at them.
 """
@@ -31,6 +34,10 @@ RETIRED_PROGRAMS = {
     'fonts': {'rizonesoft/fonts', 'rizonesoft/impossiblefonts'},
     'fontmanager': {'rizonesoft/fontmanager'},
 }
+BRAND = 'rizonesoft/ImpossibleBrand'
+# Where the OS keeps each kind of art. Its source in todo/imports.json is impossible-<kind>.
+KINDS = {'icons': 'resources/icons', 'cursors': 'resources/cursors', 'wallpapers': 'resources/backgrounds'}
+ICON = re.compile(r'\bicon\b[^\n]*? copied from \[?(?:rizonesoft/)?Impossible ?(Brand|Icons)\b')
 ORIGIN = re.compile(
     r'(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)rizonesoft/([\w.-]+?)(?:\.git)?/?',
     re.ASCII | re.IGNORECASE,
@@ -42,24 +49,65 @@ def check_main(folder, clock):
         raise ValueError(f'{folder.name}: cannot read origin/main')
 
 
-def committed_app(folder, clock):
-    def git(*args):
-        code, data = probe.run_git(list(args), folder, probe.CALL_SECONDS, clock)
+class Main:
+    """The files of one consumer, all of the one commit that its origin/main has now."""
+
+    def __init__(self, folder, clock):
+        self.folder, self.clock = folder, clock
+        self.commit = self.git('app.json', 'rev-parse', '--verify', 'refs/remotes/origin/main^{commit}').decode().strip()
+
+    def git(self, path, *args):
+        code, data = probe.run_git(list(args), self.folder, probe.CALL_SECONDS, self.clock)
         if code:
-            raise ValueError(f'{folder.name}: cannot read origin/main or its app.json')
+            raise ValueError(f'{self.folder.name}: cannot read origin/main or its {path}')
         return data
 
-    commit = git('rev-parse', '--verify', 'refs/remotes/origin/main^{commit}').decode().strip()
-    entry = git('ls-tree', '-z', commit, '--', 'app.json')
-    if not entry:
-        return False
-    if not entry.startswith((b'100644 blob ', b'100755 blob ')):
-        raise ValueError(f'{folder.name}: app.json must be an ordinary file')
-    oid = entry.split()[2].decode()
-    if int(git('cat-file', '-s', oid)) > 1024 * 1024:
-        raise ValueError(f'{folder.name}: app.json too large (1 MiB limit)')
+    def has(self, path):
+        return self.git(path, 'ls-tree', '-z', self.commit, '--', path)
+
+    def read(self, path):
+        """The bytes, or None where the commit has no such file. Whatever cannot be read is an error and never an absence."""
+        entry = self.has(path)
+        if not entry:
+            return None
+        if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+            raise ValueError(f'{self.folder.name}: {path} must be an ordinary file')
+        oid = entry.split()[2].decode()
+        if int(self.git(path, 'cat-file', '-s', oid)) > 1024 * 1024:
+            raise ValueError(f'{self.folder.name}: {path} too large (1 MiB limit)')
+        return self.git(path, 'cat-file', 'blob', oid)
+
+
+def program_art(main):
+    """The repository that identity/README.md names for the icon: None when there is an icon and no such sentence."""
+    if not any(main.has(f'identity/icon-{size}.png') for size in (256, 64)):
+        return {}
     try:
-        app, faults = sdk_manifest.validate_bytes(git('cat-file', 'blob', oid))
+        named = ICON.search((main.read('identity/README.md') or b'').decode())
+    except UnicodeDecodeError:
+        raise ValueError(f'{main.folder.name}: identity/README.md is not UTF-8') from None
+    return {'icons': f'rizonesoft/Impossible{named[1]}' if named else None}
+
+
+def os_art(main):
+    """The repository of each source that is pinned, and this one for a kind that the OS holds without a pin."""
+    path = 'todo/imports.json'
+    data = main.read(path)
+    try:
+        sources = {} if data is None else json.loads(data)['sources']
+        pinned = {kind: 'rizonesoft/' + sources[f'impossible-{kind}']['repository'] for kind in KINDS
+                  if f'impossible-{kind}' in sources and sources[f'impossible-{kind}']['commit'] is not None}
+    except (ValueError, KeyError, TypeError, RecursionError):
+        raise ValueError(f'{main.folder.name}: invalid {path}') from None
+    return {kind: pinned.get(kind, BRAND) for kind, place in KINDS.items() if kind in pinned or main.has(place)}
+
+
+def committed_app(main):
+    folder, data = main.folder, main.read('app.json')
+    if data is None:
+        return False
+    try:
+        app, faults = sdk_manifest.validate_bytes(data)
     except (ValueError, RecursionError):
         raise ValueError(f'{folder.name}: invalid app.json') from None
     if faults or app['name'] != folder.name:
@@ -79,6 +127,7 @@ def discover(root):
             'remote': probe.OS_REMOTE,
             'kind': 'os',
             'requests': 'docs/design/brand-requests.json',
+            'art': os_art(Main(os_path, clock)),
         }
     ]
     remotes = {probe.OS_REMOTE}
@@ -98,17 +147,19 @@ def discover(root):
             check_main(folder, clock)
             kind = 'sdk'
             remote = SDK
+            art = {}
         elif folder.name.lower() in RETIRED_PROGRAMS or any(
             remote.lower() in origins for origins in RETIRED_PROGRAMS.values()
         ):
             continue
-        elif committed_app(folder, clock):
+        elif committed_app(main := Main(folder, clock)):
             kind = 'program'
+            art = program_art(main)
             if folder.name.lower() == match[1].lower():
                 remote = 'rizonesoft/' + folder.name
         else:
             continue
-        records.append({'name': folder.name, 'remote': remote, 'kind': kind, 'requests': 'brand.json'})
+        records.append({'name': folder.name, 'remote': remote, 'kind': kind, 'requests': 'brand.json', 'art': art})
         remotes.add(remote.lower())
     if SDK.lower() not in remotes:
         raise ValueError('missing SDK checkout')
@@ -136,20 +187,27 @@ def refresh(root=ROOT):
     current = {item['remote'].lower(): item for item in records}
     for entry in known:
         found = current.get(entry['remote'].lower())
-        if not found or (entry | {'name': found['name'], 'remote': found['remote']}) != found:
+        if not found or (entry | {key: found[key] for key in ('name', 'remote', 'art')}) != found:
             raise ValueError(f'{entry["name"]}: missing or changed consumer')
     if data != old:
         reconcile.publish(root / FILE, data, old, durable=True)
     if reconcile.read(root, FILE) != data:
         raise ValueError('registry changed during refresh')
-    return len(records)
+    return records
 
 
-def art(name):
+def left(records):
+    """A line for each consumer whose art comes from here still, or from no repository that it names."""
+    for entry in records:
+        for owner, words in ((BRAND, 'still from Impossible Brand'), (None, 'names no source')):
+            if kinds := [kind for kind, where in entry['art'].items() if where == owner]:
+                yield f"{entry['name']}: {', '.join(kinds)} {words}"
+
+
+def banners(name):
     """The files that a program takes: its path of the file, and the path here."""
     name = name.lower()
-    sizes = {f'icon-{n}.png': f'icons/color/{n}/{name}.png' for n in (64, 256)}
-    return sizes | {file: f'identity/programs/{name}/{file}' for file in ('banner-light.png', 'banner-dark.png', 'social-preview.png')}
+    return {file: f'identity/programs/{name}/{file}' for file in ('banner-light.png', 'banner-dark.png', 'social-preview.png')}
 
 
 def behind(root=ROOT):
@@ -186,7 +244,7 @@ def behind(root=ROOT):
             yield entry, 'identity', 'unreachable', reason or 'cannot read origin/main'
             continue
         copies = {path.removeprefix('identity/'): head.split()[2] for head, _, path in (row.partition('\t') for row in listed.split('\0') if row)}
-        for file, source in art(entry['name']).items():
+        for file, source in banners(entry['name']).items():
             ours = git(root, 'rev-parse', '--verify', '--quiet', f'{main}:{source}')
             if ours is None:  # there is no such art for it
                 continue
@@ -212,10 +270,10 @@ def ask(root, entry, files):
     state = sha256('\n'.join(sorted(files)).encode()).hexdigest()[:8]  # another file that is behind later is another request
     body = '\n'.join([f'Please take these files of rizonesoft/ImpossibleBrand at {commit}, byte for byte:', '',
                       *(f'- {source} to identity/{file}' for file, source in files.items()), '',
-                      'Yours are an older drawing. An icon.ico or a shortcut that is made from them is made again. Close this once your main has them.'])
+                      'Yours are an older drawing. Close this once your main has them.'])
     if not shutil.which('helio'):
         return False, f"{entry['name']}: not asked: helio is not on the PATH"
-    done = subprocess.run(['helio', '--as', 'impossible/brand', 'ask', f"{facts['project']}/{facts['lane']}", 'Your icon or banners were drawn again',
+    done = subprocess.run(['helio', '--as', 'impossible/brand', 'ask', f"{facts['project']}/{facts['lane']}", 'Your banners were drawn again',
                            '--key', f"art-{entry['name'].lower()}-{commit}-{state}", '--whenever'], input=body, capture_output=True, text=True)
     return not done.returncode, f"{entry['name']}: {'asked' if not done.returncode else 'not asked: ' + done.stderr.strip()}"
 
@@ -229,7 +287,7 @@ def report(root=ROOT, asking=False):
         words.add(word)
         print(f"{word}: {entry['name']} {file if word == 'unreachable' else 'identity/' + file} {'from ' + more[:8] if word == 'behind' else more}")
         if word == 'behind':
-            old.setdefault(entry['name'], (entry, {}))[1][file] = art(entry['name'])[file]
+            old.setdefault(entry['name'], (entry, {}))[1][file] = banners(entry['name'])[file]
     if asking:
         for entry, files in old.values():
             sent, said = ask(root, entry, files)
@@ -253,6 +311,8 @@ if __name__ == '__main__':
         except (ValueError, probe.NotMet, subprocess.TimeoutExpired) as error:
             sys.exit(f'error: {error}')
     try:
-        print(f'{FILE}: {refresh()} consumers')
+        records = refresh()
+        print(f'{FILE}: {len(records)} consumers')
+        print('\n'.join(left(records)) or 'nobody takes icons, cursors or wallpapers from Impossible Brand')
     except (ValueError, OSError, probe.NotMet, probe.Unreadable) as error:
         sys.exit(f'consumers: {error}')

@@ -1,7 +1,8 @@
 """Impossible SDK app.json validation, pinned with tiers 0 through 6.
 
 Adapted from tools/app_json.py and abi/tiers.json at c93e08c795da40283e7c8a7f10235bea4d4b4cc5.
-Only the pure manifest checks are needed. No sibling code is imported.
+Only the pure manifest checks are needed. No sibling code is imported. The one change: a key that this copy does not know is
+no fault, because the SDK adds keys (limits and page since) and judges them itself.
 """
 
 # MIT License
@@ -55,14 +56,6 @@ WIN_RESERVED = frozenset(
     }
 )
 WIN_FORBIDDEN_CHARS = set('<>:"|?*\\/')
-
-_SINGLE_TOP_KEYS = frozenset(
-    {"name", "label", "version", "tier", "opens", "needs", "entry", "icon", "publisher"}
-)
-_MULTI_TOP_KEYS = frozenset({"name", "label", "version", "programs", "opens", "needs", "icon", "publisher"})
-_PROGRAM_KEYS = frozenset({"name", "entry", "tier", "label", "opens", "icon"})
-_OPEN_OBJ_KEYS = frozenset({"ext", "label", "icon"})
-_NEED_KEYS = frozenset({"id", "what", "fallback"})
 
 
 def _is_int(value):
@@ -160,9 +153,6 @@ def _check_opens_list(raw, field, seen_exts):
                 faults.append((item_field, f"invalid file extension {ext!r}"))
                 continue
         elif isinstance(item, dict):
-            unknown = sorted(set(item) - _OPEN_OBJ_KEYS)
-            if unknown:
-                faults.append((item_field, f"unknown keys: {', '.join(unknown)}"))
             ext = item.get("ext")
             if not isinstance(ext, str) or not EXT_RE.fullmatch(ext) or ".." in ext:
                 faults.append((f"{item_field}.ext", f"invalid file extension {ext!r}"))
@@ -195,9 +185,6 @@ def _check_needs_list(raw, field, *, package_prefix=None):
         if not isinstance(item, dict):
             faults.append((item_field, "must be an object"))
             continue
-        unknown = sorted(set(item) - _NEED_KEYS)
-        if unknown:
-            faults.append((item_field, f"unknown keys: {', '.join(unknown)}"))
         nid = item.get("id")
         if not isinstance(nid, str) or not (4 <= len(nid) <= 120) or not NEED_ID_RE.fullmatch(nid):
             faults.append(
@@ -233,14 +220,10 @@ def validate_data(data):
 
     faults = []
     is_multi = "programs" in data
-    allowed_top = _MULTI_TOP_KEYS if is_multi else _SINGLE_TOP_KEYS
-    unknown_top = sorted(set(data) - allowed_top)
-    if unknown_top:
-        for key in unknown_top:
-            if is_multi and key in ("tier", "entry"):
+    if is_multi:
+        for key in ("entry", "tier"):
+            if key in data:
                 faults.append((key, "not allowed at top level when 'programs' is present"))
-            else:
-                faults.append((key, "unknown top-level key"))
 
     # Package name
     pkg_name = data.get("name")
@@ -315,9 +298,6 @@ def validate_data(data):
                 if not isinstance(prog, dict):
                     faults.append((p_field, "must be an object"))
                     continue
-                unknown_p = sorted(set(prog) - _PROGRAM_KEYS)
-                if unknown_p:
-                    faults.append((p_field, f"unknown keys: {', '.join(unknown_p)}"))
                 pname = prog.get("name")
                 if "name" not in prog:
                     faults.append((f"{p_field}.name", "missing required field"))

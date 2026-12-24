@@ -1,4 +1,4 @@
-<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-24 seen=ce7e3b113ae5 -->
+<!-- page: sources=tools/pack.py,tools/release.py,tools/check.py,tools/limits.py,tools/repository.py,tools/showcase.py,tools/consumers.py,tools/repo_drift.py,scripts/prove.py reviewed=2026-12-24 seen=3ab8bdd0bc3d -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-brand/banner-light.png">
@@ -89,7 +89,7 @@ python3 tools/release.py "$tag" "$changes"
 
 The first command verifies the complete archive, including the selected wallpaper default, and checks that Silk Dark remains available. The final command checks the remote tag, main ancestry and archived pack, then tells impossible/main once per tag. If delivery fails after push, rerun only the last command with the same tag and description. Verify the notice with `helio log`. Keep the previous verified tag and commit from the last successful import. To roll back, pin that commit again. On the first import retain the existing OS assets until validation succeeds. Never move a published tag.
 
-Then run `python3 tools/consumers.py behind --ask`. It compares the icons and banners in `identity/` of every program with the art here, both at `origin/main`, and sends one Heliograph request to each program whose copy is older. It names each repository that needs a `git fetch` first.
+Then run `python3 tools/consumers.py behind --ask`. It compares the banners and the social picture in `identity/` of every program with the ones here, both at `origin/main`, and sends one Heliograph request to each program whose copy is older. It names each repository that needs a `git fetch` first.
 
 ## What is here?
 
@@ -150,9 +150,9 @@ After an interruption, make sure the renderer has exited. A hidden `.renders-*` 
 
 ## How do I refresh the consumer list?
 
-Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It reads local `origin/main` commits offline, using the OS checkout found by `tools/os_probe.py locate` and the sibling SDK and program repositories. Programs need a committed `app.json` of at most 1 MiB matching the pinned SDK manifest rules in `tools/sdk_manifest.py` and the checkout folder name. Use the rizonesoft GitHub origin over HTTPS or SSH. Linked lanes and working edits do not enroll programs.
+Run `python3 tools/consumers.py refresh` after fetching the latest main refs. It reads local `origin/main` commits offline, using the OS checkout found by `tools/os_probe.py locate` and the sibling SDK and program repositories. Programs need a committed `app.json` of at most 1 MiB that keeps the SDK manifest rules in `tools/sdk_manifest.py` and names the checkout folder; a key that is newer than those rules is no fault. Use the rizonesoft GitHub origin over HTTPS or SSH. Linked lanes and working edits do not enroll programs.
 
-Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. A verified OS or SDK folder rename updates the checkout name automatically. Retiring a consumer or changing its remote requires a deliberate registry change. Record retired program names and origins in `RETIRED_PROGRAMS` in tools/consumers.py so stale sibling refs cannot enroll them again. The former Fonts and FontManager programs have retired. ImpossibleFonts ships a system font pack.
+The `art` of a row is the repository that the icons, cursors and wallpapers of the consumer come from today, and `refresh` names each one that still takes them from here. An icon in a program is compared and asked for by the same tool of [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons). Check the diff and commit `consumers.json`. The pull probes use the committed registry, including the separate SDK folder and ImpossibleSDK remote. A missing known consumer stops refresh. Restore its checkout or ref before retrying. A verified OS or SDK folder rename updates the checkout name automatically. Retiring a consumer or changing its remote requires a deliberate registry change. Record retired program names and origins in `RETIRED_PROGRAMS` in tools/consumers.py so stale sibling refs cannot enroll them again. The former Fonts and FontManager programs have retired. ImpossibleFonts ships a system font pack.
 
 ## How do programs opt in to Brand pull requests?
 
