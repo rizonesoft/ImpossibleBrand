@@ -485,7 +485,7 @@ import pathlib, sys
 key = sys.argv[sys.argv.index('--key') + 1]
 if (pathlib.Path({str(store)!r}) / 'stop').exists() and 'sudoku' in key: sys.exit('no store')
 path = pathlib.Path({str(store)!r}) / key
-if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.stdin.read())
+if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.argv[5] + chr(10) + sys.stdin.read())
 """)
     helio.chmod(0o755)
     monkeypatch.setenv('PATH', f"{helio.parent}:{__import__('os').environ['PATH']}")
@@ -498,7 +498,7 @@ if not path.exists(): path.write_text(sys.argv[4] + chr(10) + sys.stdin.read())
     assert {key.rsplit('-', 1)[0] for key in first} == {f'art-chess-{target}', f'art-sudoku-{target}'} and len(first) == 2
     for key, text in first.items():
         name = key.split('-')[1]
-        assert 'icon' not in text.lower() and text.startswith(f'impossible/{name}\n') and f'at {target}' in text and [line for line in text.splitlines() if line.startswith('- ')] == [f'- identity/programs/{name}/banner-light.png to identity/banner-light.png']
+        assert 'icon' not in text.lower() and text.startswith(f'impossible/{name}\nYour banners were drawn again\n') and f'at {target}' in text and [line for line in text.splitlines() if line.startswith('- ')] == [f'- identity/programs/{name}/banner-light.png to identity/banner-light.png']
     # Another file that falls behind the same commit is a request of its own.
     with monkeypatch.context() as other:
         other.setattr(sys.modules['consumers'], 'behind', lambda root: [(dict(name='Chess'), f'banner-{look}.png', 'behind', target) for look in LOOKS])
