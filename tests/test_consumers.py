@@ -368,9 +368,11 @@ def test_each_kind_of_the_os_has_its_own_source(brand):
 @pytest.mark.parametrize('name, path, text', [
     ('OS', 'todo/imports.json', '{"sources": []}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": null}}'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "main", "repository": "ImpossibleIcons"}}}'),
     ('OS', 'todo/imports.json', json.dumps({'sources': {'impossible-icons': {'commit': 'a' * 40, 'repository': ''}}})), ('Browser', 'identity/icon-64.png', None),
+    ('Browser', 'identity/icon-256.png', b'x' * (1024 * 1024 + 1)), ('Browser', 'identity/icon-64.png', b'x' * (1024 * 1024 + 1)), ('Browser', 'identity/icon-256.png', 'lost'),
+   
     ('OS', 'resources/icons', None), ('OS', 'todo/imports.json', '{'), ('OS', 'todo/imports.json', '[]'), ('OS', 'todo/imports.json', '{"sources": {"impossible-icons": {"commit": "a"}}}'),
     ('OS', 'todo/imports.json', '{"sources": {}}' + ' ' * 1024 * 1024), ('Browser', 'identity/README.md', b'\xff icon'), ('Browser', 'identity/README.md', None), ('Browser', 'identity/README.md', 'lost'),
-], ids=['a-list', 'a-null', 'no-commit', 'no-name', 'a-linked-icon', 'a-linked-folder', 'no-json', 'no-object', 'no-repository', 'too-large', 'no-utf-8', 'a-link', 'lost'])
+], ids=['a-list', 'a-null', 'no-commit', 'no-name', 'a-linked-icon', 'a-large-icon', 'a-large-small-icon', 'a-lost-icon', 'a-linked-folder', 'no-json', 'no-object', 'no-repository', 'too-large', 'no-utf-8', 'a-link', 'lost'])
 def test_what_cannot_be_read_is_never_an_absence(brand, name, path, text):
     folder = sibling(brand, 'Browser').parent / name
     on_main(folder, {'identity/icon-64.png': 'icon', 'resources/cursors/a': 'x', path if '.' in path else path + '/a': 'The icon, copied from Impossible Brand.' if name == 'Browser' else '{"sources": {}}'})

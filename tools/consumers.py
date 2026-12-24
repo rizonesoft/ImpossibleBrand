@@ -64,21 +64,21 @@ class Main:
         return data
 
     def entry(self, path, folder=False):
-        """The entry of an ordinary file, or of a folder, or None where the commit has none. Any other thing at that path is an error."""
+        """The object of an ordinary file of at most 1 MiB, or of a folder, or None where the commit has none. Any other thing at that path is an error."""
         entry = self.git(path, 'ls-tree', '-z', self.commit, '--', path)
         if entry and not entry.startswith((b'040000 tree ',) if folder else (b'100644 blob ', b'100755 blob ')):
             raise ValueError(f"{self.folder.name}: {path} must be {'a folder' if folder else 'an ordinary file'}")
-        return entry or None
-
-    def read(self, path):
-        """The bytes, or None where the commit has no such file. Whatever cannot be read is an error and never an absence."""
-        entry = self.entry(path)
         if not entry:
             return None
         oid = entry.split()[2].decode()
-        if int(self.git(path, 'cat-file', '-s', oid)) > 1024 * 1024:
+        if not folder and int(self.git(path, 'cat-file', '-s', oid)) > 1024 * 1024:
             raise ValueError(f'{self.folder.name}: {path} too large (1 MiB limit)')
-        return self.git(path, 'cat-file', 'blob', oid)
+        return oid
+
+    def read(self, path):
+        """The bytes, or None where the commit has no such file. Whatever cannot be read is an error and never an absence."""
+        oid = self.entry(path)
+        return None if oid is None else self.git(path, 'cat-file', 'blob', oid)
 
 
 def icon_source(text):
