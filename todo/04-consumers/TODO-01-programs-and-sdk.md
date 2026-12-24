@@ -2,7 +2,7 @@
 schema_version: 1
 id: programs-and-sdk
 domain: 04-consumers
-status: active
+status: done
 title: "TODO-01 -- Programs and SDK"
 depends_on: ["icon-engine"]
 ---
@@ -47,7 +47,7 @@ depends_on: ["icon-engine"]
 | 9 | §9 | App icons: desktop utilities and system tools | §4 | [x] |
 | 10 | §17 | Probe of the pull rule without a copy of every prompt | §3 | [x] |
 | 11 | §10 | brand.json in every program | §3, §17, §5, §6, §7, §8, §9 | [-] |
-| 12 | §11 | Impossible SDK identity moved here | §1, §17 | [ ] |
+| 12 | §11 | Impossible SDK identity moved here | §1, §17 | [x] |
 | 13 | §12 | App icons embedded by the SDK build | §10, §11 | [-] |
 | 14 | §13 | App icon check: referenced parts and the measure command | §4 | [x] |
 | 15 | §14 | Pending collection transport diagnostics | §2 | [x] |
@@ -427,9 +427,12 @@ The identity of Impossible SDK (the 22 pictures in its `brand/`: icon drawings, 
 - [x] Say in `docs/program-banners.md` where the identity of the SDK stands and that `tools/brand.py` of the SDK draws it. Done when: the guide names both. Cheaper substitute: a comment in the test.
 - [x] Write `tests/test_sdk_identity.py`. Done when: it passes, and fails for a changed byte, a missing file, one too many, another commit in the record, a changed notice and a card without its licence. Cheaper substitute: a count of files.
 - [x] Open the pull request of the SDK. In `site/family.json` the folder `brand/icon` is no longer owned there, the SDK takes `icon/`, `png/` and the eight single files of `identity/sdk/` as its `brand/`, and Impossible OS takes `sdk.svg` from here. `tools/brand.py` gets `--brand`, the checkout of this repository whose `identity/sdk/` it reads and writes; the fonts and the comparison with WinUI stay as they are. Done when: the tests of the SDK pass in the worktree, among them a wrong folder, a link, a drawing with a script, a render that fails after the first picture and an exchange that is stopped; one real run with a changed drawing changes the pictures made from it; its check of the family says "in step" for each new row against the published commit of this repository, twice; `brand/` there is untouched but for its `README.md`; `brand/` at its `origin/main` still equals the import when the offer is made; and the text of the pull request names both commits. Cheaper substitute: deleting `brand/` in the SDK. **Corrected 2026-12-24:** offered as https://github.com/rizonesoft/ImpossibleSDK/pull/5, head 3557ee3db3e5f613efc77f0913491f06755b6801, base `main`. On that head: `tests/test_brand.py` and `tests/test_family_sync.py` 63 passed, and `tools/family_sync.py status` "in step" for the eleven rows twice against 7b5e15d. On 3ab331c1, five commits before it, which differs only in the check of `origin`: a redraw and its revert went out and back between throwaway repositories. Only a checkout whose `origin` is `rizonesoft/ImpossibleBrand` on github.com is drawn in, compared with a list of its whole addresses, so a fork or the same name on another host is refused before the first write. The run of the SDK added two commits of its own (f11fc5fc, 3ab331c1): a folder with the only copy of an edit is never deleted.
-- [ ] Commit: `identity: Impossible SDK's identity`
+- [x] Commit: `identity: Impossible SDK's identity`
 
 **Test checkpoint:** `python3 -m pytest tests/test_sdk_identity.py -q` and `python3 tools/pack.py check` exit 0, and `gh pr view --repo rizonesoft/ImpossibleSDK impossible-brand/sdk-identity --json state,headRefOid,baseRefName` names `OPEN` or `MERGED`, `main` and the commit that was tested.
+
+> **Verified:** 2026-12-24 | §11 | e6e0cd0a25e3b040912ad23bfd4e5d77f20617cd
+> **Review:** `docs/reviews/d04-t01-s11.json`
 
 ## 12. App icons embedded by the SDK build
 
