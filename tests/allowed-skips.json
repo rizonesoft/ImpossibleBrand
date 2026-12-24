@@ -563,7 +563,7 @@
   "host": "the Conclave SDK kit source",
   "reason": "Skipped: checks the shipped template; a project's profile is its own"
  },
- "scripts/tests/test_unattended.py::LoadProfileTest::test_the_shipped_template_unchanged_names_the_three_to_set": {
+ "scripts/tests/test_unattended.py::LoadProfileTest::test_the_shipped_template_requires_only_name_and_model": {
   "host": "the Conclave SDK kit source",
   "reason": "Skipped: checks the shipped template; a project's profile is its own"
  },
