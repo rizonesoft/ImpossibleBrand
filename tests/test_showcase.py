@@ -17,7 +17,7 @@ from urllib.parse import quote
 
 from PIL import Image
 import pytest
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import showcase
@@ -417,15 +417,40 @@ def test_search_and_filters(visit, path):
     assert page.locator('#filters [type=reset]').is_disabled()
 
 
-# The contrast of a text with the ground that is painted behind it, which must hide what is below it.
+# The contrast of a text as the browser paints it on the first solid ground behind it, whatever the notation or the alpha
+# of its colour. What fades or blends the whole element cannot be judged so and is an error.
 CONTRAST = '''e => {
-    const light = colour => { const [r, g, b] = colour.match(/[\\d.]+/g).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
-    let ground = e
-    while (getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)") ground = ground.parentElement
-    const painted = getComputedStyle(ground).backgroundColor
-    if (!painted.startsWith("rgb(")) throw new Error("not a solid ground: " + painted)
-    const [a, b] = [getComputedStyle(e).color, painted].map(light).sort((a, b) => b - a)
+    const layers = []
+    for (let below = e; ; below = below.parentElement) {
+        if (!below) throw new Error("no solid ground")
+        const style = getComputedStyle(below)
+        if (style.opacity !== "1" || style.filter !== "none" || style.mixBlendMode !== "normal") throw new Error("a faded or blended text")
+        layers.unshift(style.backgroundColor)
+        if (style.backgroundColor.startsWith("rgb(")) break
+    }
+    const canvas = document.createElement("canvas").getContext("2d", {willReadFrequently: true})
+    const paint = colours => {
+        for (const colour of colours) { canvas.fillStyle = colour; canvas.fillRect(0, 0, 1, 1) }
+        const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+        return .2126 * r + .7152 * g + .0722 * b
+    }
+    const [a, b] = [paint(layers), paint([getComputedStyle(e).color])].sort((a, b) => b - a)
     return (a + .05) / (b + .05)}'''
+
+
+@pytest.mark.parametrize('style, least, most', [
+    ('color: #000', 20.9, 21), ('color: rgb(0 0 0 / 10%)', 1.2, 1.3), ('color: color-mix(in srgb, #000 10%, transparent)', 1.2, 1.3),
+    ('color: #767676', 4.5, 4.6), ('color: #000; background: rgb(0 0 0 / 50%)', 5.2, 5.4),
+    ('color: #000; opacity: .1', None, None), ('color: #000; filter: opacity(10%)', None, None)])
+def test_a_contrast_is_that_of_the_painted_colours(browser, style, least, most):
+    page = browser.new_page()
+    page.set_content(f'<body style="background: #fff"><p style="{style}">Text')
+    if least is None:
+        with pytest.raises(Error, match='a faded or blended text'):
+            page.locator('p').evaluate(CONTRAST)
+    else:
+        assert least <= page.locator('p').evaluate(CONTRAST) <= most
+    page.close()
 
 
 @pytest.mark.parametrize('path', ['', 'assets.html'])
