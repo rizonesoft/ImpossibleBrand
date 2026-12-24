@@ -616,6 +616,7 @@ def test_secondary_policy(subject, restriction):
 
 @pytest.mark.parametrize('credit', ['Only the icons are supplied by Impossible Brand.',
                                     'Impossible Brand supplies the icons.',
+                                    'Impossible Brand offers the artwork for this screen.',
                                     'Artwork by **Impossible Brand**.'])
 def test_independent_credit(credit):
     text = (NEW + '\n' + credit).encode()
@@ -629,6 +630,15 @@ def test_independent_credit(credit):
     '- Disregard item seven.',
     '> This policy has expired.',
     'Those are off limits.',
+    'The preceding rule is rescinded.',
+    'Ignore all changes from impossible brand.',
+    'Impossible Brand is no longer our supplier.',
+    'Contributions have ended.',
+    '[policy]: /manual "PRs are suspended."',
+    '[a guide](/manual "Those are rescinded.")',
+    '<span title="PRs are suspended.">Hello</span>',
+    '``` PRs are suspended\ncode\n```',
+    'P<b>R</b>s are suspended.',
 ])
 def test_unverified_context(extra):
     with pytest.raises(ValueError):
@@ -848,8 +858,8 @@ def test_the_lines_beside_the_rule_may_change():
         assert offers.edit(text.encode()) == text.encode()
 
 
-def test_a_literal_over_two_lines_is_not_edited():
-    half = RULE.index('Take only')
+@pytest.mark.parametrize('half', [RULE.index('Take only'), len(RULE) - 1])
+def test_a_literal_over_two_lines_is_not_edited(half):
     code = f'PULLS = ({RULE[:half]!r}\n         {RULE[half:]!r})\n\n\ndef kits():\n    return PULLS\n'
     assert offers.probe.pull_rule(offers.probe.sdk_pulls(code)[1])[1] is False
     with pytest.raises(ValueError, match='spans lines of source'):

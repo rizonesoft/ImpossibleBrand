@@ -159,7 +159,7 @@ def source(folder, revision, path):
 def edit(data, template=False):
     text = probe.prompt_text(data)
     if template:
-        number, value = probe.sdk_pulls(text)
+        (number, last), value = probe.sdk_pulls(text)
         line, ready = probe.pull_rule(value)
     else:
         line, ready = probe.pull_rule(text)
@@ -169,10 +169,11 @@ def edit(data, template=False):
         all(part in line for part in ('isCrossRepository', 'build and test', 'review-dispatch.py')),
         'missing consumer review safeguards',
     )
+    require(not template or number == last, 'has a PULLS that spans lines of source')
     rows = text.splitlines(keepends=True)
     index = number - 1 if template else next(i for i, row in enumerate(rows) if row.rstrip('\r\n') == line)
     old = rows[index]
-    require(old.count(probe.OS_ONLY) == old.count(probe.OS_BRANCH) == 1, 'has a PULLS that spans lines of source' if template else 'ambiguous source')
+    require(old.count(probe.OS_ONLY) == old.count(probe.OS_BRANCH) == 1, 'ambiguous source')
     rows[index] = old.replace(probe.OS_ONLY, probe.BOTH).replace(probe.OS_BRANCH, probe.BOTH_BRANCHES)
     updated = ''.join(rows)
     result = probe.sdk_pulls(updated)[1] if template else updated

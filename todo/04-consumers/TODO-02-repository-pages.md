@@ -43,8 +43,8 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 3 | §2 | README, address, badges and About box | §1, §4 | [x] |
 | 4 | §5 | Searchable list of every asset | §2 | [x] |
 | 5 | §6 | A desktop one can touch | §5 | [x] |
-| 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [ ] |
-| 7 | §7 | Rows of the family map and stale guides | §3 | [ ] |
+| 6 | §3 | Drift check and repair for every asset | §2, §5, §6 | [x] |
+| 7 | §7 | Rows of the family map and stale guides | §3 | [x] |
 | 8 | §8 | Entrance to the family, and a record of the live website | §7 | [ ] |
 | 9 | §9 | Pictures of the screensavers from their own website | §8 | [ ] |
 | 10 | §10 | Brand without the art that moved | §8, §9 | [ ] |
@@ -152,9 +152,12 @@ The operator asked for drift detection and automatic repair, on 2026-12-22 at 21
 - [x] Add `.github/workflows/site-live.yml`: every six hours, after a publication that is under way, `--repair`, and then `--check --report` whatever the first said. Done when: a test holds the schedule, the permissions, the order, the condition of the report and the pinned packages, and one run on GitHub ends green after the push. Cheaper substitute: a red mark that waits for a person.
 - [x] Open one GitHub issue from `tools/repo_drift.py --check --report` for each place with a fault that needs a person. A mark in the text of an issue, with the place, says that it is the one of this tool. Done when: a second run updates that issue, also when the reply to the first was lost, a run without the fault closes that one alone, an issue of a person with the same title stays as it is, and a run in which a server did not answer closes none. Cheaper substitute: a new issue each day.
 - [x] Test each fault in `tests/test_repo_drift.py`: a changed asset of each kind, a stale part, a dead link, a changed About box, an old and a missing live file, an unreachable and a busy server, a second publication during the wait, a changed scene, symbol and code point, and the life of an issue. Done when: each test fails without its rule. Cheaper substitute: a run against the live site only.
-- [ ] Commit: `site: find and repair drift of the README, About box and live site`
+- [x] Commit: `site: find and repair drift of the README, About box and live site`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_repo_drift.py tests/test_repository.py` exits 0, and after the push `python3 tools/repo_drift.py --check` and `python3 tools/repo_drift.py --live` exit 0.
+
+> **Verified:** 2026-12-24 | §3 | 1fdaebda73cb05cc896e87a3f08290e4af83ebac
+> **Review:** `docs/reviews/d04-t02-s3.json`
 
 ## 4. Icon and banners for Iodine
 
@@ -300,9 +303,12 @@ The first page of https://brand.impossibleos.co shows the art at work: an Imposs
 - [x] Name the sources and the review day of `README.md`, `docs/icons.md`, `docs/cursors.md` and `docs/program-banners.md` in their first line, `<!-- page: sources=... reviewed=... seen=... -->`, where `seen` is a digest of those sources, written by `tools/repo_drift.py --reviewed GUIDE` after a review. Done when: `--check` names a guide whose source changed since then, also on the same day and after another change of the guide, a missing line, a wrong day, a source, a relative link, a tool of this repository or an option of it that is not there, and it does not name a path of another repository or a folder that a tool makes. Cheaper substitute: the date of the guide.
 - [x] Generate the numbers of the folder table in `README.md` in `tools/repository.py`: the definitions, the system icons, the app icons, the sizes, the wallpaper pairs and the programs with banners. Done when: each is changed alone in its source and makes `--check` fail, a run changes that number only, a small drawing changes none, and a second `--check` passes. Cheaper substitute: numbers without a check.
 - [x] Test each case in `tests/test_repo_drift.py`, `tests/test_repository.py` and `tests/test_consumers.py`: behind, changed there, missing, unreachable, a second request, a stale guide, a missing path and a wrong count. Done when: each test fails without its rule. Cheaper substitute: a run against today's repositories only.
-- [ ] Commit: `sync: report copies of the art and guides that fall behind`
+- [x] Commit: `sync: report copies of the art and guides that fall behind`
 
 **Test checkpoint:** `python3 -m pytest -q tests/test_repo_drift.py tests/test_repository.py tests/test_consumers.py` exits 0 and `python3 tools/repo_drift.py --check` exits 0.
+
+> **Verified:** 2026-12-24 | §7 | bd04a743a499268b0e7f58eb0d28d677b0c007cf
+> **Review:** `docs/reviews/d04-t02-s7.json`
 
 ## 8. Entrance to the family, and a record of the live website
 

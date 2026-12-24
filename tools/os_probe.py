@@ -24,6 +24,7 @@ import argparse
 import ast
 import ctypes
 import datetime
+import html
 import io
 import json
 import multiprocessing
@@ -422,43 +423,53 @@ OFFERS = re.compile(r"\bpull[- ]requests?\b|\bPRs?\b|\bgh pr\b|impossible-(?:os|
 # Work that others send here, by any name, whoever they are.
 INCOMING = re.compile(r"\b(?:contributions?|submissions?|patch(?:es)?|offers?|proposals?|deliver(?:y|ies)|imports?|pulls|intake|incoming"
                       r"|(?:outside|external) (?:\w+ )?(?:work|processing|offers|changes|help|code)|forks?|forked|cross-repo\w*|(?:other|outside) (?:projects|organizations|repositories))\b", re.I)
-BRAND = re.compile(r"\bBrand\b")
+BRAND = re.compile(r"\bbrand\b", re.I)
+# A credit for art, and nothing else: none of these words can stop anything.
+CREDIT = re.compile(r"(?:(?:a|all|an|and|are|by|for|from|in|is|its|of|on|only|our|the|this|to|was|were|with|impossible|brand"
+                    r"|art|artwork|banners?|colou?rs?|drawings?|icons?|logos?|pictures?|wallpapers?|cursors?|apps?|programs?|screens?|windows?"
+                    r"|comes?|courtesy|creat(?:es?|ed)|design(?:s|ed)?|draws?|drawn|gives?|given|made|makes?|offer(?:s|ed)?|provide[sd]?|suppl(?:y|ies|ied)|system|thanks)[,.:]?(?: |$))+", re.I)
 # A reference to an earlier rule, which can stand for the pull rule.
 _RULES = r"(?:rules?|polic(?:y|ies)|instructions?|permissions?|invitations?|items?|bullets?|points?|lines?)"
 BACK = re.compile(rf"\b(?:above|preceding|previous|earlier|foregoing|this|that|these|those) (?:\w+ ){{0,2}}{_RULES}\b"
                   rf"|\b{_RULES} (?:above|before|\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"
-                  rf"|^(?:(?:the|all) )?(?:{_RULES}|those|these|them)\b|\beverything\b|\btheir (?:requests?|work|files)\b", re.I)
-# A word that stops or limits. A flag of a command, such as --no-edit, is none.
-STOP = re.compile(r"(?<![-\w])(?:never|not|no|cannot|without|except|until|unless|pending|void|obsolete|retired|off|hold|frozen"
-                  r"|\w+n't|only (?:consider|take|accept|allow)|(?:consider|take|accept|allow) only|opt(?:ed)?[- ]?out|(?:stop|freez|block|disallow|den[iy]|cancel|ignor|reject"
-                  r"|declin|disabl|withdr[ae]|refus|revok|suspend|forbid|prohibit|bann?|barr?(?:ed|ing)|halt|wait|skip|discard|bypass|shelv"
-                  r"|disregard|expir|limit|restrict|paus|postpon|clos(?:e|ing)|leave|defer|abandon|ceas|moratori|embargo|lockdown|exclud"
-                  r"|blacklist|divert|filter|waiv|permitted|quarantin|isolat|disconnect|unsubscrib)\w*)\b", re.I)
+                  rf"|^(?:(?:the|all) )?{_RULES}\b|^(?:those|these|them)(?: (?:are|were|is|was|do|have|may|must|can|will|should|need|stay|wait|no|not)\b|$)"
+                  rf"|\beverything\b|\btheir (?:requests?|work|files)\b", re.I)
 
 
 class Refused(ValueError):
     """A consumer's text does not take the offer; the message is the reason that a person reads."""
 
 
-def sentences(tokens, rule):
-    """The sentences of every block but the rule itself: what is quoted, fenced or commented counts too."""
+def sentences(tokens, source, rule):
+    """The sentences of every block but the rule itself: what is quoted, fenced or commented counts too.
+
+    First as a reader sees them, since markup inside a sentence must not hide its words; then as they are written,
+    since a link's title, a reference that nothing uses, an attribute or the word after a fence is shown nowhere."""
+    blocks = []
     for token in tokens:
-        if token.type not in ("inline", "html_block", "fence", "code_block") or token.map[0] == rule:
-            continue
-        # Markup inside a sentence must not hide its words. A link counts by its text, a comment by its words.
-        parts = [(c.content, c.type == "html_inline") if "break" not in c.type else (" ", False)
-                 for c in token.children or ()] or [(token.content, token.type == "html_block")]
-        text = "".join(re.sub(r"</?\w[^<>]*>", "", content) if html else content for content, html in parts)
-        yield from re.split(r"(?<=[.!?;])\s+", " ".join(text.split()))
+        if token.type in ("inline", "html_block", "fence", "code_block") and token.map[0] != rule:
+            # A link counts by its text, a comment by its words.
+            parts = [(c.content, c.type == "html_inline") if "break" not in c.type else (" ", False)
+                     for c in token.children or ()] or [(token.content, token.type == "html_block")]
+            blocks.append("".join(re.sub(r"</?\w[^<>]*>", "", content) if markup else content for content, markup in parts))
+    lines = source.splitlines()
+    lines[rule] = ""
+    marker = r"[ \t>]*(?:[-*+]|\d+[.)]|#+)[ \t]"
+    # Emphasis, code marks and the bare address of a link say nothing.
+    written = re.sub(r"\]\([^\s()]*\)|[*`\[\]]|</?\w+>", "", html.unescape("\n".join(lines)))
+    for block in re.split(rf"\n[ \t>]*\n|\n(?={marker})", written):
+        block = re.sub(rf"^(?:{marker})+", "", block)
+        blocks += [block, *block.split('"')[1:]]
+    for block in blocks:
+        yield from re.split(r"(?<=[.!?;])\s+", " ".join(block.split()))
 
 
 def withdraws(sentence):
-    """True when a sentence beside the rule may take it back: a doubt is a no."""
-    if OFFERS.search(sentence):
-        return sentence not in REVIEWED_SENTENCES
-    if BRAND.search(sentence) and INCOMING.search(sentence):
-        return True
-    return bool(STOP.search(sentence)) and any(p.search(sentence) for p in (INCOMING, BRAND, BACK))
+    """True when a sentence beside the rule may take it back. Which words would do that is not asked, for there is
+    no end to them: a sentence on this subject is a no until a person has read it."""
+    if sentence in REVIEWED_SENTENCES or BRAND.search(sentence) and CREDIT.fullmatch(sentence):
+        return False
+    return any(subject.search(sentence) for subject in (OFFERS, INCOMING, BRAND, BACK))
 
 
 def prompt_text(data):
@@ -491,25 +502,26 @@ def pull_rule(text):
                and t.content == line[2:] and tokens[n-2].type == "list_item_open"
                for n, t in enumerate(tokens)):
         raise Refused("has a pull rule that is no list item of its own (quoted, nested, fenced, continued or in a comment)")
-    heading = [tokens[n+1].content for n, t in enumerate(tokens) if t.type == "heading_open" and t.map[0] < i]
-    if heading not in ([], [TITLE]):
-        raise Refused(f"has its pull rule under the heading {heading[-1][:120]!r}")
-    for sentence in sentences(tokens, i):
+    heading = [(t.markup, t.level, tokens[n+1].content) for n, t in enumerate(tokens) if t.type == "heading_open" and t.map[0] < i]
+    if heading not in ([], [("#", 0, TITLE)]):
+        raise Refused(f"has its pull rule under the heading {heading[-1][2][:120]!r}")
+    for sentence in sentences(tokens, text, i):
         if withdraws(sentence):
             raise Refused(f"may take its pull rule back: {sentence[:120]!r}")
     return line, line in taken
 
 
 def sdk_pulls(source):
-    """The line and the value of PULLS, the one literal that the SDK's generator adds to a new prompt.
+    """The first and last line and the value of PULLS, the one literal that the SDK's generator adds to a new prompt.
 
     What a new program gets in the end is not claimed: that program is judged by the prompt that it commits."""
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
         raise Refused("does not parse") from None
-    names = [node for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id == "PULLS"]
-    stores = [node for node in names if not isinstance(node.ctx, ast.Load)]
+    # Whatever else gives the name a meaning (a parameter, an import, a function) is a second PULLS.
+    stores = [node for node in ast.walk(tree) if not isinstance(node, (ast.Attribute, ast.Constant, ast.keyword, ast.Global))
+              and "PULLS" in vars(node).values() and not isinstance(getattr(node, "ctx", None), ast.Load)]
     values = [node.value for node in tree.body if isinstance(node, ast.Assign) and node.targets == stores]
     if not values:
         raise Refused("does not assign PULLS exactly once")
@@ -521,7 +533,7 @@ def sdk_pulls(source):
     if not any(isinstance(node, ast.Name) and node.id == "PULLS" for function in tree.body
                if isinstance(function, ast.FunctionDef) for node in ast.walk(function)):
         raise Refused("has a PULLS that no function reads")
-    return values[0].lineno, literal
+    return (values[0].lineno, values[0].end_lineno), literal
 
 
 def committed_text(checkout, row, clock):
@@ -541,6 +553,13 @@ def committed_text(checkout, row, clock):
     return prompt_text(data)
 
 
+def unread(path, error, clock):
+    """The reason for a file whose git failed or hung. When the clock of the whole probe ended it, nothing was judged."""
+    if clock.left() <= 0:
+        raise error
+    return f"{path} cannot be read ({error})"
+
+
 def takes_brand_pulls(entry, root, clock, accepted):
     """None when the consumer's committed prompt takes impossible-brand/ pull requests, else the reason.
 
@@ -550,9 +569,15 @@ def takes_brand_pulls(entry, root, clock, accepted):
         return reason
     checkout, _ = target
     paths = (PROMPT, GENERATOR) if entry["kind"] == "sdk" else (PROMPT,)
-    code, out = run_git(["ls-tree", "-l", "refs/remotes/origin/main", "--", *paths], checkout, CALL_SECONDS, clock)
-    if code:
-        return "no origin/main"
+    main = "refs/remotes/origin/main"
+    both = " and ".join(paths)
+    try:
+        code, out = run_git(["ls-tree", "-l", main, "--", *paths], checkout, CALL_SECONDS, clock)
+        if code:
+            known = run_git(["rev-parse", "-q", "--verify", main], checkout, CALL_SECONDS, clock)[0] == 0
+            return f"{both} cannot be read (git exit {code})" if known else "no origin/main"
+    except NotMet as error:
+        return unread(both, error, clock)
     rows = {row.split(b"\t")[1].decode(errors="replace"): row for row in out.splitlines()}
     for path in paths:
         key = path, rows.get(path, b"").split(b"\t")[0]
@@ -564,6 +589,8 @@ def takes_brand_pulls(entry, root, clock, accepted):
                 return f"{path}: its pull rule does not name impossible-brand/"
         except Refused as error:
             return f"{path} {error}"
+        except NotMet as error:
+            return unread(path, error, clock)
         except RecursionError:
             return f"{path} is nested too deeply"
         accepted.add(key)

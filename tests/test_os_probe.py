@@ -277,6 +277,7 @@ def test_each_fault_of_a_prompt_has_its_own_reason(world):
               "Comment": ("<!--\n" + RULE_BRAND + "-->\n", "has a pull rule that is no list item of its own (quoted, nested, fenced, continued or in a comment)"),
               "Retired": ("# Unattended run\n\n## Retired instructions\n\n" + RULE_BRAND,
                           "has its pull rule under the heading 'Retired instructions'"),
+              "Second": ("## Unattended run\n\n" + RULE_BRAND, "has its pull rule under the heading 'Unattended run'"),
               "Revoked": ("# Revoked\n\n" + RULE_BRAND, "has its pull rule under the heading 'Revoked'"),
               "Before": (RULE_OS, "docs/unattended-prompt.md: its pull rule does not name impossible-brand/")}
     entries = []
@@ -302,6 +303,8 @@ def test_each_fault_of_a_prompt_has_its_own_reason(world):
     (lambda code: code + "PULLS = 'other'\n", "does not assign PULLS exactly once"),
     (lambda code: code.replace("PULLS = ", "PULLS = '' + "), "has a PULLS that is no literal"),
     (lambda code: code.replace("+ PULLS", ""), "has a PULLS that no function reads"),
+    (lambda code: code.replace("def kits(", "def kits(PULLS, "), "does not assign PULLS exactly once"),
+    (lambda code: code + "from elsewhere import other as PULLS\n", "does not assign PULLS exactly once"),
     (lambda code: code.replace("- Between", "- After"), "has a reworded pull rule"),
     (lambda code: code + "def (\n", "does not parse"),
     (lambda code: code.replace("def kits", "OTHER = 'Pull requests wait.'\n\n\ndef helper():\n    return OTHER\n\n\ndef kits"), None),
@@ -331,13 +334,27 @@ def test_what_was_judged_survives_the_deadline(world, tmp_path, seconds):
         assert f"\n{name} = {now}" in text
         text = text.replace(f"\n{name} = {now}", f"\n{name} = {seconds}")
     tool.write_text(text)
-    env = fake_git(tmp_path, f'case "$2" in */Slow|*/Later|*/Last) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n')
-    start = time.monotonic()
+    first = tmp_path / "first"  # the first call of git, which the supervisor's clock is older than
+    env = fake_git(tmp_path, f'[ -e {first} ] || date +%s.%N > {first}\ncase "$2" in */Slow|*/Later|*/Last) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n')
     code, out = run_probe(world["brand"], "app-pulls", env=env)
-    assert code == 1 and time.monotonic() - start < 15, out  # 8 seconds, and the start of Python on a busy machine
+    assert code == 1 and time.time() - float(first.read_text()) < 9.5, out  # 8 seconds, and the end of its processes
     assert "Calc (docs/unattended-prompt.md may take its pull rule back: 'Freeze submissions by Impossible Brand.')" in out
     assert "Reworded (docs/unattended-prompt.md has a reworded pull rule)" in out  # a slow one holds up nobody behind it
     assert out.startswith("not met: 5 of 5: ") and out.endswith("deadline: the probe ran out of time before Slow and 2 more"), out
+
+
+def test_a_git_that_fails_or_hangs_is_named_with_its_file(world, tmp_path):
+    entries = [add_consumer(world, name, "program", RULE_BRAND + f"\n{name}.\n") for name in ("Tree", "Hung", "Blob", "NoMain", "Good")]
+    write_consumers(world, entries)
+    git(world["brand"].parent / "NoMain", "update-ref", "-d", "refs/remotes/origin/main")
+    tool = world["brand"] / "tools/os_probe.py"
+    tool.write_text(tool.read_text().replace("\nCALL_SECONDS = 3.0", "\nCALL_SECONDS = 1.5"))
+    env = fake_git(tmp_path, f'case "$2 $3" in */Tree\\ ls-tree) exit 128;; */Hung\\ ls-tree|*/Blob\\ cat-file) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n')
+    code, out = run_probe(world["brand"], "app-pulls", env=env)
+    assert code == 1 and out.startswith("not met: 4 of 5: ") and "NoMain (no origin/main)" in out and "Good" not in out, out
+    assert "Tree (docs/unattended-prompt.md cannot be read (git exit 128))" in out
+    for name, call in (("Hung", "ls-tree -l"), ("Blob", "cat-file blob")):
+        assert f"{name} (docs/unattended-prompt.md cannot be read (deadline: git {call} in " in out, out
 
 
 def test_app_pulls_names_a_missing_checkout_and_a_wrong_origin(world):
