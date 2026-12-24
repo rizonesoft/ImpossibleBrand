@@ -94,7 +94,7 @@ Sections: 5 | Checklist items: 31
 
 ### Phase 5: Programs and SDK
 
-Sections: 19 | Checklist items: 155
+Sections: 20 | Checklist items: 162
 
 | Status | Reference   | Deliverable                                              | Needs               | Items |
 | ------ | ----------- | -------------------------------------------------------- | ------------------- | ----- |
@@ -116,6 +116,7 @@ Sections: 19 | Checklist items: 155
 | [x]    | D04 T01 §15 | Pages deployment retry regression                        | none                | 6     |
 | [x]    | D04 T01 §16 | Pages retry timing across split delays                   | none                | 5     |
 | [x]    | D04 T02 §9  | Pictures of the screensavers from their own website      | none                | 9     |
+| [ ]    | D04 T02 §11 | Owner of the art in each row of the consumers            | none                | 7     |
 | [ ]    | D04 T02 §10 | Brand without the art that moved                         | art-owners-switched | 5     |
 
 ### Phase 6: Cursors
@@ -159,6 +160,6 @@ Sections: 16 | Checklist items: 157
 | [x]    | D06 T03 §4  | Page drawing                                     | none                 | 13    |
 | [x]    | D06 T02 §19 | Speed and size limits of the pack and its checks | none                 | 7     |
 
-Progress: 107/111 verified sections, 3 withdrawn, 1 ready to run now.
+Progress: 107/112 verified sections, 3 withdrawn, 1 ready to run now.
 
-Checklist: 816/837 items completed (includes Commit items).
+Checklist: 816/844 items completed (includes Commit items).

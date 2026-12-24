@@ -47,7 +47,8 @@ title: "TODO-02 -- Repository Pages and Program Banners"
 | 7 | §7 | Rows of the family map and stale guides | §3 | [x] |
 | 8 | §8 | Entrance to the family, and a record of the live website | §7 | [x] |
 | 9 | §9 | Pictures of the screensavers from their own website | §8 | [x] |
-| 10 | §10 | Brand without the art that moved | §8, §9 | [ ] |
+| 10 | §11 | Owner of the art in each row of the consumers | §9 | [ ] |
+| 11 | §10 | Brand without the art that moved | §8, §9, §11 | [ ] |
 
 ## 1. Banners for the first four programs
 
@@ -406,6 +407,33 @@ The operator said on 2026-12-23, relayed by Oliver Grant: "Remember to cleanup [
 - [ ] Commit: `brand: the art that moved is gone from here`
 
 **Test checkpoint:** `python3 -m pytest -q` exits 0, `python3 tools/check.py` exits 0 and `python3 tools/repo_drift.py --live` exits 0 after the publication.
+
+## 11. Owner of the art in each row of the consumers
+
+> **Started:** 2026-12-24T11:29:09Z
+
+Oliver Grant asks (Heliograph 1798109338110943-9ce682, 2026-12-24) for the first step of section 10 without a removal: each row of `consumers.json` names the repository that its icons, cursors and wallpapers come from today, and each lane that still takes them from here is asked to switch. Read at each `origin/main` on 2026-12-24: 34 programs name Impossible Brand in `identity/README.md` as the source of their icon, and Calculator, Minesweeper, Screensavers and Sudoku name Impossible Icons; Browser, Heliograph and Impossible SDK take no such art; Impossible OS has copies of its own and no pin, and its `todo/08-graphics-ui/TODO-01-graphics-asset-foundation.md` §12 and §13 plan the pins of the new repositories. The 34 lanes were asked on that day (keys `icon-owner-<name>`).
+
+**Phase:** 5
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.12 or newer; one writer in the main checkout. The files of the consumers are data that other sessions write: they are read from `origin/main` through the bounded Git calls of `tools/os_probe.py`, never from a working tree, and nothing is written there. A row says what the text names, so a wrong text gives a wrong row, and the comparison of bytes in section 10 stays the proof.
+
+**Build order:**
+
+1. Read the owner. Done when: `refresh` writes for each consumer the repository of each kind of art that it takes.
+2. Say who has not switched. Done when: `refresh` names them, so that the list needs no second look.
+3. Leave the icons to their owner. Done when: Impossible Brand asks no program for an icon any more.
+
+- [ ] Write `art` in each row of `consumers.json` with `discover()` of `tools/consumers.py`: an object from `icons`, `cursors` and `wallpapers` to a repository, with only the kinds that the consumer has. For a program it is the repository that the sentence on the icon in `identity/README.md` names after "copied from", and `null` where `identity/icon-256.png` or `identity/icon-64.png` stands and no sentence names one. For Impossible OS it is the repository of the source with a commit in `todo/imports.json`, and `rizonesoft/ImpossibleBrand` while no such source has the kind. Done when: the rows of today are the ones that the first paragraph counts. Cheaper substitute: a list typed by hand.
+- [ ] Let a row change its `art` in `refresh()` without the refusal "missing or changed consumer", and keep that refusal for every other change. Done when: a program that switches gets its new owner with the next `refresh`, a second `refresh` changes nothing, and a changed remote, kind or place of requests is refused as before. Cheaper substitute: deleting the registry first.
+- [ ] Name in the output of `refresh` each consumer and kind that still comes from `rizonesoft/ImpossibleBrand` or from no named repository. Done when: the line of a consumer that switched is gone, and with none left it says so. Cheaper substitute: a count.
+- [ ] Take the icons out of `art()` in `tools/consumers.py`, so that `behind` compares and asks for the banners and the social picture alone. Done when: an older icon in a program is no line of `behind` here, and `python3 tools/consumers.py behind` of Impossible Icons names it there. Cheaper substitute: two repositories that ask for one file.
+- [ ] Cover the four in `tests/test_consumers.py`. Done when: a program with each wording in use today, one with no sentence, one without an icon, a switch, Impossible OS before and after a pin, and a banner that is behind each have a case that fails without its line of code. Cheaper substitute: a test of the count.
+- [ ] Refresh `consumers.json`, say in `README.md` who asks for an icon now, and answer Oliver Grant with the list. Done when: the answer names who has switched and who has not, from the committed rows. Cheaper substitute: the list of this section.
+- [ ] Commit: `consumers: each row names the owner of its art`
+
+**Test checkpoint:** `python3 -m pytest -q tests/test_consumers.py tests/test_os_probe.py tests/test_requests.py tests/test_app_rules.py` exits 0, and `python3 tools/consumers.py refresh` run twice changes nothing the second time.
 
 ## Verification
 
