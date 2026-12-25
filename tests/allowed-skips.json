@@ -59,6 +59,10 @@
   "host": "Windows with PowerShell 7 and the .NET Framework compiler",
   "reason": "Skipped: a .lnk link, WScript.Shell, PowerShell 7 and the .NET Framework compiler are Windows's"
  },
+ "scripts/tests/test_project_shortcuts.py::ProjectShortcutsTest::test_a_project_that_lives_on_a_server_opens_there": {
+  "host": "Windows with PowerShell 7 and the .NET Framework compiler",
+  "reason": "Skipped: a .lnk link, WScript.Shell, PowerShell 7 and the .NET Framework compiler are Windows's"
+ },
  "scripts/tests/test_project_shortcuts.py::ProjectShortcutsTest::test_a_windows_project_opens_in_windows_terminal_in_its_folder": {
   "host": "Windows with PowerShell 7 and the .NET Framework compiler",
   "reason": "Skipped: a .lnk link, WScript.Shell, PowerShell 7 and the .NET Framework compiler are Windows's"
