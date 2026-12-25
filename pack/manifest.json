@@ -8149,7 +8149,7 @@
       "kind": "identity",
       "name": "programs/wallpapers/banner-dark.png",
       "requested_by": [],
-      "sha256": "2fdde14f8bd8e8fdf48a654089236b2fa05d235398a38d1e33838ff3a768648c",
+      "sha256": "608e7bdb832f94c97267faddceab2f2af91a898141c2874ef0b8a434a6519973",
       "sizes": [
         2560,
         720
@@ -8161,7 +8161,7 @@
       "kind": "identity",
       "name": "programs/wallpapers/banner-light.png",
       "requested_by": [],
-      "sha256": "5cd6fae90047d8f818e85fa8bee4abb618a3ba6b47b71d6ea9507b13f939c279",
+      "sha256": "51a4763531071803004ceeb890f724a9c73cf354723d4465201e38de0fdc011d",
       "sizes": [
         2560,
         720
@@ -8379,7 +8379,7 @@
       "kind": "identity",
       "name": "programs/wallpapers/social-preview.png",
       "requested_by": [],
-      "sha256": "cca782a4d291ef5877c5958d65adae7959f25aa4b10e3da6e8ba0cab99548c82",
+      "sha256": "52e15ba25adfde442705525939eee4909d14ff29c7b5a7cca88f6d816a62d203",
       "sizes": [
         1280,
         640

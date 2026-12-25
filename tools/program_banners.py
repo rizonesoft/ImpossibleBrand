@@ -292,7 +292,7 @@ def sources(key, fact):
     scenes = [PROGRAMS / key / "scenes" / f"{text}.png" for text, look in fact["strip"] if look in PICTURES]
     scenes += [PROGRAMS / key / "symbols" / f"{text.split()[0]}.svg" for text, look in fact["strip"] if look.startswith("card")]
     if own_icon(fact):
-        scenes += [picture(fact).with_name("icon-small.svg"), art.ROOT / "scripts/campaign-icon.py"]
+        scenes.append(picture(fact).with_name("icon-small.svg"))
     return [art.ROOT / "tools/identity.py", art.ROOT / "tools/program_banners.py", picture(fact),
             art.ROOT / "wallpapers/silk-light.jpg", art.ROOT / "wallpapers/silk-dark.jpg", *scenes]
 

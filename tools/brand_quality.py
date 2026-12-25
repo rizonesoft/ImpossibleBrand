@@ -29,7 +29,7 @@ DRAWINGS = ['icon/icon.svg','icon/icon-small.svg']
 def sources():
     paths = {str(p.relative_to(art.HERE)) for p in art.HERE.rglob('*') if p.is_file()}
     qa.require(paths == set(EXPORTS+DRAWINGS), f'identity inventory: {paths ^ set(EXPORTS+DRAWINGS)}')
-    files = [art.HERE/p for p in paths] + [DESKTOP, ROOT/'tools/identity.py', ROOT/'scripts/campaign-icon.py']
+    files = [art.HERE/p for p in paths] + [DESKTOP, ROOT/'tools/identity.py']
     files += [ROOT/f'icons/color/{n}/{icon}.png' for n in (64,96) for icon in art.PACK]
     files += [ROOT/f'wallpapers/silk-{mode}.jpg' for mode in qa.GROUNDS]
     return {str(path.relative_to(ROOT)):qa.digest(path.read_bytes()) for path in sorted(files)}

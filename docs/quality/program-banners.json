@@ -2,8 +2,8 @@
  "calculator": {
   "facts": "637ebfd5a1e51355c88c645da213c06fcae49297dec9656657cc44b6c235ba3a",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77"
@@ -17,8 +17,8 @@
  "minesweeper": {
   "facts": "10fa10add7df01b0044f2b9b9a54a7e4f31fea8049cc2618e20d0eebdbd82a0e",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "icons/apps/minesweeper.svg": "5a6c43f0f7a998caa37d3edb0717be60d00360f2658db735f82f29d9ba0f0d2a",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77"
@@ -32,8 +32,8 @@
  "sudoku": {
   "facts": "8575652e12f8281a3dff9a5ff73e60c66c11d6655f7a3f86a95b8c36d7061071",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77"
@@ -47,8 +47,8 @@
  "screensavers": {
   "facts": "987fd5d77f342e242369135db8a5e5035f45e8e61592275045c891a1a554fd09",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "icons/apps/screensavers.svg": "a4f11e368449ddb34fb0bf8136bc5cd1b63c3472aa03364363bcc4a28c347a7e",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
@@ -68,8 +68,8 @@
  "iodine": {
   "facts": "b25a77f7381c1b8f12f38ab2cb553cdad651bc7ff6269cf662dfa326c542f968",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "identity/programs/iodine/icon/icon.svg": "f2b7c45f681d004467ea05499e3a8f047ff95b165b40ae60c0b85bbd512a7db0",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
@@ -88,8 +88,7 @@
    "identity/programs/iodine/symbols/Cloud.svg": "ed271c39836b8ab91b6482eeaf73c4a2e1ba1767881de7740e3f47e79ea8fda8",
    "identity/programs/iodine/symbols/Game.svg": "53d3c3742a65f7f05667b4e574e8a357afd4a4c2a26100606c9ce37b6b63396c",
    "identity/programs/iodine/symbols/Download.svg": "6ce0debaa51e8e1875b340234d88d76e9f7fddbe4fd443f3bdb1c80414a28d4e",
-   "identity/programs/iodine/icon/icon-small.svg": "f73d4a17df449d1049bf84d0b98f36b0e72a36620abd7a46ff63fe6d9ca3e129",
-   "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d"
+   "identity/programs/iodine/icon/icon-small.svg": "f73d4a17df449d1049bf84d0b98f36b0e72a36620abd7a46ff63fe6d9ca3e129"
   },
   "pictures": {
    "png/icon-16.png": "45e2e76f1afe0530e55cb1a2f0c3806cc49597b20b9b47d8d40ac7af0a667467",
@@ -109,8 +108,8 @@
  "icons": {
   "facts": "a2c24a696d79a75f9d66e0ec33468221a985a4617ba0646187557a8efbada0cf",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "identity/programs/icons/icon/icon.svg": "7ec83b37fadea385580bd7e04e60e1df447bedc299eb38a71e9eaebdda8713c1",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
@@ -122,8 +121,7 @@
    "identity/programs/icons/scenes/paint.png": "47cecdb7770fd09d4994f637eadf52991dfe176c6e8fae66ffee1f48aed3ad40",
    "identity/programs/icons/scenes/settings.png": "a3dd6e24946d6a8065b36e1d1bd063667d2c327d36a63330b88dddb53e6eac8e",
    "identity/programs/icons/scenes/mail.png": "2048ddb6af255807f996990e7b788fbdd0f72b19c0e235a65a58331f66eb7a87",
-   "identity/programs/icons/icon/icon-small.svg": "37207cd5ad079a073f970f8b300d957abf2dca2d4b7ba50dff949affdb38b02c",
-   "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d"
+   "identity/programs/icons/icon/icon-small.svg": "37207cd5ad079a073f970f8b300d957abf2dca2d4b7ba50dff949affdb38b02c"
   },
   "pictures": {
    "png/icon-16.png": "681cf5e73fa73c8b5f2a977bc2f7da75796ae698754d042334cd74b7d9c2ef43",
@@ -143,8 +141,8 @@
  "cursors": {
   "facts": "19aa949335eda7d748004ce29416d2261c26385a85d68c831eb185d277876700",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "identity/programs/cursors/icon/icon.svg": "19cbba190b54f146993ff49f44cc8199b0d99b000dfe6a26d9dde6d1488c9002",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
@@ -156,8 +154,7 @@
    "identity/programs/cursors/scenes/mac-hand.png": "af4dffbaadbca741991d835294a695e553b1db8d4e3bbfa0b1524ad58ed22dbd",
    "identity/programs/cursors/scenes/mac-copy.png": "58df912b886b10ad0db278c4c82107871433747f1158f2f1383c8384d3d26fa1",
    "identity/programs/cursors/scenes/mac-wait.png": "e3f86c28fc7ff813022fb1ea7e3c6e3b5afa89bb53ca93779498c4f753fdcf24",
-   "identity/programs/cursors/icon/icon-small.svg": "28f6cc7ab4c3f63e517463c531db12fdf3bd6ab612d47f22b480b379cec796d4",
-   "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d"
+   "identity/programs/cursors/icon/icon-small.svg": "28f6cc7ab4c3f63e517463c531db12fdf3bd6ab612d47f22b480b379cec796d4"
   },
   "pictures": {
    "png/icon-16.png": "fa829433f4e11a4c2339df1b606773776c4a4f4f9163fb36cb4ef85d29a81ffc",
@@ -175,10 +172,10 @@
   }
  },
  "wallpapers": {
-  "facts": "a216526f1fc51a3b95a8329a9ba4ff3bbd6dea0a6e9f03cb0ea775811fe1bb72",
+  "facts": "b2d4721e7953334c692bdc34c04f49bf3ce8ed3631b551eea8b8d150bd8ffc39",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "identity/programs/wallpapers/icon/icon.svg": "558e77e6fc431ca0cc28c0f18f3d29c6ae54e268acd5db573ce1e4f523cc9c93",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
@@ -188,8 +185,7 @@
    "identity/programs/wallpapers/scenes/tideglass-dark.png": "b1e68dc0d84352fd5b6cea6bfdf2e73d3d38f061c6b29a5bea3967713f819667",
    "identity/programs/wallpapers/scenes/faultline-light.png": "ba164805a8630f48a48825db73c3d8369a00afade7e006ea50161cedfa3c0057",
    "identity/programs/wallpapers/scenes/strata-light.png": "6a9eebbddd08cf4da2bbc983f7c96729867889a1ca7f15cad67bb43e91b498c2",
-   "identity/programs/wallpapers/icon/icon-small.svg": "fae484752ab3bd3b13359dca88b91d85578e944746b079d3202262808454a319",
-   "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d"
+   "identity/programs/wallpapers/icon/icon-small.svg": "fae484752ab3bd3b13359dca88b91d85578e944746b079d3202262808454a319"
   },
   "pictures": {
    "png/icon-16.png": "fb3f40edf9e2868fd0303e1dfffc255a11a17c7bfde8ccf4d6bb28c4cdb4411d",
@@ -201,16 +197,16 @@
    "png/icon-128.png": "6cbf74fa13c7a090cfb59cdda36fb431d8f05a7d87f773a437d24f8ca0209f89",
    "png/icon-256.png": "398e3b5e770d3469519a583226006f8a36b9fdccca80a396d6bc8a1a340c8a20",
    "icon.ico": "32386f2ad16d5ff2ce9cd33345be3544c3be7b8e2c8bd8d8f6375e26aa4c2373",
-   "banner-light.png": "5cd6fae90047d8f818e85fa8bee4abb618a3ba6b47b71d6ea9507b13f939c279",
-   "banner-dark.png": "2fdde14f8bd8e8fdf48a654089236b2fa05d235398a38d1e33838ff3a768648c",
-   "social-preview.png": "cca782a4d291ef5877c5958d65adae7959f25aa4b10e3da6e8ba0cab99548c82"
+   "banner-light.png": "51a4763531071803004ceeb890f724a9c73cf354723d4465201e38de0fdc011d",
+   "banner-dark.png": "608e7bdb832f94c97267faddceab2f2af91a898141c2874ef0b8a434a6519973",
+   "social-preview.png": "52e15ba25adfde442705525939eee4909d14ff29c7b5a7cca88f6d816a62d203"
   }
  },
  "sounds": {
   "facts": "b001f4a1d0676d9c7fdc4bdc823b45b5d0b0911783e20f906fcc9935e2636366",
   "sources": {
-   "tools/identity.py": "115093c61652431329e4dc32517f82339f0a8d6724ef206441bf3b0f34a4ffa3",
-   "tools/program_banners.py": "47aa7787412ef103a1320928a469a24781e9419df428d9ac85aa9a7f0df4c151",
+   "tools/identity.py": "b9a4baeef32219501eca2fe2aa88cbf2a74d16b7eaf8fcc338ac3cd07f1ac3d3",
+   "tools/program_banners.py": "994b3c1faf17910a6f80b80fbb014edf21872fff9d5d989076130d26669ebb3e",
    "identity/programs/sounds/icon/icon.svg": "f5841608d6f0d7861f8fa1c8805291707083c990d899298c20ba7cbb74ee5337",
    "wallpapers/silk-light.jpg": "858d9a67c9eee876a19085d0ac74381c9263adff132a3f1477100f7dbae02f69",
    "wallpapers/silk-dark.jpg": "af8261bf3658fd7cec01a1eb12abe57061b743cd83ad265cb5481cbd75b54c77",
@@ -220,8 +216,7 @@
    "identity/programs/sounds/scenes/endless-rise-notify.png": "6f8b889608b44c5faee1ec3edff3f784f08d9b691d2e357ffbc4542a4259898d",
    "identity/programs/sounds/scenes/silk-startup.png": "b2ee88422bf0d6784f4394a7965b289200040d3c7a8e9ba0bbcec9641c2feb99",
    "identity/programs/sounds/scenes/silk-notify.png": "773bace8290c9eea885e936359520758cfa25cff14160ea1ae0620296301925b",
-   "identity/programs/sounds/icon/icon-small.svg": "013b93139cbdedad438b13c4cb5fb54201752c6f796e38ac8d836d189c70f182",
-   "scripts/campaign-icon.py": "37da8dabe873fb1fb87673f8f2b33462fe962da1e0c4d58ea5206154cdc11c8d"
+   "identity/programs/sounds/icon/icon-small.svg": "013b93139cbdedad438b13c4cb5fb54201752c6f796e38ac8d836d189c70f182"
   },
   "pictures": {
    "png/icon-16.png": "97a656d6e4f02cfdac4bb59d2a7d4e79ba2a6c32877a8fc70b371bc92d934119",

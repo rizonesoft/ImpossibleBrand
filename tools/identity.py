@@ -5,7 +5,7 @@ identity/impossible-brand/icon/ holds the sources: icon.svg for frames above 64 
 drawing with three larger paints, for 64 and below. This writes, beside them:
 
   png/icon-<size>.png       16 to 256, each from the drawing its size takes
-  icon.ico                  every Windows frame, built by scripts/campaign-icon.py frames
+  icon.ico                  every Windows frame, each drawn at its own size
   banner-light.png, banner-dark.png   the README banners, 2560 x 720
   social-preview.png        GitHub's social preview, 1280 x 640
 
@@ -22,9 +22,9 @@ from html import escape
 from functools import cache
 import json
 import os
-import runpy
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
@@ -178,7 +178,7 @@ def dependencies(path):
     common = ['tools/identity.py']
     master, small = 'icon/icon.svg', 'icon/icon-small.svg'
     if path == 'icon.ico':
-        return common+[master,small,'scripts/campaign-icon.py']
+        return common+[master,small]
     if path in PROMOS:
         wall = 'light' if path == 'banner-light.png' else 'dark'
         size = 64 if path == 'social-preview.png' else 96
@@ -231,6 +231,18 @@ def generate(folder, selected=None):
     return results
 
 
+def pack_ico(frames):
+    """A Windows icon that holds each (size, PNG) frame, smallest first. It stands here and not in the launcher kit, whose
+    updates would make every record of these pictures old."""
+    frames = sorted(frames)
+    entries, offset = b'', 6+16*len(frames)
+    for size,png in frames:
+        side = size % 256  # 256 is written as 0
+        entries += struct.pack('<BBBBHHII',side,side,0,0,1,32,len(png),offset)
+        offset += len(png)
+    return struct.pack('<HHH',0,1,len(frames))+entries+b''.join(png for _,png in frames)
+
+
 def build_ico(folder, home):
     """Every frame is drawn at its own size from the drawing for that size, and none is made smaller from another."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -241,7 +253,7 @@ def build_ico(folder, home):
             run(['rsvg-convert','-w',str(size),'-h',str(size),str(source),'-o',str(one)])
             validate(one,(size,size),'RGBA')
             frames.append((size,one.read_bytes()))
-        (folder/'icon.ico').write_bytes(runpy.run_path(str(ROOT/'scripts/campaign-icon.py'))['pack_ico'](frames))
+        (folder/'icon.ico').write_bytes(pack_ico(frames))
     with Image.open(folder/'icon.ico',formats=['ICO']) as icon:
         if icon.ico.sizes() != {(n,n) for n in ICO_SIZES} or len(icon.ico.entry) != len(ICO_SIZES):
             raise ValueError('icon.ico: missing or duplicate frame')

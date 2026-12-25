@@ -70,7 +70,7 @@
  },
  "wallpapers": {
   "name": "Wallpapers",
-  "line": "Five designs, each made twice: one for the day and one for the night.",
+  "line": "Every design made twice: one for the day and one for the night.",
   "icon": "identity/programs/wallpapers/icon/icon.svg",
   "strip": [["silk-light", "scene"], ["silk-dark", "scene"], ["vesper-dark", "scene"], ["tideglass-dark", "scene"], ["faultline-light", "scene"], ["strata-light", "scene"]]
  },

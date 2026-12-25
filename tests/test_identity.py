@@ -472,3 +472,12 @@ def test_a_font_of_this_computer_stops_the_render(tmp_path, strip, line, reason)
     html = art.page(True, 1280, 360, False, 'Test', line, strip=strip, looks=banners.pieces(True))
     with pytest.raises(ValueError, match=reason):
         art.shoot(art.chrome(), html, tmp_path / 'banner-light.png', 1280, 360, 1, 1)
+
+
+def test_the_launcher_kit_makes_no_picture_old():
+    """Its updates come from another repository. One of 2026-12-25 made six finished icons stale while no drawing changed."""
+    from tools import brand_quality
+    used = {*art.dependencies('icon.ico'), *brand_quality.sources()}
+    for key, fact in FACTS.items():
+        used |= {str(path.relative_to(art.ROOT)) for path in banners.sources(key, fact)}
+    assert 'tools/identity.py' in used and not [path for path in used if path.startswith('scripts/')]

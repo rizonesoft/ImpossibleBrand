@@ -23,6 +23,8 @@ Looked at again on 2026-12-23 after all text moved to Plus Jakarta Sans: every l
 
 Looked at again on 2026-12-24, both banners at 1280 px and the social preview at full size, after the six scenes became the pictures that the website of Screensavers publishes. Silk, Aurora, Drift, Starfield, Glyphfall and Clock stand in the order of the line, none is clipped, and each is told apart from its neighbour on the light and on the dark ground. Starfield is the darkest of them now: its stars are small at this size, and its pale edge keeps it apart from the dark ground.
 
+Looked at on 2026-12-26, both banners of Wallpapers at 1280 px and its social preview at full size, after the line lost its number of designs: "Every design made twice: one for the day and one for the night." stands on one line in each, clear of its neighbours, and the six wallpapers of the strip are the same as before.
+
 Read back on 2026-12-23 at 01:38 SAST: the canvas "Impossible Brand" (version 1797982463-f4d9) and the progress page (version 1797982459-12c0) hold ten banners each, light and dark of Calculator, Minesweeper, Sudoku, Screensavers and Iodine. Each file there has the SHA-256 of the picture of commit 9ce2e10, scaled to 1440 x 405 by Pillow 13.0.0.
 
 Read back on 2026-12-23 at 04:35 SAST, the icon of Iodine on the same versions of both pages, against commit 74420225f5a5 by SHA-256. All five are equal:
